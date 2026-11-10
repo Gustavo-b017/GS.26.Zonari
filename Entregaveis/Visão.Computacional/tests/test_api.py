@@ -36,3 +36,22 @@ def test_confirmar_rejeita_invalido_e_nao_localizado():
     assert cli.post("/comprovantes/confirmar", json={**OK, "cep": "12"}).status_code == 422
     r = cli.post("/comprovantes/confirmar", json={**OK, "logradouro": "Rua Zzz Qqq", "cep": "99999-999"})
     assert r.status_code == 422 and r.json()["codigo"] == "endereco_nao_localizado"
+
+
+def test_confirmar_cep_nao_basta_logradouro_cidade_uf_coerentes():
+    for extra in ({"logradouro": "Rua Inexistente Zzz", "cep": "01310-100"},   # CEP da Paulista, rua diferente
+                  {"logradouro": "Rua Loefgren", "cep": "04040-030", "cidade": "Salvador", "uf": "BA"}):
+        r = cli.post("/comprovantes/confirmar", json={**OK, **extra})
+        assert r.status_code == 422 and r.json()["codigo"] == "endereco_nao_localizado"
+    # ruído de OCR (2 letras trocadas) com CEP certo continua aceito
+    r = cli.post("/comprovantes/confirmar", json={**OK, "logradouro": "Rua Oscar Frelre", "cep": "01426-001"})
+    assert r.status_code == 200 and r.json()["geocodificacao"]["nivel"] == "cep+logradouro"
+
+
+def test_revisao_reforcada_por_campo_vazio_ou_confianca_baixa():
+    from api.main import revisao
+    completo = {c: "x" for c in ("logradouro", "numero", "bairro", "cidade", "uf", "cep")}
+    assert revisao(completo, 0.92)[0] is False
+    ref, aviso = revisao({**completo, "bairro": ""}, 0.92)
+    assert ref and "bairro" in aviso
+    assert revisao(completo, 0.6)[0] is True
