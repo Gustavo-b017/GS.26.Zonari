@@ -1,6 +1,13 @@
 # Zonari - OCR de comprovante de residência
 
-Global Solution FIAP 2026 - CitizenTech - Disciplina de Visão Computacional (Applied Computer Vision). Aluno: Gustavo. Código, dataset e testes: pasta `Entregaveis/Visão.Computacional/` do repositório do projeto (ver `README.md` para reproduzir).
+- Integrante: {{nome}} - {{rm}}
+- Disciplina: {{disciplina}} - Professor: {{professor}} - Turma: {{turma}}
+- Projeto: {{projeto}}
+- Repositório público: link abaixo
+
+[{{repo_url}}]({{repo_url}})
+
+Código, dataset e testes ficam na pasta `Entregaveis/Visão.Computacional/` do repositório (ver `README.md` para reproduzir; `demo.ipynb` roda o pipeline passo a passo, inclusive no Colab).
 
 ## 1. Problema e papel no Zonari
 
@@ -49,6 +56,35 @@ Cada etapa é um módulo de `pipeline/` (um arquivo, uma responsabilidade); `pip
 - **Endereço do titular x demais endereços.** A fatura sempre traz outros endereços (sede, posto/agência, central). Cada candidato recebe score: +3 se um rótulo do titular aparece logo acima (`ENDEREÇO DA INSTALAÇÃO` na Enel, `LOCAL DE CONSUMO` na Sabesp, `ENDEREÇO DE COBRANÇA` na Claro), -4 se há rótulo de outro endereço (`SEDE`, `AGÊNCIA`, `ATENDIMENTO`, `POSTO`, `CENTRAL`, `CORRESPONDÊNCIA`, `CNPJ`), +1 com CEP, +0,5 com UF. A **confiança** é uma logística da margem entre o 1º e o 2º candidato multiplicada pela confiança média do OCR das linhas do 1º.
 - **Validação.** CEP no formato 00000-000, UF válida, número em dígitos ou S/N, campos obrigatórios; erros em PT-BR prontos para a tela.
 
+### Pipeline etapa a etapa (um exemplo por empresa)
+
+Padrão do CP1 da aula: cada etapa na ordem, com máscara, região, critério e saída. As figuras vêm de `python -m avaliacao.etapas`, que chama as mesmas funções do pipeline (nada é reimplementado para a figura).
+
+- **1 e 2. Foto e máscaras.** As três segmentações da perspectiva lado a lado (cor de fundo em Lab, Canny com fechamento, Otsu com morfologia). Cada uma é válida ou não; nenhuma é "a certa" sempre (a Canny quebra no cabeçalho azul da Sabesp, por exemplo).
+- **3. Quadrilátero.** `findContours` nos 5 maiores contornos de cada máscara, `approxPolyDP` até sobrar 4 vértices. **Descarta** o que ocupa menos de 20% ou mais de 98% do quadro ou não tem proporção A4 (tolerância 20%); vence o maior válido (título do painel mostra o método vencedor).
+- **4. Página corrigida.** `warpPerspective` para A4 1240x1754, que também padroniza a escala para o OCR.
+- **5. Pré-processada.** Cinza, deskew, divisão pelo fundo estimado (tira sombra) e mediana 3x3.
+- **6. Caixas do OCR.** Saída do `image_to_data`; **descarta** palavras com confiança < 35 (caixas vermelhas), que não entram nas linhas de extração.
+- **7 e 8. Saída.** Candidatos de endereço com score e motivo: o de maior score é **aceito** (verde na página) e os demais **descartados** (âncora negativa: agência, sede...).
+
+![Enel (enel_02_forte): etapas do pipeline]({{etapas_enel}})
+
+![Sabesp (sabesp_02_forte): etapas do pipeline]({{etapas_sabesp}})
+
+![Claro (claro_02_forte): etapas do pipeline]({{etapas_claro}})
+
+### Técnicas além da aula e o que veio direto dela
+
+Usado **diretamente da aula**: Canny, `findContours`, `getPerspectiveTransform`/`warpPerspective`, Otsu (testado como alternativa e como máscara), operações morfológicas (abertura e fechamento), filtro de mediana, `pytesseract` com idioma `por` e `image_to_data` com confiança por palavra.
+
+**Além da aula**, e por quê:
+
+- **Distância em Lab em vez de HSV para a máscara de fundo.** O HSV da aula separa bem por matiz, mas papel branco e mesa cinza ou marrom escura têm matiz instável (saturação baixa); a distância euclidiana em Lab é perceptualmente uniforme e compara a luminosidade e a cor juntas contra a mediana da moldura da foto.
+- **`approxPolyDP`.** O contorno do papel tem centenas de pontos (borda ruidosa, cantos arredondados pelo blur); reduzi-lo a 4 vértices dá os pontos que o `getPerspectiveTransform` exige sem digitar coordenadas.
+- **`SequenceMatcher` (biblioteca padrão).** Tolerar 1 letra de erro do OCR na marca e comparar logradouros com a tabela; é aproximação de texto, não visão, e evita dependência extra.
+- **Score logístico e regex.** O texto da fatura é estruturado por rótulos, então regex de logradouro + score de âncoras separam o titular dos demais endereços de forma explicável (cada candidato guarda o motivo); a logística transforma a margem entre o 1º e o 2º candidato em confiança 0-1 para decidir a revisão reforçada.
+- **H3.** Índice hexagonal que o produto já usa para agregar ocorrências; guardar só o hexágono (res. 9) em vez do endereço atende a minimização da LGPD.
+
 ## 4. Dataset sintético e gabarito
 
 Sem dado pessoal real: `sintetico/` gera faturas **fictícias** com PIL. Nomes são combinações de listas fixas, CPFs têm formato correto mas dígito verificador **inválido**, e números de conta e códigos de barras são aleatórios. Cada empresa tem layout próprio (faixa, tabelas e posição dos blocos diferentes), sem logotipo real (só o nome em texto) e com marca d'água "documento sintético fictício". Cada fatura traz **3 endereços**: o do titular e dois distratores (posto/agência/central e a sede real da empresa, endereço público corporativo).
@@ -85,23 +121,26 @@ Painéis (foto original à esquerda; página corrigida à direita, endereço do 
 
 Confiança do endereço nas falhas: {{conf_erro}}. Nas imagens corretas a média é {{conf_ok}} e o mínimo {{conf_min_ok}}. Os erros de **bairro** vêm de uma linha curta perdida pelo OCR ou de ruído colado da coluna vizinha (o hexágono continua certo, porque a localização usa logradouro e CEP). O erro perigoso é trocar o titular por um distrator quando a linha do titular é lida errado: acontece uma vez, e é justamente o caso de **confiança baixa**, por isso a API devolve `revisao_reforcada = true` quando a confiança fica abaixo de 0,70 **ou** quando algum campo obrigatório do endereço (inclusive o bairro) vem vazio, com um `aviso` dizendo qual, e a tela pede conferência atenta. A perspectiva falha em {{persp_txt}} ({{persp_falhas}}): sombra forte deixa um canto do papel parecido com a mesa e o quadrilátero fica deslocado mais de 2%.
 
-Testes automatizados: **17 testes** (`python -m pytest -q`, cerca de 10 s) cobrem extração e validação do endereço com texto fixo, detecção de perspectiva, o pipeline ponta a ponta em 3 imagens geradas na hora, a API (upload, rejeição de arquivo inválido, confirmação, 422 para endereço inválido ou não localizado, CEP que não basta sozinho, revisão reforçada) e a geocodificação com tolerância a ruído de OCR.
+Testes automatizados: **19 testes** (`python -m pytest -q`, cerca de 10 s) cobrem extração e validação do endereço com texto fixo, detecção de perspectiva, o pipeline ponta a ponta em 3 imagens geradas na hora, a API (upload, rejeição de arquivo inválido, confirmação, 422 para endereço inválido ou não localizado, CEP que não basta sozinho, revisão reforçada) e a geocodificação com tolerância a ruído de OCR.
 
 ## 6. Integração com o MVP
 
-O MVP (React + Supabase, deploy Azure) consome dois endpoints HTTP/JSON (contrato completo no `README.md`):
+**Estado atual (honesto).** O MVP Zonari (React + Supabase) ainda **não existe** neste repositório. Hoje o contrato HTTP/JSON (completo no `README.md`) é consumido pela **página de demonstração da própria API** (`/`), que executa o fluxo inteiro: upload da foto, revisão editável, confirmação e desenho do hexágono H3. Não há URL pública publicada; roda localmente com `python -m uvicorn api.main:app`.
+
+O fluxo implementado e testado:
 
 1. `POST /comprovantes/ocr` (multipart com a foto) retorna `empresa`, `tipo_documento`, `confianca_empresa`, `endereco_titular {logradouro, numero, complemento, bairro, cidade, uf, cep}`, `confianca_endereco`, `revisao_reforcada`, `aviso`, `erros_validacao`, `cep_consistente`, `candidatos` (alternativas com score e motivos), `conf_ocr_media`, `perspectiva` e `imagem_corrigida_base64`. **Nada é gravado.**
-2. O app mostra os campos pré-preenchidos e editáveis, com a imagem corrigida ao lado. O morador confirma ou corrige.
+2. A página mostra os campos pré-preenchidos e editáveis, com a imagem corrigida ao lado. O morador confirma ou corrige.
 3. `POST /comprovantes/confirmar` recebe o endereço final e `origem` (`ocr_confirmado`, `ocr_corrigido` ou `manual`), valida de novo (defesa em profundidade: a validação mora na API, a tela só exibe o erro, 422 com `codigo` e `erros[]`), geocodifica e devolve `lat`, `lng`, **`h3_index`**, `h3_resolucao`, o contorno do hexágono e a fonte da geocodificação.
-4. O MVP grava em `moradores` apenas `h3_index` e `origem`, e marca o morador como **verificado naquele hexágono**. Relatos desse usuário nesse hexágono passam a ter o peso de morador verificado no score de segurança; sem a verificação, o app continua funcionando (o relato entra com peso de visitante). A imagem e o endereço completo não são persistidos.
 
-A página `/` da própria API demonstra o fluxo completo (envio, revisão editável, confirmação e desenho do hexágono) com rótulos associados, foco visível, navegação por teclado, mensagens em região `aria-live` e contraste AA.
+A página `/` tem rótulos associados, foco visível, navegação por teclado, mensagens em região `aria-live` e contraste AA.
+
+**Próximo passo (planejado, não implementado).** O MVP Zonari consumirá o **mesmo contrato**: o front chamaria as duas rotas no cadastro; ao receber o `h3_index` de `/comprovantes/confirmar`, gravaria na tabela `moradores` do Supabase apenas `h3_index` e `origem` (nunca a imagem nem o endereço completo) e marcaria o morador como verificado naquele hexágono. A partir daí, relatos desse usuário naquele hexágono poderiam ter peso de morador verificado no score de segurança, e sem verificação o app seguiria com peso de visitante. Esse desenho depende de o MVP existir; o que está pronto e testado é o lado da API.
 
 ## 7. IA responsável, humano no circuito e LGPD
 
 - **Humano no circuito.** O OCR só **sugere**. Nenhum hexágono é produzido sem `POST /comprovantes/confirmar`, ou seja, sem o morador ter conferido ou corrigido o endereço. A confiança é exposta e a revisão é reforçada quando baixa; o sistema não decide pelo cidadão.
-- **Minimização e LGPD.** A foto é decodificada em memória e descartada ao fim da requisição (nunca em disco ou log); o MVP persiste só o hexágono (área de cerca de 0,1 km2) e a origem do dado. O CPF e o nome que aparecem na foto não são extraídos nem retornados. O dataset de teste é sintético e todo dado é fictício.
+- **Minimização e LGPD.** A foto é decodificada em memória e descartada ao fim da requisição (nunca em disco ou log); o plano para o MVP é persistir só o hexágono (área de cerca de 0,1 km2) e a origem do dado. O CPF e o nome que aparecem na foto não são extraídos nem retornados. O dataset de teste é sintético e todo dado é fictício.
 - **Sem envio a terceiros por padrão.** Tesseract roda local e a geocodificação usa tabela local. O fallback Nominatim fica desligado (`ZONARI_NOMINATIM=1` liga) e envia só logradouro, número, cidade e UF, com User-Agent genérico.
 - **Limites e vieses.** O sistema falha mais com foto borrada ou cortada e com layout desconhecido; nesses casos devolve `desconhecida` ou confiança baixa e o morador pode digitar (`origem = manual`). Isso resolve a falha do OCR, mas **não** a da geocodificação: na demo a tabela local cobre só {{n_logr}} logradouros e qualquer endereço fora dela (ou com CEP, cidade ou UF que não combinam com a tabela) é recusado com 422 `endereco_nao_localizado`, mesmo digitado à mão. Em produção o cadastro só deixa de bloquear quem mora fora da tabela com o geocodificador ligado (Nominatim via `ZONARI_NOMINATIM=1` ou um serviço pago com base de CEP).
 
@@ -112,6 +151,14 @@ A página `/` da própria API demonstra o fluxo completo (envio, revisão editá
 - **Foto cortada ou sem contorno.** Se nenhum quadrilátero A4 válido é achado (documento fora do quadro, fundo da cor do papel), o pipeline usa a imagem original sem correção, com perda de acerto como mostra a ablação. Falta orientar o usuário na captura (guia de enquadramento no app).
 - **Dependência de âncoras.** Cada empresa nova ou mudança de rótulo exige ajustar `ANCORAS`/`NEGATIVAS` (dados, não código novo); aprender os rótulos a partir de exemplos reais é o próximo passo.
 - **OCR clássico.** Tesseract é suficiente para texto impresso nítido, mas sofre com blur forte e baixa resolução. Próximos passos: teste com faturas reais anonimizadas e consentidas, comparação com um OCR neural e escolha do melhor por confiança.
+- **Robustez fora da distribuição.** `python -m avaliacao.robustez` regera faturas com seed fixa e variações que o pipeline não viu (mesmo gerador parametrizado, sem alterar o dataset principal): âncoras renomeadas, outras fontes, resolução menor e geometria mais extrema. N pequeno (3 por empresa por variante, 9 por linha), então são indícios.
+
+{{tabela_robustez}}
+
+{{robustez_puladas}}
+
+Leitura honesta: (1) o controle (seed nova, mesma distribuição) confirma que o resultado principal não era sorte da seed 42; (2) renomear rótulos mexe pouco, mas as âncoras positivas, quando mudam, já custam um acerto, e renomear as negativas não custou nenhum neste conjunto (os outros endereços também têm CNPJ e vêm em blocos separados); (3) **tipografia monoespaçada (Courier New) degrada fortemente** a leitura, o que mostra que o pipeline está ajustado a fontes sem serifa proporcionais; (4) **resolução** de 55% ainda funciona e 40% já perde acertos (o texto fica pequeno demais para o Tesseract); (5) **geometria extrema** (ângulo de 25° com jitter de 12%) quebra o pipeline: a correção de perspectiva e o OCR deixam de acertar e o endereço do titular nunca é lido por completo neste conjunto. Esses números valem **só para 1 layout por empresa, gerado por nós**, com N = 9 por linha: servem para mostrar *onde* o sistema quebra, não para prometer uma taxa em fotos reais.
+
 - **Escala.** O tempo é de cerca de {{tempo}} s por foto numa CPU comum; para volume, rodar atrás de fila e fixar versões de Tesseract e dados de idioma.
 
 ## 9. ODS conectados

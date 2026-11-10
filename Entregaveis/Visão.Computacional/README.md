@@ -8,7 +8,7 @@ endereço vira lat/lng e **hexágono H3 (res. 9)**, que habilita relatos de "mor
 Empresas (escolhidas pelo grupo): **Enel** (energia), **Sabesp** (água e esgoto), **Claro** (telecom).
 Documentos de teste 100% **sintéticos** (nomes, CPFs inválidos e números fictícios), com gabarito.
 
-Relatório com técnicas, métricas, limitações e uso no MVP: [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf)
+Relatório com técnicas, métricas, limitações e plano de uso no MVP: [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf)
 (fonte: [`relatorio/relatorio.md`](relatorio/relatorio.md)). Métricas brutas: [`resultados/`](resultados/).
 
 ## Pipeline
@@ -45,9 +45,11 @@ python -m venv .venv && source .venv/bin/activate && pip install -r requirements
 **Google Colab**
 ```python
 !apt-get install -y -qq tesseract-ocr tesseract-ocr-por
-!git clone <url-do-repo> && cd <repo>/Entregaveis/Visão.Computacional && pip install -q -r requirements.txt
+!git clone https://github.com/Gustavo-b017/GS.26.Zonari.git
+%cd GS.26.Zonari/Entregaveis/Visão.Computacional
+!pip install -q -r requirements.txt
 ```
-(execute os comandos abaixo com `!python -m ...` a partir dessa pasta). Em Linux/Colab sem Arial, o gerador usa DejaVu
+(execute os comandos abaixo com `!python -m ...` a partir dessa pasta; ou abra o `demo.ipynb`, cuja primeira célula já faz esse setup). Em Linux/Colab sem Arial, o gerador usa DejaVu
 (layout muda um pouco; as métricas do relatório foram medidas no dataset gerado no Windows).
 
 ## Uso (rodar sempre dentro de `Entregaveis/Visão.Computacional`)
@@ -62,7 +64,7 @@ python -m pipeline.cli dataset/amostra/enel_00_leve.jpg --texto --salvar-corrigi
 # 3) API + página de demonstração em http://localhost:8000
 python -m uvicorn api.main:app --port 8000
 
-# 4) Testes (17, ~10 s)
+# 4) Testes (19, ~10 s)
 python -m pytest -q
 
 # 5) Métricas sobre o dataset (-> resultados/metricas.json, metricas.md, exemplos/*.png) e ablação do pré-processamento
@@ -70,17 +72,28 @@ python -m pytest -q
 python -m avaliacao.rodar
 python -m avaliacao.ablacao
 
-# 6) Relatório (-> relatorio/relatorio.md e relatorio.pdf, com os números de resultados/)
+# 6) Evidência etapa a etapa (-> resultados/etapas_<empresa>.png) e robustez fora da distribuição
+#    (-> resultados/robustez.json/.md; ~5 min; pula variantes cuja fonte não exista no sistema)
+python -m avaliacao.etapas
+python -m avaliacao.robustez
+
+# 7) Notebook demonstrativo (Jupyter/Colab): etapas com matplotlib, resultado final e H3 sobre dataset/amostra/
+#    Jupyter NÃO está no requirements.txt: pip install jupyter  (e: jupyter nbconvert --to notebook --execute --inplace demo.ipynb)
+
+# 8) Relatório (-> relatorio/relatorio.md e relatorio.pdf, com os números de resultados/)
 python -m relatorio.gerar
 ```
 
-Atenção: `avaliacao.rodar`, `avaliacao.ablacao` e `relatorio.gerar` **reescrevem arquivos versionados** (`resultados/*`,
+Atenção: `avaliacao.rodar`, `avaliacao.ablacao`, `avaliacao.etapas`, `avaliacao.robustez` e `relatorio.gerar` **reescrevem arquivos versionados** (`resultados/*`,
 tempos medidos, `relatorio/relatorio.md` e `.pdf`), então o `git status` fica sujo depois; commite ou descarte (`git checkout -- resultados relatorio`).
 
 Versionados no git: código, `dataset/gabarito.json` (completo), `dataset/amostra/` (9 imagens), `resultados/` e o PDF.
 As 45 imagens do dataset completo são ignoradas pelo git e regeneradas pelo passo 1.
 
-## Contrato HTTP (consumido pelo MVP)
+## Contrato HTTP
+
+Hoje consumido pela **página de demonstração da própria API** (`/`: upload, confirmação, hexágono). O MVP Zonari (React + Supabase) ainda não existe; ele consumirá este mesmo contrato (próximo passo, ver §6 do relatório).
+
 
 | Método e rota | Entrada | Saída |
 |---|---|---|
@@ -88,11 +101,11 @@ As 45 imagens do dataset completo são ignoradas pelo git e regeneradas pelo pas
 | `POST /comprovantes/confirmar` | JSON com o endereço confirmado/corrigido + `origem` (`ocr_confirmado`, `ocr_corrigido`, `manual`) | `endereco` normalizado, `origem`, `lat`, `lng`, `h3_index`, `h3_resolucao`, `hexagono[]`, `geocodificacao{fonte,nivel}`, `morador_verificavel`. Erros **422** `{codigo, erros[]}`: `endereco_invalido` (formato de CEP/UF/número) ou `endereco_nao_localizado` (fora da tabela, CEP sem logradouro semelhante, ou cidade/UF diferentes de São Paulo/SP) |
 | `GET /health` | - | `{"status":"ok"}` |
 
-Documentação interativa em `/docs`. O MVP (React + Supabase) grava só `h3_index` e `origem`; a imagem nunca é persistida.
+Documentação interativa em `/docs`. A imagem nunca é persistida. Plano para o MVP (não implementado): gravar só `h3_index` e `origem` em `moradores`.
 
 ## LGPD, IA responsável, acessibilidade
 
-- Minimização: a imagem é decodificada em memória e descartada; nada vai a disco ou a log. O MVP guarda o hexágono, não o endereço completo nem o documento.
+- Minimização: a imagem é decodificada em memória e descartada; nada vai a disco ou a log. O plano para o MVP é guardar o hexágono, não o endereço completo nem o documento.
 - Humano no circuito: o OCR **sugere**; só `/comprovantes/confirmar` produz um hexágono, e só com endereço validado pelo usuário.
 - Sem rede por padrão: geocodificação usa tabela local de 42 logradouros; fora dela o endereço é recusado (`endereco_nao_localizado`, 422), mesmo digitado à mão. Em produção, ative o geocodificador (Nominatim ou serviço pago com CEP). O fallback Nominatim (`ZONARI_NOMINATIM=1`) envia só logradouro, número, cidade e UF, com User-Agent genérico `zonari-gs-ocr`.
 - Página de demonstração: rótulos associados, foco visível, navegação por teclado, região `aria-live` e contraste AA.

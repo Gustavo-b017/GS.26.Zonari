@@ -11,6 +11,15 @@ from geo.logradouros import LOGRADOUROS
 from pipeline.preprocessamento import PADRAO
 
 RAIZ = Path(__file__).resolve().parent.parent
+
+# ---- Identificação do trabalho: ÚNICO lugar a editar (capa e rodapé do PDF) ----
+NOME = "Gustavo Bezerra Assumção"
+RM = "RM 553076"
+DISCIPLINA = "Applied Computer Vision (Visão Computacional)"
+PROFESSOR = "Wilians Souza"
+TURMA = "4ESPR"
+PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
+REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Vis%C3%A3o.Computacional"
 FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
@@ -62,6 +71,14 @@ def variaveis() -> dict:
     sem = next(r for n, r in a.items() if "sem correção" in n)
     v.update(abl_pad_comp=f"{pad['endereco_completo']:.0%}", abl_sem_comp=f"{sem['endereco_completo']:.0%}",
              abl_sem_emp=f"{sem['empresa']:.0%}", abl_sem_h3=f"{sem['h3']:.0%}", abl_pad_h3=f"{pad['h3']:.0%}")
+    v.update(integrante=f"{NOME} - {RM}", nome=NOME, rm=RM, disciplina=DISCIPLINA, professor=PROFESSOR, turma=TURMA,
+             projeto=PROJETO, repo_url=REPO_URL)
+    rob = RAIZ / "resultados" / "robustez.md"
+    v["tabela_robustez"] = rob.read_text(encoding="utf-8")
+    pulos = json.loads((RAIZ / "resultados" / "robustez.json").read_text(encoding="utf-8"))["puladas"]
+    v["robustez_puladas"] = ("Variantes puladas por falta de fonte no sistema: " + ", ".join(pulos) + ".") if pulos else "Nenhuma variante foi pulada."
+    for e in ("enel", "sabesp", "claro"):
+        v[f"etapas_{e}"] = f"../resultados/etapas_{e}.png"
     v["n_logr"] = len(LOGRADOUROS)
     v["conf_min_ok"] = f"{min(ok):.2f}"
     v["tabela_metricas"] = (RAIZ / "resultados" / "metricas.md").read_text(encoding="utf-8")
@@ -77,7 +94,7 @@ class Pdf(FPDF):
     def footer(self):
         self.set_y(-12)
         self.set_font("A", "", 8)
-        self.cell(0, 8, f"Zonari - Visão Computacional - pág. {self.page_no()}", align="C")
+        self.cell(0, 8, f"Zonari - Visão Computacional - {NOME} ({RM}) - pág. {self.page_no()}", align="C")
 
 
 def para_pdf(md: str, destino: Path):

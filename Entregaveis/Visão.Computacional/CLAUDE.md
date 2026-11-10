@@ -12,8 +12,8 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 `classificar` (empresa) -> `extrair` (candidatos + score + `parse_endereco`) -> `validar` (formato); `executar.processar()` orquestra; `cli`.
 `geo/`: `logradouros` (tabela curada de 42, compartilhada com o gerador) -> `geocodificar` (tabela, fallback Nominatim opcional) -> H3.
 `api/`: `main.py` (FastAPI: `/comprovantes/ocr`, `/comprovantes/confirmar`, `/health`) + `static/index.html` (demo).
-`avaliacao/`: `rodar` (métricas vs gabarito), `ablacao`, `metricas` (CER, IoU). `relatorio/`: `modelo.md` + `gerar.py` -> `relatorio.md`/`.pdf`.
-`tests/`: pytest (extração com texto fixo, perspectiva, ponta a ponta em 3 imagens geradas na hora, API).
+`avaliacao/`: `rodar` (métricas vs gabarito), `ablacao`, `metricas` (CER, IoU), `etapas` (figura etapa a etapa -> `resultados/etapas_<empresa>.png`, reutiliza `perspectiva.mascaras` + `processar()["intermediarios"]`), `robustez` (regera faturas fora da distribuição com o gerador parametrizado por monkeypatch temporário -> `resultados/robustez.*`). `relatorio/`: `modelo.md` + `gerar.py` -> `relatorio.md`/`.pdf`; **NOME/RM/link do repo ficam nas constantes no topo de `relatorio/gerar.py`**. `demo.ipynb`: demo Jupyter/Colab (salvo com saídas; reexecutar com `jupyter nbconvert --to notebook --execute --inplace demo.ipynb`).
+`tests/`: pytest (extração com texto fixo, perspectiva, ponta a ponta em 3 imagens geradas na hora, API, etapas/robustez).
 
 ## Regras não óbvias (o que quebra se mexer errado)
 
@@ -27,6 +27,8 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 - `buscar_tabela`: CEP sozinho nunca localiza; exige logradouro com similaridade >= 0,75 (>= 0,85 sem CEP) e cidade/UF = São Paulo/SP, senão `endereco_nao_localizado`. `api.main.revisao` liga `revisao_reforcada` com confiança < 0,70 ou campo obrigatório vazio.
 - API não persiste imagem (LGPD): não adicionar gravação em disco/log da foto. `confirmar` é a única rota que gera hexágono (humano no circuito).
 - Tesseract: `ocr.configurar()` acha o `.exe` no Windows e usa `tessdata/por.traineddata` do repo (o instalador só traz `eng`).
+- `processar()` devolve `intermediarios` (imagem pré-processada, palavras do OCR) só para `avaliacao/etapas.py`; a API faz `pop` dele. `robustez.parametrizado` precisa restaurar `layouts`/`comum`/`foto.NIVEIS` (testado): o dataset versionado tem de continuar byte-idêntico.
+- Integração: o MVP React+Supabase NÃO existe; o contrato é consumido só pela página `/` da API. Não afirmar o contrário em doc/PDF.
 - Limite de 300 linhas por arquivo (teto 500).
 
 ## Pendências reais
