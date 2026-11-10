@@ -10,7 +10,7 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 `sintetico/` (gerador PIL: `dados` -> `layouts` -> `foto` (distorção) -> `gerar` => `dataset/*.jpg` + `gabarito.json`)
 `pipeline/`: `perspectiva` (cantos + warp A4 1240x1754) -> `preprocessamento` (deskew, iluminação, mediana) -> `ocr` (Tesseract `por`, linhas/colunas) ->
 `classificar` (empresa) -> `extrair` (candidatos + score + `parse_endereco`) -> `validar` (formato); `executar.processar()` orquestra; `cli`.
-`geo/`: `logradouros` (tabela curada, compartilhada com o gerador) -> `geocodificar` (tabela, fallback Nominatim opcional) -> H3.
+`geo/`: `logradouros` (tabela curada de 42, compartilhada com o gerador) -> `geocodificar` (tabela, fallback Nominatim opcional) -> H3.
 `api/`: `main.py` (FastAPI: `/comprovantes/ocr`, `/comprovantes/confirmar`, `/health`) + `static/index.html` (demo).
 `avaliacao/`: `rodar` (métricas vs gabarito), `ablacao`, `metricas` (CER, IoU). `relatorio/`: `modelo.md` + `gerar.py` -> `relatorio.md`/`.pdf`.
 `tests/`: pytest (extração com texto fixo, perspectiva, ponta a ponta em 3 imagens geradas na hora, API).
@@ -24,10 +24,11 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 - `ocr.CONF_MIN_LINHA` e `_segmentos` (vão horizontal) evitam colar colunas vizinhas na mesma linha.
 - Se o melhor candidato é inválido, `executar` relê com `--psm 6` e fica com o de menos erros.
 - `geo/logradouros.py` é usado pelo gerador E pelo geocodificador: o gabarito H3 nasce dessa tabela. Trocar uma coordenada exige regerar dataset e métricas.
+- `buscar_tabela`: CEP sozinho nunca localiza; exige logradouro com similaridade >= 0,75 (>= 0,85 sem CEP) e cidade/UF = São Paulo/SP, senão `endereco_nao_localizado`. `api.main.revisao` liga `revisao_reforcada` com confiança < 0,70 ou campo obrigatório vazio.
 - API não persiste imagem (LGPD): não adicionar gravação em disco/log da foto. `confirmar` é a única rota que gera hexágono (humano no circuito).
 - Tesseract: `ocr.configurar()` acha o `.exe` no Windows e usa `tessdata/por.traineddata` do repo (o instalador só traz `eng`).
 - Limite de 300 linhas por arquivo (teto 500).
 
 ## Pendências reais
 
-Limitações medidas e descritas no relatório (dataset sintético, ~40 logradouros, nível de rua, foto cortada sem fallback de contorno).
+Limitações medidas e descritas no relatório (dataset sintético, 42 logradouros, nível de rua, foto cortada sem fallback de contorno).

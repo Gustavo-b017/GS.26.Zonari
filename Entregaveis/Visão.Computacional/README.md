@@ -62,16 +62,20 @@ python -m pipeline.cli dataset/amostra/enel_00_leve.jpg --texto --salvar-corrigi
 # 3) API + página de demonstração em http://localhost:8000
 python -m uvicorn api.main:app --port 8000
 
-# 4) Testes (15, ~10 s)
+# 4) Testes (17, ~10 s)
 python -m pytest -q
 
 # 5) Métricas sobre o dataset (-> resultados/metricas.json, metricas.md, exemplos/*.png) e ablação do pré-processamento
+#    (a ablação leva ~8 min)
 python -m avaliacao.rodar
 python -m avaliacao.ablacao
 
 # 6) Relatório (-> relatorio/relatorio.md e relatorio.pdf, com os números de resultados/)
 python -m relatorio.gerar
 ```
+
+Atenção: `avaliacao.rodar`, `avaliacao.ablacao` e `relatorio.gerar` **reescrevem arquivos versionados** (`resultados/*`,
+tempos medidos, `relatorio/relatorio.md` e `.pdf`), então o `git status` fica sujo depois; commite ou descarte (`git checkout -- resultados relatorio`).
 
 Versionados no git: código, `dataset/gabarito.json` (completo), `dataset/amostra/` (9 imagens), `resultados/` e o PDF.
 As 45 imagens do dataset completo são ignoradas pelo git e regeneradas pelo passo 1.
@@ -80,8 +84,8 @@ As 45 imagens do dataset completo são ignoradas pelo git e regeneradas pelo pas
 
 | Método e rota | Entrada | Saída |
 |---|---|---|
-| `POST /comprovantes/ocr` | `multipart` com `imagem` (JPG/PNG, até 10 MB); `?texto_bruto=true` opcional | `empresa`, `tipo_documento`, `confianca_empresa`, `endereco_titular{logradouro,numero,complemento,bairro,cidade,uf,cep}`, `confianca_endereco`, `erros_validacao[]`, `candidatos[]`, `perspectiva{}`, `imagem_corrigida_base64` |
-| `POST /comprovantes/confirmar` | JSON com o endereço confirmado/corrigido + `origem` (`ocr_confirmado`, `ocr_corrigido`, `manual`) | `endereco` normalizado, `lat`, `lng`, `h3_index`, `h3_resolucao`, `hexagono[]`, `geocodificacao{fonte,nivel}`; **422** com `codigo` e `erros[]` se inválido ou não localizado |
+| `POST /comprovantes/ocr` | `multipart` com `imagem` (JPG/PNG, até 10 MB); `?texto_bruto=true` opcional | `empresa`, `tipo_documento`, `confianca_empresa`, `endereco_titular{logradouro,numero,complemento,bairro,cidade,uf,cep}`, `confianca_endereco`, `erros_validacao[]`, `cep_consistente` (CEP bate com o logradouro na tabela), `candidatos[]`, `conf_ocr_media`, `perspectiva{corrigida,metodo,cantos,deskew_graus}`, `imagem_corrigida_base64`, `revisao_reforcada` (confiança < 0,70 ou campo obrigatório vazio, bairro incluso), `aviso` (diz qual campo/motivo), `texto_bruto` (só com `?texto_bruto=true`). Erros: 413 (> 10 MB), 422 (não é imagem) |
+| `POST /comprovantes/confirmar` | JSON com o endereço confirmado/corrigido + `origem` (`ocr_confirmado`, `ocr_corrigido`, `manual`) | `endereco` normalizado, `origem`, `lat`, `lng`, `h3_index`, `h3_resolucao`, `hexagono[]`, `geocodificacao{fonte,nivel}`, `morador_verificavel`. Erros **422** `{codigo, erros[]}`: `endereco_invalido` (formato de CEP/UF/número) ou `endereco_nao_localizado` (fora da tabela, CEP sem logradouro semelhante, ou cidade/UF diferentes de São Paulo/SP) |
 | `GET /health` | - | `{"status":"ok"}` |
 
 Documentação interativa em `/docs`. O MVP (React + Supabase) grava só `h3_index` e `origem`; a imagem nunca é persistida.
@@ -90,10 +94,10 @@ Documentação interativa em `/docs`. O MVP (React + Supabase) grava só `h3_ind
 
 - Minimização: a imagem é decodificada em memória e descartada; nada vai a disco ou a log. O MVP guarda o hexágono, não o endereço completo nem o documento.
 - Humano no circuito: o OCR **sugere**; só `/comprovantes/confirmar` produz um hexágono, e só com endereço validado pelo usuário.
-- Sem rede por padrão: geocodificação usa tabela local. O fallback Nominatim (`ZONARI_NOMINATIM=1`) envia só logradouro, número, cidade e UF, com User-Agent genérico `zonari-gs-ocr`.
+- Sem rede por padrão: geocodificação usa tabela local de 42 logradouros; fora dela o endereço é recusado (`endereco_nao_localizado`, 422), mesmo digitado à mão. Em produção, ative o geocodificador (Nominatim ou serviço pago com CEP). O fallback Nominatim (`ZONARI_NOMINATIM=1`) envia só logradouro, número, cidade e UF, com User-Agent genérico `zonari-gs-ocr`.
 - Página de demonstração: rótulos associados, foco visível, navegação por teclado, região `aria-live` e contraste AA.
 
 ## Limitações conhecidas
 
-Veja a seção de limitações do relatório: dataset sintético (layouts controlados), tabela com ~40 logradouros, geocodificação em
-nível de rua, OCR sensível a foto muito borrada/cortada, 3 layouts por empresa.
+Veja a seção de limitações do relatório: dataset sintético (layouts controlados), tabela com 42 logradouros (sem `ZONARI_NOMINATIM=1`, endereços fora dela são recusados na confirmação), geocodificação em
+nível de rua, OCR sensível a foto muito borrada/cortada, 1 layout por empresa (3 layouts no total).
