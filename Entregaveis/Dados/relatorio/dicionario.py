@@ -1,0 +1,139 @@
+"""Gera docs/dicionario_de_dados.md (+ um arquivo por camada) a partir do DuckDB REAL (DESCRIBE, contagens, exemplos).
+Uso, em Entregaveis/Dados:  python relatorio/dicionario.py   (lê data/zonari.duckdb e data/relatorios/qualidade.json)"""
+import json
+import sys
+from pathlib import Path
+
+import duckdb
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from descricoes import D, GRAO  # noqa: E402
+
+DOCS = RAIZ / "docs"
+CAMADAS = ("raw", "bronze", "silver", "gold")
+ASCII = r"'^[ -~]+$'"  # exemplo sem caractere corrompido da fonte
+
+
+def n(x) -> str:
+    return f"{x:,}".replace(",", ".")
+
+
+def exemplo(con, tabela: str, col: str, tipo: str) -> str:
+    ordem = "_row_id" if "_row_id" in [c[0] for c in con.execute(f"DESCRIBE {tabela}").fetchall()] else col
+    filtro = f"AND regexp_matches({col}::VARCHAR, {ASCII})" if tipo == "VARCHAR" else ""
+    r = con.execute(f"SELECT {col} FROM {tabela} WHERE {col} IS NOT NULL {filtro} ORDER BY {ordem} LIMIT 1 OFFSET 7").fetchone()
+    if r is None:
+        return "-"
+    v = r[0]
+    if col in ("latitude", "longitude") and tipo == "DOUBLE":
+        v = f"{round(v, 1)} (arredondado)"  # nunca o ponto exato
+    return str(v).replace("|", "\u00a6").replace("\n", " ")[:46 if col == "bo_id" else 34]  # | quebra tabela markdown: exibido como ¦
+
+
+def tabela_md(con, t: str) -> str:
+    desc = D[t]
+    linhas = ["| coluna | tipo | descrição | origem / regra | exemplo |", "|---|---|---|---|---|"]
+    for col, tipo, *_ in con.execute(f"DESCRIBE {t}").fetchall():
+        d, o = desc[col]  # KeyError = coluna nova sem descrição (falha de propósito)
+        linhas.append(f"| `{col}` | {tipo} | {d} | {o} | {exemplo(con, t, col, tipo)} |")
+    cnt = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
+    return f"### `{t}`\n\nLinhas na execução real: **{n(cnt)}**. Grão e chave: {GRAO[t]}\n\n" + "\n".join(linhas) + "\n"
+
+
+def camada_md(con, camada: str, intro: str) -> str:
+    ts = [r[0] for r in con.execute("SELECT table_schema||'.'||table_name FROM information_schema.tables "
+                                    f"WHERE table_schema='{camada}' ORDER BY 1").fetchall()]
+    return f"## Camada {camada}\n\n{intro}\n\n" + "\n".join(tabela_md(con, t) for t in ts)
+
+
+INTRO = {
+    "raw": "Dado como veio da fonte: tudo VARCHAR mais linhagem. Só a capital (`NOME_MUNICIPIO = 'S.PAULO'`). `LOGRADOURO` e `NUMERO_LOGRADOURO` nunca são lidos.",
+    "bronze": "Tipagem, flags de qualidade (sinalizam, não resolvem) e dedup técnica. Única camada com latitude e longitude.",
+    "silver": "Dado confiável: sem linhas com flag bloqueante, sem coordenada, com categoria, período e célula H3 res 9.",
+    "gold": "Pronta para uso do MVP e da IA: atenção por hexágono e série mensal. Vocabulário de atenção, nunca de perigo.",
+}
+
+
+def principal(con, q: dict) -> str:
+    cont = "\n".join(f"| `{t}` | {n(v)} |" for t, v in q["contagens"].items())
+    flags = "\n".join(f"| `{f}` | {p}% |" for f, p in q["flags_pct"]["bronze.ssp_bo"].items())
+    sil = {r[0]: r[1] for r in con.execute("SELECT categoria, count(*) FROM silver.ssp_bo GROUP BY 1").fetchall()}
+    per = {r[0]: r[1] for r in con.execute("SELECT periodo, count(*) FROM silver.ssp_bo GROUP BY 1").fetchall()}
+    niv = con.execute("SELECT nivel_atencao, count(*), min(indice_atencao), max(indice_atencao) FROM gold.atencao_hexagono "
+                      "GROUP BY 1 ORDER BY 3").fetchall()
+    niv_md = "\n".join(f"| `{a}` | {n(b)} | {c} a {d} |" for a, b, c, d in niv)
+    ing = '; '.join(f"{r['aba']} {n(r['linhas_lidas'])} lidas / {n(r['linhas_capital'])} da capital" for r in q['raw_ingest_log'])
+    bo_b = con.execute("SELECT count(DISTINCT bo_id) FROM bronze.ssp_bo").fetchone()[0]
+    bo_rep = con.execute("SELECT count(*) FROM (SELECT bo_id FROM bronze.ssp_bo GROUP BY 1 HAVING count(*) > 1)").fetchone()[0]
+    bo_max = con.execute("SELECT max(n) FROM (SELECT count(*) n FROM bronze.ssp_bo GROUP BY bo_id)").fetchone()[0]
+    return f"""# Dicionário de dados: Zonari, pipeline de dados
+
+Gerado por `relatorio/dicionario.py` a partir do DuckDB real (`DESCRIBE`, contagens e exemplos); nada vem do plano. Um arquivo DuckDB, um schema por camada. Execução de referência: SSP-SP 2025 (capital) + 150 relatos FICTÍCIOS.
+
+Detalhe por camada: [raw](dicionario_raw.md), [bronze](dicionario_bronze.md), [silver](dicionario_silver.md), [gold](dicionario_gold.md).
+
+## Contagens reais (`qualidade.json`)
+
+| tabela | linhas |
+|---|---|
+{cont}
+
+`raw.ingest_log`: {ing}. Removidos: dedup técnica na bronze = {q['removidos']['ssp_bo']['dedup_bronze']} linhas; descartados na silver = {n(q['removidos']['ssp_bo']['descartados_silver'])} (flag bloqueante). `bo_id` (delegacia, `num_bo` e `ano_bo` unidos por barra vertical) distintos na bronze: {n(bo_b)} BOs em {n(q['contagens']['bronze.ssp_bo'])} linhas; a linha é BO x natureza, então {n(bo_rep)} BOs aparecem em mais de uma linha (máximo {bo_max}).
+
+## Flags de qualidade (`bronze.ssp_bo`, % das linhas)
+
+Bloqueantes (a linha não passa para a silver): `flag_data_ausente`, `flag_data_fora_intervalo`, `flag_coord_ausente`, `flag_coord_zero`, `flag_coord_fora_sp`. `flag_hora_ausente` não bloqueia (período `indefinido`). Relatos: `flag_data_ausente`, `flag_coord_ausente`, `flag_categoria_invalida`, `flag_texto_curto`, todas 0% (relatos gerados limpos).
+
+| flag | % |
+|---|---|
+{flags}
+
+## Categorias (`silver.ssp_bo.categoria`)
+
+Regra em `zonari_dados/silver.py`, sobre `natureza_apurada` e `rubrica` sem acento e em minúsculas, na ordem:
+
+| categoria | regra | linhas na silver |
+|---|---|---|
+| `furto` | natureza ou rubrica começa com `furto` | {n(sil.get('furto', 0))} |
+| `roubo` | começa com `roubo`, ou natureza começa com `latroc` | {n(sil.get('roubo', 0))} |
+| `contra_pessoa` | natureza em: lesao corporal dolosa, homicidio doloso, tentativa de homicidio, estupro, estupro de vulneravel, extorsao mediante sequestro, lesao corporal seguida de morte | {n(sil.get('contra_pessoa', 0))} |
+| `outros` | todo o resto | {n(sil.get('outros', 0))} |
+
+Export para a IA Generativa: só `furto`, `roubo` e `outro` (`contra_pessoa` e `outros` viram `outro`).
+
+Períodos (`silver.ssp_bo.periodo`): {', '.join(f"{k} {n(v)}" for k, v in sorted(per.items()))}.
+
+## Regra do `nivel_atencao` (`gold.atencao_hexagono`)
+
+`indice_atencao = bos_90d + relatos_90d`, janelas relativas à maior `data_ocorrencia` da silver (não a hoje). Nível:
+
+- `baixo` se `indice_atencao = 0`, ou se `percent_rank` do índice < 0,5;
+- `moderado` se `percent_rank` >= 0,5 e < 0,9;
+- `elevado` se `percent_rank` >= 0,9 (top 10%).
+
+| nível | hexágonos | faixa do índice |
+|---|---|---|
+{niv_md}
+
+O nível é relativo (quantil), não absoluto: indica onde há mais registros, não prevê crime.
+
+## LGPD por coluna
+
+`LOGRADOURO` e `NUMERO_LOGRADOURO` não existem em nenhuma tabela. `latitude`/`longitude` existem só em `raw.*` (texto) e `bronze.*`; da silver em diante só `h3_r9`. `bairro` é rótulo de região. Os relatos são fictícios, sem dado pessoal.
+"""
+
+
+def main():
+    con = duckdb.connect(str(RAIZ / "data" / "zonari.duckdb"), read_only=True)
+    q = json.loads((RAIZ / "data" / "relatorios" / "qualidade.json").read_text(encoding="utf-8"))
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / "dicionario_de_dados.md").write_text(principal(con, q), encoding="utf-8")
+    for c in CAMADAS:
+        txt = camada_md(con, c, INTRO[c])
+        (DOCS / f"dicionario_{c}.md").write_text(f"# Dicionário de dados: camada {c}\n\nVoltar: [índice](dicionario_de_dados.md).\n\n" + txt.split("\n", 1)[1], encoding="utf-8")
+        print(c, "ok")
+
+
+if __name__ == "__main__":
+    main()
