@@ -1,0 +1,33 @@
+{
+  "h3_index": "89a81006a17ffff",
+  "nome_referencia": "Entorno de estação e comércio (fictício)",
+  "bos": {
+    "total_30d": 5,
+    "por_categoria": {
+      "golpe digital": 3,
+      "furto": 2
+    }
+  },
+  "relatos": [
+    {
+      "id": "r1",
+      "texto": "Recebi mensagem de falso entregador pedindo para clicar num link e pagar uma taxa. Vizinhos do prédio também receberam.",
+      "confirmacoes": 4
+    },
+    {
+      "id": "r2",
+      "texto": "Minha mãe quase caiu num golpe de falso funcionário do banco por telefone, pedindo código do cartão.",
+      "confirmacoes": 2
+    },
+    {
+      "id": "r3",
+      "texto": "Furto de celular na saída da estação, no fim da tarde, enquanto a pessoa olhava o mapa.",
+      "confirmacoes": 3
+    },
+    {
+      "id": "r4",
+      "texto": "A iluminação da passagem de pedestres perto da estação está fraca.",
+      "confirmacoes": 1
+    }
+  ]
+}
