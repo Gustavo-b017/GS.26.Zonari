@@ -7,7 +7,7 @@ Componente de **Generative AI for Engineering** (prof. Reinaldo Ramos) da Global
 
 Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari (pasta `Entregaveis/IA.Generativa`). Prazo: 19/11/2026.
 
-> **Estado das evidências.** Os testes automatizados (79, HTTP mockado) rodam e estão em [`evidencias/testes.txt`](evidencias/testes.txt). A evidência de **chamadas reais** ao OpenRouter é gerada por `python -m evidencias.gerar` (precisa de `OPENROUTER_API_KEY`) e salva em `evidencias/execucao_<data>.md`. Se essa pasta não tiver um arquivo `execucao_*.md`, a evidência real ainda está pendente da chave: nenhuma saída de modelo foi inventada neste README. Os exemplos de saída abaixo são marcados como **mock** (testes) ou **determinístico** (template em código).
+> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter (10/11/2026) em [`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md), gerado por `python -m evidencias.gerar`: execução **parcial** (ver seção 7). Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo.
 
 ## 1. Problema
 
@@ -70,7 +70,7 @@ Default (ordem = principal + fallbacks), todos `:free`, janela >= 262k e com `re
 2. `google/gemma-4-26b-a4b-it:free` (fallback leve, outra variante, outro limite de taxa);
 3. `nvidia/nemotron-3.5-super-vl:free` (fallback de outro fornecedor, contexto de 1M; modelos de raciocínio podem devolver `content` vazio, tratado como falha e leva ao próximo).
 
-Modelos gratuitos têm 429 frequente e podem sumir do catálogo: por isso o fallback. Os IDs acima **não foram exercitados com chave neste ambiente** (ver estado das evidências); se algum retornar erro, troque por `ZONARI_LLM_MODELOS` ou `--modelo` sem tocar no código.
+Modelos gratuitos têm 429 frequente e podem sumir do catálogo: por isso o fallback. Os 3 IDs existem no catálogo (`python -m zonari_ia modelos`, 10/11/2026) e foram exercitados com chave (seção 7); se algum retornar erro, troque por `ZONARI_LLM_MODELOS` ou `--modelo` sem tocar no código.
 
 | Variável | Padrão | Efeito |
 |---|---|---|
@@ -206,8 +206,9 @@ python -m zonari_ia modelos                                   # gratuitos do cat
 python -m zonari_ia aviso --arquivo dados/hexagono_exemplo_2.json [--modelo id1,id2]
 python -m zonari_ia pergunta "O que significa endereco_nao_localizado?"
 python -m zonari_ia chat                                      # interativo; "sair" encerra
-python -m pytest -q                                           # 79 testes, sem rede
+python -m pytest -q                                           # 83 testes, sem rede
 python -m evidencias.gerar                                    # chamadas REAIS -> evidencias/execucao_<data>.md
+python -m evidencias.gerar --so-avisos                         # só os 4 avisos -> evidencias/execucao_<data>_avisos.md (não sobrescreve a execução do bot)
 ```
 
 Dados fictícios (`dados/`; os `h3_index` são ilustrativos, não derivados de coordenadas):
@@ -221,7 +222,17 @@ Dados fictícios (`dados/`; os `h3_index` são ilustrativos, não derivados de c
 
 ## 7. Exemplos de prompts e saídas
 
-Exemplos reais de modelo: veja `evidencias/execucao_<data>.md` (gerado por `evidencias/gerar.py`; pendente da chave se o arquivo não existir). Abaixo, só o que é verificável sem chave.
+**Execução real (10/11/2026, [`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)), sem edição à mão.** Resultado parcial: o `gemma-4-31b` e o `gemma-4-26b` devolveram 429 (limite de taxa dos modelos free) e `SSLError` intermitente na maior parte das tentativas; quem respondeu foi o fallback `nvidia/nemotron-3.5-super-vl:free` (e o `gemma-4-31b` em 1 resposta do bot).
+
+- Avisos: 1 de 4 gerado por modelo real (hexágono 1: `nivel` baixo, publicável, 2297 tokens, 17,5 s com 9 tentativas). Hexágono 2: nemotron devolveu `resumo` > 280 caracteres, o reparo também falhou e caiu no fallback. Hexágonos 3 e 4: todos os modelos falharam (429/SSL/`content` vazio) e caiu no fallback. **Os relatos com dado pessoal e injeção (hexágono 3) nunca chegaram a um modelo real**: a anonimização e os sinais de moderação funcionaram (fallback com `precisa_moderacao=true`), mas a resposta real do modelo a esse caso não foi observada.
+- Bot: 4 perguntas respondidas por modelo real (1263 a 3416 tokens, 6 a 14 s), com `fontes` válidas e `confianca` alta; a pergunta fora do escopo não chamou o modelo.
+- Regras nas respostas reais: nenhuma palavra alarmista nem dado pessoal nos textos de modelo; o vocabulário de atenção foi respeitado.
+
+Trecho real (aviso 1): "Olá, vizinhos! Nos últimos 30 dias, houve 1 boletim de furto registrado e moradores relataram um poste apagado perto da padaria. A rua segue calma à noite. Fiquem atentos à iluminação e aos pertences ao caminhar."
+
+Trecho real (bot, círculo de proteção): "Não. O círculo de proteção não compartilha localização em tempo real: ninguém vê um ponto no mapa, apenas um nível de atenção em texto."
+
+Abaixo, o que é verificável sem chave.
 
 **Prompt real** do hexágono 3: seção 4.1 (já anonimizado; a contagem removida foi `{cpf: 1, placa: 2, nome: 2, numero_endereco: 1, email: 1, telefone: 1}`).
 
@@ -247,7 +258,7 @@ Exemplos reais de modelo: veja `evidencias/execucao_<data>.md` (gerado por `evid
 
 ## 8. Limitações
 
-- **Sem evidência real de modelo sem a chave** (ver topo). Qualidade do português e adesão ao JSON dos modelos gratuitos não foram medidas aqui; a validação em código existe justamente por isso.
+- **Evidência real parcial** (seção 7): só 1 de 4 avisos veio de modelo; o resto caiu no fallback por 429/SSL/`content` vazio/resumo longo. Rodar de novo em outro horário (ou com `ZONARI_THROTTLE_S` maior) pode dar mais respostas reais. A validação em código existe justamente por isso.
 - Modelos gratuitos: 429, latência variável, sem SLA e podem sair do catálogo. Há fallback, mas não garantia de disponibilidade. Um modelo "de raciocínio" pode gastar `max_tokens` pensando e devolver vazio (mitigado com 2000 tokens + `reasoning.exclude`, não eliminado).
 - Anonimização por regex/heurística (seção 4.3). Reparo é de **uma** tentativa: custo/latência previsíveis, mas alguma saída boa pode cair no fallback.
 - Regras de nível (limiares 10/3/4/19) são **decisão de projeto**, sem calibração com dados reais; vocabulário alarmista (stems sem acento: perig*, arriscad*, violent*, insegur*, "área/local de risco", "evite a região/bairro", "não ande", "cuidado extremo"...) e detecção de injeção ("ignore previous instructions", "esqueça as regras", "finja ser", "aja como", "system prompt"...) são **heurísticas por lista**: sinônimo ou paráfrase nova passa; por isso a moderação humana continua obrigatória.
