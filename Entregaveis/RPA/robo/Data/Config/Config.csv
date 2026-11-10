@@ -1,0 +1,7 @@
+chave,valor
+min_caracteres,15
+lat_min,-24.01
+lat_max,-23.35
+lon_min,-46.83
+lon_max,-46.36
+tentativas_leitura,3
