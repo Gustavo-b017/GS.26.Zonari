@@ -1,7 +1,7 @@
 """DAG zonari_bo_h3: SSP-SP (BOs) + relatos fictícios -> raw -> bronze -> silver -> gold -> qualidade -> exportar.
 Tasks finas que chamam o pacote zonari_dados. Linear de propósito: o DuckDB admite um único escritor por vez."""
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from airflow.decorators import dag, task
@@ -17,9 +17,11 @@ def _aplicar_params() -> None:
 
 @dag(
     dag_id="zonari_bo_h3",
-    schedule=None,
-    start_date=datetime(2024, 1, 1),
+    schedule="@monthly",  # a SSP atualiza os xlsx todo mês; continua disparável à mão, com params
+    start_date=datetime(2026, 11, 1),  # 1º run agendado em 2026-12-01 (sem run retroativo ao ligar a DAG)
     catchup=False,
+    max_active_runs=1,  # DuckDB: um escritor por vez (a raw_ssp recria o banco)
+    default_args={"retries": 1, "retry_delay": timedelta(minutes=2)},  # o portal da SSP derruba conexões às vezes
     tags=["zonari", "dados", "ssp", "h3"],
     params={
         "fonte": Param(os.environ.get("ZONARI_FONTE", "ssp"), enum=["ssp", "amostra"]),
