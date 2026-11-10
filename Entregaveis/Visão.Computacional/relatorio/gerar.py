@@ -55,6 +55,8 @@ def variaveis() -> dict:
     v["conf_erro"] = ", ".join(f"{l['id']}: {l['confianca_endereco']:.2f}" for l in falhas) or "-"
     pf = [l["id"] for l in m["imagens"] if not l["perspectiva_ok"]]
     v["n_persp_falha"], v["persp_falhas"] = len(pf), ", ".join(f"`{x}`" for x in pf) or "-"
+    v["persp_txt"] = f"{len(pf)} imagem" if len(pf) == 1 else f"{len(pf)} imagens"
+    v["falhas_txt"] = "1 imagem" if len(falhas) == 1 else f"{len(falhas)} imagens"
     a = json.loads((RAIZ / "resultados" / "ablacao.json").read_text(encoding="utf-8"))
     pad = next(r for n, r in a.items() if n.endswith(PADRAO) and "perspectiva" not in n)
     sem = next(r for n, r in a.items() if "sem correção" in n)
@@ -106,8 +108,10 @@ def para_pdf(md: str, destino: Path):
                 i += 1
             i -= 1
             pdf.set_font("A", "", 7 if len(tab[0]) > 7 else 8.5)
+            # largura de coluna ~ maior palavra da coluna (cabeçalhos longos quebram entre palavras, não no meio)
+            larg = [max(max((len(w) for w in lin[k].split()), default=1) for lin in tab) + 2 for k in range(len(tab[0]))]
             with pdf.table(first_row_as_headings=True, line_height=4.5 if len(tab[0]) > 7 else 5.2,
-                           text_align="LEFT") as t:
+                           text_align="LEFT", col_widths=tuple(larg)) as t:
                 for lin in tab:
                     r = t.row()
                     for c in lin:
@@ -121,6 +125,9 @@ def para_pdf(md: str, destino: Path):
                 pdf.multi_cell(0, 4, m.group(1)); pdf.ln(2)
         elif s.startswith("#"):
             nivel = len(s) - len(s.lstrip("#"))
+            seguintes = [x for x in linhas[i + 1:] if x.strip()][:2]  # título, (texto) e imagem ficam juntos
+            if any(x.startswith("![") for x in seguintes) and pdf.will_page_break(140):  # título não fica órfão antes da imagem
+                pdf.add_page()
             pdf.set_font("A", "B", {1: 18, 2: 13.5, 3: 11}[nivel])
             pdf.ln(3 if nivel > 1 else 0)
             pdf.multi_cell(0, 7 if nivel < 3 else 6, s.lstrip("# ").strip(), new_x="LMARGIN", new_y="NEXT")
