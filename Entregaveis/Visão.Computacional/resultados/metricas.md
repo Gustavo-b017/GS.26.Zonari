@@ -1,6 +1,6 @@
 | Grupo | N | Empresa | Perspectiva (erro de canto <= 2%) | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Geral** | 45 | 100% | 98% | 98% | 98% | 98% | 93% | 0.021 | 98% | 0.9 |
+| **Geral** | 45 | 100% | 98% | 98% | 98% | 98% | 93% | 0.021 | 98% | 1.0 |
 
 | Empresa | N | Empresa | Perspectiva | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |
 |---|---|---|---|---|---|---|---|---|---|---|

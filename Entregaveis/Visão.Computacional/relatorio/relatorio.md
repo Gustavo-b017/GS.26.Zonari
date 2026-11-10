@@ -61,7 +61,7 @@ Todos os números vêm de `python -m avaliacao.rodar` sobre as 45 imagens (arqui
 
 | Grupo | N | Empresa | Perspectiva (erro de canto <= 2%) | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Geral** | 45 | 100% | 98% | 98% | 98% | 98% | 93% | 0.021 | 98% | 0.9 |
+| **Geral** | 45 | 100% | 98% | 98% | 98% | 98% | 93% | 0.021 | 98% | 1.0 |
 
 | Empresa | N | Empresa | Perspectiva | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ Todos os números vêm de `python -m avaliacao.rodar` sobre as 45 imagens (arqui
 | media | 15 | 100% | 100% | 93% | 93% | 93% | 93% | 0.034 | 93% | 0.9 |
 
 
-Resumo geral: empresa identificada em **100%**; perspectiva correta em **98%** (IoU médio dos quadriláteros 0.989); logradouro 98%, número 98%, CEP 98%, bairro 93%, cidade 100%, UF 100%, complemento 100%; logradouro+número+CEP juntos 98%; endereço completo 93%; **H3 correto em 98%**; CER médio do endereço 0.021 (logradouro 0.013); tempo médio 0.9 s por imagem (CPU, sem GPU). Por empresa, H3 correto: Enel 100%, Sabesp 100%, Claro 93%. Por distorção: leve 100%, média 93%, forte 100% (endereço completo: 100%, 93%, 87%).
+Resumo geral: empresa identificada em **100%**; perspectiva correta em **98%** (IoU médio dos quadriláteros 0.989); logradouro 98%, número 98%, CEP 98%, bairro 93%, cidade 100%, UF 100%, complemento 100%; logradouro+número+CEP juntos 98%; endereço completo 93%; **H3 correto em 98%**; CER médio do endereço 0.021 (logradouro 0.013); tempo médio 1.0 s por imagem (CPU, sem GPU). Por empresa, H3 correto: Enel 100%, Sabesp 100%, Claro 93%. Por distorção: leve 100%, média 93%, forte 100% (endereço completo: 100%, 93%, 87%).
 
 ### Ablação do pré-processamento e da perspectiva
 
@@ -109,13 +109,15 @@ Painéis (foto original à esquerda; página corrigida à direita, endereço do 
 - `claro_01_media`: campos errados = logradouro, numero, bairro, cep
 - `claro_08_forte`: campos errados = bairro
 
-Confiança do endereço nas falhas: enel_02_forte: 0.92, claro_01_media: 0.48, claro_08_forte: 0.91. Nas imagens corretas a média é 0.91 e o mínimo 0.88. Os erros de **bairro** vêm de uma linha curta perdida pelo OCR ou de ruído colado da coluna vizinha (o hexágono continua certo, porque a localização usa logradouro e CEP). O erro perigoso é trocar o titular por um distrator quando a linha do titular é lida errado: acontece uma vez, e é justamente o caso de **confiança baixa**, por isso a API devolve `revisao_reforcada = true` abaixo de 0,70 e a tela pede conferência atenta. A perspectiva falha em 1 imagem(ns) (`enel_11_forte`): sombra forte deixa um canto do papel parecido com a mesa e o quadrilátero fica deslocado mais de 2%.
+Confiança do endereço nas falhas: enel_02_forte: 0.92, claro_01_media: 0.48, claro_08_forte: 0.91. Nas imagens corretas a média é 0.91 e o mínimo 0.88. Os erros de **bairro** vêm de uma linha curta perdida pelo OCR ou de ruído colado da coluna vizinha (o hexágono continua certo, porque a localização usa logradouro e CEP). O erro perigoso é trocar o titular por um distrator quando a linha do titular é lida errado: acontece uma vez, e é justamente o caso de **confiança baixa**, por isso a API devolve `revisao_reforcada = true` quando a confiança fica abaixo de 0,70 **ou** quando algum campo obrigatório do endereço (inclusive o bairro) vem vazio, com um `aviso` dizendo qual, e a tela pede conferência atenta. A perspectiva falha em 1 imagem (`enel_11_forte`): sombra forte deixa um canto do papel parecido com a mesa e o quadrilátero fica deslocado mais de 2%.
+
+Testes automatizados: **17 testes** (`python -m pytest -q`, cerca de 10 s) cobrem extração e validação do endereço com texto fixo, detecção de perspectiva, o pipeline ponta a ponta em 3 imagens geradas na hora, a API (upload, rejeição de arquivo inválido, confirmação, 422 para endereço inválido ou não localizado, CEP que não basta sozinho, revisão reforçada) e a geocodificação com tolerância a ruído de OCR.
 
 ## 6. Integração com o MVP
 
 O MVP (React + Supabase, deploy Azure) consome dois endpoints HTTP/JSON (contrato completo no `README.md`):
 
-1. `POST /comprovantes/ocr` (multipart com a foto) retorna `empresa`, `tipo_documento`, `confianca_empresa`, `endereco_titular {logradouro, numero, complemento, bairro, cidade, uf, cep}`, `confianca_endereco`, `revisao_reforcada`, `erros_validacao`, `candidatos` (alternativas com score e motivos) e `imagem_corrigida_base64`. **Nada é gravado.**
+1. `POST /comprovantes/ocr` (multipart com a foto) retorna `empresa`, `tipo_documento`, `confianca_empresa`, `endereco_titular {logradouro, numero, complemento, bairro, cidade, uf, cep}`, `confianca_endereco`, `revisao_reforcada`, `aviso`, `erros_validacao`, `cep_consistente`, `candidatos` (alternativas com score e motivos), `conf_ocr_media`, `perspectiva` e `imagem_corrigida_base64`. **Nada é gravado.**
 2. O app mostra os campos pré-preenchidos e editáveis, com a imagem corrigida ao lado. O morador confirma ou corrige.
 3. `POST /comprovantes/confirmar` recebe o endereço final e `origem` (`ocr_confirmado`, `ocr_corrigido` ou `manual`), valida de novo (defesa em profundidade: a validação mora na API, a tela só exibe o erro, 422 com `codigo` e `erros[]`), geocodifica e devolve `lat`, `lng`, **`h3_index`**, `h3_resolucao`, o contorno do hexágono e a fonte da geocodificação.
 4. O MVP grava em `moradores` apenas `h3_index` e `origem`, e marca o morador como **verificado naquele hexágono**. Relatos desse usuário nesse hexágono passam a ter o peso de morador verificado no score de segurança; sem a verificação, o app continua funcionando (o relato entra com peso de visitante). A imagem e o endereço completo não são persistidos.
@@ -127,16 +129,16 @@ A página `/` da própria API demonstra o fluxo completo (envio, revisão editá
 - **Humano no circuito.** O OCR só **sugere**. Nenhum hexágono é produzido sem `POST /comprovantes/confirmar`, ou seja, sem o morador ter conferido ou corrigido o endereço. A confiança é exposta e a revisão é reforçada quando baixa; o sistema não decide pelo cidadão.
 - **Minimização e LGPD.** A foto é decodificada em memória e descartada ao fim da requisição (nunca em disco ou log); o MVP persiste só o hexágono (área de cerca de 0,1 km2) e a origem do dado. O CPF e o nome que aparecem na foto não são extraídos nem retornados. O dataset de teste é sintético e todo dado é fictício.
 - **Sem envio a terceiros por padrão.** Tesseract roda local e a geocodificação usa tabela local. O fallback Nominatim fica desligado (`ZONARI_NOMINATIM=1` liga) e envia só logradouro, número, cidade e UF, com User-Agent genérico.
-- **Limites e vieses.** O sistema falha mais com foto borrada ou cortada e com layout desconhecido; nesses casos devolve `desconhecida` ou confiança baixa e o morador pode digitar (`origem = manual`), de modo que ninguém fica bloqueado do cadastro por limitação da tecnologia.
+- **Limites e vieses.** O sistema falha mais com foto borrada ou cortada e com layout desconhecido; nesses casos devolve `desconhecida` ou confiança baixa e o morador pode digitar (`origem = manual`). Isso resolve a falha do OCR, mas **não** a da geocodificação: na demo a tabela local cobre só 42 logradouros e qualquer endereço fora dela (ou com CEP, cidade ou UF que não combinam com a tabela) é recusado com 422 `endereco_nao_localizado`, mesmo digitado à mão. Em produção o cadastro só deixa de bloquear quem mora fora da tabela com o geocodificador ligado (Nominatim via `ZONARI_NOMINATIM=1` ou um serviço pago com base de CEP).
 
 ## 8. Limitações e próximos passos
 
 - **Dataset sintético.** Cada empresa tem 1 layout gerado por nós; faturas reais variam por região, ano e canal (PDF impresso, tela, segunda via). As métricas medem a engenharia do pipeline sobre layouts conhecidos, **não** a taxa de acerto esperada em produção. Os 100% de identificação da empresa são sobre um conjunto controlado.
-- **Geocodificação.** A tabela local tem 42 logradouros (centro da rua, não do número). Fora dela, depende do fallback Nominatim (desligado nos testes) ou de um serviço de CEP. O H3 acerta em nível de logradouro; um endereço na fronteira de dois hexágonos pode cair no vizinho, e isso exige a mesma ressalva no MVP.
+- **Geocodificação.** A tabela local tem 42 logradouros (centro da rua, não do número). O CEP só localiza se o logradouro também for semelhante ao da tabela (similaridade >= 0,75) e cidade/UF forem São Paulo/SP; fora disso o endereço é recusado (`endereco_nao_localizado`). O caminho de produção é ativar o geocodificador: fallback Nominatim (desligado por padrão e nos testes) ou um serviço pago com base de CEP. O H3 acerta em nível de logradouro; um endereço na fronteira de dois hexágonos pode cair no vizinho, e isso exige a mesma ressalva no MVP.
 - **Foto cortada ou sem contorno.** Se nenhum quadrilátero A4 válido é achado (documento fora do quadro, fundo da cor do papel), o pipeline usa a imagem original sem correção, com perda de acerto como mostra a ablação. Falta orientar o usuário na captura (guia de enquadramento no app).
 - **Dependência de âncoras.** Cada empresa nova ou mudança de rótulo exige ajustar `ANCORAS`/`NEGATIVAS` (dados, não código novo); aprender os rótulos a partir de exemplos reais é o próximo passo.
 - **OCR clássico.** Tesseract é suficiente para texto impresso nítido, mas sofre com blur forte e baixa resolução. Próximos passos: teste com faturas reais anonimizadas e consentidas, comparação com um OCR neural e escolha do melhor por confiança.
-- **Escala.** O tempo é de cerca de 0.9 s por foto numa CPU comum; para volume, rodar atrás de fila e fixar versões de Tesseract e dados de idioma.
+- **Escala.** O tempo é de cerca de 1.0 s por foto numa CPU comum; para volume, rodar atrás de fila e fixar versões de Tesseract e dados de idioma.
 
 ## 9. ODS conectados
 
