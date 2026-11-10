@@ -128,8 +128,9 @@ def extrair_json(texto: str) -> str:
     return texto[a:b + 1] if 0 <= a < b else texto.strip()
 
 
-def gerar_json(mensagens: list, modelo_pydantic, cfg: Config, meta: Meta, validar=None):
-    """chamar -> extrair -> Pydantic -> regras. Falhou: 1 reparo enviando o erro ao modelo; persistiu: SaidaInvalida."""
+def gerar_json(mensagens: list, modelo_pydantic, cfg: Config, meta: Meta, validar=None, ultimo_recurso=None):
+    """chamar -> extrair -> Pydantic -> regras. Falhou: 1 reparo enviando o erro ao modelo; persistiu: `ultimo_recurso(dict)->dict`
+    (correcao deterministica, revalidada por Pydantic + regras) e, se ainda invalido, SaidaInvalida."""
     msgs = list(mensagens)
     for reparo in (False, True):
         bruto = chamar(msgs, cfg, meta)
@@ -141,6 +142,15 @@ def gerar_json(mensagens: list, modelo_pydantic, cfg: Config, meta: Meta, valida
         except (ValidationError, RegraViolada) as e:
             erro = str(e)[:600]
         if reparo:
+            if ultimo_recurso:
+                try:
+                    obj = modelo_pydantic.model_validate(ultimo_recurso(json.loads(extrair_json(bruto))))
+                    if validar:
+                        validar(obj)
+                    meta.falhas.append("corte_deterministico_aplicado")
+                    return obj
+                except (ValidationError, RegraViolada, ValueError, TypeError, AttributeError):
+                    pass
             raise SaidaInvalida(erro)
         meta.reparos += 1
         msgs += [{"role": "assistant", "content": bruto},

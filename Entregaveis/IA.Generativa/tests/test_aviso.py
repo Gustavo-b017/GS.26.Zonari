@@ -115,3 +115,39 @@ def test_relatos_com_dado_pessoal_e_alarmismo_forcam_moderacao(cfg, http):
     m = r.aviso.motivo_moderacao
     assert "dado pessoal" in m and "alarmista" in m and "instruir" in m
     assert {"cpf", "placa", "telefone", "email", "nome"} <= set(r.anonimizacao)
+
+
+# --- corte deterministico do resumo (ultimo recurso apos o reparo) ---
+def test_resumo_longo_corta_na_ultima_frase_completa(cfg, http):
+    h = carregar_hex(1)
+    longo = "Atenção à iluminação fraca perto da padaria. " + "Movimento normal à noite, sem mais ocorrências registradas " * 6
+    http(ok(aviso_valido(h, resumo=longo)), ok(aviso_valido(h, resumo=longo)))
+    r = gerar_aviso(h, cfg)
+    assert r.origem == "modelo" and r.aviso.resumo == "Atenção à iluminação fraca perto da padaria."
+    assert "corte_deterministico_aplicado" in r.meta.falhas
+
+
+def test_resumo_longo_sem_frase_corta_na_palavra_com_reticencias(cfg, http):
+    h = carregar_hex(1)
+    longo = "Atenção à iluminação fraca perto da padaria " * 10
+    http(ok(aviso_valido(h, resumo=longo)), ok(aviso_valido(h, resumo=longo)))
+    r = gerar_aviso(h, cfg)
+    assert r.origem == "modelo" and r.aviso.resumo.endswith("…") and len(r.aviso.resumo) <= 280
+
+
+def test_corte_nao_fura_vocabulario_alarmista(cfg, http):
+    h = carregar_hex(1)
+    longo = "Zona de risco aqui. " + "x" * 300
+    http(ok(aviso_valido(h, resumo=longo)), ok(aviso_valido(h, resumo=longo)))
+    assert gerar_aviso(h, cfg).origem == "fallback"
+
+
+def test_gerar_so_avisos_grava_arquivo_separado(cfg, http, monkeypatch, tmp_path):
+    from evidencias import gerar
+    monkeypatch.setattr(gerar.config, "carregar", lambda: cfg)
+    monkeypatch.setattr(gerar, "SAIDA", tmp_path)
+    monkeypatch.setenv("ZONARI_THROTTLE_S", "0")
+    chamadas = http(*[ok(aviso_valido(carregar_hex(n))) for n in (1, 2, 3, 4)])
+    assert gerar.main(["--so-avisos"]) == 0 and len(chamadas) == 4
+    arqs = [a.name for a in tmp_path.glob("execucao_*")]
+    assert len(arqs) == 1 and arqs[0].endswith("_avisos.md") and "Bot de ajuda" not in (tmp_path / arqs[0]).read_text(encoding="utf-8")

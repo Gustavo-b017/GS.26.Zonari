@@ -5,7 +5,7 @@ from .anonimizar import anonimizar_relatos
 from .config import Config
 from .llm import LLMAuthErro, LLMErro, Meta, SaidaInvalida, gerar_json
 from .prompts import mensagens_aviso
-from .regras import aviso_fallback, sinais_de_moderacao, validar_aviso
+from .regras import aviso_fallback, cortar_resumo, sinais_de_moderacao, validar_aviso
 from .schemas import AvisoHexagono, Hexagono
 
 
@@ -27,7 +27,7 @@ def gerar_aviso(h: Hexagono, cfg: Config) -> ResultadoAviso:
     relatos, contagem = anonimizar_relatos(h.relatos)  # antes de qualquer envio ao modelo
     sinais = sinais_de_moderacao(h, contagem)
     try:
-        aviso = gerar_json(mensagens_aviso(h, relatos), AvisoHexagono, cfg, meta, lambda a: validar_aviso(a, h))
+        aviso = gerar_json(mensagens_aviso(h, relatos), AvisoHexagono, cfg, meta, lambda a: validar_aviso(a, h), cortar_resumo)
         origem = "modelo"
     except LLMAuthErro:
         raise

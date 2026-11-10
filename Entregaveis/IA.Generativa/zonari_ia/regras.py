@@ -68,6 +68,17 @@ def validar_aviso(a: AvisoHexagono, h: Hexagono) -> None:
         raise RegraViolada("; ".join(erros))
 
 
+def cortar_resumo(d: dict, limite: int = 280) -> dict:
+    """Ultimo recurso: resumo > limite vira a ultima frase completa (. ! ?) ou, sem frase, ultima palavra + '…'."""
+    r = d.get("resumo")
+    if not isinstance(r, str) or len(r) <= limite:
+        return d
+    cabe = r[:limite]
+    fim = max(cabe.rfind(c) for c in ".!?")
+    novo = cabe[:fim + 1] if fim >= 9 else cabe[:limite - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    return {**d, "resumo": novo}
+
+
 def sinais_de_moderacao(h: Hexagono, anonimizacao: dict) -> list[str]:
     """Sinais deterministicos NA ENTRADA que forcam revisao humana (independem do modelo)."""
     motivos = []
