@@ -1,151 +1,151 @@
 relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes
-rel-0001,LIBERDADE,-23.555189,-46.634622,iluminação,2025-12-07,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",3
-rel-0002,LAPA,-23.520992,-46.701308,golpe digital,2025-12-04,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",0
-rel-0003,LAPA,-23.524702,-46.705216,furto,2025-08-29,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
-rel-0004,TATUAPE,-23.540822,-46.577219,iluminação,2025-09-23,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",6
-rel-0005,SANTO AMARO,-23.657283,-46.707695,furto,2025-10-27,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
-rel-0006,PINHEIROS,-23.564218,-46.692049,iluminação,2025-08-07,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",6
-rel-0007,LIBERDADE,-23.555862,-46.636396,perturbação,2025-12-06,"Movimento de festa na rua toda sexta, com barulho até tarde.",6
-rel-0008,BOM RETIRO,-23.529488,-46.633142,iluminação,2025-11-16,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",3
-rel-0009,BRAS,-23.540298,-46.617814,furto,2025-08-13,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",6
-rel-0010,CONSOLACAO,-23.552926,-46.659203,furto,2025-12-02,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
-rel-0011,TATUAPE,-23.539522,-46.574642,outro,2025-10-04,"Lixo acumulado na esquina há vários dias, a coleta não passou.",8
-rel-0012,BRAS,-23.544535,-46.619645,outro,2025-11-11,"Lixo acumulado na esquina há vários dias, a coleta não passou.",0
-rel-0013,SE,-23.548072,-46.629884,furto,2025-11-26,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,3
-rel-0014,MOOCA,-23.55891,-46.596391,outro,2025-11-28,"Lixo acumulado na esquina há vários dias, a coleta não passou.",8
-rel-0015,TATUAPE,-23.541467,-46.572666,furto,2025-10-14,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
-rel-0016,SANTO AMARO,-23.650624,-46.710536,iluminação,2025-11-24,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",7
-rel-0017,LIBERDADE,-23.559839,-46.638243,iluminação,2025-12-06,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",2
-rel-0018,CONSOLACAO,-23.559998,-46.661355,furto,2025-08-24,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",3
-rel-0019,ITAIM BIBI,-23.582985,-46.674349,furto,2025-08-12,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,2
-rel-0020,SE,-23.548982,-46.6298,iluminação,2025-12-04,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",7
-rel-0021,LAPA,-23.524675,-46.702658,furto,2025-12-08,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
-rel-0022,BRAS,-23.544704,-46.615536,iluminação,2025-12-08,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",6
-rel-0023,SE,-23.547398,-46.636889,furto,2025-11-08,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,5
-rel-0024,BRAS,-23.543917,-46.619378,furto,2025-08-07,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
-rel-0025,SANTANA,-23.49641,-46.624427,furto,2025-12-06,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
-rel-0026,LAPA,-23.522013,-46.702329,roubo,2025-11-20,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",1
-rel-0027,BOM RETIRO,-23.532436,-46.633628,perturbação,2025-08-09,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",8
-rel-0028,CAMPO BELO,-23.620055,-46.666873,furto,2025-11-24,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,0
-rel-0029,PINHEIROS,-23.563843,-46.693898,roubo,2025-12-11,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",6
-rel-0030,MOOCA,-23.556056,-46.599935,golpe digital,2025-11-15,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",5
-rel-0031,PINHEIROS,-23.567019,-46.688758,iluminação,2025-11-27,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",4
-rel-0032,CONSOLACAO,-23.555845,-46.662443,roubo,2025-10-23,Moradores comentam roubo de celular na saída do metrô em horário de pico.,1
-rel-0033,CAMPO BELO,-23.626961,-46.671255,roubo,2025-09-29,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
-rel-0034,VILA MARIANA,-23.590184,-46.636746,roubo,2025-08-07,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",1
-rel-0035,LAPA,-23.522441,-46.701497,iluminação,2025-09-24,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",1
-rel-0036,BRAS,-23.540361,-46.62063,iluminação,2025-08-25,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",5
-rel-0037,SANTO AMARO,-23.653947,-46.709786,roubo,2025-08-28,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",4
-rel-0038,SANTANA,-23.501951,-46.628889,roubo,2025-10-06,Moradores comentam roubo de celular na saída do metrô em horário de pico.,6
-rel-0039,SE,-23.552618,-46.634821,furto,2025-08-25,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",8
-rel-0040,LAPA,-23.520762,-46.701142,perturbação,2025-10-20,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",6
-rel-0041,SANTANA,-23.500591,-46.623593,roubo,2025-11-27,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",5
-rel-0042,CAMPO BELO,-23.624665,-46.665465,iluminação,2025-11-08,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",6
-rel-0043,SE,-23.552184,-46.629634,iluminação,2025-10-24,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
-rel-0044,BRAS,-23.543315,-46.621838,golpe digital,2025-10-21,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,3
-rel-0045,BOM RETIRO,-23.532703,-46.640019,furto,2025-08-29,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
-rel-0046,BOM RETIRO,-23.53377,-46.636375,perturbação,2025-10-17,"Movimento de festa na rua toda sexta, com barulho até tarde.",6
-rel-0047,VILA MARIANA,-23.586787,-46.632699,perturbação,2025-10-01,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",2
-rel-0048,BOM RETIRO,-23.526887,-46.634707,furto,2025-11-10,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",0
-rel-0049,SE,-23.551157,-46.629632,iluminação,2025-12-01,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",1
-rel-0050,CAMPO BELO,-23.621798,-46.66431,roubo,2025-08-10,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
-rel-0051,TATUAPE,-23.538737,-46.579909,iluminação,2025-08-15,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",7
-rel-0052,SE,-23.547603,-46.629882,roubo,2025-12-09,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
-rel-0053,BRAS,-23.54525,-46.620392,roubo,2025-10-10,Moradores comentam roubo de celular na saída do metrô em horário de pico.,7
-rel-0054,TATUAPE,-23.536824,-46.574613,outro,2025-11-30,"Lixo acumulado na esquina há vários dias, a coleta não passou.",3
-rel-0055,PINHEIROS,-23.567121,-46.694958,golpe digital,2025-09-09,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,8
-rel-0056,SANTO AMARO,-23.652887,-46.711326,golpe digital,2025-08-10,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,8
-rel-0057,SANTO AMARO,-23.652282,-46.711194,iluminação,2025-09-05,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",8
-rel-0058,ITAIM BIBI,-23.581356,-46.678955,iluminação,2025-08-12,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",8
-rel-0059,LIBERDADE,-23.556939,-46.637131,furto,2025-09-06,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,4
-rel-0060,SE,-23.547309,-46.634938,roubo,2025-09-11,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
-rel-0061,PINHEIROS,-23.563191,-46.689961,perturbação,2025-09-18,"Movimento de festa na rua toda sexta, com barulho até tarde.",6
-rel-0062,SANTANA,-23.503764,-46.626483,roubo,2025-12-11,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",2
-rel-0063,SE,-23.549158,-46.631665,furto,2025-12-10,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",5
-rel-0064,LIBERDADE,-23.56107,-46.638566,perturbação,2025-10-17,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",2
-rel-0065,LIBERDADE,-23.561941,-46.633103,iluminação,2025-12-03,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",6
-rel-0066,MOOCA,-23.560218,-46.595724,iluminação,2025-08-31,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",8
-rel-0067,BOM RETIRO,-23.528532,-46.637353,roubo,2025-10-31,Moradores comentam roubo de celular na saída do metrô em horário de pico.,1
-rel-0068,LIBERDADE,-23.556576,-46.637678,furto,2025-12-05,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
-rel-0069,SANTANA,-23.499507,-46.626418,golpe digital,2025-12-08,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,6
-rel-0070,SANTANA,-23.497549,-46.627239,roubo,2025-09-20,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
-rel-0071,VILA MARIANA,-23.591765,-46.632056,perturbação,2025-09-24,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",6
-rel-0072,MOOCA,-23.56044,-46.596271,iluminação,2025-08-31,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",4
-rel-0073,PINHEIROS,-23.568346,-46.693852,iluminação,2025-09-29,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
-rel-0074,MOOCA,-23.559804,-46.598602,outro,2025-11-11,"Lixo acumulado na esquina há vários dias, a coleta não passou.",6
-rel-0075,SANTANA,-23.496732,-46.622221,furto,2025-12-05,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",6
-rel-0076,SANTANA,-23.496617,-46.623205,iluminação,2025-08-16,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
-rel-0077,BOM RETIRO,-23.531328,-46.635845,iluminação,2025-09-03,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",7
-rel-0078,CAMPO BELO,-23.626906,-46.665942,outro,2025-10-26,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",4
-rel-0079,SANTANA,-23.497674,-46.62488,furto,2025-09-23,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,1
-rel-0080,BOM RETIRO,-23.526139,-46.639753,roubo,2025-08-03,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",7
-rel-0081,ITAIM BIBI,-23.588326,-46.678664,roubo,2025-10-19,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",1
-rel-0082,SE,-23.554144,-46.632898,iluminação,2025-11-16,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",7
-rel-0083,TATUAPE,-23.541221,-46.575147,iluminação,2025-10-27,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",7
-rel-0084,SANTANA,-23.498851,-46.627934,iluminação,2025-08-10,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",5
-rel-0085,MOOCA,-23.56006,-46.598902,outro,2025-09-20,"Lixo acumulado na esquina há vários dias, a coleta não passou.",4
-rel-0086,ITAIM BIBI,-23.582097,-46.676193,furto,2025-11-14,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
-rel-0087,LAPA,-23.519204,-46.701233,furto,2025-12-09,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,5
-rel-0088,TATUAPE,-23.542551,-46.572089,iluminação,2025-11-01,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
-rel-0089,CAMPO BELO,-23.619596,-46.664164,perturbação,2025-08-28,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",7
-rel-0090,ITAIM BIBI,-23.584936,-46.677787,roubo,2025-11-18,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",4
-rel-0091,BRAS,-23.543529,-46.615275,outro,2025-09-04,"Lixo acumulado na esquina há vários dias, a coleta não passou.",5
-rel-0092,TATUAPE,-23.542784,-46.57559,perturbação,2025-09-18,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",2
-rel-0093,PINHEIROS,-23.568757,-46.692605,furto,2025-08-09,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
-rel-0094,MOOCA,-23.559342,-46.601507,perturbação,2025-09-02,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",2
-rel-0095,TATUAPE,-23.53887,-46.576082,furto,2025-11-14,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",4
-rel-0096,ITAIM BIBI,-23.585275,-46.676023,perturbação,2025-08-24,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",5
-rel-0097,PINHEIROS,-23.570939,-46.694243,furto,2025-11-29,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,5
-rel-0098,BRAS,-23.543974,-46.615047,furto,2025-09-11,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",6
-rel-0099,TATUAPE,-23.537335,-46.578635,golpe digital,2025-09-21,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",7
-rel-0100,ITAIM BIBI,-23.584713,-46.675037,perturbação,2025-09-10,"Movimento de festa na rua toda sexta, com barulho até tarde.",7
-rel-0101,CAMPO BELO,-23.619253,-46.666965,perturbação,2025-09-23,"Movimento de festa na rua toda sexta, com barulho até tarde.",8
-rel-0102,LAPA,-23.51997,-46.704312,outro,2025-08-24,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",1
-rel-0103,BRAS,-23.542282,-46.617023,furto,2025-10-30,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",1
-rel-0104,PINHEIROS,-23.569486,-46.687416,roubo,2025-11-19,Moradores comentam roubo de celular na saída do metrô em horário de pico.,0
-rel-0105,BOM RETIRO,-23.531703,-46.638078,furto,2025-10-08,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
-rel-0106,BOM RETIRO,-23.527276,-46.637095,outro,2025-10-09,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",1
-rel-0107,BRAS,-23.540243,-46.618352,furto,2025-09-26,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",8
-rel-0108,SANTANA,-23.500312,-46.626232,iluminação,2025-08-21,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
-rel-0109,MOOCA,-23.558278,-46.602438,furto,2025-08-21,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,1
-rel-0110,VILA MARIANA,-23.588674,-46.636775,outro,2025-12-01,"Lixo acumulado na esquina há vários dias, a coleta não passou.",2
-rel-0111,SE,-23.553765,-46.633022,furto,2025-11-09,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,0
-rel-0112,SE,-23.553543,-46.629589,furto,2025-12-12,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,2
-rel-0113,MOOCA,-23.560422,-46.595827,outro,2025-10-01,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",6
-rel-0114,ITAIM BIBI,-23.58867,-46.680006,iluminação,2025-11-16,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",7
-rel-0115,ITAIM BIBI,-23.584276,-46.678137,furto,2025-11-30,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
-rel-0116,ITAIM BIBI,-23.584764,-46.675723,perturbação,2025-08-09,"Movimento de festa na rua toda sexta, com barulho até tarde.",3
-rel-0117,CAMPO BELO,-23.620864,-46.665091,iluminação,2025-10-08,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",5
-rel-0118,LAPA,-23.526023,-46.703052,roubo,2025-12-14,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",1
-rel-0119,BOM RETIRO,-23.530757,-46.640112,roubo,2025-11-26,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",6
-rel-0120,VILA MARIANA,-23.591427,-46.635899,furto,2025-10-02,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",8
-rel-0121,MOOCA,-23.560957,-46.595506,perturbação,2025-08-22,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",3
-rel-0122,SANTO AMARO,-23.653602,-46.711715,furto,2025-11-23,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,8
-rel-0123,TATUAPE,-23.538797,-46.572232,furto,2025-09-18,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",4
-rel-0124,LIBERDADE,-23.560567,-46.639742,roubo,2025-08-17,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",7
-rel-0125,MOOCA,-23.55862,-46.598866,furto,2025-09-12,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
-rel-0126,CAMPO BELO,-23.625174,-46.668856,furto,2025-10-30,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",3
-rel-0127,SE,-23.551413,-46.636585,furto,2025-11-14,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
-rel-0128,ITAIM BIBI,-23.584961,-46.679303,roubo,2025-09-21,Moradores comentam roubo de celular na saída do metrô em horário de pico.,2
-rel-0129,CONSOLACAO,-23.557245,-46.660017,furto,2025-08-05,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",8
-rel-0130,BRAS,-23.541035,-46.620808,roubo,2025-11-30,Moradores comentam roubo de celular na saída do metrô em horário de pico.,2
-rel-0131,CONSOLACAO,-23.559988,-46.662964,furto,2025-09-05,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,6
-rel-0132,TATUAPE,-23.536459,-46.579334,iluminação,2025-12-10,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
-rel-0133,ITAIM BIBI,-23.581979,-46.674453,furto,2025-11-05,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",4
-rel-0134,SANTO AMARO,-23.65526,-46.70611,furto,2025-08-08,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,1
-rel-0135,ITAIM BIBI,-23.584142,-46.677979,outro,2025-09-10,"Lixo acumulado na esquina há vários dias, a coleta não passou.",1
-rel-0136,LIBERDADE,-23.557896,-46.637311,furto,2025-08-02,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,4
-rel-0137,SE,-23.546913,-46.634251,outro,2025-10-15,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",7
-rel-0138,LAPA,-23.525181,-46.703402,furto,2025-08-25,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",6
-rel-0139,MOOCA,-23.557177,-46.596353,outro,2025-11-22,"Lixo acumulado na esquina há vários dias, a coleta não passou.",7
-rel-0140,SANTO AMARO,-23.655628,-46.709495,golpe digital,2025-11-29,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",1
-rel-0141,LAPA,-23.525293,-46.700408,furto,2025-09-22,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,3
-rel-0142,CAMPO BELO,-23.620599,-46.670161,iluminação,2025-09-12,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",5
-rel-0143,TATUAPE,-23.539069,-46.577577,perturbação,2025-09-23,"Movimento de festa na rua toda sexta, com barulho até tarde.",4
-rel-0144,SANTANA,-23.502595,-46.626584,outro,2025-10-02,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",4
-rel-0145,PINHEIROS,-23.567441,-46.691999,golpe digital,2025-09-02,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,0
-rel-0146,LAPA,-23.520603,-46.701889,iluminação,2025-08-10,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",6
-rel-0147,ITAIM BIBI,-23.586199,-46.67408,iluminação,2025-12-08,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",8
-rel-0148,ITAIM BIBI,-23.584795,-46.678901,furto,2025-11-16,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,3
-rel-0149,BOM RETIRO,-23.527091,-46.63408,perturbação,2025-10-31,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",1
-rel-0150,ITAIM BIBI,-23.585076,-46.678851,roubo,2025-09-14,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",6
+rel-0001,SANTANA,-23.515072,-46.624475,outro,2026-06-16,"Lixo acumulado na esquina há vários dias, a coleta não passou.",6
+rel-0002,BELA VISTA,-23.562437,-46.656846,furto,2026-07-11,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
+rel-0003,TATUAPE,-23.541876,-46.576132,iluminação,2026-08-04,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",7
+rel-0004,BARRA FUNDA,-23.526686,-46.66493,iluminação,2026-09-30,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",6
+rel-0005,PINHEIROS,-23.563728,-46.69379,outro,2026-08-05,"Lixo acumulado na esquina há vários dias, a coleta não passou.",8
+rel-0006,BRAS,-23.541454,-46.616528,furto,2026-08-22,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",0
+rel-0007,LIBERDADE,-23.556177,-46.628856,iluminação,2026-09-19,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",0
+rel-0008,CONSOLACAO,-23.556418,-46.656168,outro,2026-09-30,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",7
+rel-0009,JARDIM PAULISTA,-23.557595,-46.659319,furto,2026-06-14,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,1
+rel-0010,REPUBLICA,-23.544523,-46.643704,roubo,2026-09-22,Moradores comentam roubo de celular na saída do metrô em horário de pico.,8
+rel-0011,REPUBLICA,-23.544624,-46.643915,perturbação,2026-06-29,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",6
+rel-0012,BOM RETIRO,-23.534649,-46.634786,furto,2026-09-23,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,5
+rel-0013,LIBERDADE,-23.556691,-46.628984,furto,2026-08-16,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
+rel-0014,CONSOLACAO,-23.556572,-46.656545,furto,2026-08-19,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
+rel-0015,JARDIM PAULISTA,-23.558014,-46.65975,roubo,2026-08-11,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",1
+rel-0016,BELA VISTA,-23.563075,-46.656581,perturbação,2026-07-24,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",0
+rel-0017,MORUMBI,-23.599738,-46.718797,furto,2026-09-09,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
+rel-0018,TATUAPE,-23.542135,-46.57648,furto,2026-08-13,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",2
+rel-0019,MORUMBI,-23.599788,-46.71906,roubo,2026-08-10,Moradores comentam roubo de celular na saída do metrô em horário de pico.,1
+rel-0020,REPUBLICA,-23.545121,-46.644191,iluminação,2026-09-16,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",7
+rel-0021,LIBERDADE,-23.556481,-46.629223,golpe digital,2026-09-02,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,7
+rel-0022,BARRA FUNDA,-23.526756,-46.664548,iluminação,2026-09-08,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",0
+rel-0023,BARRA FUNDA,-23.526893,-46.6649,outro,2026-09-07,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",0
+rel-0024,CONSOLACAO,-23.556689,-46.656368,roubo,2026-08-02,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",1
+rel-0025,JARDIM PAULISTA,-23.557917,-46.659565,iluminação,2026-09-05,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
+rel-0026,JARDIM PAULISTA,-23.557825,-46.659913,iluminação,2026-09-07,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",1
+rel-0027,REPUBLICA,-23.545186,-46.644282,roubo,2026-08-15,Moradores comentam roubo de celular na saída do metrô em horário de pico.,2
+rel-0028,MORUMBI,-23.599695,-46.719179,furto,2026-07-27,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",4
+rel-0029,CONSOLACAO,-23.556761,-46.656868,roubo,2026-07-01,Moradores comentam roubo de celular na saída do metrô em horário de pico.,4
+rel-0030,REPUBLICA,-23.545225,-46.644142,furto,2026-06-01,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,1
+rel-0031,BARRA FUNDA,-23.527157,-46.664862,perturbação,2026-08-18,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",6
+rel-0032,CONSOLACAO,-23.556495,-46.656577,roubo,2026-06-11,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",5
+rel-0033,BRAS,-23.541631,-46.615929,iluminação,2026-06-15,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",0
+rel-0034,TATUAPE,-23.541535,-46.576679,golpe digital,2026-07-07,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,4
+rel-0035,TATUAPE,-23.542001,-46.576571,furto,2026-09-13,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",8
+rel-0036,CONSOLACAO,-23.556521,-46.65634,roubo,2026-06-13,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",2
+rel-0037,JARDIM PAULISTA,-23.558267,-46.659919,furto,2026-07-28,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,4
+rel-0038,BOM RETIRO,-23.534498,-46.63456,golpe digital,2026-06-02,Grupo do bairro alerta sobre golpe do falso pagamento por aplicativo.,6
+rel-0039,REPUBLICA,-23.543066,-46.646722,golpe digital,2026-09-13,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",8
+rel-0040,BOM RETIRO,-23.534249,-46.634216,perturbação,2026-09-23,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",0
+rel-0041,BOM RETIRO,-23.534528,-46.634511,iluminação,2026-08-27,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",2
+rel-0042,MORUMBI,-23.599428,-46.718958,furto,2026-08-02,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,5
+rel-0043,MORUMBI,-23.600055,-46.718728,iluminação,2026-08-26,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",7
+rel-0044,BOM RETIRO,-23.534417,-46.634155,roubo,2026-07-11,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
+rel-0045,LIBERDADE,-23.556262,-46.629144,roubo,2026-06-27,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",5
+rel-0046,CONSOLACAO,-23.556461,-46.656479,outro,2026-07-21,"Lixo acumulado na esquina há vários dias, a coleta não passou.",4
+rel-0047,REPUBLICA,-23.543093,-46.647219,roubo,2026-07-03,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",5
+rel-0048,BRAS,-23.541306,-46.616176,golpe digital,2026-07-15,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",4
+rel-0049,CONSOLACAO,-23.55686,-46.656326,iluminação,2026-09-27,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",8
+rel-0050,REPUBLICA,-23.543138,-46.646577,iluminação,2026-07-16,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",8
+rel-0051,BELA VISTA,-23.56233,-46.657015,roubo,2026-09-12,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",6
+rel-0052,CONSOLACAO,-23.556722,-46.656328,iluminação,2026-07-19,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",2
+rel-0053,SANTANA,-23.515012,-46.624803,iluminação,2026-09-04,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",3
+rel-0054,TATUAPE,-23.54156,-46.576386,furto,2026-08-05,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,5
+rel-0055,LIBERDADE,-23.556134,-46.629341,roubo,2026-08-21,Moradores comentam roubo de celular na saída do metrô em horário de pico.,8
+rel-0056,PINHEIROS,-23.564439,-46.69377,roubo,2026-06-10,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",5
+rel-0057,BARRA FUNDA,-23.527167,-46.664801,perturbação,2026-09-01,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",2
+rel-0058,BARRA FUNDA,-23.527021,-46.664527,iluminação,2026-07-14,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",6
+rel-0059,SANTANA,-23.514927,-46.62481,iluminação,2026-06-12,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",1
+rel-0060,BELA VISTA,-23.56244,-46.656552,roubo,2026-08-11,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
+rel-0061,BARRA FUNDA,-23.526786,-46.665156,furto,2026-08-08,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,4
+rel-0062,SANTANA,-23.51531,-46.624742,roubo,2026-07-08,Moradores comentam roubo de celular na saída do metrô em horário de pico.,5
+rel-0063,TATUAPE,-23.541916,-46.576763,outro,2026-07-07,"Lixo acumulado na esquina há vários dias, a coleta não passou.",3
+rel-0064,BRAS,-23.541336,-46.616407,perturbação,2026-07-29,"Movimento de festa na rua toda sexta, com barulho até tarde.",3
+rel-0065,PINHEIROS,-23.563867,-46.693338,outro,2026-06-19,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",6
+rel-0066,SANTANA,-23.514776,-46.624832,iluminação,2026-09-21,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",4
+rel-0067,PINHEIROS,-23.564274,-46.693086,iluminação,2026-08-22,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
+rel-0068,SANTANA,-23.514938,-46.624769,outro,2026-08-30,"Lixo acumulado na esquina há vários dias, a coleta não passou.",6
+rel-0069,CONSOLACAO,-23.556427,-46.65618,furto,2026-08-31,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",6
+rel-0070,CONSOLACAO,-23.556922,-46.656598,iluminação,2026-08-13,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",0
+rel-0071,SANTANA,-23.51534,-46.624625,iluminação,2026-07-10,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",7
+rel-0072,BRAS,-23.541672,-46.616657,outro,2026-06-04,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",1
+rel-0073,MORUMBI,-23.599839,-46.718777,iluminação,2026-09-17,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",8
+rel-0074,SANTANA,-23.515382,-46.624534,perturbação,2026-08-30,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",1
+rel-0075,PINHEIROS,-23.563683,-46.693109,iluminação,2026-07-18,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",2
+rel-0076,TATUAPE,-23.542171,-46.57657,iluminação,2026-07-17,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",1
+rel-0077,BOM RETIRO,-23.53421,-46.634809,iluminação,2026-07-30,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",7
+rel-0078,MORUMBI,-23.599825,-46.719146,iluminação,2026-07-25,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",4
+rel-0079,SE,-23.549624,-46.635268,iluminação,2026-06-12,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",2
+rel-0080,BOM RETIRO,-23.534314,-46.634642,outro,2026-07-22,"Lixo acumulado na esquina há vários dias, a coleta não passou.",3
+rel-0081,CONSOLACAO,-23.55656,-46.656332,iluminação,2026-09-23,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",3
+rel-0082,JARDIM PAULISTA,-23.557709,-46.659329,furto,2026-08-14,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
+rel-0083,JARDIM PAULISTA,-23.557679,-46.65924,furto,2026-08-10,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
+rel-0084,CONSOLACAO,-23.556682,-46.656855,iluminação,2026-08-03,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",4
+rel-0085,BRAS,-23.541438,-46.615946,perturbação,2026-09-20,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",0
+rel-0086,SE,-23.550128,-46.634891,roubo,2026-06-15,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",8
+rel-0087,REPUBLICA,-23.542975,-46.646769,iluminação,2026-07-25,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",8
+rel-0088,MORUMBI,-23.599809,-46.71888,iluminação,2026-08-04,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",2
+rel-0089,JARDIM PAULISTA,-23.557778,-46.659914,furto,2026-09-11,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",0
+rel-0090,SANTANA,-23.514692,-46.624945,iluminação,2026-09-05,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",8
+rel-0091,TATUAPE,-23.542136,-46.576769,perturbação,2026-09-19,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",2
+rel-0092,MORUMBI,-23.599769,-46.718902,furto,2026-08-16,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",4
+rel-0093,REPUBLICA,-23.542885,-46.647268,perturbação,2026-09-21,"Movimento de festa na rua toda sexta, com barulho até tarde.",2
+rel-0094,CONSOLACAO,-23.556398,-46.656886,furto,2026-08-02,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",0
+rel-0095,BARRA FUNDA,-23.52694,-46.664663,perturbação,2026-07-21,"Movimento de festa na rua toda sexta, com barulho até tarde.",5
+rel-0096,LIBERDADE,-23.556581,-46.629212,furto,2026-09-26,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",6
+rel-0097,MORUMBI,-23.59994,-46.718727,golpe digital,2026-08-07,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",3
+rel-0098,MORUMBI,-23.59993,-46.719274,outro,2026-07-04,"Lixo acumulado na esquina há vários dias, a coleta não passou.",6
+rel-0099,SE,-23.549732,-46.634522,perturbação,2026-09-17,"Movimento de festa na rua toda sexta, com barulho até tarde.",8
+rel-0100,JARDIM PAULISTA,-23.558288,-46.659302,outro,2026-07-24,"Calçada com buraco grande perto da escola, pedestres desviam pela rua.",1
+rel-0101,LIBERDADE,-23.556428,-46.628822,furto,2025-12-13,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",1
+rel-0102,PINHEIROS,-23.563948,-46.693712,roubo,2025-12-02,Moradores comentam roubo de celular na saída do metrô em horário de pico.,0
+rel-0103,BELA VISTA,-23.562584,-46.656368,furto,2025-12-06,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,4
+rel-0104,TATUAPE,-23.541919,-46.576523,perturbação,2025-12-07,"Movimento de festa na rua toda sexta, com barulho até tarde.",4
+rel-0105,BRAS,-23.541552,-46.616576,perturbação,2025-10-05,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",8
+rel-0106,REPUBLICA,-23.543231,-46.646855,perturbação,2025-12-14,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",8
+rel-0107,CONSOLACAO,-23.556196,-46.656855,iluminação,2025-10-30,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",5
+rel-0108,BELA VISTA,-23.562452,-46.656861,furto,2025-10-18,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",0
+rel-0109,BARRA FUNDA,-23.526958,-46.664917,outro,2025-10-08,"Lixo acumulado na esquina há vários dias, a coleta não passou.",7
+rel-0110,BELA VISTA,-23.56298,-46.656844,furto,2025-12-07,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",1
+rel-0111,REPUBLICA,-23.545136,-46.643642,furto,2025-12-26,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",0
+rel-0112,TATUAPE,-23.541636,-46.576487,furto,2025-10-15,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,2
+rel-0113,SANTANA,-23.515251,-46.624515,outro,2025-12-20,"Lixo acumulado na esquina há vários dias, a coleta não passou.",3
+rel-0114,REPUBLICA,-23.54486,-46.643652,roubo,2025-11-25,Moradores comentam roubo de celular na saída do metrô em horário de pico.,0
+rel-0115,SE,-23.549819,-46.634946,roubo,2025-12-01,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",7
+rel-0116,JARDIM PAULISTA,-23.557975,-46.660006,perturbação,2025-10-20,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",6
+rel-0117,TATUAPE,-23.541814,-46.576276,furto,2025-12-02,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,3
+rel-0118,BRAS,-23.541729,-46.616341,iluminação,2025-10-31,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",5
+rel-0119,JARDIM PAULISTA,-23.557599,-46.659922,roubo,2025-10-17,Moradores comentam roubo de celular na saída do metrô em horário de pico.,3
+rel-0120,JARDIM PAULISTA,-23.557918,-46.659654,furto,2025-12-21,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",1
+rel-0121,LIBERDADE,-23.556391,-46.62936,golpe digital,2025-12-30,"Moradores receberam mensagens falsas de entrega pedindo dados, atenção a links desconhecidos.",0
+rel-0122,SANTANA,-23.515025,-46.624359,roubo,2025-11-29,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",4
+rel-0123,PINHEIROS,-23.564286,-46.69319,furto,2025-12-27,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
+rel-0124,BELA VISTA,-23.562818,-46.656393,furto,2025-12-01,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,8
+rel-0125,MORUMBI,-23.599334,-46.718679,furto,2025-12-10,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
+rel-0126,BOM RETIRO,-23.534888,-46.634323,iluminação,2025-11-03,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",3
+rel-0127,BOM RETIRO,-23.534467,-46.63481,iluminação,2025-12-12,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",1
+rel-0128,TATUAPE,-23.5418,-46.576491,roubo,2025-11-22,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",7
+rel-0129,BRAS,-23.541509,-46.616504,furto,2025-12-26,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
+rel-0130,BARRA FUNDA,-23.527384,-46.664896,roubo,2025-11-10,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",7
+rel-0131,MORUMBI,-23.599963,-46.719269,roubo,2025-12-11,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",8
+rel-0132,LIBERDADE,-23.556392,-46.628578,iluminação,2025-12-23,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",7
+rel-0133,BARRA FUNDA,-23.527134,-46.664628,furto,2025-12-05,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",8
+rel-0134,LIBERDADE,-23.556053,-46.628985,roubo,2025-12-30,"Relatos de roubo de bicicleta na ciclovia desta região, convém redobrar a atenção.",5
+rel-0135,PINHEIROS,-23.564021,-46.693753,outro,2025-12-02,"Lixo acumulado na esquina há vários dias, a coleta não passou.",1
+rel-0136,TATUAPE,-23.541735,-46.576367,outro,2025-11-22,"Lixo acumulado na esquina há vários dias, a coleta não passou.",8
+rel-0137,CONSOLACAO,-23.556376,-46.656445,furto,2025-11-26,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,3
+rel-0138,BARRA FUNDA,-23.526707,-46.664472,perturbação,2025-10-27,"Som alto em bar até de madrugada, vizinhos relatam dificuldade para dormir.",4
+rel-0139,TATUAPE,-23.54146,-46.57663,furto,2025-11-08,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",7
+rel-0140,JARDIM PAULISTA,-23.558167,-46.659642,furto,2025-11-05,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",8
+rel-0141,MORUMBI,-23.600009,-46.719299,outro,2025-10-03,"Lixo acumulado na esquina há vários dias, a coleta não passou.",2
+rel-0142,REPUBLICA,-23.545255,-46.643844,iluminação,2025-10-06,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",6
+rel-0143,MORUMBI,-23.599745,-46.719303,furto,2025-10-21,"Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",5
+rel-0144,SE,-23.549619,-46.634534,furto,2025-12-24,Pessoas relatam furto de objetos em carros estacionados nesta quadra.,7
+rel-0145,TATUAPE,-23.542037,-46.576312,iluminação,2025-12-17,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",7
+rel-0146,SANTANA,-23.51479,-46.625007,iluminação,2025-11-29,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",3
+rel-0147,REPUBLICA,-23.543026,-46.646734,iluminação,2025-12-07,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",3
+rel-0148,BRAS,-23.54181,-46.616606,iluminação,2025-12-03,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",2
+rel-0149,JARDIM PAULISTA,-23.557846,-46.659704,iluminação,2025-11-17,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",8
+rel-0150,BELA VISTA,-23.562548,-46.656821,perturbação,2025-10-27,"Movimento de festa na rua toda sexta, com barulho até tarde.",3

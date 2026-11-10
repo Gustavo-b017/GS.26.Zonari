@@ -4,14 +4,20 @@ import random
 from datetime import date, timedelta
 from pathlib import Path
 
+import h3
+
 SEED = 2026
-BAIRROS = {  # centroides aproximados (bairro, não endereço)
-    "SE": (-23.5505, -46.6333), "LIBERDADE": (-23.5588, -46.6358), "PINHEIROS": (-23.5670, -46.6910),
-    "ITAIM BIBI": (-23.5850, -46.6780), "MOOCA": (-23.5590, -46.5990), "SANTANA": (-23.5000, -46.6250),
-    "VILA MARIANA": (-23.5890, -46.6340), "CONSOLACAO": (-23.5560, -46.6620), "BOM RETIRO": (-23.5300, -46.6370),
-    "LAPA": (-23.5230, -46.7020), "TATUAPE": (-23.5400, -46.5760), "SANTO AMARO": (-23.6540, -46.7080),
-    "BRAS": (-23.5440, -46.6180), "CAMPO BELO": (-23.6230, -46.6680),
-}
+# hexágonos H3 res 9 reais da gold (maiores volumes de BO da capital, maio/2026): os relatos caem em hexágonos que existem nela
+HEXAGONOS = [
+    ("BOM RETIRO", "89a8100c333ffff"), ("BARRA FUNDA", "89a8100cc6bffff"), ("PINHEIROS", "89a8100e80fffff"),
+    ("REPUBLICA", "89a8100c173ffff"), ("SANTANA", "89a8100dd0bffff"), ("CONSOLACAO", "89a8100c197ffff"),
+    ("REPUBLICA", "89a8100c147ffff"), ("SE", "89a8100c02fffff"), ("BELA VISTA", "89a8100c523ffff"),
+    ("JARDIM PAULISTA", "89a8100ea5bffff"), ("MORUMBI", "89a81005317ffff"), ("TATUAPE", "89a8100d153ffff"),
+    ("LIBERDADE", "89a8100c00fffff"), ("BRAS", "89a8100c227ffff"),
+]
+# janelas de 90 dias: dado real (maior data da silver = 2026-09-30) e amostra de testes (maior data = 2025-12-30)
+JANELAS = [(date(2026, 6, 1), date(2026, 9, 30), 100), (date(2025, 10, 2), date(2025, 12, 30), 50)]
+JITTER = 0.0004  # graus (~40 m): cabe dentro do hexágono (raio interno ~150 m)
 TEXTOS = {
     "furto": ["Furtos de celular acontecendo com frequência perto do ponto de ônibus, vale atenção no fim da tarde.",
               "Pessoas relatam furto de objetos em carros estacionados nesta quadra."],
@@ -29,20 +35,19 @@ TEXTOS = {
 PESOS = {"furto": 5, "roubo": 3, "iluminação": 3, "perturbação": 2, "golpe digital": 1, "outro": 2}
 
 
-def gerar(destino: Path, n: int = 150) -> None:
+def gerar(destino: Path) -> None:
     rnd = random.Random(SEED)
     cats = [c for c, p in PESOS.items() for _ in range(p)]
+    datas = [i + timedelta(days=d) for i, f, n in JANELAS for d in (rnd.randint(0, (f - i).days) for _ in range(n))]
     with open(destino, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["relato_id", "bairro", "latitude", "longitude", "categoria", "data", "texto", "confirmacoes"])
-        for i in range(1, n + 1):
-            bairro = rnd.choice(list(BAIRROS))
-            lat, lon = BAIRROS[bairro]
+        for i, dia in enumerate(datas, 1):
+            bairro, cel = rnd.choice(HEXAGONOS)
+            lat, lon = h3.cell_to_latlng(cel)
             cat = rnd.choice(cats)
-            dia = date(2025, 8, 1) + timedelta(days=rnd.randint(0, 135))
-            w.writerow([f"rel-{i:04d}", bairro, round(lat + rnd.uniform(-0.004, 0.004), 6),
-                        round(lon + rnd.uniform(-0.004, 0.004), 6), cat, dia.isoformat(),
-                        rnd.choice(TEXTOS[cat]), rnd.randint(0, 8)])
+            w.writerow([f"rel-{i:04d}", bairro, round(lat + rnd.uniform(-JITTER, JITTER), 6),
+                        round(lon + rnd.uniform(-JITTER, JITTER), 6), cat, dia.isoformat(), rnd.choice(TEXTOS[cat]), rnd.randint(0, 8)])
 
 
 if __name__ == "__main__":
