@@ -1,0 +1,20 @@
+# Airflow standalone (como na aula): SequentialExecutor + SQLite. Produção: ver README (Postgres + LocalExecutor/Celery).
+services:
+  airflow:
+    build: .
+    image: zonari-airflow:2.10.5
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      ZONARI_FONTE: ${ZONARI_FONTE:-ssp}
+      ZONARI_SSP_ANOS: ${ZONARI_SSP_ANOS:-2025}
+      ZONARI_DATA_DIR: /opt/airflow/data
+      ZONARI_AMOSTRAS_DIR: /opt/airflow/amostras
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./zonari_dados:/opt/airflow/zonari_dados
+      - ./amostras:/opt/airflow/amostras
+      - ./data:/opt/airflow/data
