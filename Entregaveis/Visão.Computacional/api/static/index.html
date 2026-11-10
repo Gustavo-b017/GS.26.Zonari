@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zonari - Comprovante de residência</title>
+<style>
+  :root { --fg:#1b1f24; --bg:#f6f7f9; --card:#fff; --brand:#0b5cad; --borda:#8a94a0; --erro:#b00020; --ok:#0a6b2d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.5rem; margin:.5rem 0; } h2 { font-size:1.15rem; margin:.2rem 0 .6rem; }
+  section { background:var(--card); border:1px solid #d5d9de; border-radius:8px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:.6rem 0 .2rem; }
+  input, select { width:100%; padding:.55rem; font:inherit; border:2px solid var(--borda); border-radius:6px; }
+  input:focus, button:focus-visible { outline:3px solid #ffb703; outline-offset:2px; }
+  button { font:inherit; font-weight:600; padding:.65rem 1.1rem; border:0; border-radius:6px; background:var(--brand); color:#fff; cursor:pointer; margin-top:1rem; }
+  button:disabled { background:#6b7683; cursor:wait; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0 16px; }
+  .lado { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; align-items:start; }
+  img { max-width:100%; border:1px solid #d5d9de; border-radius:6px; }
+  #status { min-height:1.5rem; font-weight:600; } .erro { color:var(--erro); } .ok { color:var(--ok); }
+  svg { width:100%; max-width:320px; background:#eef2f6; border-radius:6px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Comprovante de residência</h1>
+  <p>Envie uma foto da conta (energia, água ou telecom). Vamos sugerir o endereço do titular para você <strong>confirmar ou corrigir</strong>. A imagem não é armazenada.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="t1">
+    <h2 id="t1">1. Foto do comprovante</h2>
+    <form id="f-upload">
+      <label for="arquivo">Arquivo de imagem (JPG ou PNG)</label>
+      <input id="arquivo" type="file" accept="image/*" required>
+      <button type="submit" id="b-enviar">Ler comprovante</button>
+    </form>
+  </section>
+
+  <section id="s-revisao" aria-labelledby="t2" hidden>
+    <h2 id="t2" tabindex="-1">2. Confira o endereço</h2>
+    <div class="lado">
+      <div><img id="img-corrigida" alt="Comprovante com a perspectiva corrigida"></div>
+      <div>
+        <p id="resumo"></p>
+        <form id="f-endereco" novalidate>
+          <div class="grade">
+            <div><label for="logradouro">Logradouro</label><input id="logradouro" required autocomplete="off"></div>
+            <div><label for="numero">Número</label><input id="numero" required inputmode="numeric"></div>
+            <div><label for="complemento">Complemento</label><input id="complemento"></div>
+            <div><label for="bairro">Bairro</label><input id="bairro"></div>
+            <div><label for="cidade">Cidade</label><input id="cidade" required></div>
+            <div><label for="uf">UF</label><input id="uf" required maxlength="2"></div>
+            <div><label for="cep">CEP</label><input id="cep" required inputmode="numeric" placeholder="00000-000"></div>
+          </div>
+          <p id="erros" class="erro" role="alert"></p>
+          <button type="submit" id="b-confirmar">Confirmar endereço</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-resultado" aria-labelledby="t3" hidden>
+    <h2 id="t3" tabindex="-1">3. Seu hexágono</h2>
+    <div class="lado">
+      <svg id="hex" viewBox="0 0 320 320" role="img" aria-label="Contorno do hexágono H3 do seu endereço"></svg>
+      <dl id="dados"></dl>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const CAMPOS = ["logradouro", "numero", "complemento", "bairro", "cidade", "uf", "cep"];
+let original = {};
+const status = (t, cls = "") => { $("status").className = cls; $("status").textContent = t; };
+
+$("f-upload").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const fd = new FormData(); fd.append("imagem", $("arquivo").files[0]);
+  $("b-enviar").disabled = true; status("Lendo o comprovante...");
+  try {
+    const r = await fetch("/comprovantes/ocr", { method: "POST", body: fd });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "falha na leitura");
+    $("img-corrigida").src = "data:image/jpeg;base64," + j.imagem_corrigida_base64;
+    original = j.endereco_titular || {};
+    CAMPOS.forEach(c => $(c).value = original[c] || "");
+    const emp = j.empresa === "desconhecida" ? "empresa não identificada" : `${j.empresa.toUpperCase()} (${j.tipo_documento})`;
+    $("resumo").textContent = `Documento: ${emp}. Confiança do endereço: ${Math.round(j.confianca_endereco * 100)}%. ` +
+      (j.perspectiva.corrigida ? "" : "Não foi possível corrigir a perspectiva; tire a foto com o documento inteiro visível. ") +
+      (j.revisao_reforcada ? "ATENÇÃO: confiança baixa, confira cada campo com cuidado (pode ser outro endereço da fatura). " : "") +
+      "Revise cada campo.";
+    $("erros").textContent = (j.erros_validacao || []).join("; ");
+    $("s-revisao").hidden = false; $("s-resultado").hidden = true;
+    $("t2").focus(); status("Leitura concluída. Confirme ou corrija o endereço.", "ok");
+  } catch (e) { status("Erro: " + e.message, "erro"); }
+  $("b-enviar").disabled = false;
+});
+
+$("f-endereco").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const corpo = Object.fromEntries(CAMPOS.map(c => [c, $(c).value.trim()]));
+  corpo.origem = CAMPOS.some(c => (original[c] || "") !== corpo[c]) ? "ocr_corrigido" : "ocr_confirmado";
+  $("b-confirmar").disabled = true; $("erros").textContent = "";
+  try {
+    const r = await fetch("/comprovantes/confirmar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+    const j = await r.json();
+    if (!r.ok) { $("erros").textContent = (j.erros || [j.detail]).join("; "); status("Corrija os campos indicados.", "erro"); }
+    else mostrar(j);
+  } catch (e) { status("Erro: " + e.message, "erro"); }
+  $("b-confirmar").disabled = false;
+});
+
+function mostrar(j) {
+  const lats = j.hexagono.map(p => p[0]), lngs = j.hexagono.map(p => p[1]);
+  const [a, b, c, d] = [Math.min(...lngs), Math.max(...lngs), Math.min(...lats), Math.max(...lats)];
+  const esc = 280 / Math.max(b - a, d - c);
+  const pts = j.hexagono.map(p => `${20 + (p[1] - a) * esc},${300 - (p[0] - c) * esc}`).join(" ");
+  $("hex").innerHTML = `<polygon points="${pts}" fill="#cfe3f7" stroke="#0b5cad" stroke-width="4"/>`;
+  $("dados").innerHTML = "";
+  [["Hexágono H3", j.h3_index], ["Resolução", j.h3_resolucao], ["Latitude / longitude", `${j.lat}, ${j.lng}`],
+   ["Geocodificação", `${j.geocodificacao.fonte} (${j.geocodificacao.nivel})`], ["Origem do dado", j.origem]]
+    .forEach(([k, v]) => { $("dados").insertAdjacentHTML("beforeend", `<dt><strong>${k}</strong></dt><dd>${String(v)}</dd>`); });
+  $("s-resultado").hidden = false; $("t3").focus(); status("Endereço confirmado.", "ok");
+}
+</script>
+</body>
+</html>

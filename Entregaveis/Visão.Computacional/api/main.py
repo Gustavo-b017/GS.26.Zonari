@@ -1,0 +1,87 @@
+"""API FastAPI do OCR de comprovante (contrato HTTP/JSON consumido pelo MVP do Zonari).
+
+POST /comprovantes/ocr        foto -> empresa + endereço do titular SUGERIDO + candidatos (nada é gravado)
+POST /comprovantes/confirmar  endereço confirmado/corrigido pelo usuário -> valida -> lat/lng + h3_index
+GET  /health, GET /           (/ serve a página de demonstração)
+
+LGPD: a imagem é decodificada em memória e descartada ao fim da requisição (nunca vai a disco nem a log).
+"""
+import base64
+from pathlib import Path
+from typing import Literal
+
+import cv2
+import h3
+import numpy as np
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel
+
+from geo.geocodificar import H3_RES, geocodificar, h3_index
+from pipeline.executar import processar
+from pipeline.validar import normalizar_cep, validar
+
+LIMITE_BYTES = 10 * 1024 * 1024
+app = FastAPI(title="Zonari - OCR de comprovante de residência", version="1.0")
+
+
+class EnderecoConfirmado(BaseModel):
+    logradouro: str
+    numero: str
+    complemento: str = ""
+    bairro: str = ""
+    cidade: str
+    uf: str
+    cep: str
+    origem: Literal["ocr_confirmado", "ocr_corrigido", "manual"] = "ocr_confirmado"
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/", include_in_schema=False)
+def pagina():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
+
+
+@app.post("/comprovantes/ocr")
+def ocr(imagem: UploadFile = File(...), texto_bruto: bool = False):
+    dados = imagem.file.read(LIMITE_BYTES + 1)
+    if len(dados) > LIMITE_BYTES:
+        raise HTTPException(413, "imagem maior que 10 MB")
+    img = cv2.imdecode(np.frombuffer(dados, np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        raise HTTPException(422, "arquivo não é uma imagem válida (use JPG ou PNG)")
+    r = processar(img)
+    ok, jpg = cv2.imencode(".jpg", r.pop("imagem_corrigida"), [cv2.IMWRITE_JPEG_QUALITY, 80])
+    r.pop("bbox_endereco")
+    if not texto_bruto:
+        r.pop("texto_bruto")
+    r["imagem_corrigida_base64"] = base64.b64encode(jpg.tobytes()).decode()
+    r["revisao_reforcada"] = r["confianca_endereco"] < 0.7  # MVP deve destacar a revisão (no teste, acertos >= 0,88)
+    r["aviso"] = "Endereço sugerido por OCR: exige confirmação ou correção do usuário em /comprovantes/confirmar."
+    return r
+
+
+@app.post("/comprovantes/confirmar")
+def confirmar(e: EnderecoConfirmado):
+    campos = e.model_dump(exclude={"origem"})
+    campos["uf"] = campos["uf"].strip().upper()
+    erros = validar(campos)
+    if erros:
+        return JSONResponse({"codigo": "endereco_invalido", "erros": erros}, status_code=422)
+    campos["cep"] = normalizar_cep(campos["cep"])
+    geo = geocodificar(campos)
+    if geo is None:
+        return JSONResponse({"codigo": "endereco_nao_localizado",
+                             "erros": ["Não foi possível localizar o endereço. Confira logradouro e CEP."]}, status_code=422)
+    idx = h3_index(geo["lat"], geo["lng"])
+    return {
+        "endereco": campos, "origem": e.origem, "lat": geo["lat"], "lng": geo["lng"],
+        "h3_index": idx, "h3_resolucao": H3_RES,
+        "hexagono": [[la, lo] for la, lo in h3.cell_to_boundary(idx)],
+        "geocodificacao": {"fonte": geo["fonte"], "nivel": geo["nivel"]},
+        "morador_verificavel": True,
+    }
