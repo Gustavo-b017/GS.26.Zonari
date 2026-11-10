@@ -29,7 +29,8 @@ def processar(img_bgr, variante: str = pp.PADRAO, corrigir_perspectiva: bool = T
         "endereco_titular": sugerido,
         "confianca_endereco": extrair.confianca(cands),
         "erros_validacao": validar(sugerido) if cands else ["nenhum endereço encontrado"],
-        "cep_consistente": bool(cands) and buscar_tabela(sugerido["logradouro"], sugerido["cep"])[1] == "cep+logradouro",
+        "cep_consistente": bool(cands) and buscar_tabela(
+            sugerido["logradouro"], sugerido["cep"], sugerido.get("cidade", ""), sugerido.get("uf", ""))[1] == "cep+logradouro",
         "candidatos": [{"texto": c["texto"], "campos": c["campos"], "score": c["score"], "motivos": c["motivos"]}
                        for c in cands[:5]],
         "conf_ocr_media": round(leitura["conf_media"], 1),
