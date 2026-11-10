@@ -1,0 +1,60 @@
+{
+ "variantes": {
+  "controle (seed novo)": {
+   "n": 9,
+   "empresa_ok": 1.0,
+   "log_num_cep": 1.0,
+   "h3_ok": 1.0
+  },
+  "âncoras positivas renomeadas": {
+   "n": 9,
+   "empresa_ok": 1.0,
+   "log_num_cep": 0.8888888888888888,
+   "h3_ok": 0.8888888888888888
+  },
+  "âncoras negativas renomeadas": {
+   "n": 9,
+   "empresa_ok": 1.0,
+   "log_num_cep": 1.0,
+   "h3_ok": 1.0
+  },
+  "fonte Calibri": {
+   "n": 9,
+   "empresa_ok": 1.0,
+   "log_num_cep": 0.8888888888888888,
+   "h3_ok": 0.8888888888888888
+  },
+  "fonte Courier New (monoespaçada)": {
+   "n": 9,
+   "empresa_ok": 0.7777777777777778,
+   "log_num_cep": 0.3333333333333333,
+   "h3_ok": 0.2222222222222222
+  },
+  "resolução 55%": {
+   "n": 9,
+   "empresa_ok": 1.0,
+   "log_num_cep": 1.0,
+   "h3_ok": 1.0
+  },
+  "resolução 40%": {
+   "n": 9,
+   "empresa_ok": 1.0,
+   "log_num_cep": 0.7777777777777778,
+   "h3_ok": 0.7777777777777778
+  },
+  "ângulo 15° + jitter 10% + ruído": {
+   "n": 9,
+   "empresa_ok": 1.0,
+   "log_num_cep": 0.7777777777777778,
+   "h3_ok": 0.7777777777777778
+  },
+  "ângulo 25° + jitter 12%": {
+   "n": 9,
+   "empresa_ok": 0.7777777777777778,
+   "log_num_cep": 0.0,
+   "h3_ok": 0.0
+  }
+ },
+ "puladas": [],
+ "seed": 777
+}
