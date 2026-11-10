@@ -1,0 +1,12 @@
+# saídas geradas pelo robô (o aluno roda e compara com referencia/esperado/)
+Data/Output/*
+!Data/Output/.gitkeep
+.local/
+.screenshots/
+# Studio
+.objects/
+.settings/
+.tmh/
+# python
+__pycache__/
+.pytest_cache/
