@@ -36,6 +36,17 @@ class EnderecoConfirmado(BaseModel):
     origem: Literal["ocr_confirmado", "ocr_corrigido", "manual"] = "ocr_confirmado"
 
 
+OBRIGATORIOS = ("logradouro", "numero", "bairro", "cidade", "uf", "cep")
+AVISO = "Endereço sugerido por OCR: exige confirmação ou correção do usuário em /comprovantes/confirmar."
+
+
+def revisao(endereco: dict, confianca: float):
+    """(revisao_reforcada, aviso): reforçada se confiança < 0,70 ou algum campo obrigatório veio vazio."""
+    vazios = [c for c in OBRIGATORIOS if not (endereco or {}).get(c)]
+    motivos = ([f"campo(s) vazio(s): {', '.join(vazios)}"] if vazios else []) + (["confiança baixa"] if confianca < 0.7 else [])
+    return bool(motivos), AVISO + (f" Revisão reforçada ({'; '.join(motivos)})." if motivos else "")
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -60,8 +71,7 @@ def ocr(imagem: UploadFile = File(...), texto_bruto: bool = False):
     if not texto_bruto:
         r.pop("texto_bruto")
     r["imagem_corrigida_base64"] = base64.b64encode(jpg.tobytes()).decode()
-    r["revisao_reforcada"] = r["confianca_endereco"] < 0.7  # MVP deve destacar a revisão (no teste, acertos >= 0,88)
-    r["aviso"] = "Endereço sugerido por OCR: exige confirmação ou correção do usuário em /comprovantes/confirmar."
+    r["revisao_reforcada"], r["aviso"] = revisao(r["endereco_titular"], r["confianca_endereco"])
     return r
 
 
