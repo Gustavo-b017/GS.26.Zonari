@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import requests
+
 from . import catalogo, config
 from .aviso import gerar_aviso
 from .bot import Bot
@@ -56,8 +58,8 @@ def main(argv=None) -> int:
                     break
                 if txt:
                     _mostrar_resposta(*bot.perguntar(txt))
-    except LLMErro as e:
-        print(f"Erro: {e}", file=sys.stderr)
+    except (LLMErro, requests.RequestException) as e:
+        print(f"Erro: {type(e).__name__ if isinstance(e, requests.RequestException) else 'LLM'}: {e}", file=sys.stderr)
         return 1
     return 0
 
