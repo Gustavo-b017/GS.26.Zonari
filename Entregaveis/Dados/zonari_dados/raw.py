@@ -1,4 +1,5 @@
-"""Camada raw: dado como veio, tudo VARCHAR + linhagem. LGPD: LOGRADOURO/NUMERO_LOGRADOURO nunca são lidos."""
+"""Camada raw: dado como veio, tudo VARCHAR + linhagem. LGPD: LOGRADOURO/NUMERO_LOGRADOURO nunca são lidos.
+Só entra BO da capital COM localização utilizável (lat/lon numéricos dentro da caixa de SP); o resto é só contado em raw.ingest_log."""
 import csv
 from datetime import date, datetime, time
 from pathlib import Path
@@ -10,13 +11,14 @@ from . import config
 
 # colunas da SSP que entram (cabeçalho ASCII; as *_CIRCUNSCRIÇÃO com mojibake e o endereço ficam de fora)
 COLUNAS_SSP = ["NOME_DELEGACIA", "NOME_MUNICIPIO", "NUM_BO", "ANO_BO", "DATA_OCORRENCIA_BO", "HORA_OCORRENCIA_BO", "DESC_PERIODO",
-               "DESCR_TIPOLOCAL", "BAIRRO", "LATITUDE", "LONGITUDE", "RUBRICA", "DESCR_CONDUTA", "NATUREZA_APURADA"]
+               "BAIRRO", "LATITUDE", "LONGITUDE", "RUBRICA", "NATUREZA_APURADA"]
 # harmonização entre anos: nome canônico -> nomes possíveis no cabeçalho (ordem = preferência); o resto é igual em todos os anos
-ALIAS = {"NOME_MUNICIPIO": ["NOME_MUNICIPIO", "CIDADE"], "DESC_PERIODO": ["DESC_PERIODO", "DESCR_PERIODO"],
-         "DESCR_TIPOLOCAL": ["DESCR_TIPOLOCAL", "DESCR_SUBTIPOLOCAL"]}
-OPCIONAIS = {"DESC_PERIODO", "DESCR_TIPOLOCAL", "DESCR_CONDUTA"}  # ausentes viram NULL; não alimentam silver/gold
+ALIAS = {"NOME_MUNICIPIO": ["NOME_MUNICIPIO", "CIDADE"], "DESC_PERIODO": ["DESC_PERIODO", "DESCR_PERIODO"]}
+OPCIONAIS = {"DESC_PERIODO"}  # ausente vira NULL; só entra no perfil da raw (a silver deriva o período da hora)
 COLUNAS_RELATOS = ["relato_id", "bairro", "latitude", "longitude", "categoria", "data", "texto", "confirmacoes"]
 LOTE = 50_000
+# caixa aproximada do município de São Paulo (regra única de localização utilizável; fora dela, zero e não numérico caem juntos)
+LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = -24.1, -23.3, -46.9, -46.3
 
 
 def _s(v) -> str | None:
@@ -28,7 +30,13 @@ def _s(v) -> str | None:
     return str(v).strip() or None
 
 
-def _ddl(tabela: str, colunas: list[str]) -> None:
+def localizado(lat, lon):
+    """lat/lon numéricos e dentro da caixa de SP; aceita escalar ou Series (vetorizado). NULL, texto 'NULL', não numérico, 0 e NaN dão False."""
+    la, lo = pd.to_numeric(lat, errors="coerce"), pd.to_numeric(lon, errors="coerce")
+    return (la >= LAT_MIN) & (la <= LAT_MAX) & (lo >= LON_MIN) & (lo <= LON_MAX)
+
+
+def _ddl(tabela: str, colunas: list[str]) -> str:
     cols = ", ".join(f"{c.lower()} VARCHAR" for c in colunas)
     return f"CREATE OR REPLACE TABLE {tabela} ({cols}, _source_file VARCHAR, _ingested_at TIMESTAMP, _row_id BIGINT)"
 
@@ -51,11 +59,12 @@ def mapear_colunas(cab: list[str]) -> tuple[list[int | None], list[str]]:
 
 def carregar_ssp(arquivos: list[Path]) -> dict:
     """Lê cada aba (uma por vez, o pico de RAM não cresce com o nº de anos), harmoniza as colunas pelo mapeamento
-    ALIAS e anexa só a capital em raw.ssp_bo. Aba sem coluna essencial é ignorada, com motivo em raw.ingest_log e no log."""
+    ALIAS e anexa só a capital com localização utilizável em raw.ssp_bo. Aba sem coluna essencial é ignorada, com motivo em raw.ingest_log e no log."""
+    config.recriar_db()  # 1ª escrita do run: banco novo (CREATE OR REPLACE não devolve blocos livres, o arquivo crescia a cada run)
     con = config.conectar()
     con.execute(_ddl("raw.ssp_bo", COLUNAS_SSP))
     con.execute("CREATE OR REPLACE TABLE raw.ingest_log (arquivo VARCHAR, aba VARCHAR, linhas_lidas BIGINT, linhas_capital BIGINT, "
-                "status VARCHAR, motivo VARCHAR)")
+                "linhas_sem_localizacao BIGINT, status VARCHAR, motivo VARCHAR)")
     total = 0
     for arq in arquivos:
         wb = CalamineWorkbook.from_path(str(arq))
@@ -67,10 +76,22 @@ def carregar_ssp(arquivos: list[Path]) -> dict:
             if falta:
                 motivo = f"colunas essenciais ausentes: {falta}"
                 print(f"[raw] ERRO {arq.name}/{aba} IGNORADA: {motivo}")
-                con.execute("INSERT INTO raw.ingest_log VALUES (?,?,0,0,'ignorada',?)", [arq.name, aba, motivo])
+                con.execute("INSERT INTO raw.ingest_log VALUES (?,?,0,0,0,'ignorada',?)", [arq.name, aba, motivo])
                 continue
             i_mun = idx[COLUNAS_SSP.index("NOME_MUNICIPIO")]
-            lidas, cap, buf = 0, 0, []
+            p_lat, p_lon = COLUNAS_SSP.index("LATITUDE"), COLUNAS_SSP.index("LONGITUDE")
+            lidas, cap, sem, buf = 0, 0, 0, []
+
+            def gravar():  # filtro de localização vetorizado por lote
+                nonlocal total, sem, buf
+                df = pd.DataFrame(buf, columns=COLUNAS_SSP, dtype=object)
+                ok = localizado(df.iloc[:, p_lat], df.iloc[:, p_lon]).to_numpy()
+                sem += int((~ok).sum())
+                if ok.any():
+                    _inserir(con, "raw.ssp_bo", COLUNAS_SSP, df[ok].values.tolist(), arq.name, total)
+                    total += int(ok.sum())
+                buf = []
+
             for row in it:
                 lidas += 1
                 if _s(row[i_mun]) != config.MUNICIPIO:
@@ -78,13 +99,11 @@ def carregar_ssp(arquivos: list[Path]) -> dict:
                 cap += 1
                 buf.append([None if i is None else _s(row[i]) for i in idx])
                 if len(buf) >= LOTE:
-                    _inserir(con, "raw.ssp_bo", COLUNAS_SSP, buf, arq.name, total)
-                    total, buf = total + len(buf), []
+                    gravar()
             if buf:
-                _inserir(con, "raw.ssp_bo", COLUNAS_SSP, buf, arq.name, total)
-                total += len(buf)
-            con.execute("INSERT INTO raw.ingest_log VALUES (?,?,?,?,'ok',NULL)", [arq.name, aba, lidas, cap])
-            print(f"[raw] {arq.name}/{aba}: {lidas} lidas, {cap} da capital")
+                gravar()
+            con.execute("INSERT INTO raw.ingest_log VALUES (?,?,?,?,?,'ok',NULL)", [arq.name, aba, lidas, cap, sem])
+            print(f"[raw] {arq.name}/{aba}: {lidas} lidas, {cap} da capital, {sem} sem localização (descartadas)")
     n = con.execute("SELECT count(*) FROM raw.ssp_bo").fetchone()[0]
     con.close()
     if n == 0:

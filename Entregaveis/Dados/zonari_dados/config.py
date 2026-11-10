@@ -44,6 +44,12 @@ def exportacao() -> Path:
     return saida() / "exportacao" / "genai"
 
 
+def recriar_db() -> None:
+    """Apaga o banco (e o .wal) do run; chamada só pela raw_ssp, a 1ª task que escreve (raw_relatos, bronze... só recriam suas tabelas)."""
+    for p in (db(), db().with_name(db().name + ".wal")):
+        p.unlink(missing_ok=True)
+
+
 def conectar():
     import duckdb
     saida().mkdir(parents=True, exist_ok=True)
