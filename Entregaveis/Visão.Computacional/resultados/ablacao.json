@@ -1,0 +1,58 @@
+{
+ "pré-proc: cinza": {
+  "empresa": 1.0,
+  "logradouro": 0.9556,
+  "cep": 0.9556,
+  "endereco_completo": 0.9111,
+  "h3": 0.9556,
+  "tempo_s": 0.883
+ },
+ "pré-proc: iluminacao": {
+  "empresa": 1.0,
+  "logradouro": 0.9556,
+  "cep": 0.9556,
+  "endereco_completo": 0.8889,
+  "h3": 0.9556,
+  "tempo_s": 0.96
+ },
+ "pré-proc: iluminacao+mediana": {
+  "empresa": 1.0,
+  "logradouro": 0.9778,
+  "cep": 0.9778,
+  "endereco_completo": 0.9333,
+  "h3": 0.9778,
+  "tempo_s": 0.9565
+ },
+ "pré-proc: iluminacao+clahe+mediana": {
+  "empresa": 1.0,
+  "logradouro": 0.8444,
+  "cep": 0.8444,
+  "endereco_completo": 0.8222,
+  "h3": 0.8444,
+  "tempo_s": 0.9241
+ },
+ "pré-proc: binaria_adaptativa": {
+  "empresa": 1.0,
+  "logradouro": 0.8889,
+  "cep": 0.8444,
+  "endereco_completo": 0.6,
+  "h3": 0.9111,
+  "tempo_s": 1.062
+ },
+ "pré-proc: binaria_otsu": {
+  "empresa": 1.0,
+  "logradouro": 0.7778,
+  "cep": 0.8667,
+  "endereco_completo": 0.5778,
+  "h3": 0.8889,
+  "tempo_s": 0.8335
+ },
+ "sem correção de perspectiva (pré-proc padrão)": {
+  "empresa": 0.8889,
+  "logradouro": 0.5778,
+  "cep": 0.5556,
+  "endereco_completo": 0.4667,
+  "h3": 0.6,
+  "tempo_s": 1.1287
+ }
+}

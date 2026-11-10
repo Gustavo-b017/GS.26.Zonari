@@ -1,0 +1,2153 @@
+{
+ "geral": {
+  "n": 45,
+  "acc_empresa": 1.0,
+  "perspectiva_ok": 0.9778,
+  "iou_medio": 0.9888,
+  "acc_campo_exato": {
+   "logradouro": 0.9778,
+   "numero": 0.9778,
+   "complemento": 1.0,
+   "bairro": 0.9333,
+   "cidade": 1.0,
+   "uf": 1.0,
+   "cep": 0.9778
+  },
+  "acc_campo_normalizado": {
+   "logradouro": 0.9778,
+   "numero": 0.9778,
+   "complemento": 1.0,
+   "bairro": 0.9333,
+   "cidade": 1.0,
+   "uf": 1.0,
+   "cep": 0.9778
+  },
+  "acc_endereco_completo_normalizado": 0.9333,
+  "acc_logradouro+numero+cep": 0.9778,
+  "cer_medio_logradouro": 0.0133,
+  "cer_medio_endereco": 0.0206,
+  "acc_h3": 0.9778,
+  "tempo_medio_s": 0.9452
+ },
+ "por_empresa": {
+  "claro": {
+   "n": 15,
+   "acc_empresa": 1.0,
+   "perspectiva_ok": 1.0,
+   "iou_medio": 0.9909,
+   "acc_campo_exato": {
+    "logradouro": 0.9333,
+    "numero": 0.9333,
+    "complemento": 1.0,
+    "bairro": 0.8667,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 0.9333
+   },
+   "acc_campo_normalizado": {
+    "logradouro": 0.9333,
+    "numero": 0.9333,
+    "complemento": 1.0,
+    "bairro": 0.8667,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 0.9333
+   },
+   "acc_endereco_completo_normalizado": 0.8667,
+   "acc_logradouro+numero+cep": 0.9333,
+   "cer_medio_logradouro": 0.04,
+   "cer_medio_endereco": 0.0552,
+   "acc_h3": 0.9333,
+   "tempo_medio_s": 0.9501
+  },
+  "enel": {
+   "n": 15,
+   "acc_empresa": 1.0,
+   "perspectiva_ok": 0.9333,
+   "iou_medio": 0.984,
+   "acc_campo_exato": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 0.9333,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_campo_normalizado": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 0.9333,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_endereco_completo_normalizado": 0.9333,
+   "acc_logradouro+numero+cep": 1.0,
+   "cer_medio_logradouro": 0.0,
+   "cer_medio_endereco": 0.0067,
+   "acc_h3": 1.0,
+   "tempo_medio_s": 0.9839
+  },
+  "sabesp": {
+   "n": 15,
+   "acc_empresa": 1.0,
+   "perspectiva_ok": 1.0,
+   "iou_medio": 0.9915,
+   "acc_campo_exato": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 1.0,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_campo_normalizado": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 1.0,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_endereco_completo_normalizado": 1.0,
+   "acc_logradouro+numero+cep": 1.0,
+   "cer_medio_logradouro": 0.0,
+   "cer_medio_endereco": 0.0,
+   "acc_h3": 1.0,
+   "tempo_medio_s": 0.9016
+  }
+ },
+ "por_distorcao": {
+  "forte": {
+   "n": 15,
+   "acc_empresa": 1.0,
+   "perspectiva_ok": 0.9333,
+   "iou_medio": 0.981,
+   "acc_campo_exato": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 0.8667,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_campo_normalizado": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 0.8667,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_endereco_completo_normalizado": 0.8667,
+   "acc_logradouro+numero+cep": 1.0,
+   "cer_medio_logradouro": 0.0,
+   "cer_medio_endereco": 0.028,
+   "acc_h3": 1.0,
+   "tempo_medio_s": 0.9249
+  },
+  "leve": {
+   "n": 15,
+   "acc_empresa": 1.0,
+   "perspectiva_ok": 1.0,
+   "iou_medio": 0.9938,
+   "acc_campo_exato": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 1.0,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_campo_normalizado": {
+    "logradouro": 1.0,
+    "numero": 1.0,
+    "complemento": 1.0,
+    "bairro": 1.0,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 1.0
+   },
+   "acc_endereco_completo_normalizado": 1.0,
+   "acc_logradouro+numero+cep": 1.0,
+   "cer_medio_logradouro": 0.0,
+   "cer_medio_endereco": 0.0,
+   "acc_h3": 1.0,
+   "tempo_medio_s": 0.9721
+  },
+  "media": {
+   "n": 15,
+   "acc_empresa": 1.0,
+   "perspectiva_ok": 1.0,
+   "iou_medio": 0.9917,
+   "acc_campo_exato": {
+    "logradouro": 0.9333,
+    "numero": 0.9333,
+    "complemento": 1.0,
+    "bairro": 0.9333,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 0.9333
+   },
+   "acc_campo_normalizado": {
+    "logradouro": 0.9333,
+    "numero": 0.9333,
+    "complemento": 1.0,
+    "bairro": 0.9333,
+    "cidade": 1.0,
+    "uf": 1.0,
+    "cep": 0.9333
+   },
+   "acc_endereco_completo_normalizado": 0.9333,
+   "acc_logradouro+numero+cep": 0.9333,
+   "cer_medio_logradouro": 0.04,
+   "cer_medio_endereco": 0.0339,
+   "acc_h3": 0.9333,
+   "tempo_medio_s": 0.9387
+  }
+ },
+ "imagens": [
+  {
+   "id": "enel_00_leve",
+   "empresa": "enel",
+   "distorcao": "leve",
+   "tempo_s": 1.175682800123468,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9877578109258396,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Loefgren",
+    "numero": "233",
+    "complemento": "Fundos",
+    "bairro": "Vila Clementino",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04040-030"
+   },
+   "confianca_endereco": 0.89
+  },
+  {
+   "id": "enel_01_media",
+   "empresa": "enel",
+   "distorcao": "media",
+   "tempo_s": 0.9270484999287874,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9935611968804894,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Brigadeiro Faria Lima",
+    "numero": "161",
+    "complemento": "Casa 2",
+    "bairro": "Itaim Bibi",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01452-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_02_forte",
+   "empresa": "enel",
+   "distorcao": "forte",
+   "tempo_s": 1.4217668999917805,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9840498411175673,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": false,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": false,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.1
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Lins de Vasconcelos",
+    "numero": "2937",
+    "complemento": "Casa 2",
+    "bairro": "",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01538-001"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_03_leve",
+   "empresa": "enel",
+   "distorcao": "leve",
+   "tempo_s": 0.9680935998912901,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9942908974934614,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida da Liberdade",
+    "numero": "658",
+    "complemento": "Bloco B Apto 33",
+    "bairro": "Liberdade",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01502-001"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_04_media",
+   "empresa": "enel",
+   "distorcao": "media",
+   "tempo_s": 0.9591201001312584,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9894872976877132,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Joaquim Floriano",
+    "numero": "1863",
+    "complemento": "",
+    "bairro": "Itaim Bibi",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04534-002"
+   },
+   "confianca_endereco": 0.89
+  },
+  {
+   "id": "enel_05_forte",
+   "empresa": "enel",
+   "distorcao": "forte",
+   "tempo_s": 0.90547059988603,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.973361499399913,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Oscar Freire",
+    "numero": "1591",
+    "complemento": "",
+    "bairro": "Jardim Paulista",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01426-001"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_06_leve",
+   "empresa": "enel",
+   "distorcao": "leve",
+   "tempo_s": 0.9739741000812501,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9942137193131292,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Cotoxó",
+    "numero": "3354",
+    "complemento": "Casa 2",
+    "bairro": "Pompeia",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05021-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_07_media",
+   "empresa": "enel",
+   "distorcao": "media",
+   "tempo_s": 0.949922300176695,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9900274163719973,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Bela Cintra",
+    "numero": "483",
+    "complemento": "",
+    "bairro": "Consolação",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01415-000"
+   },
+   "confianca_endereco": 0.93
+  },
+  {
+   "id": "enel_08_forte",
+   "empresa": "enel",
+   "distorcao": "forte",
+   "tempo_s": 0.8449916997924447,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9901593615207499,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Voluntários da Pátria",
+    "numero": "2377",
+    "complemento": "Bloco B Apto 33",
+    "bairro": "Santana",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "02011-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_09_leve",
+   "empresa": "enel",
+   "distorcao": "leve",
+   "tempo_s": 0.9656126000918448,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9933906518603529,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua da Mooca",
+    "numero": "645",
+    "complemento": "Bloco B Apto 33",
+    "bairro": "Mooca",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "03103-001"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_10_media",
+   "empresa": "enel",
+   "distorcao": "media",
+   "tempo_s": 0.931049200007692,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9899779257718093,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Angélica",
+    "numero": "3458",
+    "complemento": "",
+    "bairro": "Higienópolis",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01228-200"
+   },
+   "confianca_endereco": 0.93
+  },
+  {
+   "id": "enel_11_forte",
+   "empresa": "enel",
+   "distorcao": "forte",
+   "tempo_s": 0.8436941998079419,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 0.0,
+   "iou": 0.9115688626544741,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Cardeal Arcoverde",
+    "numero": "1374",
+    "complemento": "",
+    "bairro": "Pinheiros",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05408-001"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_12_leve",
+   "empresa": "enel",
+   "distorcao": "leve",
+   "tempo_s": 0.9750167999882251,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9941779745271391,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Santo Amaro",
+    "numero": "1160",
+    "complemento": "Fundos",
+    "bairro": "Vila Nova Conceição",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04506-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "enel_13_media",
+   "empresa": "enel",
+   "distorcao": "media",
+   "tempo_s": 1.0098953999113292,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9890156711075581,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua da Mooca",
+    "numero": "1710",
+    "complemento": "Apto 12",
+    "bairro": "Mooca",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "03103-001"
+   },
+   "confianca_endereco": 0.9
+  },
+  {
+   "id": "enel_14_forte",
+   "empresa": "enel",
+   "distorcao": "forte",
+   "tempo_s": 0.9075005000922829,
+   "empresa_ok": true,
+   "empresa_prev": "enel",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9856018593977622,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Alameda Jauaperi",
+    "numero": "140",
+    "complemento": "Apto 101",
+    "bairro": "Moema",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04523-013"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_00_leve",
+   "empresa": "sabesp",
+   "distorcao": "leve",
+   "tempo_s": 0.9381904001347721,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9908705828085916,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Harmonia",
+    "numero": "366",
+    "complemento": "Fundos",
+    "bairro": "Vila Madalena",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05435-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "sabesp_01_media",
+   "empresa": "sabesp",
+   "distorcao": "media",
+   "tempo_s": 0.9438413998577744,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9898523662774364,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Cruzeiro do Sul",
+    "numero": "1775",
+    "complemento": "Apto 12",
+    "bairro": "Canindé",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "02031-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "sabesp_02_forte",
+   "empresa": "sabesp",
+   "distorcao": "forte",
+   "tempo_s": 0.8506085001863539,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9922548533110598,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua da Mooca",
+    "numero": "2811",
+    "complemento": "Casa 2",
+    "bairro": "Mooca",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "03103-001"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_03_leve",
+   "empresa": "sabesp",
+   "distorcao": "leve",
+   "tempo_s": 0.9430420999415219,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9953904985278075,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Frei Caneca",
+    "numero": "2465",
+    "complemento": "Fundos",
+    "bairro": "Consolação",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01307-001"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "sabesp_04_media",
+   "empresa": "sabesp",
+   "distorcao": "media",
+   "tempo_s": 0.9410298999864608,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9934847917436788,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Loefgren",
+    "numero": "1563",
+    "complemento": "Conj 71",
+    "bairro": "Vila Clementino",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04040-030"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_05_forte",
+   "empresa": "sabesp",
+   "distorcao": "forte",
+   "tempo_s": 0.8411721999291331,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9857619398238402,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Tiradentes",
+    "numero": "595",
+    "complemento": "Bloco B Apto 33",
+    "bairro": "Luz",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01101-010"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_06_leve",
+   "empresa": "sabesp",
+   "distorcao": "leve",
+   "tempo_s": 0.927561700111255,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9941772581806723,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Fidalga",
+    "numero": "900",
+    "complemento": "Conj 71",
+    "bairro": "Vila Madalena",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05432-070"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_07_media",
+   "empresa": "sabesp",
+   "distorcao": "media",
+   "tempo_s": 0.9093251000158489,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9858669114946889,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Cotoxó",
+    "numero": "1015",
+    "complemento": "Apto 12",
+    "bairro": "Pompeia",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05021-000"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_08_forte",
+   "empresa": "sabesp",
+   "distorcao": "forte",
+   "tempo_s": 0.8856279000174254,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9912628238442888,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Nove de Julho",
+    "numero": "761",
+    "complemento": "Apto 12",
+    "bairro": "Bela Vista",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01313-000"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_09_leve",
+   "empresa": "sabesp",
+   "distorcao": "leve",
+   "tempo_s": 0.902358999941498,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9955766698552524,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Teodoro Sampaio",
+    "numero": "775",
+    "complemento": "",
+    "bairro": "Pinheiros",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05406-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "sabesp_10_media",
+   "empresa": "sabesp",
+   "distorcao": "media",
+   "tempo_s": 0.9219274001661688,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9952883373165232,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Alameda Jauaperi",
+    "numero": "307",
+    "complemento": "Casa 2",
+    "bairro": "Moema",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04523-013"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "sabesp_11_forte",
+   "empresa": "sabesp",
+   "distorcao": "forte",
+   "tempo_s": 0.8188748001120985,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9914613778243148,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Paulista",
+    "numero": "2869",
+    "complemento": "Casa 2",
+    "bairro": "Bela Vista",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01310-100"
+   },
+   "confianca_endereco": 0.88
+  },
+  {
+   "id": "sabesp_12_leve",
+   "empresa": "sabesp",
+   "distorcao": "leve",
+   "tempo_s": 0.9038454999681562,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9967825562102485,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Harmonia",
+    "numero": "320",
+    "complemento": "Apto 101",
+    "bairro": "Vila Madalena",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05435-000"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "sabesp_13_media",
+   "empresa": "sabesp",
+   "distorcao": "media",
+   "tempo_s": 0.8987467000260949,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9907937183348757,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Paulista",
+    "numero": "2950",
+    "complemento": "Apto 101",
+    "bairro": "Bela Vista",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01310-100"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "sabesp_14_forte",
+   "empresa": "sabesp",
+   "distorcao": "forte",
+   "tempo_s": 0.8981639000121504,
+   "empresa_ok": true,
+   "empresa_prev": "sabesp",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9842685803062587,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua dos Pinheiros",
+    "numero": "242",
+    "complemento": "Bloco B Apto 33",
+    "bairro": "Pinheiros",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "05422-001"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_00_leve",
+   "empresa": "claro",
+   "distorcao": "leve",
+   "tempo_s": 0.988852099981159,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9894726112272078,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Alameda Jauaperi",
+    "numero": "1817",
+    "complemento": "Casa 2",
+    "bairro": "Moema",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04523-013"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_01_media",
+   "empresa": "claro",
+   "distorcao": "media",
+   "tempo_s": 0.8977898000739515,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9929109409227534,
+   "exato": {
+    "logradouro": false,
+    "numero": false,
+    "complemento": true,
+    "bairro": false,
+    "cidade": true,
+    "uf": true,
+    "cep": false
+   },
+   "norm": {
+    "logradouro": false,
+    "numero": false,
+    "complemento": true,
+    "bairro": false,
+    "cidade": true,
+    "uf": true,
+    "cep": false
+   },
+   "cer": {
+    "logradouro": 0.6,
+    "endereco": 0.509090909090909
+   },
+   "h3_ok": false,
+   "endereco_extraido": {
+    "logradouro": "Rua Pamplona",
+    "numero": "614",
+    "complemento": "",
+    "bairro": "Jardim Paulista",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01405-001"
+   },
+   "confianca_endereco": 0.48
+  },
+  {
+   "id": "claro_02_forte",
+   "empresa": "claro",
+   "distorcao": "forte",
+   "tempo_s": 0.8639444999862462,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9808007906531088,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Pamplona",
+    "numero": "50",
+    "complemento": "",
+    "bairro": "Jardim Paulista",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01405-001"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "claro_03_leve",
+   "empresa": "claro",
+   "distorcao": "leve",
+   "tempo_s": 0.9747637999244034,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9951120663129492,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Cruzeiro do Sul",
+    "numero": "171",
+    "complemento": "Conj 71",
+    "bairro": "Canindé",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "02031-000"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_04_media",
+   "empresa": "claro",
+   "distorcao": "media",
+   "tempo_s": 0.9345124000683427,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.994490377024433,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida da Liberdade",
+    "numero": "598",
+    "complemento": "Conj 71",
+    "bairro": "Liberdade",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01502-001"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_05_forte",
+   "empresa": "claro",
+   "distorcao": "forte",
+   "tempo_s": 0.9943918001372367,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9885697531278377,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Ibirapuera",
+    "numero": "438",
+    "complemento": "Apto 101",
+    "bairro": "Moema",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04029-000"
+   },
+   "confianca_endereco": 0.9
+  },
+  {
+   "id": "claro_06_leve",
+   "empresa": "claro",
+   "distorcao": "leve",
+   "tempo_s": 0.9945475000422448,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9957142186023459,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Loefgren",
+    "numero": "210",
+    "complemento": "",
+    "bairro": "Vila Clementino",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04040-030"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_07_media",
+   "empresa": "claro",
+   "distorcao": "media",
+   "tempo_s": 0.9450318000745028,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9929047667594092,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Vergueiro",
+    "numero": "2885",
+    "complemento": "Conj 71",
+    "bairro": "Liberdade",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01504-001"
+   },
+   "confianca_endereco": 0.88
+  },
+  {
+   "id": "claro_08_forte",
+   "empresa": "claro",
+   "distorcao": "forte",
+   "tempo_s": 0.9340794000308961,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.990451162102788,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": false,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": false,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.3194444444444444
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Casper Líbero",
+    "numero": "2058",
+    "complemento": "Conj 71",
+    "bairro": "Santa Ifigênia Vencimento: 01/10/2026",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01033-000"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_09_leve",
+   "empresa": "claro",
+   "distorcao": "leve",
+   "tempo_s": 0.9851431001443416,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9955280059277035,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Augusta",
+    "numero": "2772",
+    "complemento": "Casa 2",
+    "bairro": "Consolação",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01305-000"
+   },
+   "confianca_endereco": 0.89
+  },
+  {
+   "id": "claro_10_media",
+   "empresa": "claro",
+   "distorcao": "media",
+   "tempo_s": 0.9684258999768645,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9919646253889663,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Loefgren",
+    "numero": "1190",
+    "complemento": "Apto 45",
+    "bairro": "Vila Clementino",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04040-030"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_11_forte",
+   "empresa": "claro",
+   "distorcao": "forte",
+   "tempo_s": 0.9210461000911891,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9766888363285524,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Haddock Lobo",
+    "numero": "337",
+    "complemento": "",
+    "bairro": "Cerqueira César",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01414-001"
+   },
+   "confianca_endereco": 0.9
+  },
+  {
+   "id": "claro_12_leve",
+   "empresa": "claro",
+   "distorcao": "leve",
+   "tempo_s": 0.965002000099048,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9939628544558491,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Avenida Ipiranga",
+    "numero": "44",
+    "complemento": "Apto 101",
+    "bairro": "República",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01046-010"
+   },
+   "confianca_endereco": 0.92
+  },
+  {
+   "id": "claro_13_media",
+   "empresa": "claro",
+   "distorcao": "media",
+   "tempo_s": 0.9421398001722991,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9962171860461823,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Loefgren",
+    "numero": "204",
+    "complemento": "Apto 45",
+    "bairro": "Vila Clementino",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04040-030"
+   },
+   "confianca_endereco": 0.91
+  },
+  {
+   "id": "claro_14_forte",
+   "empresa": "claro",
+   "distorcao": "forte",
+   "tempo_s": 0.9419569000601768,
+   "empresa_ok": true,
+   "empresa_prev": "claro",
+   "perspectiva_ok": 1.0,
+   "iou": 0.9894559222415789,
+   "exato": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "norm": {
+    "logradouro": true,
+    "numero": true,
+    "complemento": true,
+    "bairro": true,
+    "cidade": true,
+    "uf": true,
+    "cep": true
+   },
+   "cer": {
+    "logradouro": 0.0,
+    "endereco": 0.0
+   },
+   "h3_ok": true,
+   "endereco_extraido": {
+    "logradouro": "Rua Haddock Lobo",
+    "numero": "1058",
+    "complemento": "Fundos",
+    "bairro": "Cerqueira César",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01414-001"
+   },
+   "confianca_endereco": 0.89
+  }
+ ]
+}
