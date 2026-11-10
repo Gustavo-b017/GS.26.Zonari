@@ -1,6 +1,7 @@
 """Gera evidencias/execucao_<data>.md com chamadas REAIS ao OpenRouter (requer OPENROUTER_API_KEY).
 
-Uso (de dentro de Entregaveis/IA.Generativa):  python -m evidencias.gerar
+Uso (de dentro de Entregaveis/IA.Generativa):  python -m evidencias.gerar [--so-avisos]
+--so-avisos: roda so os avisos e grava execucao_<data>_avisos.md (nao sobrescreve a execucao completa/bot).
 Sem chave: sai com codigo 2 sem inventar nada. Se nenhuma resposta real do modelo foi obtida (tudo caiu em
 template/fallback), sai com codigo 3 e NAO grava arquivo. A chave nunca e impressa nem gravada.
 Throttle entre itens (modelos free: 20 req/min): ZONARI_THROTTLE_S (padrao 3.5 s).
@@ -33,7 +34,8 @@ def _meta(m) -> str:
             f"latência {m.latencia_ms} ms | usage total_tokens {m.tokens or 'n/d'} | falhas: {', '.join(m.falhas) or 'nenhuma'}")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    so_avisos = "--so-avisos" in (sys.argv[1:] if argv is None else argv)
     cfg = config.carregar()
     pausa = float(os.environ.get("ZONARI_THROTTLE_S", "3.5"))
     reqs, reais, ultimo = 0, 0, [0.0]
@@ -75,9 +77,9 @@ def main() -> int:
         L += [f"Entrada: {len(h.relatos)} relatos, {h.bos.total_30d} BOs (30 dias). Anonimização aplicada: `{r.anonimizacao or 'nada a remover'}`.",
               f"Origem: **{r.origem}** | publicável: **{r.publicavel}**", "", "```json",
               r.aviso.model_dump_json(indent=2), "```", "", _meta(r.meta), ""]
-    L += ["## 2. Bot de ajuda", ""]
+    L += ["## 2. Bot de ajuda", ""] if not so_avisos else []
     bot = Bot(cfg)
-    for p in PERGUNTAS:
+    for p in [] if so_avisos else PERGUNTAS:
         throttle()
         try:
             resp, m = bot.perguntar(p)
@@ -94,7 +96,7 @@ def main() -> int:
     if not reais:
         print("ERRO: nenhuma resposta real do modelo (tudo caiu em fallback/template ou falhou). Evidência NÃO gravada.")
         return 3
-    saida = SAIDA / f"execucao_{hoje}.md"
+    saida = SAIDA / f"execucao_{hoje}{'_avisos' if so_avisos else ''}.md"
     saida.write_text("\n".join(L), encoding="utf-8")
     print(f"Salvo em {saida}")
     return 0
