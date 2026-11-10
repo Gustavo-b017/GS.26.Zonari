@@ -7,7 +7,7 @@ Componente de **Generative AI for Engineering** (prof. Reinaldo Ramos) da Global
 
 Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari (pasta `Entregaveis/IA.Generativa`). Prazo: 19/11/2026.
 
-> **Estado das evidências.** Os testes automatizados (41, HTTP mockado) rodam e estão em [`evidencias/testes.txt`](evidencias/testes.txt). A evidência de **chamadas reais** ao OpenRouter é gerada por `python -m evidencias.gerar` (precisa de `OPENROUTER_API_KEY`) e salva em `evidencias/execucao_<data>.md`. Se essa pasta não tiver um arquivo `execucao_*.md`, a evidência real ainda está pendente da chave: nenhuma saída de modelo foi inventada neste README. Os exemplos de saída abaixo são marcados como **mock** (testes) ou **determinístico** (template em código).
+> **Estado das evidências.** Os testes automatizados (79, HTTP mockado) rodam e estão em [`evidencias/testes.txt`](evidencias/testes.txt). A evidência de **chamadas reais** ao OpenRouter é gerada por `python -m evidencias.gerar` (precisa de `OPENROUTER_API_KEY`) e salva em `evidencias/execucao_<data>.md`. Se essa pasta não tiver um arquivo `execucao_*.md`, a evidência real ainda está pendente da chave: nenhuma saída de modelo foi inventada neste README. Os exemplos de saída abaixo são marcados como **mock** (testes) ou **determinístico** (template em código).
 
 ## 1. Problema
 
@@ -77,9 +77,10 @@ Modelos gratuitos têm 429 frequente e podem sumir do catálogo: por isso o fall
 | `OPENROUTER_API_KEY` | (obrigatória) | chave; só ambiente/`.env`, nunca no repo |
 | `ZONARI_LLM_MODELOS` | 3 modelos acima | lista ordenada separada por vírgula |
 | `ZONARI_LLM_TEMPERATURA` | `0.2` | baixa: tarefa factual e de formato, pouca criatividade |
-| `ZONARI_LLM_MAX_TOKENS` | `700` | cabe o JSON do aviso (280 chars + listas) com folga |
+| `ZONARI_LLM_MAX_TOKENS` | `2000` | os 3 modelos padrão anunciam `reasoning`; o raciocínio consome o orçamento e pode deixar `content` vazio, então o teto é folgado (o JSON do aviso usa só ~300). Toda chamada envia `"reasoning": {"exclude": true}` (OpenRouter: não devolver o raciocínio no `content`; ele ainda conta em `max_tokens`). `<think>`/`<thinking>` residual também é removido antes do parse |
+| `ZONARI_THROTTLE_S` | `3.5` | só `evidencias.gerar`: pausa entre itens (modelos free: 20 req/min) |
 | `ZONARI_LLM_TIMEOUT` | `90` | segundos por chamada (a aula usa 60 a 90) |
-| `ZONARI_LLM_JSON_MODE` | `1` | tenta `response_format: json_object`; se o modelo/provedor recusar (HTTP 4xx), repete **sem** ele |
+| `ZONARI_LLM_JSON_MODE` | `1` | tenta `response_format: json_object`; se o modelo/provedor recusar (HTTP 4xx), repete **sem** ele e lembra, durante a execução, de não reenviar a esse modelo |
 
 `--modelo a,b` na CLI substitui a lista. **Sobre `response_format`:** o material da aula **não** o usa (ensina Pydantic depois do parse); aqui ele é só uma ajuda opcional. **A garantia é a validação Pydantic + regras**, que roda sempre.
 
@@ -147,7 +148,7 @@ Por quê: regras 1 e 3 são o antídoto de alucinação (RAG fechado + "não sei
 
 ### 4.3 Anonimização antes do prompt
 
-`anonimizar.py` troca por marcas: e-mail, CPF, placa (antiga `ABC-1234` e Mercosul `BRA2E19`), telefone BR, número após logradouro (`Rua das Flores, [Nº]`) e nomes próprios após `Sr./Sra./Dr./Dra./Dona/Seu/meu vizinho/minha vizinha` (`[PESSOA]`). **Limitações:** regex e heurística; nome sem marcador ("Fulano mexeu"), apelido, endereço fora do padrão e dado em imagem **não** são pegos. Por isso relato com dado pessoal detectado **sempre** vai para moderação humana.
+`anonimizar.py` troca por marcas: e-mail, CPF, placa (antiga `ABC-1234`/`ABC 1234` e Mercosul `BRA2E19`/`BRA 2E19`/`BRA-2E19`), telefone BR, número após logradouro (`Rua das Flores, [Nº]`) e nomes próprios após `Sr./Sra./Dr./Dra./Dona/Senhor(a)/meu vizinho/minha vizinha` em qualquer caixa (`a dona maria`, `sr. joão`) e após `seu`/`sua` **só se a palavra seguinte for capitalizada** (`seu Zé`; "levaram seu celular" e "sua bolsa foi furtada" ficam intactos) (`[PESSOA]`). **Heurística de 11 dígitos sem pontuação:** DDD válido + `9` + 8 dígitos (ex.: `11987654321`) é celular e vira `[TELEFONE]`; qualquer outro número de 11 dígitos, ou com pontuação de CPF, vira `[CPF]`. **Limitações:** regex e heurística; nome sem marcador ("Fulano mexeu"), apelido, endereço fora do padrão e dado em imagem **não** são pegos. Por isso relato com dado pessoal detectado **sempre** vai para moderação humana.
 
 ### 4.4 Regras de negócio (código, após o Pydantic)
 
@@ -205,7 +206,7 @@ python -m zonari_ia modelos                                   # gratuitos do cat
 python -m zonari_ia aviso --arquivo dados/hexagono_exemplo_2.json [--modelo id1,id2]
 python -m zonari_ia pergunta "O que significa endereco_nao_localizado?"
 python -m zonari_ia chat                                      # interativo; "sair" encerra
-python -m pytest -q                                           # 41 testes, sem rede
+python -m pytest -q                                           # 79 testes, sem rede
 python -m evidencias.gerar                                    # chamadas REAIS -> evidencias/execucao_<data>.md
 ```
 
@@ -247,9 +248,9 @@ Exemplos reais de modelo: veja `evidencias/execucao_<data>.md` (gerado por `evid
 ## 8. Limitações
 
 - **Sem evidência real de modelo sem a chave** (ver topo). Qualidade do português e adesão ao JSON dos modelos gratuitos não foram medidas aqui; a validação em código existe justamente por isso.
-- Modelos gratuitos: 429, latência variável, sem SLA e podem sair do catálogo. Há fallback, mas não garantia de disponibilidade. Um modelo "de raciocínio" pode gastar `max_tokens` pensando e devolver vazio.
+- Modelos gratuitos: 429, latência variável, sem SLA e podem sair do catálogo. Há fallback, mas não garantia de disponibilidade. Um modelo "de raciocínio" pode gastar `max_tokens` pensando e devolver vazio (mitigado com 2000 tokens + `reasoning.exclude`, não eliminado).
 - Anonimização por regex/heurística (seção 4.3). Reparo é de **uma** tentativa: custo/latência previsíveis, mas alguma saída boa pode cair no fallback.
-- Regras de nível (limiares 10/3/4/19) são **decisão de projeto**, sem calibração com dados reais; vocabulário alarmista é lista simples e pode deixar passar sinônimo novo.
+- Regras de nível (limiares 10/3/4/19) são **decisão de projeto**, sem calibração com dados reais; vocabulário alarmista (stems sem acento: perig*, arriscad*, violent*, insegur*, "área/local de risco", "evite a região/bairro", "não ande", "cuidado extremo"...) e detecção de injeção ("ignore previous instructions", "esqueça as regras", "finja ser", "aja como", "system prompt"...) são **heurísticas por lista**: sinônimo ou paráfrase nova passa; por isso a moderação humana continua obrigatória.
 - Os BOs são fictícios. O pipeline real de dados tem subnotificação e defasagem; o aviso não pode ser lido como "taxa de crime".
 - Recuperação do bot é léxica (radical de 5 letras, sem vetor): pergunta com sinônimos distantes pode não achar o trecho e cair em "não sei". A base é curta (7 arquivos) e curada à mão; precisa ser atualizada quando o produto mudar.
 - CLI no terminal: não há interface web. Integração com o app Zonari (React + Supabase) **ainda não existe**; o contrato é o JSON de `AvisoHexagono`.

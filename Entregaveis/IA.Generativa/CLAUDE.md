@@ -5,10 +5,10 @@ Rodar tudo de DENTRO desta pasta (`python -m zonari_ia ...`, `python -m pytest`,
 
 ## Mapa (fluxo)
 
-`config` (env + `.env` parser próprio) -> `llm.py` (único ponto de rede: retry 1/2/4 s só em 429/5xx/rede, fallback de modelo, 401/403 sem retry, `extrair_json`, `gerar_json` = Pydantic + regras + 1 reparo, log em `logs/llm.jsonl` sem conteúdo).
+`config` (env + `.env` parser próprio) -> `llm.py` (único ponto de rede: retry 1/2/4 s só em 429/5xx/qualquer `requests.RequestException`, fallback de modelo, 401/403 (inclusive HTTP 200 com `error.code` 401/403) sem retry, payload com `reasoning.exclude`, `extrair_json` remove `<think>`, `extrair_json`, `gerar_json` = Pydantic + regras + 1 reparo, log em `logs/llm.jsonl` sem conteúdo).
 Aviso: `anonimizar` -> `prompts.mensagens_aviso` (+ `prompts/aviso_system.md`) -> `llm.gerar_json(AvisoHexagono, validar_aviso)` -> `aviso.gerar_aviso` (sinais de entrada, fallback) => `ResultadoAviso`.
 Bot: `recuperacao` (seções `##` de `base_conhecimento/*.md`, id `arquivo.md#Seção`) -> `bot.Bot.perguntar` (`prompts/bot_system.md`, janela `podar`).
-`schemas.py` contratos; `regras.py` regras + `aviso_fallback`; `catalogo.py` comando `modelos`; `__main__.py` CLI. `tests/` (41, HTTP mockado via `requests.post`), `evidencias/gerar.py` (chamadas reais; exige chave), `dados/` (4 hexágonos fictícios).
+`schemas.py` contratos; `regras.py` regras (alarmismo/injeção por stems sobre texto sem acento) + `aviso_fallback`; `catalogo.py` comando `modelos`; `__main__.py` CLI. `tests/` (79, HTTP mockado via `requests.post`), `evidencias/gerar.py` (chamadas reais; exige chave; throttle `ZONARI_THROTTLE_S`=3,5 s; rc 2 sem chave, rc 3 se nenhuma resposta real do modelo, sem gravar arquivo), `dados/` (4 hexágonos fictícios).
 
 ## Regras não óbvias (o que quebra se mexer errado)
 
@@ -19,7 +19,7 @@ Bot: `recuperacao` (seções `##` de `base_conhecimento/*.md`, id `arquivo.md#Se
 - Os testes patcham `requests.post` e `llm.ARQUIVO_LOG`; `Config.backoff=(0,0,0)` evita sleep. Não chamar rede em teste.
 - Bot sem trecho relevante NÃO chama o modelo (`recuperar` devolve `[]`; cobertura mínima 0,4). Fontes devem estar entre os ids enviados.
 - Base de conhecimento: só fato do repo; o que não existe fica marcado `[PLANEJADO]`. O app final (React + Supabase) NÃO existe; não afirmar o contrário.
-- `response_format` é opcional (recusa 4xx => repete sem); a garantia é Pydantic. Modelos padrão vêm do catálogo de 09/11/2026 (não testados com chave aqui).
+- `response_format` é opcional (recusa 4xx => repete sem e `llm.SEM_RESPONSE_FORMAT` lembra o modelo no processo; testes limpam o set no conftest); a garantia é Pydantic. Modelos padrão vêm do catálogo de 09/11/2026 (não testados com chave aqui).
 - Chave só por env/`.env` (ignorado). Nunca imprimir/gravar. Limite de 300 linhas por arquivo (teto 500).
 
 ## Pendências reais
