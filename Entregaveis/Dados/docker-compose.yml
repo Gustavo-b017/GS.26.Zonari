@@ -10,7 +10,7 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
       ZONARI_FONTE: ${ZONARI_FONTE:-ssp}
-      ZONARI_SSP_ANOS: ${ZONARI_SSP_ANOS:-2025}
+      ZONARI_SSP_ANOS: ${ZONARI_SSP_ANOS:-todos}
       ZONARI_DATA_DIR: /opt/airflow/data
       ZONARI_AMOSTRAS_DIR: /opt/airflow/amostras
     volumes:

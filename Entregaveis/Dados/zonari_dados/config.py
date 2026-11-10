@@ -21,8 +21,10 @@ def fonte() -> str:
     return f
 
 
-def anos() -> list[int]:
-    return [int(a) for a in os.environ.get("ZONARI_SSP_ANOS", "2025").split(",") if a.strip()]
+def anos() -> list[int] | None:
+    """None = todos os anos do índice da SSP (padrão); senão a lista de ZONARI_SSP_ANOS (ex.: '2024,2025')."""
+    v = os.environ.get("ZONARI_SSP_ANOS", "todos").strip().lower()
+    return None if v in ("", "todos") else [int(a) for a in v.split(",") if a.strip()]
 
 
 def saida() -> Path:

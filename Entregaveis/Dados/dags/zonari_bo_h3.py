@@ -23,7 +23,7 @@ def _aplicar_params() -> None:
     tags=["zonari", "dados", "ssp", "h3"],
     params={
         "fonte": Param(os.environ.get("ZONARI_FONTE", "ssp"), enum=["ssp", "amostra"]),
-        "anos": Param(os.environ.get("ZONARI_SSP_ANOS", "2025"), type="string", description="anos da SSP, separados por vírgula"),
+        "anos": Param(os.environ.get("ZONARI_SSP_ANOS", "todos"), type="string", description="'todos' (índice da SSP) ou anos separados por vírgula"),
     },
 )
 def zonari_bo_h3():
