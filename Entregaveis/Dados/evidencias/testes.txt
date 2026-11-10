@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Gustavo\Documents\Repositorios.Github\GS.26.Zonari.dados\Entregaveis\Dados\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Gustavo\Documents\Repositorios.Github\GS.26.Zonari.dados\Entregaveis\Dados
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 19 items
+
+tests/test_pipeline.py::test_filtro_capital_igualdade_exata PASSED       [  5%]
+tests/test_pipeline.py::test_sem_localizacao_descartado_na_raw_e_contado_no_log PASSED [ 10%]
+tests/test_pipeline.py::test_localizado_regra_unica PASSED               [ 15%]
+tests/test_pipeline.py::test_lgpd_sem_logradouro_em_nenhuma_camada PASSED [ 21%]
+tests/test_pipeline.py::test_lat_lon_somente_na_bronze PASSED            [ 26%]
+tests/test_pipeline.py::test_h3_res9_valido PASSED                       [ 31%]
+tests/test_pipeline.py::test_gold_coerente_com_silver PASSED             [ 36%]
+tests/test_pipeline.py::test_vocabulario_de_atencao_nos_relatos PASSED   [ 42%]
+tests/test_pipeline.py::test_bronze_serial_hora_flags_e_dedup PASSED     [ 47%]
+tests/test_pipeline.py::test_bo_id_e_ano_bo_sem_ponto_zero PASSED        [ 52%]
+tests/test_pipeline.py::test_idempotencia_duas_execucoes_mesmas_contagens PASSED [ 57%]
+tests/test_pipeline.py::test_exportacao_no_schema_da_genai PASSED        [ 63%]
+tests/test_pipeline.py::test_harmonizacao_dois_layouts_na_raw PASSED     [ 68%]
+tests/test_pipeline.py::test_layout_incompativel_vira_ignorada_com_motivo PASSED [ 73%]
+tests/test_pipeline.py::test_dedup_tecnica_na_bronze_e_de_negocio_na_silver PASSED [ 78%]
+tests/test_pipeline.py::test_relatos_cruzam_com_a_gold PASSED            [ 84%]
+tests/test_pipeline.py::test_perfil_raw_no_relatorio_de_qualidade PASSED [ 89%]
+tests/test_pipeline.py::test_serie_mensal_sem_buracos_e_coerente_com_a_silver PASSED [ 94%]
+tests/test_pipeline.py::test_atencao_trimestral_coerente_com_a_serie PASSED [100%]
+
+============================= 19 passed in 6.00s ==============================
