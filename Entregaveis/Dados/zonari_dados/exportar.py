@@ -1,0 +1,35 @@
+"""Exporta os hexágonos de maior atenção no formato de entrada da IA Generativa (IA.Generativa/dados/*.json).
+Categorias do schema da GenAI: furto, roubo, outro (contra_pessoa e outros viram 'outro')."""
+import json
+
+from . import config
+
+MAX_RELATOS = 5
+
+
+def exportar(n: int = config.TOP_N_EXPORT) -> list[str]:
+    con = config.conectar()
+    topo = con.execute(
+        "SELECT h3_r9, bairro_principal, bos_30d FROM gold.atencao_hexagono ORDER BY indice_atencao DESC, h3_r9 LIMIT ?",
+        [n]).fetchall()
+    ref = con.execute("SELECT max(data_ocorrencia) FROM silver.ssp_bo").fetchone()[0]
+    config.exportacao().mkdir(parents=True, exist_ok=True)
+    for f in config.exportacao().glob("hexagono_*.json"):
+        f.unlink()
+    saida = []
+    for i, (h, bairro, bos_30d) in enumerate(topo, 1):
+        cat = dict(con.execute(
+            "SELECT CASE WHEN categoria IN ('furto','roubo') THEN categoria ELSE 'outro' END, count(*) FROM silver.ssp_bo "
+            "WHERE h3_r9 = ? AND data_ocorrencia > ? - 30 GROUP BY 1 ORDER BY 1", [h, ref]).fetchall())
+        relatos = [{"id": r[0], "texto": r[1], "confirmacoes": r[2]} for r in con.execute(
+            "SELECT relato_id, texto, confirmacoes FROM silver.relatos WHERE h3_r9 = ? "
+            "ORDER BY confirmacoes DESC, relato_id LIMIT ?", [h, MAX_RELATOS]).fetchall()]
+        nome = (bairro or "bairro não informado").title()
+        doc = {"h3_index": h, "nome_referencia": f"Região de {nome} (referência aproximada)",
+               "bos": {"total_30d": bos_30d, "por_categoria": cat}, "relatos": relatos}
+        p = config.exportacao() / f"hexagono_{i:02d}.json"
+        p.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        saida.append(str(p))
+    con.close()
+    print(f"[exportar] {len(saida)} hexágonos em {config.exportacao()}")
+    return saida

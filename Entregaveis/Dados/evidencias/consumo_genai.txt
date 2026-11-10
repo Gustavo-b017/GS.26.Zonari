@@ -1,0 +1,26 @@
+Consumo dos JSONs exportados pelo schema real da IA Generativa (sem chamar o LLM)
+
+Código da GenAI: Entregaveis/IA.Generativa (branch feat/ia-generativa), venv próprio, somente leitura.
+Nesta execução, a GenAI veio da branch feat/ia-generativa, pelo checkout principal (o worktree feat/dados não tem a pasta IA.Generativa); o venv usado foi o da GenAI nesse checkout.
+Arquivos: data/exportacao/genai/hexagono_01.json a hexagono_10.json (gerados pelo run ssp_todos_7, dado real).
+Caminho validado, o mesmo do `python -m zonari_ia aviso --arquivo <json>` até antes do LLM:
+  Hexagono.model_validate_json (leitura + validação pydantic) -> anonimizar_relatos -> sinais_de_moderacao
+  -> mensagens_aviso (prompt montado, não enviado) -> aviso_fallback (o contrato AvisoHexagono aceita um aviso do hexágono)
+Comando documentado (a partir de Entregaveis/Dados):
+  ../IA.Generativa/.venv/Scripts/python -I -B -X utf8 scripts/validar_consumo_genai.py
+Comando executado nesta rodada (GenAI da branch feat/ia-generativa, em <raiz do repo>/Entregaveis/IA.Generativa, caminho relativo ao repo):
+  <raiz do repo>/Entregaveis/IA.Generativa/.venv/Scripts/python.exe -I -B -X utf8 scripts/validar_consumo_genai.py <raiz do repo>/Entregaveis/IA.Generativa data/exportacao/genai
+
+OK   hexagono_01.json  h3=89a8100c333ffff bos_30d=266 relatos=5 volume=271 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_02.json  h3=89a8100cc6bffff bos_30d=179 relatos=5 volume=184 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_03.json  h3=89a8100e80fffff bos_30d=65 relatos=5 volume=70 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_04.json  h3=89a8100c173ffff bos_30d=99 relatos=5 volume=104 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_05.json  h3=89a8100cc6fffff bos_30d=80 relatos=0 volume=80 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_06.json  h3=89a8100c197ffff bos_30d=83 relatos=5 volume=88 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_07.json  h3=89a8100dd0bffff bos_30d=75 relatos=5 volume=80 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_08.json  h3=89a8100c147ffff bos_30d=66 relatos=5 volume=71 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_09.json  h3=89a8100c187ffff bos_30d=47 relatos=0 volume=47 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+OK   hexagono_10.json  h3=89a8100c17bffff bos_30d=74 relatos=0 volume=74 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
+
+resultado: 10/10 arquivos válidos; nenhuma chamada ao LLM
+exit=0
