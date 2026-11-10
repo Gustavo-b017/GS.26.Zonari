@@ -37,6 +37,7 @@ def processar(img_bgr, variante: str = pp.PADRAO, corrigir_perspectiva: bool = T
         "texto_bruto": leitura["texto"],
         "imagem_corrigida": corrigida,
         "bbox_endereco": cands[0]["bboxes"] if cands else [],
+        "intermediarios": {"preprocessada": prep, "palavras": leitura["palavras"]},  # só para avaliacao/etapas.py
     }
 
 

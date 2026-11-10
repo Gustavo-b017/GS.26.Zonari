@@ -34,13 +34,13 @@ def _quad(contorno, area_img):
     return None
 
 
-def detectar_cantos(img):
-    """Retorna (cantos 4x2 na escala original | None, método)."""
+def mascaras(img):
+    """Passos 0-2 da detecção: devolve (imagem reduzida, fator de escala, {método: máscara binária}).
+    Exposto para a evidência etapa a etapa (avaliacao/etapas.py)."""
     h, w = img.shape[:2]
     k = 800 / max(h, w)
     peq = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
     cinza = cv2.GaussianBlur(cv2.cvtColor(peq, cv2.COLOR_BGR2GRAY), (7, 7), 0)
-    area = peq.shape[0] * peq.shape[1]
 
     # 0) segmentação por cor de fundo: distância em Lab até a mediana da moldura da foto (a mesa).
     #    Robusta a cabeçalhos escuros no papel, que quebram o Otsu e as bordas.
@@ -58,8 +58,15 @@ def detectar_cantos(img):
     _, otsu = cv2.threshold(cinza, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     otsu = cv2.morphologyEx(otsu, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8))
     otsu = cv2.morphologyEx(otsu, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    return peq, k, {"fundo": fundo, "canny": bordas, "otsu": otsu}
+
+
+def detectar_cantos(img):
+    """Retorna (cantos 4x2 na escala original | None, método)."""
+    peq, k, masks = mascaras(img)
+    area = peq.shape[0] * peq.shape[1]
     achados = []  # (área, quad, método): cada método pode errar (sombra, cabeçalho escuro); o papel é o maior quad válido
-    for nome, mascara in (("fundo", fundo), ("canny", bordas), ("otsu", otsu)):
+    for nome, mascara in masks.items():
         cs, _ = cv2.findContours(mascara, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         for c in sorted(cs, key=cv2.contourArea, reverse=True)[:5]:
             q = _quad(c, area)

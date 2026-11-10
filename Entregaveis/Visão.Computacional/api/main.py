@@ -68,6 +68,7 @@ def ocr(imagem: UploadFile = File(...), texto_bruto: bool = False):
     r = processar(img)
     ok, jpg = cv2.imencode(".jpg", r.pop("imagem_corrigida"), [cv2.IMWRITE_JPEG_QUALITY, 80])
     r.pop("bbox_endereco")
+    r.pop("intermediarios")
     if not texto_bruto:
         r.pop("texto_bruto")
     r["imagem_corrigida_base64"] = base64.b64encode(jpg.tobytes()).decode()
