@@ -86,3 +86,38 @@ def test_reparo_falha_levanta_saida_invalida(cfg, http):
     http(ok("lixo"), ok("lixo de novo"))
     with pytest.raises(SaidaInvalida):
         gerar_json([], Dec, cfg, Meta())
+
+
+def test_extrair_json_remove_raciocinio():
+    assert extrair_json('<think>vou usar {a}</think>{"x":1}') == '{"x":1}'
+    assert extrair_json('<THINKING>\nhm {b}\n</thinking>\n```json\n{"x":2}\n```') == '{"x":2}'
+
+
+def test_payload_pede_reasoning_excluido_e_2000_tokens(cfg, http):
+    from zonari_ia.config import carregar
+    chamadas = http(ok({"acao": "x"}))
+    chamar([], cfg, Meta())
+    assert chamadas[0]["reasoning"] == {"exclude": True}
+    assert carregar().max_tokens == 2000
+
+
+def test_excecao_generica_de_requests_e_transitoria(cfg, http):
+    chamadas = http(requests.exceptions.ChunkedEncodingError(), ok({"acao": "x"}))
+    m = Meta()
+    chamar([], cfg, m)
+    assert len(chamadas) == 2 and "m1:ChunkedEncodingError" in m.falhas
+
+
+def test_response_format_recusado_e_lembrado_na_execucao(cfg, http):
+    c = type(cfg)(chave="k", modelos=("m1",), json_mode=True, backoff=(0,))
+    chamadas = http(Resp(400, {}), ok({"acao": "x"}), ok({"acao": "y"}))
+    chamar([], c, Meta())
+    chamar([], c, Meta())  # 2a operacao: nao reenvia response_format para m1
+    assert "response_format" not in chamadas[2]
+
+
+def test_http_200_com_erro_de_auth_no_corpo_nao_faz_retry(cfg, http):
+    chamadas = http(Resp(200, {"error": {"code": 401, "message": "No auth"}}))
+    with pytest.raises(LLMAuthErro):
+        chamar([], cfg, Meta())
+    assert len(chamadas) == 1

@@ -15,6 +15,7 @@ from .config import RAIZ, Config
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
 ARQUIVO_LOG = RAIZ / "logs" / "llm.jsonl"
+SEM_RESPONSE_FORMAT: set[str] = set()  # modelos que recusaram response_format nesta execucao (memoria do processo)
 
 
 class LLMErro(Exception):
@@ -56,9 +57,10 @@ def _log(modelo: str, ok: bool, tentativas: int, latencia_ms: int, tokens: int) 
 
 def _tentar_modelo(modelo: str, mensagens: list, cfg: Config, meta: Meta) -> str | None:
     """Ate 1 + len(backoff) tentativas. Devolve o texto ou None (esgotou -> proximo modelo)."""
-    usar_rf, i = cfg.json_mode, 0
+    usar_rf, i = cfg.json_mode and modelo not in SEM_RESPONSE_FORMAT, 0
     while True:
-        corpo = {"model": modelo, "messages": mensagens, "temperature": cfg.temperatura, "max_tokens": cfg.max_tokens}
+        corpo = {"model": modelo, "messages": mensagens, "temperature": cfg.temperatura, "max_tokens": cfg.max_tokens,
+                 "reasoning": {"exclude": True}}  # OpenRouter: nao devolve o raciocinio no content (ainda consome tokens)
         if usar_rf:
             corpo["response_format"] = {"type": "json_object"}
         meta.tentativas += 1
@@ -67,7 +69,7 @@ def _tentar_modelo(modelo: str, mensagens: list, cfg: Config, meta: Meta) -> str
         try:
             r = requests.post(URL, json=corpo, timeout=cfg.timeout,
                               headers={"Authorization": f"Bearer {cfg.chave}", "Content-Type": "application/json"})
-        except (requests.Timeout, requests.ConnectionError) as e:
+        except requests.RequestException as e:  # Timeout, ConnectionError, ChunkedEncodingError...: transitorios
             r, motivo = None, type(e).__name__
         meta.latencia_ms += int((time.monotonic() - t0) * 1000)
         if r is not None:
@@ -78,6 +80,7 @@ def _tentar_modelo(modelo: str, mensagens: list, cfg: Config, meta: Meta) -> str
             elif r.status_code >= 400:
                 if usar_rf:  # modelo/provedor sem response_format: repete sem ele (nao conta como retry)
                     usar_rf = False
+                    SEM_RESPONSE_FORMAT.add(modelo)
                     meta.falhas.append(f"{modelo}:{r.status_code}:sem_response_format")
                     continue
                 meta.falhas.append(f"{modelo}:{r.status_code}")
@@ -85,6 +88,8 @@ def _tentar_modelo(modelo: str, mensagens: list, cfg: Config, meta: Meta) -> str
             else:
                 try:
                     dados = r.json()
+                    if str(((dados.get("error") or {}) if isinstance(dados, dict) else {}).get("code")) in ("401", "403"):
+                        raise LLMAuthErro("OpenRouter recusou a chave (erro 401/403 no corpo). Confira OPENROUTER_API_KEY.")
                     texto = dados["choices"][0]["message"]["content"]
                     if not isinstance(texto, str) or not texto.strip():
                         raise ValueError("vazio")
@@ -114,7 +119,8 @@ def chamar(mensagens: list, cfg: Config, meta: Meta) -> str:
 
 
 def extrair_json(texto: str) -> str:
-    """Tira cercas de codigo e texto ao redor, se houver."""
+    """Remove blocos de raciocinio (<think>/<thinking>), cercas de codigo e texto ao redor."""
+    texto = re.sub(r"<(think(?:ing)?)>.*?</\1>", "", texto, flags=re.S | re.I)
     m = re.search(r"```(?:json)?\s*(.*?)```", texto, re.S | re.I)
     if m:
         return m.group(1).strip()

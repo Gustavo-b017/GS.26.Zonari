@@ -29,7 +29,7 @@ class Config:
     chave: str
     modelos: tuple
     temperatura: float = 0.2
-    max_tokens: int = 700
+    max_tokens: int = 2000
     timeout: int = 90
     json_mode: bool = True
     backoff: tuple = (1, 2, 4)  # esperas (s) entre tentativas no mesmo modelo, so p/ 429/5xx/rede
@@ -43,7 +43,7 @@ def carregar(modelo: str | None = None) -> Config:
         chave=e("OPENROUTER_API_KEY", "").strip(),
         modelos=tuple(m.strip() for m in lista.split(",") if m.strip()),
         temperatura=float(e("ZONARI_LLM_TEMPERATURA", "0.2")),
-        max_tokens=int(e("ZONARI_LLM_MAX_TOKENS", "700")),
+        max_tokens=int(e("ZONARI_LLM_MAX_TOKENS", "2000")),
         timeout=int(e("ZONARI_LLM_TIMEOUT", "90")),
         json_mode=e("ZONARI_LLM_JSON_MODE", "1") != "0",
     )

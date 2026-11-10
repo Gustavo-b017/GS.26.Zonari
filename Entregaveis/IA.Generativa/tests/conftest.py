@@ -31,6 +31,7 @@ def ok(obj) -> Resp:
 @pytest.fixture(autouse=True)
 def _isolar(monkeypatch, tmp_path):
     monkeypatch.setattr(llm, "ARQUIVO_LOG", tmp_path / "llm.jsonl")
+    llm.SEM_RESPONSE_FORMAT.clear()
 
 
 @pytest.fixture
