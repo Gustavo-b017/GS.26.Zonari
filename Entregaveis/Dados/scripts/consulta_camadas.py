@@ -16,6 +16,23 @@ def consultar() -> str:
     out = [f"duckdb {duckdb.__version__} | {config.db().relative_to(RAIZ)}", "", "== linhas por tabela =="]
     for (t,) in ts:
         out.append(f"{t:<32}{con.execute(f'SELECT count(*) FROM {t}').fetchone()[0]:>10,}".replace(",", "."))
+    out += ["", "== por arquivo de origem (ano) ==", f"{'arquivo':<28}{'raw':>10}{'bronze':>10}"]
+    for a, r, b in con.execute("SELECT r.f, r.n, coalesce(b.n, 0) FROM (SELECT _source_file f, count(*) n FROM raw.ssp_bo GROUP BY 1) r "
+                               "LEFT JOIN (SELECT _source_file f, count(*) n FROM bronze.ssp_bo GROUP BY 1) b USING (f) ORDER BY 1").fetchall():
+        out.append(f"{a:<28}{r:>10,}{b:>10,}".replace(",", "."))
+    out += ["", "== por ano da ocorrencia (data do fato) ==", f"{'ano':<8}{'bronze':>10}{'silver':>10}"]
+    for a, b, v in con.execute("SELECT b.a, b.n, coalesce(s.n, 0) FROM (SELECT year(data_ocorrencia) a, count(*) n FROM bronze.ssp_bo "
+                               "WHERE data_ocorrencia >= DATE '2022-01-01' GROUP BY 1) b LEFT JOIN (SELECT year(data_ocorrencia) a, count(*) n "
+                               "FROM silver.ssp_bo GROUP BY 1) s USING (a) ORDER BY 1").fetchall():
+        out.append(f"{a:<8}{b:>10,}{v:>10,}".replace(",", "."))
+    lo, hi = con.execute("SELECT min(data_ocorrencia), max(data_ocorrencia) FROM silver.ssp_bo").fetchone()
+    m0, m1, nm, nh = con.execute("SELECT min(ano_mes), max(ano_mes), count(DISTINCT ano_mes), count(DISTINCT h3_r9) FROM gold.serie_mensal_hexagono").fetchone()
+    out += [f"(anos anteriores a 2022 na bronze: fatos antigos registrados depois; ficam na silver, fora da série)",
+            "", f"cobertura silver.ssp_bo: {lo} a {hi}", f"gold.serie_mensal_hexagono: {nh} hexagonos x {nm} meses ({m0} a {m1})",
+            "", "== gold.atencao_trimestral_hexagono: hexagonos por nivel nos 4 ultimos trimestres =="]
+    for t, n_, e, m, b in con.execute("SELECT trimestre, count(*), count(*) FILTER (WHERE nivel_atencao='elevado'), count(*) FILTER (WHERE nivel_atencao='moderado'), "
+                                      "count(*) FILTER (WHERE nivel_atencao='baixo') FROM gold.atencao_trimestral_hexagono GROUP BY 1 ORDER BY 1 DESC LIMIT 4").fetchall():
+        out.append(f"{t}  elevado {e:>5}  moderado {m:>5}  baixo {b:>5}")
     out += ["", "== gold.atencao_hexagono por nivel_atencao =="]
     for n, c in con.execute("SELECT nivel_atencao, count(*) FROM gold.atencao_hexagono GROUP BY 1 ORDER BY 2 DESC").fetchall():
         out.append(f"{n:<12}{c:>8}")

@@ -2,29 +2,56 @@ duckdb 2.0.0 | data\zonari.duckdb
 
 == linhas por tabela ==
 bronze.relatos                         150
-bronze.ssp_bo                      467.901
-gold.atencao_hexagono                9.296
-gold.serie_mensal_hexagono          88.864
-raw.ingest_log                           2
+bronze.ssp_bo                    2.263.840
+gold.atencao_hexagono               10.100
+gold.atencao_trimestral_hexagono   191.900
+gold.serie_mensal_hexagono         575.700
+raw.ingest_log                          10
 raw.relatos                            150
-raw.ssp_bo                         467.904
+raw.ssp_bo                       2.263.870
 silver.relatos                         150
-silver.ssp_bo                      375.712
+silver.ssp_bo                    1.833.301
+
+== por arquivo de origem (ano) ==
+arquivo                            raw    bronze
+SPDadosCriminais_2022.xlsx     486.864   486.858
+SPDadosCriminais_2023.xlsx     501.499   501.488
+SPDadosCriminais_2024.xlsx     476.913   476.904
+SPDadosCriminais_2025.xlsx     467.904   467.900
+SPDadosCriminais_2026.xlsx     330.690   330.690
+
+== por ano da ocorrencia (data do fato) ==
+ano         bronze    silver
+2022       482.620   385.390
+2023       500.412   402.329
+2024       475.832   381.607
+2025       465.930   374.377
+2026       322.967   280.964
+(anos anteriores a 2022 na bronze: fatos antigos registrados depois; ficam na silver, fora da série)
+
+cobertura silver.ssp_bo: 2000-01-27 a 2026-09-30
+gold.serie_mensal_hexagono: 10100 hexagonos x 57 meses (2022-01 a 2026-09)
+
+== gold.atencao_trimestral_hexagono: hexagonos por nivel nos 4 ultimos trimestres ==
+2026-T3  elevado   951  moderado  3643  baixo  5506
+2026-T2  elevado   954  moderado  3783  baixo  5363
+2026-T1  elevado   941  moderado  3827  baixo  5332
+2025-T4  elevado   961  moderado  3820  baixo  5319
 
 == gold.atencao_hexagono por nivel_atencao ==
-baixo           4914
-moderado        3484
-elevado          898
+baixo           5600
+moderado        3509
+elevado          991
 
 == top 10 gold.atencao_hexagono (por indice_atencao) ==
 h3_r9             total_bos  bos_90d  bos_30d relatos_90d  indice  nivel
-89a8100c227ffff         867      316      152           1     317  elevado
-89a8100c353ffff         659      307      167           0     307  elevado
-89a8100c343ffff         847      295      134           0     295  elevado
-89a8100e80fffff        1080      220       73           1     221  elevado
-89a81005317ffff         646      202        0           0     202  elevado
-89a8100c147ffff         851      200       62           0     200  elevado
-89a8100c02fffff         791      191       59           0     191  elevado
-89a8100c173ffff         796      184       72           0     184  elevado
-89a8100c18fffff         716      177       55           0     177  elevado
-89a8100d153ffff         653      172       52           1     173  elevado
+89a8100c333ffff        4949      702      266           0     702  elevado
+89a8100cc6bffff        2486      543      179           0     543  elevado
+89a8100e80fffff        3252      335       65           0     335  elevado
+89a8100c173ffff        4077      290       99           0     290  elevado
+89a8100cc6fffff        2316      269       80           0     269  elevado
+89a8100dd0bffff        3665      232       75           0     232  elevado
+89a8100c197ffff        4462      230       83           0     230  elevado
+89a8100c147ffff        5466      221       66           0     221  elevado
+89a8100c187ffff        3540      215       47           0     215  elevado
+89a8100c17bffff        5806      214       74           0     214  elevado
