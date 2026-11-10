@@ -1,0 +1,30 @@
+duckdb 2.0.0 | data\zonari.duckdb
+
+== linhas por tabela ==
+bronze.relatos                         150
+bronze.ssp_bo                      467.901
+gold.atencao_hexagono                9.296
+gold.serie_mensal_hexagono          88.864
+raw.ingest_log                           2
+raw.relatos                            150
+raw.ssp_bo                         467.904
+silver.relatos                         150
+silver.ssp_bo                      375.712
+
+== gold.atencao_hexagono por nivel_atencao ==
+baixo           4914
+moderado        3484
+elevado          898
+
+== top 10 gold.atencao_hexagono (por indice_atencao) ==
+h3_r9             total_bos  bos_90d  bos_30d relatos_90d  indice  nivel
+89a8100c227ffff         867      316      152           1     317  elevado
+89a8100c353ffff         659      307      167           0     307  elevado
+89a8100c343ffff         847      295      134           0     295  elevado
+89a8100e80fffff        1080      220       73           1     221  elevado
+89a81005317ffff         646      202        0           0     202  elevado
+89a8100c147ffff         851      200       62           0     200  elevado
+89a8100c02fffff         791      191       59           0     191  elevado
+89a8100c173ffff         796      184       72           0     184  elevado
+89a8100c18fffff         716      177       55           0     177  elevado
+89a8100d153ffff         653      172       52           1     173  elevado
