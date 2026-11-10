@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# dataset completo (~15 MB) é regenerável (seed fixa); só amostra + gabarito completo vão ao git
+dataset/*.jpg
