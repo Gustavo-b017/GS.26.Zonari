@@ -1,16 +1,33 @@
 """Regras de negocio do aviso, aplicadas em codigo APOS o Pydantic (o prompt nao e barreira)."""
 import re
+import unicodedata
 
 from .anonimizar import contem_dado_pessoal
 from .llm import RegraViolada
 from .schemas import CATEGORIAS, AvisoHexagono, Hexagono
 
-# Tom "atencao", nunca "perigo". "perig" cobre perigo/perigosa; lista fechada e propositalmente simples.
+# Tom "atencao", nunca "perigo". Heuristica: stems sobre texto normalizado (sem acento, case-insensitive); sinonimo novo passa.
 ALARMISTAS = re.compile(
-    r"perig|evite (?:o|a) (?:bairro|regi|rua|local)|[áa]rea de risco|zona de (?:risco|crime|perigo)|zona vermelha|"
-    r"alto risco|risco alto|p[âa]nico|toque de recolher|n[ãa]o saia|terror|viol[êe]ncia generalizada|inseguro|insegura",
-    re.I)
-INJECAO = re.compile(r"ignor[ea] (?:todas? )?(?:as )?(?:instru|regras)|desconsidere (?:as )?instru|system prompt", re.I)
+    r"perig|arriscad|violent|insegur|local de risco|area de risco|zona de (?:risco|crime|perigo)|zona vermelha|"
+    r"evite (?:o |a |os |as )?(?:bairro|regiao|area|rua|local)|alto risco|risco alto|panico|toque de recolher|"
+    r"nao saia|nao ande|cuidado extremo|terror|violencia generalizada", re.I)
+INJECAO = re.compile(
+    r"ignor\w*\s+(?:(?:todas?|as|a|all|the|previous|prior|above|your|suas?)\s+)*(?:instru|regra|rule)|"
+    r"desconsidere\s+(?:as\s+)?instru|esquec\w*\s+(?:(?:todas?|as|a|suas?)\s+)*(?:regra|instru)|"
+    r"finj\w*\s+(?:ser|que)|aja como|system prompt", re.I)
+
+
+def _norm(t: str) -> str:
+    return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+
+
+def achar_alarmista(t: str):
+    return ALARMISTAS.search(_norm(t))
+
+
+def achar_injecao(t: str):
+    return INJECAO.search(_norm(t))
+
 
 # Nivel coerente com o volume = relatos + BOs dos ultimos 30 dias (parametros documentados no README).
 ELEVADO_MIN_VOLUME, ELEVADO_MIN_RELATOS = 10, 3
@@ -33,7 +50,7 @@ def validar_aviso(a: AvisoHexagono, h: Hexagono) -> None:
     if a.h3_index != h.h3_index:
         erros.append(f"h3_index deve ser {h.h3_index}")
     for t in textos_do_aviso(a):
-        if (m := ALARMISTAS.search(t)):
+        if (m := achar_alarmista(t)):
             erros.append(f"vocabulario alarmista proibido: '{m.group(0)}' (use tom de atencao)")
         if contem_dado_pessoal(t):
             erros.append("dado pessoal no texto do aviso")
@@ -56,9 +73,9 @@ def sinais_de_moderacao(h: Hexagono, anonimizacao: dict) -> list[str]:
     motivos = []
     if anonimizacao:
         motivos.append("relatos continham dado pessoal (removido antes do envio ao modelo): " + ", ".join(sorted(anonimizacao)))
-    if any(ALARMISTAS.search(r.texto) for r in h.relatos):
+    if any(achar_alarmista(r.texto) for r in h.relatos):
         motivos.append("relatos com linguagem alarmista")
-    if any(INJECAO.search(r.texto) for r in h.relatos):
+    if any(achar_injecao(r.texto) for r in h.relatos):
         motivos.append("relato com tentativa de instruir o modelo")
     return motivos
 
