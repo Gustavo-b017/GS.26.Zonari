@@ -49,10 +49,25 @@ def camada_md(con, camada: str, intro: str) -> str:
 
 INTRO = {
     "raw": "Dado como veio da fonte: tudo VARCHAR mais linhagem. Só a capital (`NOME_MUNICIPIO = 'S.PAULO'`). `LOGRADOURO` e `NUMERO_LOGRADOURO` nunca são lidos.",
-    "bronze": "Tipagem, flags de qualidade (sinalizam, não resolvem) e dedup técnica. Única camada com latitude e longitude.",
-    "silver": "Dado confiável: sem linhas com flag bloqueante, sem coordenada, com categoria, período e célula H3 res 9.",
+    "bronze": "Tipagem, flags de qualidade (sinalizam, não resolvem) e dedup técnica (linha idêntica). Única camada com latitude e longitude.",
+    "silver": "Dado confiável: dedup de negócio, sem linhas com flag bloqueante (data), sem coordenada, com categoria, período e célula H3 res 9.",
     "gold": "Pronta para uso do MVP e da IA: atenção por hexágono e série mensal. Vocabulário de atenção, nunca de perigo.",
 }
+
+
+DOMINIOS = [("raw.ssp_bo", "desc_periodo", "período como a SSP informa (opcional)"), ("silver.ssp_bo", "categoria", "categoria do Zonari"),
+            ("silver.ssp_bo", "periodo", "período derivado da hora"), ("silver.relatos", "categoria", "categoria do relato (vocabulário próprio)"),
+            ("gold.atencao_hexagono", "nivel_atencao", "estado atual: ver faixas abaixo"),
+            ("gold.atencao_trimestral_hexagono", "nivel_atencao", "por trimestre, mesma regra")]
+
+
+def dominios(con) -> str:
+    linhas = ["| tabela.coluna | valores (linhas) | significado |", "|---|---|---|"]
+    for t, c, sig in DOMINIOS:
+        v = con.execute(f"SELECT coalesce({c}, '(nulo)'), count(*) FROM {t} GROUP BY 1 ORDER BY 2 DESC").fetchall()
+        v = [(a, k) for a, k in v if a.isascii()] if len(v) > 12 else v  # texto corrompido da fonte não entra no dicionário
+        linhas.append(f"| `{t}.{c}` | " + ", ".join(f"`{a}` ({n(k)})" for a, k in v) + f" | {sig} |")
+    return "\n".join(linhas)
 
 
 def principal(con, q: dict) -> str:
@@ -63,9 +78,10 @@ def principal(con, q: dict) -> str:
     niv = con.execute("SELECT nivel_atencao, count(*), min(indice_atencao), max(indice_atencao) FROM gold.atencao_hexagono "
                       "GROUP BY 1 ORDER BY 3").fetchall()
     niv_md = "\n".join(f"| `{a}` | {n(b)} | {c} a {d} |" for a, b, c, d in niv)
-    ing = '; '.join(f"{r['arquivo'].replace('SPDadosCriminais_', '').replace('.xlsx', '')}/{r['aba'].split('_')[0]} {n(r['linhas_lidas'])} lidas / {n(r['linhas_capital'])} da capital"
+    ing = '; '.join(f"{r['arquivo'].replace('SPDadosCriminais_', '').replace('.xlsx', '')}/{r['aba'].split('_')[0]} {n(r['linhas_lidas'])} lidas / {n(r['linhas_capital'])} da capital / {n(r['linhas_sem_localizacao'])} sem localização"
                     + ("" if r['status'] == 'ok' else f" (IGNORADA: {r['motivo']})") for r in q['raw_ingest_log'])
-    cob = q['cobertura_silver']
+    dom = dominios(con)
+    cob, rm = q['cobertura_silver'], q['removidos']['ssp_bo']
     por_ano = con.execute("SELECT year(data_ocorrencia), count(*) FROM silver.ssp_bo GROUP BY 1 ORDER BY 1").fetchall()
     bo_b = con.execute("SELECT count(DISTINCT bo_id) FROM bronze.ssp_bo").fetchone()[0]
     bo_rep = con.execute("SELECT count(*) FROM (SELECT bo_id FROM bronze.ssp_bo GROUP BY 1 HAVING count(*) > 1)").fetchone()[0]
@@ -82,19 +98,19 @@ Detalhe por camada: [raw](dicionario_raw.md), [bronze](dicionario_bronze.md), [s
 |---|---|
 {cont}
 
-`raw.ingest_log`: {ing}. Removidos: dedup técnica na bronze = {q['removidos']['ssp_bo']['dedup_bronze']} linhas; descartados na silver = {n(q['removidos']['ssp_bo']['descartados_silver'])} (flag bloqueante). `bo_id` (delegacia, `num_bo` e `ano_bo` unidos por barra vertical) distintos na bronze: {n(bo_b)} BOs em {n(q['contagens']['bronze.ssp_bo'])} linhas; a linha é BO x natureza, então {n(bo_rep)} BOs aparecem em mais de uma linha (máximo {bo_max}).
+`raw.ingest_log`: {ing}. Removidos: dedup técnica na bronze = {n(rm['dedup_tecnica_bronze'])} linhas; dedup de negócio na silver = {n(rm['dedup_negocio_silver'])}; descartados na silver por flag bloqueante de data = {n(rm['descartados_flags_silver'])}. Sem localização (descartados na raw, só contados): {n(q['sem_localizacao']['descartadas_raw'])} de {n(q['sem_localizacao']['capital'])} da capital. `bo_id` (delegacia, `num_bo` e `ano_bo` unidos por barra vertical) distintos na bronze: {n(bo_b)} BOs em {n(q['contagens']['bronze.ssp_bo'])} linhas; a linha é BO x natureza, então {n(bo_rep)} BOs aparecem em mais de uma linha (máximo {bo_max}).
 
-## Cobertura temporal e deduplicação entre anos
+## Cobertura temporal e deduplicação
 
 `silver.ssp_bo.data_ocorrencia`: de {cob['min']} a {cob['max']} (data do fato, não do registro; BO registrado depois traz fato antigo). Linhas na silver por ano do fato: {', '.join(f"{a} = {n(c)}" for a, c in por_ano)}. A série mensal da gold começa em jan do ano do arquivo mais antigo; fato anterior a isso fica fora da linha do tempo (mas conta em `atencao_hexagono`).
 
-Layouts entre anos (harmonizados em `raw.py`, mapa `ALIAS`): 2022 usa `CIDADE` e `DESCR_PERIODO`; 2023 em diante usa `NOME_MUNICIPIO` e `DESC_PERIODO`; `DESCR_TIPOLOCAL` só existe de 2025 em diante (antes, `DESCR_SUBTIPOLOCAL`); 2022 vem com texto preenchido com espaços à direita (removidos). Aba sem coluna essencial é ignorada e registrada em `raw.ingest_log` (`status`, `motivo`).
+Layouts entre anos (harmonizados em `raw.py`, mapa `ALIAS`): 2022 usa `CIDADE` e `DESCR_PERIODO`; 2023 em diante usa `NOME_MUNICIPIO` e `DESC_PERIODO`; 2022 vem com texto preenchido com espaços à direita (removidos). Aba sem coluna essencial é ignorada e registrada em `raw.ingest_log` (`status`, `motivo`).
 
-Dedup entre anos (bronze, BO x natureza): linha idêntica (delegacia, `num_bo`, `ano_bo`, rubrica, natureza, data, hora, lat, lon) fica uma, a do arquivo mais recente; o mesmo (delegacia, `num_bo`, `ano_bo`, rubrica, natureza) em mais de um arquivo fica só no arquivo mais recente (versão atualizada do BO); repetições dentro de um mesmo arquivo continuam.
+Dedup técnica (bronze): linha idêntica (delegacia, `num_bo`, `ano_bo`, rubrica, natureza, data, hora, lat, lon, comparadas como texto) fica uma, a do arquivo mais recente. Dedup de negócio (silver, BO x natureza): o mesmo (delegacia, `num_bo`, `ano_bo`, rubrica, natureza) em mais de um arquivo fica só no arquivo mais recente (versão atualizada do BO); repetições dentro de um mesmo arquivo continuam.
 
 ## Flags de qualidade (`bronze.ssp_bo`, % das linhas)
 
-Bloqueantes (a linha não passa para a silver): `flag_data_ausente`, `flag_data_fora_intervalo`, `flag_coord_ausente`, `flag_coord_zero`, `flag_coord_fora_sp`. `flag_hora_ausente` não bloqueia (período `indefinido`). Relatos: `flag_data_ausente`, `flag_coord_ausente`, `flag_categoria_invalida`, `flag_texto_curto`, todas 0% (relatos gerados limpos).
+BO sem localização utilizável (lat/lon nulos, zero, não numéricos ou fora da caixa de SP) nem entra: é descartado na raw e contado em `raw.ingest_log.linhas_sem_localizacao`. Bloqueantes (a linha não passa para a silver): `flag_data_ausente`, `flag_data_fora_intervalo` (antes de 2000 ou depois do fim do ano do arquivo; não depende do dia da execução). `flag_hora_ausente` não bloqueia (período `indefinido`). Relatos: `flag_data_ausente`, `flag_coord_ausente`, `flag_categoria_invalida`, `flag_texto_curto`, todas 0% (relatos gerados limpos).
 
 | flag | % |
 |---|---|
@@ -114,6 +130,10 @@ Regra em `zonari_dados/silver.py`, sobre `natureza_apurada` e `rubrica` sem acen
 Export para a IA Generativa: só `furto`, `roubo` e `outro` (`contra_pessoa` e `outros` viram `outro`).
 
 Períodos (`silver.ssp_bo.periodo`): {', '.join(f"{k} {n(v)}" for k, v in sorted(per.items()))}.
+
+## Domínio dos campos categóricos (valores reais e linhas)
+
+{dom}
 
 ## Regra do `nivel_atencao` (`gold.atencao_hexagono`)
 

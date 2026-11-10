@@ -1,13 +1,15 @@
-"""Gera relatorio/relatorio.md e relatorio.pdf (fpdf2) a partir de modelo.md + evidencias/ + docs/ + DuckDB (via docs).
+"""Gera relatorio/relatorio.pdf (fpdf2) a partir de modelo.md + evidencias/ + docs/ + qualidade.json (variáveis em variaveis.py).
 Uso, em Entregaveis/Dados:  python relatorio/gerar.py   (rode antes relatorio/dicionario.py, diagrama.py e consulta_png.py)"""
-import json
 import re
+import sys
 from pathlib import Path
 
 from fpdf import FPDF
 
 RAIZ = Path(__file__).resolve().parent.parent
 REL = RAIZ / "relatorio"
+sys.path.insert(0, str(REL))
+from variaveis import variaveis  # noqa: E402
 
 # ---- Identificação do trabalho: ÚNICO lugar a editar (capa e rodapé do PDF) ----
 TITULO = "Zonari: Pipeline de Dados do MVP CitizenTech"
@@ -19,6 +21,7 @@ TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari"
 REPO_PASTA = "Entregaveis/Dados"
+REPO_LINK = f"{REPO_URL}/tree/main/{REPO_PASTA}"  # link clicável na capa
 DATA = "10/11/2026"
 FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
@@ -34,81 +37,6 @@ def _fonte(estilo):
             if (d / nome).exists():
                 return str(d / nome)
     raise FileNotFoundError("fonte TrueType não encontrada (arial/dejavu/liberation)")
-
-
-def n(x) -> str:
-    return f"{x:,}".replace(",", ".")
-
-
-def secao(md: str, titulo: str) -> list[str]:
-    """Linhas de tabela markdown da seção cujo título contém `titulo`."""
-    linhas, dentro, out = md.split("\n"), False, []
-    for l in linhas:
-        if l.startswith("#"):
-            dentro = titulo in l
-        elif dentro and l.startswith("|"):
-            out.append(l)
-    return out
-
-
-def dicionario_md() -> str:
-    """Camadas (arquivos docs/dicionario_<camada>.md) + regras do índice, com títulos no nível do relatório."""
-    partes = []
-    for c in ("raw", "bronze", "silver", "gold"):
-        txt = (RAIZ / "docs" / f"dicionario_{c}.md").read_text(encoding="utf-8").split("\n")
-        corpo = [l for l in txt if not l.startswith("# ") and not l.startswith("Voltar")]
-        partes.append(f"**Camada {c}.** " + "\n".join(corpo).strip("\n"))
-    idx = (RAIZ / "docs" / "dicionario_de_dados.md").read_text(encoding="utf-8")
-    regras = idx[idx.index("## Flags de qualidade"):].replace("## ", "### ")
-    return "\n\n".join(partes) + "\n\n" + regras
-
-
-def resumo_tabelas(q: dict) -> str:
-    sys_grao = {"raw.ssp_bo": "linha da planilha SSP (capital)", "raw.relatos": "relato do CSV", "raw.ingest_log": "arquivo x aba lida",
-                "bronze.ssp_bo": "linha única tipada, com flags", "bronze.relatos": "relato único tipado",
-                "silver.ssp_bo": "linha válida, sem coordenada, com H3", "silver.relatos": "relato válido, com H3",
-                "gold.atencao_hexagono": "hexágono H3 res 9 (estado atual)", "gold.serie_mensal_hexagono": "hexágono x mês (linha do tempo)",
-                "gold.atencao_trimestral_hexagono": "hexágono x trimestre (nível de atenção)"}
-    l = ["| tabela | grão | linhas |", "|---|---|---|"]
-    l += [f"| `{t}` | {sys_grao[t]} | {n(q['contagens'][t])} |" for t in sys_grao]
-    return "\n".join(l)
-
-
-def variaveis() -> dict:
-    q = json.loads((RAIZ / "data" / "relatorios" / "qualidade.json").read_text(encoding="utf-8"))
-    ex = (RAIZ / "evidencias" / "execucao_2026-11-10.md").read_text(encoding="utf-8")
-    ssp = ex[ex.index("### Duração por task (ssp_todos_2)"):ex.index("### Linhas por arquivo")]
-    tab = [l for l in ssp.split("\n") if l.startswith("|")]
-    dur = {l.split("|")[1].strip(): l.split("|")[3].strip() for l in tab[2:]}
-    run_s = re.search(r"run completo (\d+) s", ssp).group(1)
-    ui = ssp  # duração do run vem do texto da evidência
-    top = secao(ex, "Top 10 hexágonos (histórico")
-    fl = q["flags_pct"]["bronze.ssp_bo"]
-    desc, bronze = q["removidos"]["ssp_bo"]["descartados_silver"], q["contagens"]["bronze.ssp_bo"]
-    arqs = sorted((RAIZ / "data" / "downloads").glob("SPDadosCriminais_*.xlsx"))
-    niveis = str(q["niveis_atencao"]).replace("'", "")
-    lidas = sum(r["linhas_lidas"] for r in q["raw_ingest_log"])
-    anos = sorted({int(re.search(r"\d{4}", r["arquivo"]).group()) for r in q["raw_ingest_log"] if r["status"] == "ok"})
-    testes = re.search(r"(\d+ passed in [\d.]+s)", (RAIZ / "evidencias" / "testes.txt").read_text(encoding="utf-8")).group(1)
-    return {
-        "xlsx_mb": round(sum(a.stat().st_size for a in arqs) / len(arqs) / 1e6) if arqs else "200",
-        "anos": f"{anos[0]} a {anos[-1]}", "n_anos": len(anos), "linhas_lidas": n(lidas),
-        "cobertura": f"{q['cobertura_silver']['min']} a {q['cobertura_silver']['max']}",
-        "tabela_arquivos": "\n".join(secao(ex, "Linhas por arquivo")), "tabela_ano_fato": "\n".join(secao(ex, "Linhas por ano do fato")),
-        "ram_pico": re.search(r"Pico de memória do container: ([\d,]+ GiB)", ex).group(1),
-        "n_tasks": len(dur), "dur_gold": dur["gold"],
-        "tabela_resumo": resumo_tabelas(q), "dicionario": dicionario_md(),
-        "tabela_duracao": "\n".join(["| task | estado | duração (s) |", "|---|---|---|"] + tab[2:]),
-        "duracao_nota": f"Run completo de {run_s} s (inclui a latência de agendamento entre tasks). `extrair` levou menos de 1 s porque os cinco xlsx já estavam no cache; `raw_ssp` domina porque lê dez abas de cerca de 600 mil linhas cada.",
-        "dedup": q["removidos"]["ssp_bo"]["dedup_bronze"], "descartadas": n(desc), "pct_desc": f"{desc / bronze * 100:.1f}".replace(".", ","),
-        "silver_bo": n(q["contagens"]["silver.ssp_bo"]),
-        "tabela_flags": "\n".join(["| flag | % das linhas |", "|---|---|"] + [f"| `{k}` | {v}% |" for k, v in fl.items()]),
-        "niveis": niveis, "tabela_top10": "\n".join(top), "testes": testes,
-        "bo_distintos": n(int(re.search(r"distintos na bronze: ([\d.]+) BOs", (RAIZ / "docs" / "dicionario_de_dados.md").read_text(encoding="utf-8")).group(1).replace(".", ""))),
-        "bo_linhas": n(bronze),
-        "pct_hora": str(fl["flag_hora_ausente"]).replace(".", ","),
-        "_ui": ui,
-    }
 
 
 class Pdf(FPDF):
@@ -128,8 +56,13 @@ def capa(pdf: Pdf):
     pdf.ln(6)
     pdf.set_font("A", "", 13)
     for linha in (f"Disciplina: {DISCIPLINA}", f"Professora: {PROFESSOR}", PROJETO, "", f"{NOME} - {RM}", f"Turma {TURMA}", "",
-                  f"Repositório: {REPO_URL}", f"(pasta {REPO_PASTA})", "", DATA):
-        pdf.multi_cell(0, 8, linha, align="C", new_x="LMARGIN", new_y="NEXT")
+                  "Repositório (pasta Entregaveis/Dados):", None, "", DATA):
+        if linha is None:
+            pdf.set_text_color(0, 0, 200)
+            pdf.cell(0, 8, REPO_LINK, align="C", link=REPO_LINK, new_x="LMARGIN", new_y="NEXT")
+            pdf.set_text_color(0, 0, 0)
+        else:
+            pdf.multi_cell(0, 8, linha, align="C", new_x="LMARGIN", new_y="NEXT")
 
 
 def tabela(pdf: Pdf, tab: list[list[str]]):
@@ -142,7 +75,7 @@ def tabela(pdf: Pdf, tab: list[list[str]]):
     for c in range(k):
         palavra = max(max((len(w) for w in lin[c].split()), default=1) for lin in tab)
         media = sum(len(lin[c]) for lin in tab[1:]) / max(1, len(tab) - 1)
-        pesos.append(max(palavra + 2, min(media, 46)))
+        pesos.append(max(palavra * 1.6 + 2, min(media, 46)))
     with pdf.table(first_row_as_headings=True, line_height=3.6 if k >= 5 else 5, text_align="LEFT", col_widths=tuple(pesos),
                    padding=0.8 if k >= 5 else 1.2) as t:
         for lin in tab:
@@ -152,9 +85,14 @@ def tabela(pdf: Pdf, tab: list[list[str]]):
     pdf.ln(3)
 
 
+def _esc(s: str) -> str:
+    """Sem crases; `--` e `__` são marcadores de markdown do fpdf2 (sublinhado, itálico) e sumiriam do texto (ex.: `aviso --arquivo`)."""
+    return s.replace("`", "").replace("--", "\\--").replace("__", "\\__")
+
+
 def _paragrafo(pdf: Pdf, s: str):
     pdf.set_font("A", "", 9.5)
-    pdf.multi_cell(0, 5, s.replace("`", ""), markdown=True, new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 5, _esc(s), markdown=True, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
 
@@ -216,10 +154,17 @@ def _bloco(pdf: Pdf, linhas: list[str], i: int, juntar: bool = True) -> int:
         pdf.multi_cell(0, 7 if nivel < 3 else 6, s.lstrip("# ").strip().replace("`", ""), new_x="LMARGIN", new_y="NEXT")
         pdf.ln(1)
         return i + 1
+    if m := re.fullmatch(r"\[(.*?)\]\((https?://.*?)\)", s.strip()):  # link clicável
+        pdf.set_font("A", "", 9.5)
+        pdf.set_text_color(0, 0, 200)
+        pdf.cell(0, 5, m.group(1), link=m.group(2), new_x="LMARGIN", new_y="NEXT")
+        pdf.set_text_color(0, 0, 0)
+        pdf.ln(1.5)
+        return i + 1
     if s.startswith("- "):
         pdf.set_font("A", "", 9.5)
         pdf.set_x(pdf.l_margin + 4)
-        pdf.multi_cell(0, 5, "•  " + s[2:].replace("`", ""), markdown=True, new_x="LMARGIN", new_y="NEXT")
+        pdf.multi_cell(0, 5, "•  " + _esc(s[2:]), markdown=True, new_x="LMARGIN", new_y="NEXT")
         return i + 1
     if s.strip():
         if juntar:
@@ -270,6 +215,8 @@ def _juntar(pdf: Pdf, linhas: list[str], i: int):
 
 def para_pdf(md: str, destino: Path):
     pdf = Pdf(format="A4")
+    pdf.set_title(TITULO)
+    pdf.set_author(NOME)
     pdf.set_margins(18, 16, 18)
     pdf.set_auto_page_break(True, 16)
     for est in ("", "B", "I", "BI"):
@@ -287,9 +234,8 @@ def main():
     modelo = (REL / "modelo.md").read_text(encoding="utf-8")
     v = variaveis()
     md = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), modelo)
-    (REL / "relatorio.md").write_text(md, encoding="utf-8")
     para_pdf(md, REL / "relatorio.pdf")
-    print("relatorio.md e relatorio.pdf gerados")
+    print("relatorio.pdf gerado")
 
 
 if __name__ == "__main__":

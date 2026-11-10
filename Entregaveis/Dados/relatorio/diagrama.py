@@ -53,9 +53,9 @@ ax.add_patch(FancyBboxPatch((34, 9), 86, 48, boxstyle="round,pad=0.2,rounding_si
 ax.text(77, 54.5, "DuckDB único: data/zonari.duckdb (um schema por camada)", ha="center", fontsize=8.5, fontweight="bold",
         bbox=dict(fc="#f7f9fb", ec="none", pad=1.5), zorder=5)
 camadas = [
-    ("raw", "raw.ssp_bo\nraw.relatos\nraw.ingest_log\n\ntudo VARCHAR\n+ linhagem", "sem rua/número;\nsó a capital (S.PAULO)"),
+    ("raw", "raw.ssp_bo\nraw.relatos\nraw.ingest_log\n\ntudo VARCHAR\n+ linhagem", "sem rua/número; só S.PAULO\ncom lat/lon utilizáveis\n(o resto só é contado)"),
     ("bronze", "bronze.ssp_bo\nbronze.relatos\n\ntipagem, flag_*,\ndedup técnica", "lat/lon só até aqui"),
-    ("silver", "silver.ssp_bo\nsilver.relatos\n\nsem flag bloqueante,\ncategoria, período", "só H3 res 9\n(sem lat/lon)"),
+    ("silver", "silver.ssp_bo\nsilver.relatos\n\ndedup de negócio,\nsem flag bloqueante,\ncategoria, período", "só H3 res 9\n(sem lat/lon)"),
     ("gold", "gold.atencao_hexagono\n+ serie_mensal_\nhexagono\n+ atencao_trimestral\n\nestado atual e\nlinha do tempo", "só H3 res 9"),
 ]
 lx = {}
