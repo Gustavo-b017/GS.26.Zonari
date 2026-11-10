@@ -22,7 +22,7 @@ b AS (
   FROM silver.ssp_bo, ref GROUP BY h3_r9),
 r AS (
   SELECT h3_r9, count(*) AS total_relatos,
-    count(*) FILTER (WHERE data_relato > ref.d - 90) AS relatos_90d, mode(bairro) AS bairro_relatos
+    count(*) FILTER (WHERE data_relato > ref.d - 90 AND data_relato <= ref.d) AS relatos_90d, mode(bairro) AS bairro_relatos
   FROM silver.relatos, ref GROUP BY h3_r9),
 j AS (
   SELECT coalesce(b.h3_r9, r.h3_r9) AS h3_r9,
