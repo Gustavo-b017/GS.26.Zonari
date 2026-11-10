@@ -1,0 +1,21 @@
+relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes
+rpa-0001,JARDIM PAULISTA,-23.569853,-46.655529,furto,2026-06-05,"Furto de bicicleta presa na grade do prédio, categoria digitada com caixa e espaços.",1
+rpa-0002,TATUAPE,-23.537554,-46.572960,perturbação,2026-09-18,"Som alto na rua até de madrugada nos fins de semana, vizinhos incomodados.",1
+rpa-0003,LAPA,-23.525151,-46.705436,perturbação,2026-09-13,"Obra com barulho fora do horário permitido, moradores relatam incômodo.",1
+rpa-0004,SANTANA,-23.499748,-46.629375,iluminação,2026-08-25,"Poste apagado na rua da escola, a calçada fica escura e perigosa à noite.",3
+rpa-0005,LIBERDADE,-23.554958,-46.636910,golpe digital,2026-06-21,"Golpe do falso boleto sendo enviado por WhatsApp a moradores do bairro.",2
+rpa-0006,SE,-23.551389,-46.636210,furto,2026-09-02,"Furtos de carteira na escadaria da praça em horários de pico.",1
+rpa-0007,LIBERDADE,-23.558574,-46.638737,golpe digital,2026-08-05,"Golpe de falsa central de cartão circulando entre comerciantes da região.",1
+rpa-0008,MOOCA,-23.558552,-46.602909,roubo,2026-07-24,"Roubo de moto na esquina, testemunhas podem falar comigo no (**) *****-**** depois das 18h.",1
+rpa-0009,SANTANA,-23.499276,-46.623705,furto,2026-06-08,"Furtos de celular perto do ponto de ônibus, vale atenção no fim da tarde.",1
+rpa-0010,MOOCA,-23.562444,-46.597444,furto,2026-09-19,"Furto de fios de cobre na obra abandonada da esquina, local fica deserto à noite.",1
+rpa-0011,REPUBLICA,-23.544796,-46.639822,roubo,2026-08-14,"Roubo de bolsa na saída do metrô, movimento intenso e pouca vigilância.",1
+rpa-0012,PINHEIROS,-23.566130,-46.688287,furto,2026-07-16,"Fui furtado e o BO saiu no meu CPF ***.***.***-**, perto do ponto de ônibus da avenida.",1
+rpa-0013,PINHEIROS,-23.567959,-46.687749,outro,2026-06-24,"Lixo acumulado na esquina há vários dias, a coleta não passou.",1
+rpa-0014,BELA VISTA,-23.563521,-46.646227,golpe digital,2026-09-03,"Quem viu pode ligar no (**) *****-****, golpe por telefone aqui na Bela Vista.",1
+rpa-0015,LAPA,-23.520868,-46.699401,furto,2026-06-21,"Furto de carga de entrega, me chamem no (**) *****-**** ou cite o CPF ***.***.***-** se precisar.",1
+rpa-0016,BELA VISTA,-23.557732,-46.647680,iluminação,2026-09-18,"Iluminação fraca na travessa ao lado da praça, pedestres pedem manutenção.",1
+rpa-0017,CONSOLACAO,-23.557140,-46.656471,iluminação,2026-08-02,"Poste apagado há alguns dias na esquina, a calçada fica escura à noite.",1
+rpa-0018,BARRA FUNDA,-23.528776,-46.668822,roubo,2026-07-02,"Roubo de bicicleta em frente ao terminal, aconteceu duas vezes esta semana.",1
+rpa-0019,IPIRANGA,-23.589133,-46.609207,roubo,2026-08-08,"Roubo de celular na ciclovia no começo da noite, local pouco movimentado.",1
+rpa-0020,VILA MARIANA,-23.586732,-46.634391,golpe digital,2026-08-23,"Falso aviso de entrega por mensagem pedindo pagamento de taxa, atenção.",1

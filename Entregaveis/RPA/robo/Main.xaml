@@ -1,0 +1,361 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sdt="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sio="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:sst="clr-namespace:System.Text;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Globalization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main - Triagem de relatos de moradores (Zonari)" sap2010:WorkflowViewState.IdRef="Sequence_6" sap2010:Annotation.AnnotationText="Orquestrador: Inicializar &gt; LerRelatos &gt; (por linha: TriarRelato + RegistrarRelato) &gt; GravarSaidas &gt; GerarResumo.">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strRaiz" />
+      <Variable x:TypeArguments="x:String" Name="strPastaSaida" />
+      <Variable x:TypeArguments="s:DateTime" Name="dtInicio" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="dicConfig" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="lstBairros" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="lstCategorias" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="lstAlerta" />
+      <Variable x:TypeArguments="sdt:DataTable" Name="dtEntrada" />
+      <Variable x:TypeArguments="sdt:DataTable" Name="dtAprovados" />
+      <Variable x:TypeArguments="sdt:DataTable" Name="dtRevisao" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Name="dicIndice" />
+      <Variable x:TypeArguments="x:Int32" Name="intLidos" />
+      <Variable x:TypeArguments="x:Int32" Name="intLinha" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Registrar inicio" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="s:DateTime">[dtInicio]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="s:DateTime">[DateTime.Now]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Pasta raiz do projeto" sap2010:WorkflowViewState.IdRef="Assign_3" sap2010:Annotation.AnnotationText="O Studio executa com o diretorio atual = pasta do projeto. Se o seu nao for, troque por um caminho fixo.">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strRaiz]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Environment.CurrentDirectory]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Pasta de saida" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strPastaSaida]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(strRaiz, &quot;Data&quot;, &quot;Output&quot;)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Indice de duplicados" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[dicIndice]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[New Dictionary(Of String, Integer)()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="Try Catch - global" sap2010:WorkflowViewState.IdRef="TryCatch_2" sap2010:Annotation.AnnotationText="Qualquer falha fora do loop (Config ausente, planilha bloqueada apos as tentativas) vira Log Fatal + resumo com o erro.">
+      <TryCatch.Try>
+        <Sequence DisplayName="Fluxo principal" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - Inicializar" UnSafe="False" WorkflowFileName="Workflows\Inicializar.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Raiz">[strRaiz]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[dicConfig]</OutArgument>
+              <OutArgument x:TypeArguments="scg:List(x:String)" x:Key="out_Bairros">[lstBairros]</OutArgument>
+              <OutArgument x:TypeArguments="scg:List(x:String)" x:Key="out_Categorias">[lstCategorias]</OutArgument>
+              <OutArgument x:TypeArguments="scg:List(x:String)" x:Key="out_Alerta">[lstAlerta]</OutArgument>
+              <OutArgument x:TypeArguments="sdt:DataTable" x:Key="out_dtAprovados">[dtAprovados]</OutArgument>
+              <OutArgument x:TypeArguments="sdt:DataTable" x:Key="out_dtRevisao">[dtRevisao]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - LerRelatos" UnSafe="False" WorkflowFileName="Workflows\LerRelatos.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Raiz">[strRaiz]</InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[dicConfig]</InArgument>
+              <OutArgument x:TypeArguments="sdt:DataTable" x:Key="out_dtEntrada">[dtEntrada]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Total de relatos lidos" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[intLidos]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[dtEntrada.Rows.Count]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log Message - inicio da triagem" Level="Info" Message="[&quot;[Main] Iniciando triagem de &quot; &amp; intLidos &amp; &quot; relatos&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+          <ui:ForEachRow CurrentIndex="[intLinha]" DataTable="[dtEntrada]" DisplayName="For Each Row - cada relato" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sdt:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sdt:DataRow" Name="linha" />
+                </ActivityAction.Argument>
+                  <Sequence DisplayName="Processar relato" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:Boolean" Name="blnAprovado" />
+                      <Variable x:TypeArguments="x:String" Name="strMotivo" />
+                      <Variable x:TypeArguments="x:String" Name="strBairro" />
+                      <Variable x:TypeArguments="x:String" Name="strCategoria" />
+                      <Variable x:TypeArguments="x:String" Name="strLatitude" />
+                      <Variable x:TypeArguments="x:String" Name="strLongitude" />
+                      <Variable x:TypeArguments="x:String" Name="strData" />
+                      <Variable x:TypeArguments="x:String" Name="strTexto" />
+                      <Variable x:TypeArguments="x:String" Name="strChave" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <TryCatch DisplayName="Try Catch - por linha" sap2010:WorkflowViewState.IdRef="TryCatch_1" sap2010:Annotation.AnnotationText="Uma linha com problema (ex.: data ilegivel) nao derruba o robo: vai para revisao com motivo 'erro de processamento' e o loop continua.">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Triar e registrar" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - TriarRelato" UnSafe="False" WorkflowFileName="Workflows\TriarRelato.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Carimbo">[linha(&quot;carimbo_data_hora&quot;).ToString()]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Bairro">[linha(&quot;bairro&quot;).ToString()]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Categoria">[linha(&quot;categoria&quot;).ToString()]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Latitude">[linha(&quot;latitude&quot;).ToString()]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Longitude">[linha(&quot;longitude&quot;).ToString()]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Texto">[linha(&quot;texto&quot;).ToString()]</InArgument>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[dicConfig]</InArgument>
+                              <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_Bairros">[lstBairros]</InArgument>
+                              <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_Categorias">[lstCategorias]</InArgument>
+                              <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_Alerta">[lstAlerta]</InArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Aprovado">[blnAprovado]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Motivo">[strMotivo]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Bairro">[strBairro]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Categoria">[strCategoria]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Latitude">[strLatitude]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Longitude">[strLongitude]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Data">[strData]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Texto">[strTexto]</OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Chave">[strChave]</OutArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - RegistrarRelato" UnSafe="False" WorkflowFileName="Workflows\RegistrarRelato.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:Boolean" x:Key="in_Aprovado">[blnAprovado]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Motivo">[strMotivo]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Bairro">[strBairro]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Categoria">[strCategoria]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Latitude">[strLatitude]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Longitude">[strLongitude]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Data">[strData]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Texto">[strTexto]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Chave">[strChave]</InArgument>
+                              <InOutArgument x:TypeArguments="sdt:DataTable" x:Key="io_dtAprovados">[dtAprovados]</InOutArgument>
+                              <InOutArgument x:TypeArguments="sdt:DataTable" x:Key="io_dtRevisao">[dtRevisao]</InOutArgument>
+                              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)" x:Key="io_dicIndice">[dicIndice]</InOutArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_1">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Linha com erro: seguir adiante" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Log Message - erro na linha" Level="Error" Message="[&quot;[Main] Erro na linha &quot; &amp; (intLinha + 2).ToString() &amp; &quot; da planilha: &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+                              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - RegistrarRelato (erro)" UnSafe="False" WorkflowFileName="Workflows\RegistrarRelato.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:Boolean" x:Key="in_Aprovado">[False]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Motivo">[&quot;erro de processamento&quot;]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Bairro">[linha(&quot;bairro&quot;).ToString()]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Categoria">[linha(&quot;categoria&quot;).ToString()]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Latitude">[linha(&quot;latitude&quot;).ToString()]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Longitude">[linha(&quot;longitude&quot;).ToString()]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Data">[&quot;&quot;]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Texto">[linha(&quot;texto&quot;).ToString()]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Chave">[&quot;&quot;]</InArgument>
+                                  <InOutArgument x:TypeArguments="sdt:DataTable" x:Key="io_dtAprovados">[dtAprovados]</InOutArgument>
+                                  <InOutArgument x:TypeArguments="sdt:DataTable" x:Key="io_dtRevisao">[dtRevisao]</InOutArgument>
+                                  <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)" x:Key="io_dicIndice">[dicIndice]</InOutArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                  </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <ui:LogMessage DisplayName="Log Message - triagem concluida" Level="Info" Message="[&quot;[Main] Triagem concluida: &quot; &amp; dtAprovados.Rows.Count &amp; &quot; aprovados, &quot; &amp; dtRevisao.Rows.Count &amp; &quot; em revisao&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
+          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - GravarSaidas" UnSafe="False" WorkflowFileName="Workflows\GravarSaidas.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_PastaSaida">[strPastaSaida]</InArgument>
+              <InArgument x:TypeArguments="sdt:DataTable" x:Key="in_dtAprovados">[dtAprovados]</InArgument>
+              <InArgument x:TypeArguments="sdt:DataTable" x:Key="in_dtRevisao">[dtRevisao]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - GerarResumo" UnSafe="False" WorkflowFileName="Workflows\GerarResumo.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_PastaSaida">[strPastaSaida]</InArgument>
+              <InArgument x:TypeArguments="s:DateTime" x:Key="in_Inicio">[dtInicio]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_Lidos">[intLidos]</InArgument>
+              <InArgument x:TypeArguments="sdt:DataTable" x:Key="in_dtAprovados">[dtAprovados]</InArgument>
+              <InArgument x:TypeArguments="sdt:DataTable" x:Key="in_dtRevisao">[dtRevisao]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Erro">[&quot;&quot;]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:LogMessage DisplayName="Log Message - fim" Level="Info" Message="[&quot;[Main] Robo finalizado com sucesso&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_4" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Erro fatal: registrar e gerar resumo" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message - erro fatal" Level="Fatal" Message="[&quot;[Main] Erro fatal: &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_5" />
+              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow - GerarResumo (erro)" UnSafe="False" WorkflowFileName="Workflows\GerarResumo.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_PastaSaida">[strPastaSaida]</InArgument>
+                  <InArgument x:TypeArguments="s:DateTime" x:Key="in_Inicio">[dtInicio]</InArgument>
+                  <InArgument x:TypeArguments="x:Int32" x:Key="in_Lidos">[intLidos]</InArgument>
+                  <InArgument x:TypeArguments="sdt:DataTable" x:Key="in_dtAprovados">[dtAprovados]</InArgument>
+                  <InArgument x:TypeArguments="sdt:DataTable" x:Key="in_dtRevisao">[dtRevisao]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Erro">[exception.Message]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>
