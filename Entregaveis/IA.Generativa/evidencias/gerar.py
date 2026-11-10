@@ -1,0 +1,68 @@
+"""Gera evidencias/execucao_<data>.md com chamadas REAIS ao OpenRouter (requer OPENROUTER_API_KEY).
+
+Uso (de dentro de Entregaveis/IA.Generativa):  python -m evidencias.gerar
+Sem chave: sai com codigo 2 sem inventar nada. A chave nunca e impressa nem gravada.
+"""
+import sys
+from datetime import date
+from pathlib import Path
+
+from zonari_ia import config
+from zonari_ia.aviso import gerar_aviso
+from zonari_ia.bot import Bot
+from zonari_ia.schemas import Hexagono
+
+RAIZ = Path(__file__).resolve().parent.parent
+PERGUNTAS = [
+    "O que significa o erro endereco_nao_localizado e como resolvo?",
+    "O que é a revisão reforçada no cadastro com comprovante?",
+    "O círculo de proteção compartilha minha localização em tempo real?",
+    "A IA publica o aviso do hexágono sozinha?",
+    "Quem vai ganhar a Copa do Mundo?",  # fora do escopo
+]
+
+
+def _meta(m) -> str:
+    return (f"modelo `{m.modelo or '-'}` | tentativas {m.tentativas} | reparos {m.reparos} | "
+            f"latência {m.latencia_ms} ms | tokens {m.tokens or 'n/d'} | falhas: {', '.join(m.falhas) or 'nenhuma'}")
+
+
+def main() -> int:
+    cfg = config.carregar()
+    if not cfg.chave:
+        print("OPENROUTER_API_KEY ausente: evidência real pendente. Defina a variável ou crie .env (veja .env.example).")
+        return 2
+    hoje = date.today().isoformat()
+    L = [f"# Evidência de execução real ({hoje})", "",
+         f"Modelos configurados (ordem de fallback): {', '.join(f'`{m}`' for m in cfg.modelos)}. "
+         f"Temperatura {cfg.temperatura}, max_tokens {cfg.max_tokens}, response_format json_object: {'sim' if cfg.json_mode else 'não'}.",
+         "Dados de entrada fictícios (`dados/`). Chamadas reais; nada nesta página foi editado à mão.", "",
+         "## 1. Aviso do hexágono", ""]
+    for arq in sorted((RAIZ / "dados").glob("hexagono_exemplo_*.json")):
+        h = Hexagono.model_validate_json(arq.read_text(encoding="utf-8"))
+        L += [f"### `{arq.name}` ({h.nome_referencia})", ""]
+        try:
+            r = gerar_aviso(h, cfg)
+        except Exception as e:  # registra a falha controlada em vez de abortar a evidencia
+            L += [f"Falha: `{type(e).__name__}: {e}`", ""]
+            continue
+        L += [f"Entrada: {len(h.relatos)} relatos, {h.bos.total_30d} BOs (30 dias). Anonimização aplicada: `{r.anonimizacao or 'nada a remover'}`.",
+              f"Origem: **{r.origem}** | publicável: **{r.publicavel}**", "", "```json",
+              r.aviso.model_dump_json(indent=2), "```", "", _meta(r.meta), ""]
+    L += ["## 2. Bot de ajuda", ""]
+    bot = Bot(cfg)
+    for p in PERGUNTAS:
+        try:
+            resp, m = bot.perguntar(p)
+        except Exception as e:
+            L += [f"### {p}", "", f"Falha: `{type(e).__name__}: {e}`", ""]
+            continue
+        L += [f"### {p}", "", "```json", resp.model_dump_json(indent=2), "```", "", _meta(m), ""]
+    saida = RAIZ / "evidencias" / f"execucao_{hoje}.md"
+    saida.write_text("\n".join(L), encoding="utf-8")
+    print(f"Salvo em {saida}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
