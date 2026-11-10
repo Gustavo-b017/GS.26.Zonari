@@ -16,10 +16,13 @@ def consultar() -> str:
     out = [f"duckdb {duckdb.__version__} | {config.db().relative_to(RAIZ)}", "", "== linhas por tabela =="]
     for (t,) in ts:
         out.append(f"{t:<32}{con.execute(f'SELECT count(*) FROM {t}').fetchone()[0]:>10,}".replace(",", "."))
-    out += ["", "== por arquivo de origem (ano) ==", f"{'arquivo':<28}{'raw':>10}{'bronze':>10}"]
-    for a, r, b in con.execute("SELECT r.f, r.n, coalesce(b.n, 0) FROM (SELECT _source_file f, count(*) n FROM raw.ssp_bo GROUP BY 1) r "
-                               "LEFT JOIN (SELECT _source_file f, count(*) n FROM bronze.ssp_bo GROUP BY 1) b USING (f) ORDER BY 1").fetchall():
-        out.append(f"{a:<28}{r:>10,}{b:>10,}".replace(",", "."))
+    out += ["", "== por arquivo de origem (ano): capital, sem localizacao (descartadas na raw), raw, bronze ==",
+            f"{'arquivo':<28}{'capital':>10}{'sem_loc':>10}{'raw':>10}{'bronze':>10}"]
+    for a, c_, sl, r, b in con.execute("SELECT l.f, l.c, l.s, coalesce(r.n, 0), coalesce(b.n, 0) FROM (SELECT arquivo f, sum(linhas_capital) c, "
+                                       "sum(linhas_sem_localizacao) s FROM raw.ingest_log GROUP BY 1) l LEFT JOIN (SELECT _source_file f, count(*) n "
+                                       "FROM raw.ssp_bo GROUP BY 1) r USING (f) LEFT JOIN (SELECT _source_file f, count(*) n FROM bronze.ssp_bo "
+                                       "GROUP BY 1) b USING (f) ORDER BY 1").fetchall():
+        out.append(f"{a:<28}{c_:>10,}{sl:>10,}{r:>10,}{b:>10,}".replace(",", "."))
     out += ["", "== por ano da ocorrencia (data do fato) ==", f"{'ano':<8}{'bronze':>10}{'silver':>10}"]
     for a, b, v in con.execute("SELECT b.a, b.n, coalesce(s.n, 0) FROM (SELECT year(data_ocorrencia) a, count(*) n FROM bronze.ssp_bo "
                                "WHERE data_ocorrencia >= DATE '2022-01-01' GROUP BY 1) b LEFT JOIN (SELECT year(data_ocorrencia) a, count(*) n "
