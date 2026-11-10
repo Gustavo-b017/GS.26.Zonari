@@ -1,4 +1,9 @@
-"""Camada silver: dado confiável e sem coordenada. Só linhas sem flag bloqueante; lat/lon viram célula H3 res 9."""
+"""Camada silver: dado confiável e sem coordenada. Dedup de NEGÓCIO, só linhas sem flag bloqueante; lat/lon viram célula H3 res 9.
+
+Dedup de negócio (BO x natureza; o mesmo BO pode vir em arquivos de anos diferentes, ex.: registrado em jan/2026 com ocorrência
+em 2025): o mesmo (delegacia, num_bo, ano_bo, rubrica, natureza) em mais de um arquivo fica só no arquivo mais recente (versão
+atualizada do BO). Várias linhas dessa chave dentro de UM arquivo continuam todas (repetição legítima). Roda antes do filtro
+de flags: uma versão nova com data inválida não ressuscita a antiga."""
 import h3
 
 from . import config
@@ -15,6 +20,10 @@ PERIODO = """CASE WHEN hora_ocorrencia IS NULL THEN 'indefinido'
   WHEN hour(hora_ocorrencia) < 18 THEN 'tarde' ELSE 'noite' END"""
 
 
+ULTIMA_VERSAO = ("dense_rank() OVER (PARTITION BY nome_delegacia, num_bo, ano_bo, rubrica, natureza_apurada "
+                 "ORDER BY _source_file DESC)")  # = 1: arquivo mais recente da chave; usada também em qualidade.py
+
+
 def _h3(con, fonte: str, chave: str) -> None:
     """Calcula h3_r9 em lote e deixa a tabela temporária tmp_h3(chave, h3_r9)."""
     df = con.execute(f"SELECT {chave} AS k, latitude, longitude FROM {fonte}").df()
@@ -24,8 +33,8 @@ def _h3(con, fonte: str, chave: str) -> None:
 
 def transformar() -> dict:
     con = config.conectar()
-    con.execute("CREATE OR REPLACE TEMP TABLE bo_ok AS SELECT * FROM bronze.ssp_bo WHERE NOT (flag_data_ausente OR "
-                "flag_data_fora_intervalo OR flag_coord_ausente OR flag_coord_zero OR flag_coord_fora_sp)")
+    con.execute(f"CREATE OR REPLACE TEMP TABLE bo_ok AS SELECT * FROM (SELECT *, {ULTIMA_VERSAO} AS rk FROM bronze.ssp_bo) "
+                "WHERE rk = 1 AND NOT (flag_data_ausente OR flag_data_fora_intervalo)")
     _h3(con, "bo_ok", "_row_id")
     con.execute(f"""CREATE OR REPLACE TABLE silver.ssp_bo AS
       SELECT b.bo_id, b.data_ocorrencia, strftime(b.data_ocorrencia, '%Y-%m') AS ano_mes, {PERIODO} AS periodo,
