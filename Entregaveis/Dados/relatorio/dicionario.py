@@ -63,13 +63,16 @@ def principal(con, q: dict) -> str:
     niv = con.execute("SELECT nivel_atencao, count(*), min(indice_atencao), max(indice_atencao) FROM gold.atencao_hexagono "
                       "GROUP BY 1 ORDER BY 3").fetchall()
     niv_md = "\n".join(f"| `{a}` | {n(b)} | {c} a {d} |" for a, b, c, d in niv)
-    ing = '; '.join(f"{r['aba']} {n(r['linhas_lidas'])} lidas / {n(r['linhas_capital'])} da capital" for r in q['raw_ingest_log'])
+    ing = '; '.join(f"{r['arquivo'].replace('SPDadosCriminais_', '').replace('.xlsx', '')}/{r['aba'].split('_')[0]} {n(r['linhas_lidas'])} lidas / {n(r['linhas_capital'])} da capital"
+                    + ("" if r['status'] == 'ok' else f" (IGNORADA: {r['motivo']})") for r in q['raw_ingest_log'])
+    cob = q['cobertura_silver']
+    por_ano = con.execute("SELECT year(data_ocorrencia), count(*) FROM silver.ssp_bo GROUP BY 1 ORDER BY 1").fetchall()
     bo_b = con.execute("SELECT count(DISTINCT bo_id) FROM bronze.ssp_bo").fetchone()[0]
     bo_rep = con.execute("SELECT count(*) FROM (SELECT bo_id FROM bronze.ssp_bo GROUP BY 1 HAVING count(*) > 1)").fetchone()[0]
     bo_max = con.execute("SELECT max(n) FROM (SELECT count(*) n FROM bronze.ssp_bo GROUP BY bo_id)").fetchone()[0]
     return f"""# Dicionário de dados: Zonari, pipeline de dados
 
-Gerado por `relatorio/dicionario.py` a partir do DuckDB real (`DESCRIBE`, contagens e exemplos); nada vem do plano. Um arquivo DuckDB, um schema por camada. Execução de referência: SSP-SP 2025 (capital) + 150 relatos FICTÍCIOS.
+Gerado por `relatorio/dicionario.py` a partir do DuckDB real (`DESCRIBE`, contagens e exemplos); nada vem do plano. Um arquivo DuckDB, um schema por camada. Execução de referência: SSP-SP, todos os anos do índice (capital) + 150 relatos FICTÍCIOS.
 
 Detalhe por camada: [raw](dicionario_raw.md), [bronze](dicionario_bronze.md), [silver](dicionario_silver.md), [gold](dicionario_gold.md).
 
@@ -80,6 +83,14 @@ Detalhe por camada: [raw](dicionario_raw.md), [bronze](dicionario_bronze.md), [s
 {cont}
 
 `raw.ingest_log`: {ing}. Removidos: dedup técnica na bronze = {q['removidos']['ssp_bo']['dedup_bronze']} linhas; descartados na silver = {n(q['removidos']['ssp_bo']['descartados_silver'])} (flag bloqueante). `bo_id` (delegacia, `num_bo` e `ano_bo` unidos por barra vertical) distintos na bronze: {n(bo_b)} BOs em {n(q['contagens']['bronze.ssp_bo'])} linhas; a linha é BO x natureza, então {n(bo_rep)} BOs aparecem em mais de uma linha (máximo {bo_max}).
+
+## Cobertura temporal e deduplicação entre anos
+
+`silver.ssp_bo.data_ocorrencia`: de {cob['min']} a {cob['max']} (data do fato, não do registro; BO registrado depois traz fato antigo). Linhas na silver por ano do fato: {', '.join(f"{a} = {n(c)}" for a, c in por_ano)}. A série mensal da gold começa em jan do ano do arquivo mais antigo; fato anterior a isso fica fora da linha do tempo (mas conta em `atencao_hexagono`).
+
+Layouts entre anos (harmonizados em `raw.py`, mapa `ALIAS`): 2022 usa `CIDADE` e `DESCR_PERIODO`; 2023 em diante usa `NOME_MUNICIPIO` e `DESC_PERIODO`; `DESCR_TIPOLOCAL` só existe de 2025 em diante (antes, `DESCR_SUBTIPOLOCAL`); 2022 vem com texto preenchido com espaços à direita (removidos). Aba sem coluna essencial é ignorada e registrada em `raw.ingest_log` (`status`, `motivo`).
+
+Dedup entre anos (bronze, BO x natureza): linha idêntica (delegacia, `num_bo`, `ano_bo`, rubrica, natureza, data, hora, lat, lon) fica uma, a do arquivo mais recente; o mesmo (delegacia, `num_bo`, `ano_bo`, rubrica, natureza) em mais de um arquivo fica só no arquivo mais recente (versão atualizada do BO); repetições dentro de um mesmo arquivo continuam.
 
 ## Flags de qualidade (`bronze.ssp_bo`, % das linhas)
 

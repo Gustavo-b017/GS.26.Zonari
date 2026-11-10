@@ -67,7 +67,8 @@ def resumo_tabelas(q: dict) -> str:
     sys_grao = {"raw.ssp_bo": "linha da planilha SSP (capital)", "raw.relatos": "relato do CSV", "raw.ingest_log": "arquivo x aba lida",
                 "bronze.ssp_bo": "linha única tipada, com flags", "bronze.relatos": "relato único tipado",
                 "silver.ssp_bo": "linha válida, sem coordenada, com H3", "silver.relatos": "relato válido, com H3",
-                "gold.atencao_hexagono": "hexágono H3 res 9", "gold.serie_mensal_hexagono": "hexágono x mês"}
+                "gold.atencao_hexagono": "hexágono H3 res 9 (estado atual)", "gold.serie_mensal_hexagono": "hexágono x mês (linha do tempo)",
+                "gold.atencao_trimestral_hexagono": "hexágono x trimestre (nível de atenção)"}
     l = ["| tabela | grão | linhas |", "|---|---|---|"]
     l += [f"| `{t}` | {sys_grao[t]} | {n(q['contagens'][t])} |" for t in sys_grao]
     return "\n".join(l)
@@ -76,24 +77,29 @@ def resumo_tabelas(q: dict) -> str:
 def variaveis() -> dict:
     q = json.loads((RAIZ / "data" / "relatorios" / "qualidade.json").read_text(encoding="utf-8"))
     ex = (RAIZ / "evidencias" / "execucao_2026-11-10.md").read_text(encoding="utf-8")
-    ssp = ex[ex.index("### Dado real"):ex.index("### Amostra")]
+    ssp = ex[ex.index("### Duração por task (ssp_todos_2)"):ex.index("### Linhas por arquivo")]
     tab = [l for l in ssp.split("\n") if l.startswith("|")]
     dur = {l.split("|")[1].strip(): l.split("|")[3].strip() for l in tab[2:]}
     run_s = re.search(r"run completo (\d+) s", ssp).group(1)
     ui = ssp  # duração do run vem do texto da evidência
-    top = secao(ex, "Top 10")
+    top = secao(ex, "Top 10 hexágonos (histórico")
     fl = q["flags_pct"]["bronze.ssp_bo"]
     desc, bronze = q["removidos"]["ssp_bo"]["descartados_silver"], q["contagens"]["bronze.ssp_bo"]
-    xlsx = RAIZ / "data" / "downloads" / "SPDadosCriminais_2025.xlsx"
-    niveis = re.search(r"Hexágonos por nível de atenção[^{]*(\{[^}]*\})", ex).group(1).replace("'", "")
+    arqs = sorted((RAIZ / "data" / "downloads").glob("SPDadosCriminais_*.xlsx"))
+    niveis = str(q["niveis_atencao"]).replace("'", "")
+    lidas = sum(r["linhas_lidas"] for r in q["raw_ingest_log"])
+    anos = sorted({int(re.search(r"\d{4}", r["arquivo"]).group()) for r in q["raw_ingest_log"] if r["status"] == "ok"})
     testes = re.search(r"(\d+ passed in [\d.]+s)", (RAIZ / "evidencias" / "testes.txt").read_text(encoding="utf-8")).group(1)
     return {
-        "xlsx_mb": round(xlsx.stat().st_size / 1e6) if xlsx.exists() else "196",
-        "linhas_estado": "1,16 milhão" if sum(r["linhas_lidas"] for r in q["raw_ingest_log"]) > 1_100_000 else "?",
+        "xlsx_mb": round(sum(a.stat().st_size for a in arqs) / len(arqs) / 1e6) if arqs else "200",
+        "anos": f"{anos[0]} a {anos[-1]}", "n_anos": len(anos), "linhas_lidas": n(lidas),
+        "cobertura": f"{q['cobertura_silver']['min']} a {q['cobertura_silver']['max']}",
+        "tabela_arquivos": "\n".join(secao(ex, "Linhas por arquivo")), "tabela_ano_fato": "\n".join(secao(ex, "Linhas por ano do fato")),
+        "ram_pico": re.search(r"Pico de memória do container: ([\d,]+ GiB)", ex).group(1),
         "n_tasks": len(dur), "dur_gold": dur["gold"],
         "tabela_resumo": resumo_tabelas(q), "dicionario": dicionario_md(),
         "tabela_duracao": "\n".join(["| task | estado | duração (s) |", "|---|---|---|"] + tab[2:]),
-        "duracao_nota": f"Run completo de {run_s} s segundo a evidência da CLI (inclui a latência de agendamento entre tasks); a UI mostra 00:02:22 (142 s) para o mesmo run. `extrair` baixou o xlsx porque não havia cache.",
+        "duracao_nota": f"Run completo de {run_s} s (inclui a latência de agendamento entre tasks). `extrair` levou menos de 1 s porque os cinco xlsx já estavam no cache; `raw_ssp` domina porque lê dez abas de cerca de 600 mil linhas cada.",
         "dedup": q["removidos"]["ssp_bo"]["dedup_bronze"], "descartadas": n(desc), "pct_desc": f"{desc / bronze * 100:.1f}".replace(".", ","),
         "silver_bo": n(q["contagens"]["silver.ssp_bo"]),
         "tabela_flags": "\n".join(["| flag | % das linhas |", "|---|---|"] + [f"| `{k}` | {v}% |" for k, v in fl.items()]),

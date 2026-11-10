@@ -22,14 +22,14 @@ Linhas na execução real: **150**. Grão e chave: 1 relato válido. Chave: `rel
 
 ### `silver.ssp_bo`
 
-Linhas na execução real: **375.712**. Grão e chave: Mesmo grão da bronze, só linhas sem flag bloqueante. Sem coordenada e sem `_row_id`.
+Linhas na execução real: **1.833.301**. Grão e chave: Mesmo grão da bronze, só linhas sem flag bloqueante. Sem coordenada e sem `_row_id`.
 
 | coluna | tipo | descrição | origem / regra | exemplo |
 |---|---|---|---|---|
-| `bo_id` | VARCHAR | `nome_delegacia`, `num_bo` e `ano_bo` unidos por barra vertical | Da bronze; repete quando o BO tem mais de uma natureza (linha = BO x natureza). | ASS POL CIVIL MIN PUB SP¦KA0078¦2025 |
-| `data_ocorrencia` | DATE | Data da ocorrência | Da bronze (flags bloqueantes = falso). | 2006-04-16 |
-| `ano_mes` | VARCHAR | Mês de referência | `strftime(data_ocorrencia, '%Y-%m')`. | 2006-04 |
+| `bo_id` | VARCHAR | `nome_delegacia`, `num_bo` e `ano_bo` unidos por barra vertical | Da bronze; repete quando o BO tem mais de uma natureza (linha = BO x natureza). | ASS POL CIVIL MIN PUB SP¦DW1478¦2025 |
+| `data_ocorrencia` | DATE | Data da ocorrência | Da bronze (flags bloqueantes = falso). | 2000-03-17 |
+| `ano_mes` | VARCHAR | Mês de referência | `strftime(data_ocorrencia, '%Y-%m')`. | 2000-03 |
 | `periodo` | VARCHAR | Período do dia | hora < 6 madrugada; < 12 manha; < 18 tarde; senão noite; hora nula = indefinido. | indefinido |
 | `categoria` | VARCHAR | Categoria do Zonari | Mapeamento por natureza/rubrica (seção Categorias). | contra_pessoa |
-| `bairro` | VARCHAR | Bairro em maiúsculas | `upper(bairro)`; só rótulo de região. |   |
+| `bairro` | VARCHAR | Bairro em maiúsculas | `upper(bairro)`; só rótulo de região. | - |
 | `h3_r9` | VARCHAR | Célula H3 resolução 9 | `h3.latlng_to_cell(lat, lon, 9)` na silver; coordenada descartada. | 89a81000003ffff |

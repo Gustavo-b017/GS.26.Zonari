@@ -56,7 +56,7 @@ camadas = [
     ("raw", "raw.ssp_bo\nraw.relatos\nraw.ingest_log\n\ntudo VARCHAR\n+ linhagem", "sem rua/número;\nsó a capital (S.PAULO)"),
     ("bronze", "bronze.ssp_bo\nbronze.relatos\n\ntipagem, flag_*,\ndedup técnica", "lat/lon só até aqui"),
     ("silver", "silver.ssp_bo\nsilver.relatos\n\nsem flag bloqueante,\ncategoria, período", "só H3 res 9\n(sem lat/lon)"),
-    ("gold", "gold.atencao_hexagono\ngold.serie_mensal_\nhexagono\n\níndice e nível\nde atenção", "só H3 res 9"),
+    ("gold", "gold.atencao_hexagono\n+ serie_mensal_\nhexagono\n+ atencao_trimestral\n\nestado atual e\nlinha do tempo", "só H3 res 9"),
 ]
 lx = {}
 for i, (nome, corpo, nota) in enumerate(camadas):

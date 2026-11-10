@@ -15,13 +15,13 @@ LINHAGEM = {
 D = {
     "raw.ssp_bo": {
         "nome_delegacia": ("Delegacia de registro", "`NOME_DELEGACIA`; entra no `bo_id`. Não é dado pessoal."),
-        "nome_municipio": ("Município do BO", "`NOME_MUNICIPIO`; só `S.PAULO` (igualdade exata) é gravado."),
+        "nome_municipio": ("Município do BO", "`NOME_MUNICIPIO` (`CIDADE` em 2022); só `S.PAULO` (igualdade exata, sem espaços nas pontas) é gravado."),
         "num_bo": ("Número do boletim", "`NUM_BO`, texto."),
         "ano_bo": ("Ano do boletim", "`ANO_BO`, texto; o Excel entrega número (ex.: `2025.0`), a bronze converte para inteiro."),
         "data_ocorrencia_bo": ("Data da ocorrência como veio", "`DATA_OCORRENCIA_BO`: ISO ou serial do Excel."),
         "hora_ocorrencia_bo": ("Hora da ocorrência como veio", "`HORA_OCORRENCIA_BO`: ISO ou fração do dia."),
-        "desc_periodo": ("Período informado pela SSP", "`DESC_PERIODO`."),
-        "descr_tipolocal": ("Tipo de local", "`DESCR_TIPOLOCAL`."),
+        "desc_periodo": ("Período informado pela SSP", "`DESC_PERIODO` (`DESCR_PERIODO` em 2022). Opcional."),
+        "descr_tipolocal": ("Tipo de local", "`DESCR_TIPOLOCAL`; 2022 a 2024 não têm, usa `DESCR_SUBTIPOLOCAL`. Opcional."),
         "bairro": ("Bairro", "`BAIRRO`."),
         "latitude": ("Latitude como texto", "`LATITUDE`. Só existe até a bronze."),
         "longitude": ("Longitude como texto", "`LONGITUDE`. Só existe até a bronze."),
@@ -40,9 +40,11 @@ D = {
     },
     "raw.ingest_log": {
         "arquivo": ("Arquivo xlsx lido", "Nome do arquivo."),
-        "aba": ("Aba da planilha", "Uma por semestre; abas `CAMPOS*` são ignoradas."),
+        "aba": ("Aba da planilha", "Uma por semestre; abas `CAMPOS*` (dicionário de campos) não são lidas."),
         "linhas_lidas": ("Linhas da aba (estado todo)", "Contador do laço de leitura."),
-        "linhas_capital": ("Linhas com `S.PAULO`", "Contador do filtro; a soma é `count(raw.ssp_bo)`."),
+        "linhas_capital": ("Linhas com `S.PAULO`", "Contador do filtro (valor sem espaços nas pontas); a soma é `count(raw.ssp_bo)`."),
+        "status": ("`ok` ou `ignorada`", "`ignorada` = aba sem alguma coluna essencial, não harmonizável."),
+        "motivo": ("Por que a aba foi ignorada", "Colunas essenciais ausentes; nulo quando `ok`."),
     },
     "bronze.ssp_bo": {
         "bo_id": ("`nome_delegacia`, `num_bo` e `ano_bo` unidos por barra vertical", "Identifica o BO (ano inteiro, sem `.0`; no exemplo a barra vertical aparece como ¦). Não é único por linha: a linha é BO x natureza, então um BO com mais de uma natureza repete o `bo_id`."),
@@ -103,9 +105,25 @@ D = {
         "nivel_atencao": ("Nível de atenção", "Ver regra do `nivel_atencao`."),
     },
     "gold.serie_mensal_hexagono": {
-        "h3_r9": ("Célula H3 res 9", "Chave composta com `ano_mes`."), "ano_mes": ("Mês `AAAA-MM`", "Da silver."),
-        "total_bos": ("BOs no mês", "`sum` (HUGEINT por ser soma de inteiros)."),
-        "total_relatos": ("Relatos no mês", "`sum`."),
+        "h3_r9": ("Célula H3 res 9", "Chave composta com `ano_mes`. Todo hexágono da silver aparece em todo mês (grade densa)."),
+        "ano_mes": ("Mês `AAAA-MM`", "De jan do ano do arquivo mais antigo até o mês da maior data da silver, sem pular mês."),
+        "total_bos": ("BOs no mês", "`count(*)` da silver; 0 quando não houve BO."),
+        "bos_furto": ("BOs de furto no mês", "`categoria = 'furto'`."), "bos_roubo": ("BOs de roubo no mês", "`categoria = 'roubo'`."),
+        "bos_contra_pessoa": ("BOs contra a pessoa no mês", "`categoria = 'contra_pessoa'`."),
+        "bos_outros": ("Demais BOs no mês", "`categoria = 'outros'`."),
+        "total_relatos": ("Relatos fictícios no mês", "`count(*)` de `silver.relatos`."),
+        "media_movel_3m": ("Média móvel de `total_bos`", "Média do mês e dos 2 anteriores (nos 2 primeiros, só os existentes); arredondada a 2 casas."),
+        "bos_ano_anterior": ("`total_bos` do mesmo mês um ano antes", "`lag(total_bos, 12)`; nulo nos 12 primeiros meses."),
+        "var_ano_anterior_pct": ("Variação % sobre o mesmo mês do ano anterior", "`100 x (total_bos - anterior) / anterior`; nulo se não há ano anterior ou ele foi 0."),
+        "mes_parcial": ("Mês incompleto na fonte", "Verdadeiro só no último mês, quando a maior data da silver não é o último dia dele."),
+    },
+    "gold.atencao_trimestral_hexagono": {
+        "h3_r9": ("Célula H3 res 9", "Chave composta com `trimestre`. Grade densa, como a série mensal."),
+        "trimestre": ("Trimestre `AAAA-Tn`", "Agrupa `serie_mensal_hexagono` por trimestre civil."),
+        "indice_atencao": ("BOs no trimestre", "Soma de `total_bos` do trimestre (mesma ideia do índice atual, em janela civil)."),
+        "bos_furto": ("BOs de furto no trimestre", "Soma da série mensal."), "bos_roubo": ("BOs de roubo no trimestre", "Soma da série mensal."),
+        "nivel_atencao": ("Nível de atenção no trimestre", "Mesma regra do estado atual (`percent_rank` >= 0,9 elevado, >= 0,5 moderado), calculada entre os hexágonos do próprio trimestre."),
+        "trimestre_parcial": ("Trimestre incompleto na fonte", "Verdadeiro se o fim do trimestre passa da maior data da silver; o nível dele é subestimado."),
     },
 }
 GRAO = {
@@ -117,5 +135,6 @@ GRAO = {
     "silver.ssp_bo": "Mesmo grão da bronze, só linhas sem flag bloqueante. Sem coordenada e sem `_row_id`.",
     "silver.relatos": "1 relato válido. Chave: `relato_id`.",
     "gold.atencao_hexagono": "1 linha por hexágono H3 res 9. Chave: `h3_r9`.",
-    "gold.serie_mensal_hexagono": "1 linha por hexágono e mês. Chave: (`h3_r9`, `ano_mes`).",
+    "gold.serie_mensal_hexagono": "1 linha por hexágono e mês (grade densa, linha do tempo). Chave: (`h3_r9`, `ano_mes`).",
+    "gold.atencao_trimestral_hexagono": "1 linha por hexágono e trimestre (evolução do nível de atenção). Chave: (`h3_r9`, `trimestre`).",
 }
