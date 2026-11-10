@@ -1,0 +1,88 @@
+"""Modelos BPMN (As-Is e To-Be) da triagem de relatos. Fonte única para .bpmn e .png.
+
+Nó: (id, tipo, rótulo, lane, coluna, linha) -- tipo: start|end|task|xor|and|timer.
+Linha = deslocamento vertical na lane (px, 0 = centro). Boundary: (id, 'errb', rótulo, tarefa_alvo).
+Aresta: (origem, destino, rótulo, saída, entrada[, lift]) -- lados: r|l|t|b.
+"""
+
+AS_IS = dict(
+    nome="Zonari: Triagem manual de relatos de moradores (As-Is)",
+    arquivo="as_is", processo="Process_AsIs", pool="Pool_AsIs",
+    lanes=[("Morador", 100), ("Moderador", 190), ("Planilha / Sistema Zonari", 120)],
+    nos=[
+        ("start", "start", "Morador quer relatar ocorrência", 0, 0, 0),
+        ("form", "task", "Preencher formulário de relato", 0, 1, 0),
+        ("reg", "task", "Registrar relato na planilha de respostas", 2, 2, 0),
+        ("copy", "task", "Copiar relato para a planilha de trabalho", 1, 3, -35),
+        ("dup", "task", "Procurar relato duplicado", 1, 4, -35),
+        ("g1", "xor", "Relato duplicado?", 1, 5, -35),
+        ("soma", "task", "Somar confirmação ao relato existente", 2, 6, 0),
+        ("end1", "end", "Confirmação registrada", 2, 7, 0),
+        ("pii", "task", "Apagar dados pessoais do texto", 1, 6, -35),
+        ("chk", "task", "Conferir bairro e categoria", 1, 7, -35),
+        ("coord", "task", "Checar coordenada no mapa", 1, 8, -35),
+        ("g2", "xor", "Relato válido e seguro?", 1, 9, -35),
+        ("hold", "task", "Segurar relato e anotar o motivo", 1, 10, 45),
+        ("end2", "end", "Relato retido", 1, 11, 45),
+        ("dig", "task", "Digitar relato na planilha consolidada", 2, 10, 0),
+        ("send", "task", "Enviar planilha ao pipeline do Zonari", 2, 11, 0),
+        ("end3", "end", "Relato publicado", 2, 12, 0),
+    ],
+    arestas=[
+        ("start", "form", "", "r", "l"), ("form", "reg", "", "r", "t"),
+        ("reg", "copy", "", "r", "b"), ("copy", "dup", "", "r", "l"),
+        ("dup", "g1", "", "r", "l"), ("g1", "soma", "sim", "b", "l"),
+        ("g1", "pii", "não", "r", "l"), ("soma", "end1", "", "r", "l"),
+        ("pii", "chk", "", "r", "l"), ("chk", "coord", "", "r", "l"),
+        ("coord", "g2", "", "r", "l"), ("g2", "dig", "sim", "b", "l"),
+        ("g2", "hold", "não", "r", "l"), ("hold", "end2", "", "r", "l"),
+        ("dig", "send", "", "r", "l"), ("send", "end3", "", "r", "l"),
+    ],
+)
+
+TO_BE = dict(
+    nome="Zonari: Triagem automatizada de relatos com robô UiPath (To-Be)",
+    arquivo="to_be", processo="Process_ToBe", pool="Pool_ToBe",
+    lanes=[("Morador", 100), ("Robô UiPath", 210),
+           ("Moderador (exceções)", 170), ("Pipeline de Dados / Zonari", 120)],
+    nos=[
+        ("start", "start", "Morador quer relatar ocorrência", 0, 0, 0),
+        ("form", "task", "Preencher formulário de relato", 0, 1, 0),
+        ("timer", "timer", "Execução diária agendada", 1, 2, -35),
+        ("ler", "task", "Ler relatos_recebidos.xlsx (Retry Scope)", 1, 3, -35),
+        ("errb", "errb", "Falha na leitura", "ler"),
+        ("errt", "task", "Registrar erro e notificar moderador", 1, 4, 45),
+        ("errend", "end", "Execução encerrada com erro", 1, 5, 45),
+        ("dup", "task", "Agrupar duplicados e contar confirmações", 1, 4, -35),
+        ("val", "task", "Normalizar bairro, validar campos e detectar alertas", 1, 5, -35),
+        ("lgpd", "task", "Mascarar CPF/telefone e remover colunas pessoais", 1, 6, -35),
+        ("g1", "xor", "Relato sem pendências?", 1, 7, -35),
+        ("ok", "task", "Gravar em relatos_aprovados.csv", 1, 8, -35),
+        ("rev", "task", "Gravar em relatos_revisao.csv com o motivo", 1, 8, 45),
+        ("g2", "xor", "Há mais relatos?", 1, 9, -35),
+        ("sum", "task", "Gravar resumo_execucao.txt e logs", 1, 10, -35),
+        ("par", "and", "Em paralelo", 1, 11, -35),
+        ("ing", "task", "Ingerir relatos_aprovados.csv no pipeline", 3, 12, 0),
+        ("end_ing", "end", "Relatos disponíveis no Zonari", 3, 13, 0),
+        ("mrev", "task", "Revisar relatos da fila de exceções (se houver)", 2, 12, -45),
+        ("g3", "xor", "Pode publicar?", 2, 13, -45),
+        ("lib", "task", "Liberar relato revisado", 2, 14, -45),
+        ("desc", "task", "Descartar relato e anotar o motivo", 2, 14, 45),
+        ("end_lib", "end", "Relato liberado para a próxima ingestão", 2, 15, -45),
+        ("end_desc", "end", "Relato descartado", 2, 15, 45),
+    ],
+    arestas=[
+        ("start", "form", "", "r", "l"), ("form", "timer", "", "r", "t"),
+        ("timer", "ler", "", "r", "l"), ("ler", "dup", "", "r", "l"),
+        ("errb", "errt", "", "b", "l"), ("errt", "errend", "", "r", "l"),
+        ("dup", "val", "", "r", "l"), ("val", "lgpd", "", "r", "l"),
+        ("lgpd", "g1", "", "r", "l"), ("g1", "ok", "sim", "r", "l"),
+        ("g1", "rev", "não", "b", "l"), ("ok", "g2", "", "r", "l"),
+        ("rev", "g2", "", "r", "b"), ("g2", "val", "sim", "t", "t", 35),
+        ("g2", "sum", "não", "r", "l"), ("sum", "par", "", "r", "l"),
+        ("par", "ing", "", "b", "l"), ("par", "mrev", "", "r", "t"),
+        ("ing", "end_ing", "", "r", "l"), ("mrev", "g3", "", "r", "l"),
+        ("g3", "lib", "sim", "r", "l"), ("g3", "desc", "não", "b", "l"),
+        ("lib", "end_lib", "", "r", "l"), ("desc", "end_desc", "", "r", "l"),
+    ],
+)
