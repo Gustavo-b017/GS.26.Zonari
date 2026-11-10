@@ -1,5 +1,10 @@
 """Camada bronze: tipagem + flags de qualidade (sinaliza, não resolve) + deduplicação técnica.
-Única camada com lat/lon (só para calcular o H3 na silver)."""
+Única camada com lat/lon (só para calcular o H3 na silver).
+
+Dedup (BO x natureza, o mesmo BO pode vir em arquivos de anos diferentes, ex.: registrado em jan/2026 com ocorrência em 2025):
+1. rn: linha idêntica (delegacia, num_bo, ano_bo, rubrica, natureza, data, hora, lat, lon) -> fica uma, a do arquivo mais recente;
+2. rk: o mesmo (delegacia, num_bo, ano_bo, rubrica, natureza) em mais de um arquivo -> fica só o do arquivo mais recente
+   (versão atualizada do BO). Várias linhas dessa chave dentro de UM arquivo continuam todas (repetição legítima)."""
 from . import config
 
 # caixa aproximada do município de São Paulo
@@ -15,15 +20,16 @@ WITH t AS (
     try_cast(hora_ocorrencia_bo AS DOUBLE) AS h_num,
     try_cast(latitude AS DOUBLE) AS lat, try_cast(longitude AS DOUBLE) AS lon,
     CAST(CAST(ano_bo AS DOUBLE) AS INTEGER) AS ano_bo_int,
-    row_number() OVER (PARTITION BY num_bo, ano_bo, rubrica, natureza_apurada, data_ocorrencia_bo,
-        hora_ocorrencia_bo, latitude, longitude ORDER BY _row_id) AS rn
+    row_number() OVER (PARTITION BY nome_delegacia, num_bo, ano_bo, rubrica, natureza_apurada, data_ocorrencia_bo,
+        hora_ocorrencia_bo, latitude, longitude ORDER BY _source_file DESC, _row_id) AS rn,
+    dense_rank() OVER (PARTITION BY nome_delegacia, num_bo, ano_bo, rubrica, natureza_apurada ORDER BY _source_file DESC) AS rk
   FROM raw.ssp_bo),
 u AS (
   SELECT *,
     coalesce(d_iso, CASE WHEN d_num BETWEEN 1 AND 80000 THEN DATE '1899-12-30' + CAST(floor(d_num) AS INTEGER) END) AS data_ocorrencia,
     coalesce(h_iso, CASE WHEN h_num >= 0 AND h_num < 1 THEN
         make_time(CAST(h_num*86400 AS INTEGER)//3600, CAST(h_num*86400 AS INTEGER)%3600//60, CAST(h_num*86400 AS INTEGER)%60) END) AS hora_ocorrencia
-  FROM t WHERE rn = 1)
+  FROM t WHERE rn = 1 AND rk = 1)
 SELECT nome_delegacia || '|' || num_bo || '|' || ano_bo_int AS bo_id, nome_delegacia, num_bo, ano_bo_int AS ano_bo, nome_municipio, bairro, desc_periodo, rubrica, natureza_apurada,
   data_ocorrencia, hora_ocorrencia, lat AS latitude, lon AS longitude,
   data_ocorrencia IS NULL AS flag_data_ausente,
