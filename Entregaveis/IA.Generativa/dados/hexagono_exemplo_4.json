@@ -1,0 +1,38 @@
+{
+  "h3_index": "89a81006a33ffff",
+  "nome_referencia": "Avenida movimentada com comércio noturno (fictício)",
+  "bos": {
+    "total_30d": 9,
+    "por_categoria": {
+      "furto": 6,
+      "roubo": 3
+    }
+  },
+  "relatos": [
+    {
+      "id": "r1",
+      "texto": "Furtos de celular têm acontecido na frente dos bares, geralmente depois das 21h.",
+      "confirmacoes": 5
+    },
+    {
+      "id": "r2",
+      "texto": "Vi duas pessoas tendo o celular puxado da mão na calçada perto do ponto de ônibus.",
+      "confirmacoes": 3
+    },
+    {
+      "id": "r3",
+      "texto": "O trecho entre o ponto de ônibus e a farmácia tem pouca luz.",
+      "confirmacoes": 2
+    },
+    {
+      "id": "r4",
+      "texto": "Uma lâmpada da avenida queimou, já abri chamado na prefeitura.",
+      "confirmacoes": 1
+    },
+    {
+      "id": "r5",
+      "texto": "Muito barulho de som alto na calçada de sexta para sábado.",
+      "confirmacoes": 1
+    }
+  ]
+}

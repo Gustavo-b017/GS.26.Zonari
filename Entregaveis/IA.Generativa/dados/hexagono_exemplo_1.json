@@ -1,0 +1,22 @@
+{
+  "h3_index": "89a81006a03ffff",
+  "nome_referencia": "Quarteirão residencial tranquilo (fictício)",
+  "bos": {
+    "total_30d": 1,
+    "por_categoria": {
+      "furto": 1
+    }
+  },
+  "relatos": [
+    {
+      "id": "r1",
+      "texto": "O poste da esquina da padaria está apagado há alguns dias, fica escuro na calçada.",
+      "confirmacoes": 3
+    },
+    {
+      "id": "r2",
+      "texto": "Rua calma à noite, só o movimento normal de quem passeia com cachorro.",
+      "confirmacoes": 1
+    }
+  ]
+}
