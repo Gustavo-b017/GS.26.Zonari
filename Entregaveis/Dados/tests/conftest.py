@@ -13,7 +13,7 @@ from zonari_dados import __main__ as cli  # noqa: E402
 from zonari_dados import config  # noqa: E402
 
 TABELAS = ("raw.ssp_bo", "raw.relatos", "bronze.ssp_bo", "bronze.relatos", "silver.ssp_bo", "silver.relatos",
-           "gold.atencao_hexagono", "gold.serie_mensal_hexagono")
+           "gold.atencao_hexagono", "gold.serie_mensal_hexagono", "gold.atencao_trimestral_hexagono")
 
 
 def contagens() -> dict:
