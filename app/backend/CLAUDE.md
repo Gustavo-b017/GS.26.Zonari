@@ -13,6 +13,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 - `ZONARI_AMBIENTE`: só `dev` e `teste` liberam modo local. Ausente ou outro valor = **produção** (fail-closed).
 - Produção: `DATABASE_URL` obrigatório e `JWT_SECRET` com >= 32 caracteres; senão `RuntimeError` no import.
 - Dev/teste: `DATABASE_URL` padrão `sqlite:///./zonari.db`; `JWT_SECRET` vazio gera segredo aleatório (tokens invalidam ao reiniciar) e loga aviso.
+- `APPLICATIONINSIGHTS_CONNECTION_STRING` (opcional): liga telemetria Azure Monitor via `compartilhado/observabilidade.py` (`ativar()` no `main.py`); sem ela é no-op.
 - Demais: `JWT_EXPIRA_H` (24); `FRONTEND_DIST` (padrão `app/frontend/dist`; sem a pasta, não há fallback SPA); `VISAO_PATH` (padrão `Entregaveis/Visão.Computacional`; OCR exige Tesseract); `SEED_HEXAGONOS` (padrão `seed/hexagonos.csv`).
 
 ## Estrutura (`zonari_api/`)
