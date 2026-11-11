@@ -165,3 +165,8 @@ def test_gerar_convite_troca_codigo_em_colisao(client, monkeypatch, niveis):
     r = client.post("/api/circulo/convite", headers=cab(token_a))
     assert r.status_code == 200
     assert r.json()["codigo"] == "NOVO01"
+
+
+def test_convite_expira_em_com_fuso(client):
+    token, _ = cadastrar(client, "Ana", "ana@x.com")
+    assert client.post("/api/circulo/convite", headers=cab(token)).json()["expira_em"].endswith("+00:00")

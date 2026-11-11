@@ -213,3 +213,13 @@ def test_portas_score_e_hex(client, banco):
     s.close()
     marcado = [p for p in do_hex if p["id"] == confirmado["id"]][0]
     assert marcado["ja_confirmei"] is True and marcado["meu"] is False and marcado["confirmado"] is True
+
+
+def test_datas_saem_em_utc_com_fuso(client, banco):
+    token, _ = cadastrar(client, "a@exemplo.com")
+    corpo = criar(client, token).json()
+    assert corpo["criado_em"].endswith("+00:00") and corpo["expira_em"].endswith("+00:00")
+    s = banco()
+    do_hex = aplicacao.pontos_do_hex(s, corpo["h3"], None)
+    s.close()
+    assert do_hex[0]["criado_em"].endswith("+00:00") and do_hex[0]["expira_em"].endswith("+00:00")
