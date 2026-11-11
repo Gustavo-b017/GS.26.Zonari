@@ -7,7 +7,7 @@ Componente de **Generative AI for Engineering** (prof. Reinaldo Ramos) da Global
 
 Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari (pasta `Entregaveis/IA.Generativa`). Prazo: 19/11/2026.
 
-> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo.
+> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo. Prints reais do terminal da CLI (7 PNGs, 11/11/2026) em [`evidencias/prints/`](evidencias/prints/), na seção 7.
 
 ## 1. Problema
 
@@ -209,6 +209,7 @@ python -m zonari_ia chat                                      # interativo; "sai
 python -m pytest -q                                           # 83 testes, sem rede
 python -m evidencias.gerar                                    # chamadas REAIS -> evidencias/execucao_<data>.md
 python -m evidencias.gerar --so-avisos                         # só os 4 avisos -> evidencias/execucao_<data>_avisos.md (não sobrescreve a execução do bot)
+python -m evidencias.prints                                   # PNGs dos prints -> evidencias/prints/ (exige `pip install playwright` à parte; não está no requirements.txt)
 ```
 
 Dados fictícios (`dados/`; os `h3_index` são ilustrativos, não derivados de coordenadas):
@@ -221,6 +222,25 @@ Dados fictícios (`dados/`; os `h3_index` são ilustrativos, não derivados de c
 | `hexagono_exemplo_4.json` | volume alto com furtos de celular em avenida (volume 14, `elevado` permitido, tom de atenção) |
 
 ## 7. Exemplos de prompts e saídas
+
+### Prints de execução
+
+Gerados por `python -m evidencias.prints` (cada comando roda de verdade; a saída é a capturada, sem edição, fotografada em estilo terminal PowerShell). Execução de 11/11/2026.
+
+1. ![Testes](evidencias/prints/01_testes.png)
+   `pytest -v`: 83 testes passam (últimas 40 linhas da saída).
+2. ![Modelos](evidencias/prints/02_modelos.png)
+   `python -m zonari_ia modelos`: catálogo `:free` vigente, com contexto e `response_format` de cada um.
+3. ![Aviso moderado](evidencias/prints/03_aviso_moderado.png)
+   Aviso do hexágono 2 gerado por modelo real (`origem=modelo`, `publicavel=True`, 1 reparo).
+4. ![Aviso com anonimização](evidencias/prints/04_aviso_anonimizacao.png)
+   Hexágono 3 nesta execução caiu no fallback (`origem=fallback`, `publicavel=False`): mostra a contagem de dado pessoal removido antes do envio e os motivos de moderação (429/resposta vazia e os sinais de entrada). A resposta de modelo a esse hexágono está em [`execucao_2026-11-11_avisos_2.md`](evidencias/execucao_2026-11-11_avisos_2.md).
+5. ![Pergunta](evidencias/prints/05_pergunta.png)
+   `pergunta`: resposta com fonte real (`04-erros-comuns.md#endereco_nao_localizado`) e `confianca: alta`.
+6. ![Chat](evidencias/prints/06_chat.png)
+   `chat` com 2 perguntas: a do círculo de proteção é respondida com fonte; a fora do escopo devolve "não sei" sem chamar o modelo (`tentativas=0`).
+7. ![Erro sem chave](evidencias/prints/07_erro_sem_chave.png)
+   Sem `OPENROUTER_API_KEY`: erro controlado `LLM: OPENROUTER_API_KEY ausente`.
 
 **Execução real de 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)), sem edição à mão.** Resultado parcial: o `gemma-4-31b` e o `gemma-4-26b` devolveram 429 (limite de taxa dos modelos free) e `SSLError` intermitente na maior parte das tentativas; quem respondeu foi o fallback `nvidia/nemotron-3.5-super-vl:free` (e o `gemma-4-31b` em 1 resposta do bot).
 
