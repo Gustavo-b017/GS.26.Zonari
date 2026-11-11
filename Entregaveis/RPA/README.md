@@ -1,12 +1,12 @@
 # RPA: triagem de relatos de moradores (UiPath)
 
-Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech, turma 4ESPR, profa. Cibele Lopes Ribeiro). O robô `ZonariTriagemRelatos` lê relatos de moradores em planilha, mascara dados pessoais (LGPD), valida, agrupa duplicados e grava CSVs no esquema do pipeline de Dados do Zonari. Dados 100% fictícios.
+Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech, turma 4ESPR, profa. Cibele Lopes Ribeiro). O robô `ZonariTriagemRelatos` lê relatos de moradores em planilha Excel, valida (If / Else If), registra os válidos no Portal Zonari (página web local, tela de moderação do MVP) pelo Edge e grava status e protocolo de volta na planilha; o portal exporta `relatos_aprovados.csv` no esquema do pipeline de Dados. Só componentes dados em aula; nome/CPF/telefone nunca saem da planilha (LGPD). Dados 100% fictícios.
 
 ## Estrutura
 
 | Pasta/arquivo | O que é |
 |---|---|
-| `robo/` | Projeto UiPath Studio (`project.json`, `Main.xaml`, `Workflows/`, `Data/`), guia e referência em Python |
+| `robo/` | Projeto UiPath Studio (`project.json`, `Main.xaml` único, `Data/Input/`, `portal/index.html`), guia e referência em Python |
 | `analise/` | Assessment (xlsx), BPM As-Is/To-Be (bpmn + png), business case (md + pptx), diagnóstico RPA x API |
 | `relatorio/` | `modelo.md` + `gerar.py` geram `relatorio.pdf`; prints do aluno em `relatorio/prints/` |
 | `video/` | `roteiro.md` (até 3 min) e checklist de gravação; o aluno cria `link.txt` |
@@ -14,9 +14,10 @@ Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech,
 
 ## Checklist do aluno (em ordem)
 
+0. Antes de rodar: `python robo/referencia/gerar_dados.py` (limpa a planilha), botão **Limpar base** no portal, xlsx fechado no Excel, extensão UiPath do Edge com acesso a URLs de arquivo.
 1. Abrir `robo/project.json` no UiPath Studio e rodar `Main.xaml` (passo a passo em `robo/GUIA_STUDIO.md`).
-2. Comparar `robo/Data/Output/` com `robo/referencia/esperado/` (38 lidos, 20 aprovados, 3 duplicados, 15 revisão).
-3. Tirar os prints e salvar em `relatorio/prints/`: `studio_main.png`, `studio_subworkflow.png`, `execucao_output.png`, `saidas.png`.
+2. Conferir o resultado com `robo/referencia/esperado/` (38 lidos, 18 aprovados ZN-0001..0018, 17 revisão, 3 duplicados, 0 falhas). Opcional: salvar o CSV exportado em `robo/evidencias/relatos_aprovados.csv` (entra no zip).
+3. Tirar os prints e salvar em `relatorio/prints/`: `studio_main.png`, `studio_navegador.png` (card Use Browser com Type Into/Click/Get Text), `execucao_portal.png` (portal com relatos e protocolos), `planilha_resultado.png` (colunas J e K preenchidas), `resumo_messagebox.png`, e o `assessment.png` (passo 4).
 4. Abrir `analise/assessment/process_assessment_zonari.xlsx` no Excel, conferir com `resultado_calculado.md` e salvar o print do resultado em `relatorio/prints/assessment.png`.
 5. Conferir os `.bpmn` no Bizagi ou bpmn.io e abrir o `onepager.pptx`.
 6. Gravar o vídeo seguindo `video/roteiro.md`, subir e criar `video/link.txt` (só a URL).

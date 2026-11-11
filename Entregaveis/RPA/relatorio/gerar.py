@@ -294,7 +294,7 @@ def main():
     resumo = (RAIZ / "robo/referencia/esperado/resumo_execucao.txt").read_text(encoding="utf-8").strip()
     md = md.replace("{{resumo}}", resumo).replace("{{link_video}}", _link_video())
     para_pdf(md, REL / "relatorio.pdf")
-    falta = [p for p in ("assessment", "studio_main", "studio_subworkflow", "execucao_output", "saidas")
+    falta = [p for p in ("assessment", "studio_main", "studio_navegador", "execucao_portal", "planilha_resultado", "resumo_messagebox")
              if not (REL / "prints" / f"{p}.png").exists()]
     print("relatorio.pdf gerado" + (f" (prints pendentes: {', '.join(falta)})" if falta else ""))
 

@@ -2,9 +2,9 @@
 
 O Zonari mostra ao morador onde há mais registros de ocorrência por hexágono H3, combinando os BOs públicos da SSP-SP com relatos de moradores. O vocabulário do produto é "atenção", nunca "perigo". Os relatos chegam por formulário/planilha, de moradores e associações de bairro, e o app ainda não tem backend próprio para recebê-los.
 
-**Jornada do cidadão.** O morador vê um problema (furto, iluminação, perturbação), envia o relato pelo formulário e espera vê-lo no mapa do bairro. Entre o envio e o mapa existe um gargalo: um moderador voluntário copia cada relato, procura duplicados, apaga dados pessoais (nome, CPF, telefone, inclusive escritos no texto), confere bairro, categoria e coordenada, decide publicar ou segurar e digita na planilha que alimenta o Zonari. São cerca de 80 relatos por dia a 4 minutos cada (5,3 h/dia), com erro humano e risco de LGPD quando um CPF escapa para o mapa público.
+**Jornada do cidadão.** O morador vê um problema (furto, iluminação, perturbação), envia o relato pelo formulário e espera vê-lo no mapa do bairro. Entre o envio e o mapa existe um gargalo: um moderador voluntário copia cada relato, procura duplicados, apaga dados pessoais (nome, CPF, telefone, inclusive escritos no texto), confere bairro, categoria e coordenada, decide publicar ou segurar e digita o relato no Portal Zonari (a tela de moderação do MVP), que alimenta o mapa. São cerca de 80 relatos por dia a 4 minutos cada (5,3 h/dia), com erro humano e risco de LGPD quando um CPF escapa para o mapa público.
 
-**Processo escolhido: triagem de relatos de moradores.** É repetitivo, baseado em regras, de entrada digital e estruturada, e sem API disponível. O outro candidato avaliado, o download dos BOs da SSP-SP, foi descartado como caso de RPA (seção 3). O robô `ZonariTriagemRelatos` (UiPath Studio) faz a triagem de ponta a ponta e deixa ao moderador só as exceções.
+**Processo escolhido: triagem de relatos de moradores.** É repetitivo, baseado em regras, de entrada digital e estruturada, e sem API disponível. O outro candidato avaliado, o download dos BOs da SSP-SP, foi descartado como caso de RPA (seção 3). O robô `ZonariTriagemRelatos` (UiPath Studio) lê a planilha, registra os relatos válidos no Portal Zonari pelo navegador e grava o resultado de volta na planilha, deixando ao moderador só as exceções.
 
 ## 2. Assessment do processo
 
@@ -26,7 +26,7 @@ Dois processos do Zonari foram avaliados com os critérios de viabilidade da aul
 
 | Critério | Triagem de relatos | Download SSP-SP |
 |---|---|---|
-| Interface disponível | Só formulário/planilha, sem API | URL estável, acesso HTTP direto |
+| Interface disponível | Planilha e portal web, só pela tela, sem API | URL estável, acesso HTTP direto |
 | Volume e repetição | 80 relatos/dia, trabalho humano de 5,3 h/dia | 1 download por ciclo do pipeline, segundos |
 | Erro manual | Frequente (digitação, dado pessoal esquecido) | Nenhum |
 | Regras e dado estruturado | Sim, julgamento só nas exceções | Sim, mas trivial |
@@ -35,7 +35,7 @@ Dois processos do Zonari foram avaliados com os critérios de viabilidade da aul
 
 **Contraexemplo: download da SSP-SP.** O processo passa nos filtros técnicos (digital, estruturado, baseado em regras), mas falha no que importa: existe interface programática. Um robô de tela seria mais frágil, mais caro (licença e máquina) e mais lento que um `requests` em Python dentro do pipeline de Dados. Por isso o download segue em HTTP, já implantado, e não vira robô.
 
-**RPA como solução tática.** Para a triagem, o RPA ocupa a lacuna enquanto o relato entra por planilha: prazo curto, sem backend de relatos e custo zero no piloto (UiPath Community). Quando o app tiver API e backend próprios, a validação nativa (schema, checagem de bairro/categoria/coordenada, máscara antes de gravar, deduplicação por consulta e rejeição imediata com mensagem ao morador) faz o mesmo com mais robustez, e o robô deve ser desligado. As regras do robô viram a especificação do backend futuro, então nada se perde. Pontos de atenção: acoplamento ao layout da planilha, regex que não cobre todo dado pessoal em texto livre (por isso há fila de revisão) e lista de palavras de alerta que exige manutenção.
+**RPA como solução tática.** O Portal Zonari é nosso: o robô digita numa tela que a própria equipe controla, sinal claro de que RPA é a ponte e não o destino. Enquanto o MVP não tem backend de relatos, o RPA ocupa a lacuna: prazo curto, sem API e custo zero no piloto (UiPath Community). Quando o portal ganhar API e validação no backend (schema, checagem de bairro/categoria/coordenada, dado pessoal, deduplicação por consulta e rejeição imediata com mensagem ao morador), isso substitui o robô, que deve ser desligado. As regras do robô viram a especificação do backend, então nada se perde. Pontos de atenção: acoplamento ao layout da planilha e aos `id` do portal, heurística de dado pessoal que não cobre todo texto livre (por isso há revisão humana) e lista de palavras de alerta que exige manutenção.
 
 **Decisão:** automatizar a triagem com UiPath; manter o download da SSP-SP em Python/HTTP; planejar a troca do robô por validação nativa.
 
@@ -49,55 +49,69 @@ Os dois fluxos estão em BPMN 2.0 (`analise/bpm/as_is.bpmn` e `to_be.bpmn`, impo
 
 Principais mudanças do As-Is para o To-Be:
 
-- Leitura, mascaramento de CPF/telefone e normalização passam do moderador para o robô, sempre pela mesma regra.
-- A validação (texto, bairro, categoria, coordenada, palavra de alerta) vira uma sequência de decisões determinísticas; o que falha vai para a fila de revisão com o motivo, nunca é descartado em silêncio.
-- Duplicados são agrupados em um relato com contagem de `confirmacoes`.
-- A saída são dois CSVs (aprovados e revisão) e um resumo da execução, no esquema do pipeline de Dados.
-- O moderador deixa de digitar e passa a decidir apenas os casos ambíguos.
+- Leitura da planilha, normalização do bairro e validação passam do moderador para o robô, sempre pela mesma regra.
+- A validação (texto, bairro, categoria, coordenada, dado pessoal, palavra de alerta, duplicado) vira uma cadeia de decisões determinísticas; o que falha recebe o status `REVISAO` com o motivo (ou `DUPLICADO`) e nunca é descartado em silêncio.
+- O robô registra os relatos válidos no Portal Zonari, lê o protocolo `ZN-NNNN` devolvido e grava status e protocolo na planilha; no fim exporta `relatos_aprovados.csv` no esquema do pipeline de Dados.
+- Nome, CPF e telefone nunca saem da planilha: o robô só digita bairro, categoria, data, latitude, longitude e texto.
+- O moderador deixa de digitar os relatos válidos e passa a decidir apenas os marcados `REVISAO` ou `DUPLICADO`.
 
 ## 5. O robô no UiPath Studio
 
-Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB). Lê `Data/Input/relatos_recebidos.xlsx` (aba `Respostas`, 38 linhas 100% fictícias com todos os casos de borda) e grava CSVs em `Data/Output/`.
+Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB), um único `Main.xaml`. Lê `Data/Input/relatos_recebidos.xlsx` (abas `Respostas`, `Bairros` e `Categorias`; 38 relatos 100% fictícios com todos os casos de borda), registra os válidos no **Portal Zonari** (`robo/portal/index.html`, página web local que faz o papel da tela de moderação do MVP) pelo Edge e grava `status` (coluna J) e `protocolo` (coluna K) de volta na planilha.
 
-**Arquitetura dos workflows** (`Main.xaml` orquestra, um workflow por etapa):
+**Atividades usadas, e por quê só elas.** O trabalho só pode usar os componentes ensinados em aula, então o robô foi desenhado com esta lista fechada: Sequence, Assign, If / Else If, Use Excel File (Excel Process Scope), For Each Excel Row, Write Cell, Use Browser (Edge), Type Into, Click, Get Text e Message Box. Não há sub-workflows (Invoke Workflow), Try Catch, Retry Scope, Log Message, arquivos CSV nem Regex; expressões VB simples (`Trim`, `ToLower`, `Replace`, `Contains`, `Length`, `Double.TryParse`) fazem o resto.
 
-| Workflow | Papel |
-|---|---|
-| Main | Fluxo principal, Try Catch global e loop por linha |
-| Inicializar | Lê Config, cria pastas e as tabelas de aprovados, revisão e duplicados |
-| LerRelatos | Retry Scope + Excel moderno; mascara o texto; nunca lê nome, telefone nem CPF |
-| TriarRelato | Regras de uma linha; devolve o motivo (vazio = aprovado) |
-| RegistrarRelato | Aprova, soma confirmacoes em duplicado ou envia à revisão |
-| GravarSaidas | Escreve os CSVs (UTF-8 sem BOM) |
-| GerarResumo | Escreve resumo_execucao.txt |
+**Estrutura do `Main.xaml`** (árvore igual à vista em aula):
 
-**Regras de triagem**, na ordem em que são avaliadas (o primeiro motivo que falha vence): texto vazio ou curto (menos de 15 caracteres), bairro inválido (lista de 26 bairros), categoria inválida (6 categorias), coordenada inválida, coordenada fora da caixa de São Paulo, palavra de alerta (termos agressivos, em respeito ao tom "atenção"). A chave de duplicidade é bairro + texto normalizado (sem acento, minúsculo).
+```
+Sequence (Main)
+ +- Assign: raiz, URL do portal, listas e contadores
+ +- Excel Process Scope
+     +- Use Excel File (relatos_recebidos.xlsx)
+         +- For Each Excel Row (Bairros, Categorias): listas "|A|B|"
+         +- For Each Excel Row (Respostas, colunas A..K)
+         |   +- If / Else If: ja tem status > texto curto > bairro
+         |   |    > categoria > coordenada > dado pessoal > alerta
+         |   |    > duplicado (cada ramo: Write Cell do status, col. J)
+         |   +- Else: Use Browser (Edge, Portal Zonari)
+         |        +- Type Into x6 (bairro, categoria, data,
+         |        |    latitude, longitude, texto)
+         |        +- Click "Registrar"
+         |        +- Get Text do protocolo ZN-NNNN
+         |        +- Write Cell: protocolo (K) e status (J)
+         +- Use Browser: Click "Exportar" (baixa o CSV)
+ +- Message Box: resumo da execucao
+```
 
-**Resiliência.** (1) `Retry Scope` na leitura do Excel: 3 tentativas, para arquivo aberto ou travado. (2) `Try Catch` por linha: uma exceção (por exemplo carimbo ilegível) manda a linha para revisão como `erro de processamento` e o loop segue. (3) `Try Catch` global: Log Fatal, e o resumo é gravado com o erro. (4) Logs por etapa e por relato (Info; Warn para revisão; Error para linha com exceção) no painel Output. Os parâmetros ficam em `Data/Config/` (caixa de SP, tamanho mínimo, tentativas, bairros, categorias, palavras de alerta), sem valor fixo no fluxo.
+**Regras de triagem**, na ordem em que são avaliadas (o primeiro motivo que falha vence): relato já com status (pulado, o que torna a reexecução idempotente), texto curto (menos de 15 caracteres), bairro inválido (26 bairros, comparados em maiúsculas e sem acento), categoria inválida (6 categorias), coordenada inválida ou fora da caixa de São Paulo, possível dado pessoal no texto (menção a `cpf`, `telefone`, `whats`), palavra de alerta (termos agressivos, em respeito ao tom "atenção") e duplicado (mesmo bairro normalizado e mesmo texto em minúsculas de um relato já registrado). Duplicados recebem o status `DUPLICADO` e não são reenviados.
 
-**LGPD.** Nome, telefone e CPF ficam em colunas que o robô não lê. CPF e telefone escritos dentro do texto livre são mascarados (`***.***.***-**` e `(**) *****-****`), inclusive nas linhas enviadas à revisão. Todos os dados de teste são fictícios (CPFs inválidos, telefones `(11) 90000-00NN`).
+**Resiliência, só com o permitido.** (1) Idempotência: o status na coluna J é a memória do robô e a planilha é salva a cada linha; reexecutar pula o que já foi feito e só refaz `FALHA NO ENVIO`. (2) Validação antes de digitar: as regras rodam antes de abrir o navegador. (3) Conferência do envio: o portal zera o protocolo a cada clique em Registrar, então protocolo vazio no Get Text vira `FALHA NO ENVIO`, refeita na próxima execução. (4) Propriedades das atividades de UI: `Timeout`, `ContinueOnError` e verificação (Verify) em Type Into, Click e Get Text.
+
+**LGPD.** Nome, telefone e CPF ficam nas colunas B, C e D, que o robô nunca lê nem digita: o dado pessoal não sai da planilha. Relato cujo texto cita CPF ou telefone vai para `REVISAO: possivel dado pessoal` e não é enviado ao portal. Todos os dados de teste são fictícios (CPFs inválidos, telefones `(11) 90000-00NN`).
 
 ![Main.xaml no UiPath Studio](prints/studio_main.png)
 
-![Sub-workflow (TriarRelato) no UiPath Studio](prints/studio_subworkflow.png)
+![Card Use Browser com Type Into, Click e Get Text](prints/studio_navegador.png)
 
-![Execução: logs no painel Output](prints/execucao_output.png)
+![Execução: Portal Zonari com os relatos registrados e os protocolos](prints/execucao_portal.png)
 
-![Saídas geradas em Data/Output](prints/saidas.png)
+![Planilha após a execução, com status (J) e protocolo (K)](prints/planilha_resultado.png)
 
-**Resultado esperado da execução** (`referencia/esperado/resumo_execucao.txt`, gerado pelas mesmas regras em Python com semente fixa, para comparar com a saída do Studio):
+![Message Box com o resumo final](prints/resumo_messagebox.png)
+
+**Resultado esperado da execução** (`referencia/esperado/resumo_execucao.txt`, gerado pelas mesmas regras em Python com semente fixa, para comparar com o Message Box do Studio):
 
 ```
 {{resumo}}
 ```
 
-Em resumo: 38 relatos lidos, 20 aprovados (únicos), 3 duplicados agrupados (23 confirmações) e 15 enviados à revisão.
+Em resumo: 38 relatos lidos, 18 aprovados (`ZN-0001` a `ZN-0018`), 17 enviados à revisão e 3 duplicados, sem falhas. Conferência linha a linha em `referencia/esperado/status_esperado.csv`.
 
 ## 6. Integração com o MVP e o pipeline de Dados
 
-`relatos_aprovados.csv` tem o esquema `relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes`, idêntico ao de `Entregaveis/Dados/amostras/relatos_ficticios.csv`. O pipeline de Dados lê esse arquivo em `raw.carregar_relatos` (pasta definida por `ZONARI_AMOSTRAS_DIR`), cruza os relatos com os hexágonos H3 na camada gold e alimenta o export de atenção usado pelo MVP e pela IA Generativa.
+O Portal Zonari tem o botão **Exportar**, que baixa `relatos_aprovados.csv` com o esquema `relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes` (UTF-8 sem BOM, `confirmacoes` = 1), idêntico ao de `Entregaveis/Dados/amostras/relatos_ficticios.csv`. O pipeline de Dados lê esse arquivo em `raw.carregar_relatos` (pasta definida por `ZONARI_AMOSTRAS_DIR`), cruza os relatos com os hexágonos H3 na camada gold e alimenta o export de atenção usado pelo MVP e pela IA Generativa.
 
-Para plugar: copiar a saída do robô para a pasta `amostras/` do pipeline com o nome `relatos_ficticios.csv` (ou apontar `ZONARI_AMOSTRAS_DIR` para uma pasta com o arquivo renomeado) e rodar a task `raw_relatos`. Os ids `rpa-NNNN` não colidem com os `rel-NNNN` da amostra. A fila `relatos_revisao.csv` não entra no pipeline: é a lista de trabalho do moderador. Assim o robô é o primeiro elo da cadeia relato do morador, triagem e anonimização, hexágono H3 e mapa de atenção.
+Para plugar: copiar o CSV baixado para a pasta `amostras/` do pipeline com o nome `relatos_ficticios.csv` (ou apontar `ZONARI_AMOSTRAS_DIR` para uma pasta com o arquivo renomeado) e rodar a task `raw_relatos`. Os ids `ZN-NNNN` não colidem com os `rel-NNNN` da amostra. Relatos `REVISAO` e `DUPLICADO` ficam só na planilha, como lista de trabalho do moderador. Quando o MVP real existir, basta trocar a URL do portal (variável `urlPortal` do `Main.xaml`) pela dele e reindicar os seletores. Assim o robô é o primeiro elo da cadeia: relato do morador, triagem, Portal Zonari, hexágono H3 e mapa de atenção.
 
 ## 7. Business case
 
@@ -125,15 +139,16 @@ Ponto de virada: com R$ 1,65 de valor por relato automatizado, o volume mínimo 
 
 Leitura: o piloto no cenário A se paga em menos de 2 meses. O cenário B é o conservador: payback de cerca de 10 meses e folga pequena sobre o ponto de virada (payback em 12 meses exige cerca de 74 relatos/dia). Ressalva honesta: o moderador hoje é voluntário, então o custo As-Is é custo de oportunidade; o ganho real é capacidade e prazo de publicação. Ganhos não financeiros: LGPD padronizada e auditável, menor tempo entre relato e publicação, critérios iguais para todos e moderador focado nos casos que pedem julgamento.
 
-Riscos principais: baixo volume (usar Community, revisar no ponto de virada), mudança de layout da planilha (validação de colunas e Try Catch global), dado pessoal que escapa da regex (revisão humana e testes com amostras sintéticas), palavras de alerta mal calibradas (lista versionada, dúvida vai à revisão) e robô virar dívida quando o app tiver backend (tratar como solução tática).
+Riscos principais: baixo volume (usar Community, revisar no ponto de virada), mudança de layout da planilha ou dos `id` do portal (conferência do protocolo e reindicação do alvo), dado pessoal que escapa da heurística de palavras-chave (revisão humana e testes com amostras sintéticas), palavras de alerta mal calibradas (lista versionada, dúvida vai à revisão) e robô virar dívida quando o app tiver backend (tratar como solução tática).
 
 ## 8. Limitações e próximos passos
 
-- Os `.xaml` foram gerados por script e validados por parse XML e referências; a execução no Studio é comprovada pelos prints desta entrega.
-- Volume, AHT e taxas de exceção e erro são estimativas do piloto; medir com `resumo_execucao.txt` e recalcular o business case.
-- A regex de CPF/telefone não cobre todo dado pessoal em texto livre, e a lista de palavras de alerta exige manutenção.
-- O robô depende do layout da planilha e do Excel instalado (atividades modernas de Excel).
-- Próximos passos: agendar a execução diária no Orchestrator, ligar a saída direto ao pipeline de Dados e substituir o robô por validação nativa quando o backend de relatos existir.
+- O `Main.xaml` foi gerado por script e validado por parse XML, referências e simulação do fluxo contra as 38 linhas; a execução no Studio (seletores no Edge real) é comprovada pelos prints desta entrega.
+- Por restrição didática (só componentes dados em aula), o robô não usa Try Catch, Retry Scope nem Log Message. Próximo passo de robustez: Retry Scope na abertura da planilha, Try Catch por relato e logs estruturados.
+- Volume, AHT e taxas de exceção e erro são estimativas do piloto; medir com o resumo da execução e recalcular o business case.
+- A heurística de dado pessoal (palavras-chave) não cobre todo texto livre, e a lista de palavras de alerta exige manutenção.
+- O robô depende do layout da planilha, do Excel instalado e dos `id` do portal.
+- Próximos passos: agendar a execução diária no Orchestrator, ligar a saída direto ao pipeline de Dados e substituir o robô por validação no backend quando o portal tiver API.
 
 ## Vídeo da solução
 

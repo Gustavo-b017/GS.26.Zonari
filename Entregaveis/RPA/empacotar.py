@@ -1,4 +1,4 @@
-"""Gera dist/RPA_Zonari_RM553076.zip (PDF + robo/ + analise/ + link_video.txt).
+"""Gera dist/RPA_Zonari_RM553076.zip (PDF + robo/ com portal/ e evidencias/ + analise/ + prints + link_video.txt).
 Uso, em Entregaveis/RPA:  python empacotar.py   (--rascunho gera mesmo faltando PDF, link ou prints)."""
 import sys
 import zipfile
@@ -7,7 +7,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 DIST = RAIZ / "dist"
 ZIP = DIST / "RPA_Zonari_RM553076.zip"
-PRINTS = ["assessment", "studio_main", "studio_subworkflow", "execucao_output", "saidas"]
+PRINTS = ["assessment", "studio_main", "studio_navegador", "execucao_portal", "planilha_resultado", "resumo_messagebox"]
 IGNORAR_DIRS = {".local", ".screenshots", "__pycache__", ".pytest_cache", ".objects", ".settings", ".tmh"}
 ANALISE_EXT = {".xlsx", ".bpmn", ".png", ".pptx", ".md", ".py"}
 
@@ -24,7 +24,7 @@ def faltas() -> list[str]:
 
 
 def arquivos():
-    """(origem, caminho no zip). Saídas reais de Data/Output entram como evidência (o .gitkeep não)."""
+    """(origem, caminho no zip). Tudo de robo/ entra (inclui portal/ e, se existir, evidencias/relatos_aprovados.csv salvo pelo aluno)."""
     pdf = RAIZ / "relatorio/relatorio.pdf"
     if pdf.exists():
         yield pdf, "relatorio.pdf"
