@@ -47,8 +47,8 @@ for _api in (identidade_api, territorio_api, atencao_api, moradia_api, circulo_a
 LIMITE_CORPO = 11 * 1024 * 1024
 _CSP = (
     "script-src 'self'; style-src 'self' 'unsafe-inline'; "
-    "img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://*.cartocdn.com; "
-    "connect-src 'self' https://*.basemaps.cartocdn.com https://*.cartocdn.com; "
+    "img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://*.cartocdn.com https://server.arcgisonline.com; "
+    "connect-src 'self' https://*.basemaps.cartocdn.com https://*.cartocdn.com https://server.arcgisonline.com; "
     "worker-src 'self' blob:; default-src 'self'; frame-ancestors 'none'; base-uri 'self'; "
     "form-action 'self'; font-src 'self' data:"
 )
