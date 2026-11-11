@@ -1,0 +1,107 @@
+name: MVP Zonari
+
+on:
+  push:
+    branches: [main, feat/mvp]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Testes (backend e frontend)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: app/backend/requirements.txt
+
+      - name: Instalar dependências do backend
+        run: pip install -r app/backend/requirements.txt
+
+      - name: Testes do backend
+        working-directory: app/backend
+        env:
+          ZONARI_AMBIENTE: teste
+        run: pytest -q
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: app/frontend/package-lock.json
+
+      - name: Instalar dependências do frontend
+        working-directory: app/frontend
+        run: npm ci
+
+      - name: Build do frontend
+        working-directory: app/frontend
+        run: npm run build
+
+  imagem:
+    name: Imagem Docker (GHCR)
+    needs: testes
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Owner em minúsculas (exigência do GHCR)
+        id: owner
+        run: echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login no GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build e push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: app/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ steps.owner.outputs.owner }}/zonari:${{ github.sha }}
+            ghcr.io/${{ steps.owner.outputs.owner }}/zonari:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy (Azure App Service)
+    needs: imagem
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ZONARI_DEPLOY_ATIVO == 'true'
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - name: Owner em minúsculas (exigência do GHCR)
+        id: owner
+        run: echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy da imagem no App Service
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          images: ghcr.io/${{ steps.owner.outputs.owner }}/zonari:${{ github.sha }}
+
+      - name: Health check em produção
+        run: curl --fail --retry 10 --retry-delay 15 https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net/api/health

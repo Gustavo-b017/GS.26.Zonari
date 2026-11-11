@@ -1,0 +1,22 @@
+# Contexto do build = raiz do repo: docker build -f app/Dockerfile .
+.git
+**/.git
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.db
+**/.evidencias
+app/backend/tests
+docs
+data
+
+# Entregaveis: só a Visão entra, e só pipeline/, geo/ e tessdata/ (ordem importa: última regra vence)
+Entregaveis/*
+!Entregaveis/Visão.Computacional
+Entregaveis/Visão.Computacional/*
+!Entregaveis/Visão.Computacional/pipeline
+!Entregaveis/Visão.Computacional/geo
+!Entregaveis/Visão.Computacional/tessdata
