@@ -97,6 +97,7 @@ jobs:
         run: echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
 
       - name: Deploy da imagem no App Service
+        id: deploy
         uses: azure/webapps-deploy@v2
         with:
           app-name: ${{ vars.AZURE_WEBAPP_NAME }}
@@ -104,4 +105,7 @@ jobs:
           images: ghcr.io/${{ steps.owner.outputs.owner }}/zonari:${{ github.sha }}
 
       - name: Health check em produção
-        run: curl --fail --retry 10 --retry-delay 15 https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net/api/health
+        # URL devolvida pelo deploy: com "nome de host padrão exclusivo" o domínio não é <nome>.azurewebsites.net
+        env:
+          URL_APP: ${{ steps.deploy.outputs.webapp-url }}
+        run: curl --fail --retry 10 --retry-delay 15 --retry-all-errors "${URL_APP%/}/api/health"
