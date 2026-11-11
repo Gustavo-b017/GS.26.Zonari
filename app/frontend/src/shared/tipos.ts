@@ -24,6 +24,7 @@ export interface HexagonoResumo {
   nivel: Nivel;
   bos_90d: number;
   pontos_ativos: number;
+  estimado: boolean;
 }
 
 export interface BosPorCategoria {
@@ -41,6 +42,7 @@ export interface HexagonoDetalhe {
   bos_por_categoria: BosPorCategoria;
   bairro: string | null;
   pontos: Ponto[];
+  estimado: boolean;
 }
 
 export interface Ponto {

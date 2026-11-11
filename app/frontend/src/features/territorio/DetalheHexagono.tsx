@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Alert, Badge, Button, EmptyState, Spinner } from '../../design-system';
+import { Alert, Badge, Button, EmptyState, Spinner, Texto } from '../../design-system';
 import { ListaPontos } from '../atencao/ListaPontos';
 import { rotuloNivel } from './cor';
 import { useDetalhe } from './useHexagonos';
@@ -29,7 +29,7 @@ export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => v
     );
 
   const d = carga.dados;
-  if (d.score === 0 && d.bos_90d === 0 && d.pontos.length === 0)
+  if (!d.estimado && d.score === 0 && d.bos_90d === 0 && d.pontos.length === 0)
     return (
       <EmptyState
         icone="check"
@@ -41,6 +41,11 @@ export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => v
   return (
     <div className="detalhe">
       <Badge tom={d.nivel}>{rotuloNivel(d.nivel)}</Badge>
+      {d.estimado && (
+        <Texto icone="info">
+          Estimado pelas áreas vizinhas: não há registros neste ponto, mas há em pelo menos 3 hexágonos ao redor.
+        </Texto>
+      )}
       <dl className="dados">
         {d.bairro && (
           <>
@@ -48,14 +53,18 @@ export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => v
             <dd>{d.bairro}</dd>
           </>
         )}
-        <dt>Registros (90 dias)</dt>
-        <dd>{d.bos_90d}</dd>
-        {CATEGORIA.map(([chave, rotulo]) => (
-          <Fragment key={chave}>
-            <dt>{rotulo}</dt>
-            <dd>{d.bos_por_categoria[chave]}</dd>
-          </Fragment>
-        ))}
+        {!d.estimado && (
+          <>
+            <dt>Registros (90 dias)</dt>
+            <dd>{d.bos_90d}</dd>
+            {CATEGORIA.map(([chave, rotulo]) => (
+              <Fragment key={chave}>
+                <dt>{rotulo}</dt>
+                <dd>{d.bos_por_categoria[chave]}</dd>
+              </Fragment>
+            ))}
+          </>
+        )}
       </dl>
       <section aria-label="Pontos de atenção">
         <h3>Pontos de atenção</h3>
