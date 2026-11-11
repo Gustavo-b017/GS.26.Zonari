@@ -76,7 +76,7 @@ node app/dev.mjs
 
 Abra `http://localhost:5173` (app) · API em `http://localhost:8000/api/health`. Ctrl+C derruba os dois. O script usa `ZONARI_AMBIENTE=dev` e um `JWT_SECRET` fixo de desenvolvimento (se já houver `JWT_SECRET` no ambiente, ele é respeitado).
 
-- Banco local é SQLite em `app/backend/zonari.db`. Para zerar os dados, pare o script e apague esse arquivo.
+- Banco: sem configuração, é SQLite em `app/backend/zonari.db` (para zerar, pare o script e apague o arquivo). Para usar o Supabase, copie `app/backend/.env.example` para `app/backend/.env` e cole a `DATABASE_URL` (Transaction pooler, porta 6543). Atenção: é o **mesmo banco da produção**; dados de teste aparecem no app publicado. Nunca commitar o `.env` (já está no `.gitignore`). O script mostra qual banco usou, sem exibir a URL.
 - OCR do comprovante exige o Tesseract instalado localmente. Sem ele, o resto do app funciona normalmente.
 
 Testes e build:

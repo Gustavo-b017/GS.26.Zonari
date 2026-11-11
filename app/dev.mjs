@@ -1,6 +1,6 @@
 // Sobe API (uvicorn) e web (Vite) juntos em dev. Só stdlib. Uso: node app/dev.mjs
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +11,20 @@ const WIN = process.platform === 'win32';
 // Só dev; produção usa o segredo do Azure.
 const JWT_DEV = 'zonari-dev-jwt-secret-so-local-nao-usar-em-producao-0123456789';
 const PY = path.join(BACK, '.venv', WIN ? 'Scripts/python.exe' : 'bin/python');
+
+// app/backend/.env (CHAVE=valor): ignora linhas vazias, comentários e valores vazios.
+function lerEnv(arquivo) {
+  if (!existsSync(arquivo)) return {};
+  const vars = {};
+  for (const linha of readFileSync(arquivo, 'utf8').split(/\r?\n/)) {
+    const l = linha.trim();
+    const i = l.indexOf('=');
+    if (!l || l.startsWith('#') || i <= 0) continue;
+    const valor = l.slice(i + 1).trim().replace(/^(['"])(.*)\1$/, '$2');
+    if (valor) vars[l.slice(0, i).trim()] = valor;
+  }
+  return vars;
+}
 
 const pendencias = [];
 if (!existsSync(PY)) {
@@ -24,9 +38,16 @@ if (pendencias.length) {
   process.exit(1);
 }
 
+// Precedência: ambiente > .env > padrões do script. Nunca logar valores.
+const env = { ZONARI_AMBIENTE: 'dev', JWT_SECRET: JWT_DEV, ...lerEnv(path.join(BACK, '.env')), ...process.env };
+const dbUrl = env.DATABASE_URL || '';
+console.log(dbUrl.startsWith('postgresql')
+  ? 'Banco: Supabase (app/backend/.env)'
+  : 'Banco: SQLite local (app/backend/zonari.db)');
+
 const api = spawn(PY, ['-m', 'uvicorn', 'zonari_api.main:app', '--reload', '--port', '8000'], {
   cwd: BACK,
-  env: { ...process.env, ZONARI_AMBIENTE: 'dev', JWT_SECRET: process.env.JWT_SECRET || JWT_DEV },
+  env,
   stdio: ['ignore', 'pipe', 'pipe'],
   detached: !WIN, // POSIX: grupo próprio para matar a árvore com kill(-pid)
 });
