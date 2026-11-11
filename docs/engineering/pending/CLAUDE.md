@@ -10,6 +10,7 @@ Infra e produto:
 - **2026-11-11-monitoramento-alertas-portal.md** — teste de disponibilidade em `/api/health` e regra de alerta 5xx ainda não criados no portal Azure.
 - **2026-11-11-genai-integracao-app.md** — o bot/aviso da IA Generativa não é chamado pelo app.
 - **2026-11-11-lgpd-exclusao-de-conta.md** — não há rota para o morador excluir conta e casa.
+- **2026-11-11-localizacao-em-tempo-real-no-circulo.md** — futuro: compartilhar localização em tempo real com o círculo ou com membros escolhidos, e excluir membro específico; revisa a decisão "círculo nunca vê localização".
 
 Qualidade e segurança:
 - **2026-11-11-pii-numero-por-extenso.md** — filtro da descrição não pega telefone por extenso nem "dot com".

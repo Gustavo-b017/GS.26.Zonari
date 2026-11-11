@@ -93,14 +93,14 @@ export function PerfilScreen() {
         {usuario.papel === 'operador' && <Badge>Operador · modera pontos</Badge>}
       </PerfilCabecalho>
 
-      <Card titulo="Minha casa">
-        <MinhaCasa estado={casa} />
-      </Card>
-
       <Secao titulo="Minha participação">
         <Participacao estado={resumo} />
         <Texto>Cada relato confirmado ajuda a sua região a ficar mais segura.</Texto>
       </Secao>
+
+      <Card titulo="Minha casa">
+        <MinhaCasa estado={casa} />
+      </Card>
 
       <Secao titulo="Privacidade">
         <Card>

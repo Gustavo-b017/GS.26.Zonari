@@ -8,21 +8,34 @@
 
 .perfil-cab {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--espaco-2);
+  align-items: center;
+  gap: var(--espaco-3);
 }
 
-.perfil-cab__nome {
+.perfil-cab .avatar {
+  flex-shrink: 0;
+}
+
+.perfil-cab__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.perfil-cab__nome,
+.perfil-cab__email {
   margin: 0;
-  overflow-wrap: anywhere;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .perfil-cab__email {
-  margin: 0;
   font-size: 0.875rem;
   color: var(--texto-suave);
-  overflow-wrap: anywhere;
 }
 
 .estatisticas {
