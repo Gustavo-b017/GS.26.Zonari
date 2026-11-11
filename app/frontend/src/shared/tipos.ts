@@ -111,6 +111,13 @@ export interface Membro {
   tem_casa: boolean;
 }
 
+/** GET /api/me/resumo: contagens do próprio usuário. */
+export interface Resumo {
+  relatos: number;
+  confirmacoes: number;
+  membros_circulo: number;
+}
+
 export interface Convite {
   codigo: string;
   expira_em: string;

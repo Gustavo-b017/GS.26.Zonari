@@ -26,3 +26,5 @@ export { Secao } from './components/Secao';
 export { Texto } from './components/Texto';
 export { Mira } from './components/Mira';
 export { OpcaoCartao } from './components/OpcaoCartao';
+export { Estatistica } from './components/Estatistica';
+export { PerfilCabecalho } from './components/PerfilCabecalho';

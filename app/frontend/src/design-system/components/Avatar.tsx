@@ -8,10 +8,10 @@ function iniciais(nome: string): string {
   return (partes.length === 1 ? primeira.slice(0, 1) : primeira[0] + ultima[0]).toLocaleUpperCase('pt-BR');
 }
 
-export function Avatar({ nome }: { nome: string }) {
+export function Avatar({ nome, grande }: { nome: string; grande?: boolean }) {
   const soma = [...nome].reduce((acc, c) => acc + c.charCodeAt(0), 0);
   return (
-    <span className={`avatar ${FUNDOS[soma % FUNDOS.length]}`} aria-hidden="true">
+    <span className={`avatar ${FUNDOS[soma % FUNDOS.length]}${grande ? ' avatar--grande' : ''}`} aria-hidden="true">
       {iniciais(nome)}
     </span>
   );
