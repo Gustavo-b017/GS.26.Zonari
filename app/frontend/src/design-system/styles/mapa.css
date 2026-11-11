@@ -146,6 +146,38 @@
   stroke-width: 2.2;
 }
 
+.pin-membro { /* marker HTML de membro do círculo: bolinha com inicial + primeiro nome; sem capturar toque */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.pin-membro__bolinha {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--superficie);
+  border-radius: var(--raio-pill);
+  background: var(--cor-marca-forte);
+  color: var(--texto-invertido);
+  font: 700 14px/1 var(--fonte);
+  box-shadow: var(--sombra);
+}
+
+.pin-membro__rotulo {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: var(--raio-pill);
+  background: var(--superficie);
+  color: var(--texto);
+  font: 600 12px/1.3 var(--fonte);
+  box-shadow: var(--sombra);
+  white-space: nowrap;
+}
+
 .previa {
   margin: 0;
 }

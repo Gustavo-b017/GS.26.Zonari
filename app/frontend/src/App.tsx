@@ -6,6 +6,7 @@ import { PerfilScreen } from './features/identidade/PerfilScreen';
 import { MapaScreen } from './features/territorio/MapaScreen';
 import { CirculoScreen } from './features/circulo/CirculoScreen';
 import { CadastroCasaScreen } from './features/moradia/CadastroCasaScreen';
+import { EnvioPosicao } from './features/localizacao/EnvioPosicao';
 
 type Aba = 'mapa' | 'circulo' | 'perfil';
 
@@ -61,6 +62,7 @@ export function App() {
             aoVoltar={() => irPara('perfil')}
           />
         </div>
+        <EnvioPosicao />
       </div>
     );
   }
@@ -72,6 +74,7 @@ export function App() {
       <div className="conteudo">
         <Tela />
       </div>
+      <EnvioPosicao />
       <TabBar
         atual={aba}
         itens={ABAS.map((a) => ({ id: a.id, rotulo: a.rotulo, icone: a.icone, href: `#${a.id}` }))}

@@ -5,7 +5,7 @@ const BASE = '/api';
 const CHAVE_TOKEN = 'zonari.token';
 
 type Dados = Record<string, unknown> | null;
-export type Metodo = 'GET' | 'POST' | 'DELETE';
+export type Metodo = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
 let token: string | null = null;
 try {
