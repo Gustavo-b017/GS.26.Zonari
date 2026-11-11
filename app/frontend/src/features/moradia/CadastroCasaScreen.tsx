@@ -159,7 +159,10 @@ export function CadastroCasaScreen({ aoConcluir, aoVoltar }: CadastroCasaScreenP
             <Badge tom={c.casa.nivel}>Nível de atenção: {NIVEL[c.casa.nivel]}</Badge>
             <Texto icone="cadeado">Só você vê a localização da sua casa.</Texto>
           </Card>
-          <Button block onClick={aoConcluir}>
+          <Button block onClick={() => (window.location.hash = 'mapa')}>
+            Ver no mapa
+          </Button>
+          <Button variant="secondary" block onClick={aoConcluir}>
             Concluir
           </Button>
         </>

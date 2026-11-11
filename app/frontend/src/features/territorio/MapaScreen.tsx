@@ -4,6 +4,7 @@ import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { latLngToCell } from 'h3-js';
 import { Alert, BottomSheet, Button, Legenda, MapaPalco, Spinner } from '../../design-system';
+import { PinCasa } from '../moradia/PinCasa';
 import { pontoNoToque, PontosNoMapa } from '../atencao/CamadaPontos';
 import { criarCamadaCalor } from './CamadaCalor';
 import { GRADIENTE_CSS } from './cor';
@@ -88,6 +89,7 @@ export function MapaScreen({ children }: { children?: ReactNode }) {
             </Button>
           </Alert>
         )}
+        {mapa && dados?.casa && <PinCasa mapa={mapa} casa={dados.casa} />}
         {mapa && <PontosNoMapa mapa={mapa} versao={versao} onMudou={mudou} />}
       </MapaPalco>
       <MapaContexto.Provider value={mapa}>{mapa && children}</MapaContexto.Provider>
