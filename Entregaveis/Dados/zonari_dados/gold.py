@@ -1,7 +1,8 @@
 """Camada gold: pronta para uso (MVP e IA). Vocabulário de atenção: níveis baixo/moderado/elevado, nunca 'perigo'."""
 from . import config
 
-# indice_atencao = BOs + relatos dos últimos 90 dias (data de referência = maior data de BO na silver)
+# indice_atencao = BOs + relatos dos últimos 90 dias (data de referência = maior data de BO na silver);
+# indice_atencao_12m = mesma soma em 365 dias (semente do app). nivel_atencao segue o índice de 90 dias.
 _ATENCAO = """
 CREATE OR REPLACE TABLE gold.atencao_hexagono AS
 WITH ref AS (SELECT max(data_ocorrencia) AS d FROM silver.ssp_bo),
@@ -18,11 +19,13 @@ b AS (
     count(*) FILTER (WHERE periodo = 'indefinido') AS bos_periodo_indefinido,
     count(*) FILTER (WHERE data_ocorrencia > ref.d - 90) AS bos_90d,
     count(*) FILTER (WHERE data_ocorrencia > ref.d - 30) AS bos_30d,
+    count(*) FILTER (WHERE data_ocorrencia > ref.d - 365) AS bos_12m,
     mode(bairro) AS bairro_principal
   FROM silver.ssp_bo, ref GROUP BY h3_r9),
 r AS (
   SELECT h3_r9, count(*) AS total_relatos,
-    count(*) FILTER (WHERE data_relato > ref.d - 90 AND data_relato <= ref.d) AS relatos_90d, mode(bairro) AS bairro_relatos
+    count(*) FILTER (WHERE data_relato > ref.d - 90 AND data_relato <= ref.d) AS relatos_90d,
+    count(*) FILTER (WHERE data_relato > ref.d - 365 AND data_relato <= ref.d) AS relatos_12m, mode(bairro) AS bairro_relatos
   FROM silver.relatos, ref GROUP BY h3_r9),
 j AS (
   SELECT coalesce(b.h3_r9, r.h3_r9) AS h3_r9,
@@ -30,10 +33,11 @@ j AS (
     coalesce(bos_contra_pessoa, 0) AS bos_contra_pessoa, coalesce(bos_outros, 0) AS bos_outros,
     coalesce(bos_madrugada, 0) AS bos_madrugada, coalesce(bos_manha, 0) AS bos_manha, coalesce(bos_tarde, 0) AS bos_tarde,
     coalesce(bos_noite, 0) AS bos_noite, coalesce(bos_periodo_indefinido, 0) AS bos_periodo_indefinido,
-    coalesce(bos_90d, 0) AS bos_90d, coalesce(bos_30d, 0) AS bos_30d,
-    coalesce(total_relatos, 0) AS total_relatos, coalesce(relatos_90d, 0) AS relatos_90d,
+    coalesce(bos_90d, 0) AS bos_90d, coalesce(bos_30d, 0) AS bos_30d, coalesce(bos_12m, 0) AS bos_12m,
+    coalesce(total_relatos, 0) AS total_relatos, coalesce(relatos_90d, 0) AS relatos_90d, coalesce(relatos_12m, 0) AS relatos_12m,
     coalesce(bairro_principal, bairro_relatos) AS bairro_principal,
-    coalesce(bos_90d, 0) + coalesce(relatos_90d, 0) AS indice_atencao
+    coalesce(bos_90d, 0) + coalesce(relatos_90d, 0) AS indice_atencao,
+    coalesce(bos_12m, 0) + coalesce(relatos_12m, 0) AS indice_atencao_12m
   FROM b FULL JOIN r ON b.h3_r9 = r.h3_r9)
 SELECT *, CASE WHEN indice_atencao = 0 THEN 'baixo'
   WHEN percent_rank() OVER (ORDER BY indice_atencao) >= 0.9 THEN 'elevado'

@@ -61,11 +61,11 @@ $env:ZONARI_FONTE = "ssp"; $env:ZONARI_SSP_ANOS = "2025"; .venv\Scripts\python -
 | gold | `atencao_hexagono` (estado atual: totais, categoria, período, 30/90 dias, relatos, `indice_atencao`, `nivel_atencao`), `serie_mensal_hexagono` (linha do tempo: hexágono x mês, grade densa com zeros, por categoria, média móvel de 3 meses e variação sobre o mesmo mês do ano anterior) e `atencao_trimestral_hexagono` (evolução do `nivel_atencao` por trimestre) |
 | qualidade | `data/relatorios/qualidade.json`: `perfil_raw` (nulos e cardinalidade por coluna, top 5 de `rubrica`, `natureza_apurada`, `bairro`, `desc_periodo`, menor e maior data), contagens por camada, % de cada flag, removidos por etapa (dedup técnica, dedup de negócio, flags), `sem_localizacao`, `raw_ingest_log` por aba e `relatos_gold` |
 | exportar | top N hexágonos (padrão 10) em JSON no formato de `IA.Generativa/dados/` |
-| exportar_app | CSV da semente do mapa do MVP: `data/exportacao/app/hexagonos.csv` (uma linha por hexágono com `indice_atencao > 0`; colunas `h3,score,nivel_atencao,bos_90d,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`; `score` = percent_rank de `indice_atencao` sobre todos os hexágonos, 4 casas, 0..1). Sem logradouro, número nem lat/lon. Task final da DAG |
+| exportar_app | CSV da semente do mapa do MVP: `data/exportacao/app/hexagonos.csv` (uma linha por hexágono com `indice_atencao_12m > 0`; colunas `h3,score,nivel_atencao,bos_12m,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`; `score` = percent_rank de `indice_atencao_12m` (BOs + relatos em 365 dias) sobre todos os hexágonos, 4 casas, 0..1; `nivel_atencao` pelos mesmos cortes sobre esse score; `bos_*` na mesma janela de 12 meses). Sem logradouro, número nem lat/lon. Task final da DAG |
 
 Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exportar_app`. Hoje vem da execução com `ZONARI_FONTE=amostra` (285 hexágonos), porque o portal da SSP estava fora do ar em 11/11/2026; trocar pela execução com `ZONARI_FONTE=ssp` (ver `docs/engineering/pending/`). Regerar e recopiar quando a gold mudar.
 
-`indice_atencao` = BOs + relatos dos últimos 90 dias (relativos à maior data de BO). `nivel_atencao`: `elevado` no top 10% (percent_rank >= 0.9), `moderado` >= 0.5, `baixo` no resto e nos hexágonos sem ocorrência recente. Vocabulário de "atenção", nunca "perigo".
+`indice_atencao` = BOs + relatos dos últimos 90 dias (relativos à maior data de BO); `indice_atencao_12m` = o mesmo em 365 dias (semente do app; as colunas de 90 dias continuam na gold). `nivel_atencao`: `elevado` no top 10% (percent_rank >= 0.9), `moderado` >= 0.5, `baixo` no resto e nos hexágonos sem ocorrência recente. Vocabulário de "atenção", nunca "perigo".
 
 ## Fontes
 

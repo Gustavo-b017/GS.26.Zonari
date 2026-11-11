@@ -36,20 +36,32 @@ def exportar(n: int = config.TOP_N_EXPORT) -> list[str]:
 
 
 def exportar_app() -> str:
-    """Semente do mapa do MVP (app/backend/seed/hexagonos.csv). score = percent_rank do indice_atencao sobre TODOS os
-    hexágonos (4 casas); só indice_atencao > 0 (bos_90d > 0 já implica, pois indice = bos_90d + relatos_90d). Sem logradouro/lat/lon."""
+    """Semente do mapa do MVP (app/backend/seed/hexagonos.csv), janela de 12 meses. score = percent_rank do
+    indice_atencao_12m sobre TODOS os hexágonos (4 casas); nivel_atencao = mesma regra de corte da gold (0,9/0,5) sobre
+    esse percent_rank; só indice_atencao_12m > 0. bos_12m e as categorias bos_* contam a mesma janela (ref - 365, ref]
+    (a gold guarda categoria no histórico todo, por isso vêm da silver). Sem logradouro/lat/lon."""
     con = config.conectar()
     destino = config.saida() / "exportacao" / "app" / "hexagonos.csv"
     destino.parent.mkdir(parents=True, exist_ok=True)
     con.execute(f"""
         COPY (
-          WITH t AS (
-            SELECT h3_r9 AS h3, percent_rank() OVER (ORDER BY indice_atencao) AS pr, indice_atencao, nivel_atencao,
-              bos_90d, bos_furto, bos_roubo, bos_contra_pessoa, bos_outros, total_relatos, bairro_principal AS bairro
-            FROM gold.atencao_hexagono)
-          SELECT h3, printf('%.4f', pr) AS score, nivel_atencao, bos_90d, bos_furto, bos_roubo,
-            bos_contra_pessoa, bos_outros, total_relatos, bairro
-          FROM t WHERE indice_atencao > 0 ORDER BY h3
+          WITH ref AS (SELECT max(data_ocorrencia) AS d FROM silver.ssp_bo),
+          c AS (
+            SELECT h3_r9, count(*) FILTER (WHERE categoria = 'furto') AS bos_furto,
+              count(*) FILTER (WHERE categoria = 'roubo') AS bos_roubo,
+              count(*) FILTER (WHERE categoria = 'contra_pessoa') AS bos_contra_pessoa,
+              count(*) FILTER (WHERE categoria = 'outros') AS bos_outros
+            FROM silver.ssp_bo, ref WHERE data_ocorrencia > ref.d - 365 GROUP BY h3_r9),
+          t AS (
+            SELECT g.h3_r9 AS h3, percent_rank() OVER (ORDER BY g.indice_atencao_12m) AS pr, g.indice_atencao_12m,
+              g.bos_12m, coalesce(c.bos_furto, 0) AS bos_furto, coalesce(c.bos_roubo, 0) AS bos_roubo,
+              coalesce(c.bos_contra_pessoa, 0) AS bos_contra_pessoa, coalesce(c.bos_outros, 0) AS bos_outros,
+              g.total_relatos, g.bairro_principal AS bairro
+            FROM gold.atencao_hexagono g LEFT JOIN c ON c.h3_r9 = g.h3_r9)
+          SELECT h3, printf('%.4f', pr) AS score,
+            CASE WHEN pr >= 0.9 THEN 'elevado' WHEN pr >= 0.5 THEN 'moderado' ELSE 'baixo' END AS nivel_atencao,
+            bos_12m, bos_furto, bos_roubo, bos_contra_pessoa, bos_outros, total_relatos, bairro
+          FROM t WHERE indice_atencao_12m > 0 ORDER BY h3
         ) TO '{destino.as_posix()}' (HEADER, DELIMITER ',')""")
     n = con.execute(f"SELECT count(*) FROM read_csv('{destino.as_posix()}')").fetchone()[0]
     con.close()
