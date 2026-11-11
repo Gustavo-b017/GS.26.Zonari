@@ -1,0 +1,70 @@
+import { Fragment } from 'react';
+import { Alert, Badge, Button, EmptyState, Spinner } from '../../design-system';
+import { ListaPontos } from '../atencao/ListaPontos';
+import { rotuloNivel } from './cor';
+import { useDetalhe } from './useHexagonos';
+
+const CATEGORIA = [
+  ['furto', 'Furto'],
+  ['roubo', 'Roubo'],
+  ['contra_pessoa', 'Contra a pessoa'],
+  ['outros', 'Outros'],
+] as const;
+
+/** Conteúdo do BottomSheet: o que sabemos de um hexágono (res 9) tocado no mapa. */
+export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => void }) {
+  const [carga, recarregar] = useDetalhe(h3);
+
+  if (carga.status === 'carregando')
+    return (
+      <EmptyState icone="mapa" titulo="Carregando…" acao={<Spinner rotulo="Carregando detalhes da área" />} />
+    );
+
+  if (carga.status === 'erro')
+    return (
+      <div className="detalhe">
+        <Alert tom="erro">{carga.mensagem}</Alert>
+        <Button onClick={recarregar}>Tentar de novo</Button>
+      </div>
+    );
+
+  const d = carga.dados;
+  if (d.score === 0 && d.bos_90d === 0 && d.pontos.length === 0)
+    return (
+      <EmptyState
+        icone="check"
+        titulo="Sem registros recentes aqui"
+        texto={d.bairro ? `Nenhum registro nos últimos 90 dias em ${d.bairro}.` : 'Nenhum registro nos últimos 90 dias.'}
+      />
+    );
+
+  return (
+    <div className="detalhe">
+      <Badge tom={d.nivel}>{rotuloNivel(d.nivel)}</Badge>
+      <dl className="dados">
+        {d.bairro && (
+          <>
+            <dt>Bairro</dt>
+            <dd>{d.bairro}</dd>
+          </>
+        )}
+        <dt>Registros (90 dias)</dt>
+        <dd>{d.bos_90d}</dd>
+        {CATEGORIA.map(([chave, rotulo]) => (
+          <Fragment key={chave}>
+            <dt>{rotulo}</dt>
+            <dd>{d.bos_por_categoria[chave]}</dd>
+          </Fragment>
+        ))}
+      </dl>
+      <section aria-label="Pontos de atenção">
+        <h3>Pontos de atenção</h3>
+        {d.pontos.length === 0 ? (
+          <p>Nenhum ponto de atenção relatado aqui.</p>
+        ) : (
+          <ListaPontos pontos={d.pontos} onMudou={onMudou} />
+        )}
+      </section>
+    </div>
+  );
+}
