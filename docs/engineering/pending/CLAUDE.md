@@ -7,7 +7,6 @@ Dados:
 - **2026-11-11-dados-numpy-pin.md** — `numpy==2.5.4` no `requirements.txt` do pipeline não instala no venv Python 3.11 local.
 
 Infra e produto:
-- **2026-11-11-supabase-projeto.md** — projeto `zonari` no Supabase ainda não criado; conector do Claude desconectado após troca de conta.
 - **2026-11-11-azure-recursos-e-segredos.md** — recursos do Azure e segredos/variáveis do deploy ainda não cadastrados.
 - **2026-11-11-genai-integracao-app.md** — o bot/aviso da IA Generativa não é chamado pelo app.
 - **2026-11-11-lgpd-exclusao-de-conta.md** — não há rota para o morador excluir conta e casa.

@@ -9,7 +9,8 @@ Segredos (`DATABASE_URL`, `JWT_SECRET`, publish profile): nunca commitar, nunca 
 
 ## 1. Banco: Supabase [DONO]
 
-1. Criar um projeto no plano free, região **sa-east-1** (São Paulo). Guardar a senha do banco. Se perder, redefinir em Project Settings > Database.
+1. Projeto já criado em 11/11/2026: `zonari` (ref `iojjqbrrftkdqtymdhaz`), organização FIAP, plano free, região **sa-east-1**. Como foi criado pelo conector, a senha do banco não foi exibida a ninguém: **redefinir** em Project Settings > Database > Reset database password e guardar num gerenciador de senhas.
+   - Já aplicado (migration `schema_zonari_privado`): as tabelas do app ficam no schema **`zonari`**, fora do `public` que a Data API do Supabase expõe com a chave pública; `anon`/`authenticated` não têm acesso ao schema e o papel `postgres` usa `search_path = zonari, public`, então o `create_all` do backend cria tudo em `zonari`. Não mover tabelas para `public`.
 2. No painel do projeto, clicar em **Connect** e copiar a connection string do **Transaction pooler** (porta **6543**).
 3. Montar a URL com o driver do projeto. O `requirements.txt` usa `psycopg[binary]` (psycopg 3), então o prefixo tem que ser `postgresql+psycopg://`. Com `postgresql://` puro, o SQLAlchemy tenta o psycopg2, que não está instalado:
 
