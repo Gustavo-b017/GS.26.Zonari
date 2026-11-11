@@ -54,6 +54,38 @@
   border-radius: var(--raio-pill);
 }
 
+.botao-mapa { /* topo direito do .mapa; z acima de .mapa__sobre; atribuição do MapLibre fica embaixo */
+  position: absolute;
+  z-index: 4;
+  top: var(--espaco-2);
+  right: var(--espaco-2);
+  display: grid;
+  place-items: center;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+
+.botao-mapa:hover {
+  background: var(--superficie-suave);
+}
+
+.botao-mapa--ativo {
+  border-color: var(--cor-marca);
+  color: var(--cor-marca);
+}
+
+.botao-mapa:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
 .detalhe {
   display: flex;
   flex-direction: column;
