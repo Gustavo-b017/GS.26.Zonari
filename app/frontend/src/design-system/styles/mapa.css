@@ -1,0 +1,124 @@
+/* Mapa (palco, legenda, lista) */
+
+.mapa {
+  position: relative;
+  /* cancela o padding de .conteudo: mapa em tela cheia acima da TabBar */
+  margin: calc(-1 * var(--espaco-4));
+  height: calc(100% + 2 * var(--espaco-4));
+  overflow: hidden;
+}
+
+.mapa .mapa__base, /* especificidade > .maplibregl-map (position: relative) */
+.mapa__calor,
+.mapa__sobre {
+  position: absolute;
+  inset: 0;
+}
+
+.mapa__calor {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mapa__sobre {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2);
+  pointer-events: none;
+}
+
+.mapa__sobre > * {
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+.legenda {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pill);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.legenda__barra {
+  width: 72px;
+  height: 10px;
+  border-radius: var(--raio-pill);
+}
+
+.detalhe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.detalhe h3 {
+  margin: 0 0 var(--espaco-2);
+  font-size: 1rem;
+}
+
+/* Upload de foto, mapa com pin fixo, prévia de imagem */
+
+.upload__rotulo {
+  cursor: pointer;
+}
+
+.upload__rotulo:focus-within,
+.sr-only:focus-visible + .upload__rotulo {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.mapa-fixo {
+  position: relative;
+  height: min(60dvh, 420px);
+  min-height: 280px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.mapa-fixo__mapa {
+  position: absolute;
+  inset: 0;
+}
+
+.mapa-fixo__pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -100%);
+  color: var(--cor-marca);
+  pointer-events: none;
+}
+
+.mapa-fixo__pin .icone {
+  width: 40px;
+  height: 40px;
+  stroke-width: 2;
+}
+
+.previa {
+  margin: 0;
+}
+
+.previa__imagem {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie-suave);
+}
+

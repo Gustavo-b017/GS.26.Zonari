@@ -1,0 +1,129 @@
+/* Superfícies e feedback */
+
+.cartao {
+  background: var(--superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.alerta {
+  display: flex;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3);
+  border-radius: var(--raio-pequeno);
+  border: 1px solid currentColor;
+}
+
+.alerta .icone {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alerta--erro {
+  background: var(--erro-fundo);
+  color: var(--erro);
+}
+
+.alerta--atencao {
+  background: #fdf6dc;
+  color: var(--atencao-texto);
+}
+
+.alerta--info {
+  background: var(--cor-marca-suave);
+  color: var(--cor-marca-forte);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  align-self: flex-start;
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pill);
+  background: var(--superficie-suave);
+  color: var(--texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge__ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor, var(--texto-suave));
+}
+
+.badge--baixo {
+  --cor: var(--atencao-baixo);
+}
+
+.badge--moderado {
+  --cor: var(--atencao-moderado);
+}
+
+.badge--elevado {
+  --cor: var(--atencao-elevado);
+}
+
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+.icone {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-6) var(--espaco-4);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.vazio__icone {
+  width: 40px;
+  height: 40px;
+  color: var(--cor-marca);
+}
+
+.vazio__titulo {
+  color: var(--texto);
+}
+
+.vazio__texto {
+  margin: 0;
+}
+

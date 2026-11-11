@@ -1,0 +1,112 @@
+/* Botões */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-minimo);
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.botao--primary {
+  background: var(--cor-marca);
+  color: var(--texto-invertido);
+}
+
+.botao--primary:hover:not(:disabled) {
+  background: var(--cor-marca-forte);
+}
+
+.botao--secondary {
+  background: var(--superficie);
+  color: var(--cor-marca);
+  border-color: var(--cor-marca);
+}
+
+.botao--secondary:hover:not(:disabled) {
+  background: var(--cor-marca-suave);
+}
+
+.botao--ghost {
+  background: transparent;
+  color: var(--cor-marca);
+}
+
+.botao--ghost:hover:not(:disabled) {
+  background: var(--cor-marca-suave);
+}
+
+.botao--danger {
+  background: var(--erro);
+  color: var(--texto-invertido);
+}
+
+.botao--bloco {
+  width: 100%;
+}
+
+.botao--icone {
+  width: var(--alvo-minimo);
+  padding: 0;
+  background: transparent;
+  color: var(--texto);
+}
+
+.botao--icone:hover:not(:disabled) {
+  background: var(--superficie-suave);
+}
+
+/* Campos */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.campo__rotulo {
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--alvo-minimo);
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 1rem; /* 16px evita zoom automático no iOS */
+}
+
+.input:disabled {
+  background: var(--superficie-suave);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.campo__ajuda {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.campo__erro {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--erro);
+}
+

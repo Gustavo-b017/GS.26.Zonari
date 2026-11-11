@@ -1,0 +1,82 @@
+/* Lista (ListItem) */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lista__item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--alvo-minimo);
+  padding: var(--espaco-2) 0;
+  border-top: 1px solid var(--borda);
+}
+
+.lista__item:first-child {
+  border-top: 0;
+}
+
+.lista__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-1);
+}
+
+.lista__titulo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lista__apoio {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1) var(--espaco-2);
+}
+
+/* Código de convite (CodigoConvite) */
+
+.codigo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  text-align: center;
+}
+
+.codigo__valor {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em; /* compensa o espaçamento após a última letra */
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.codigo__validade {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  width: 100%;
+}
+
+.acoes > * {
+  flex: 1 1 140px;
+}
+
