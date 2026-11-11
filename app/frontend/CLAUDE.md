@@ -1,0 +1,39 @@
+# app/frontend: Zonari (React + Vite + TS, mobile-first)
+
+Front do MVP. Consome a API do `app/backend` (contrato em `app/CONTRATO.md`). Build vai para `dist/`, servido pelo FastAPI.
+
+## Como rodar
+
+- `npm install`
+- `npm run dev`: Vite na porta padrão, `/api` vai por proxy para `http://localhost:8000`.
+- `npm run build`: `tsc --noEmit` + `vite build`. Precisa estar verde antes de entregar.
+
+Stack: React 19, Vite 8, TypeScript 6. `maplibre-gl` e `h3-js` são usados por `features/territorio`. Sem lib de UI, sem Tailwind.
+
+## Estrutura (src/)
+
+- `design-system/`: ÚNICO lugar de componente visual.
+  - `tokens.css`: tokens (`:root`) e base (reset, body, foco, safe-area).
+  - `styles/`: estilos dos componentes (classes `botao`, `campo`, `cartao`, `alerta`, `tabbar`, `sheet`...), um arquivo por grupo (`layout`, `formularios`, `primitives`, `sheet`, `listas`, `mapa`, `atencao`), <= 300 linhas cada; `index.css` os importa na ordem da cascata.
+  - `primitives/`: Button (+IconButton), Campo (Input + Field), Icon (set SVG inline), Pictograma (tipos de ponto, também usado no canvas do mapa), Textarea, Badge, Card, Spinner.
+  - `components/`: TabBar, ScreenHeader, Alert, EmptyState, BottomSheet, Fab, ChipGroup (radios em chips), Mira (pin fixo no centro do mapa).
+  - `index.ts`: exporta tudo. Telas importam só daqui.
+- `shared/`: `api-client.ts` (fetch, token Bearer, `ApiError` com `detail` PT-BR, `erros` (string[], inclui 422 Pydantic traduzido), `corpo` (JSON bruto), `sinal` (AbortSignal, AbortError não vira ApiError), 401 limpa sessão), `sessao.tsx` (contexto `SessaoProvider` / `useSessao`), `tipos.ts` (tipos do contrato).
+- `features/<contexto>/`: `api.ts` (endpoints do contexto, tipados) + telas.
+  - `identidade/`: `EntrarScreen`, `PerfilScreen`.
+  - `territorio/`: mapa de calor (ver `features/territorio/CLAUDE.md`). `circulo/`: `CirculoScreen` (ver `features/circulo/CLAUDE.md`).
+  - `atencao/`: pins agrupados, relatar e confirmar ponto (ver `features/atencao/CLAUDE.md`). `moradia/`: ver `features/moradia/CLAUDE.md`.
+- `App.tsx`: sem sessão mostra `EntrarScreen`; com sessão, shell com `TabBar`. Aba vem de `location.hash` (`#mapa`, `#circulo`, `#perfil`; `#casa` abre o cadastro em tela cheia). Convite "Cadastrar minha casa" só nas abas Círculo/Perfil (no mapa empurraria o mapa para baixo).
+- `main.tsx`: monta `SessaoProvider` > `App` e importa `tokens.css` e `styles/index.css`.
+
+## Regras
+
+- Componente visual novo nasce em `design-system/`, nunca na tela. Tela não tem `style=` inline, nem `<button>`/`<input>` cru: usa `Button`, `Input`, `Field`.
+- Regra de negócio não fica em componente visual. A cor do score vem de `corDoScore` em `features/territorio/cor.ts`.
+- Cor de atenção (verde/amarelo/vermelho) sempre acompanhada de texto. Vocabulário: "atenção", nunca "perigo".
+- Contraste AA: texto usa `--texto`, `--texto-suave` ou `--erro`; cores de atenção só como preenchimento (texto escuro em cima).
+- Alvo de toque >= 44px (`--alvo-minimo`). Inputs com 16px para não dar zoom no iOS.
+- Safe-area: `body` tem padding de topo/laterais; `.tabbar` tem padding inferior.
+- Token em localStorage (`zonari.token`) com try/catch; sem storage a sessão fica só em memória.
+- Cross-feature: `PerfilScreen` importa `obterCasa` de `moradia/api.ts`.
+- Os tipos de `shared/tipos.ts` seguem o contrato; ids são `number` (contrato não especifica), `RespostaOcrCasa` é `Record<string, unknown>` até a Visão fixar o formato.

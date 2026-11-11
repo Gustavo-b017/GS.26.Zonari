@@ -77,10 +77,16 @@ def zonari_bo_h3():
         from zonari_dados import exportar as m
         return m.exportar()
 
+    @task
+    def exportar_app() -> str:
+        _aplicar_params()
+        from zonari_dados import exportar as m
+        return m.exportar_app()
+
     arq = extrair()
     r1 = raw_ssp(arq)
     r2 = raw_relatos()
-    r1 >> r2 >> bronze() >> silver() >> gold() >> qualidade() >> exportar()
+    r1 >> r2 >> bronze() >> silver() >> gold() >> qualidade() >> exportar() >> exportar_app()
 
 
 zonari_bo_h3()

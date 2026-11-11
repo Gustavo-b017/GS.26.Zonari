@@ -1,0 +1,115 @@
+.input--area {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.chips legend {
+  padding: 0;
+  margin-bottom: var(--espaco-2);
+}
+
+.chips__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: var(--espaco-2);
+}
+
+.chip {
+  display: flex;
+}
+
+.chip__corpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-height: 76px;
+  padding: var(--espaco-2) var(--espaco-1);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.chip__radio:checked + .chip__corpo {
+  background: var(--cor-marca-suave);
+  border-color: var(--cor-marca);
+  box-shadow: inset 0 0 0 1.5px var(--cor-marca);
+}
+
+.chip__radio:focus-visible + .chip__corpo {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.fab {
+  position: absolute;
+  right: var(--espaco-2);
+  bottom: 3.5rem; /* acima da atribuição do mapa, mesmo com 2 linhas em 320px */
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: 48px;
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 0;
+  border-radius: var(--raio-pill);
+  background: var(--cor-marca);
+  color: var(--texto-invertido);
+  font-weight: 600;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+
+.fab:hover {
+  background: var(--cor-marca-forte);
+}
+
+.mapa__sobre > .mira {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -100%);
+  color: var(--cor-marca-forte);
+  pointer-events: none;
+}
+
+.mira .icone {
+  width: 44px;
+  height: 44px;
+  stroke-width: 2;
+  fill: var(--superficie);
+}
+
+.mapa__sobre > .mira-barra {
+  position: absolute;
+  left: var(--espaco-2);
+  right: var(--espaco-2);
+  bottom: 3.5rem;
+  max-width: none;
+  padding: var(--espaco-3);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.mira-barra p {
+  margin: 0;
+}

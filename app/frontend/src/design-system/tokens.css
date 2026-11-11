@@ -1,0 +1,111 @@
+/* Design system Zonari: tokens e base. Estilos de componente em styles/ (index.css). *
+   Alvo 360x640, funciona em 320px. Contrastes AA verificados sobre --superficie e --fundo. */
+
+:root {
+  /* Marca */
+  --cor-marca: #1f6f4a; /* botões e foco: 6.1:1 com branco */
+  --cor-marca-forte: #17553a;
+  --cor-marca-suave: #e3f2e9;
+
+  /* Escala de atenção (contrato: 0 = verde, 0,5 = amarelo, 1 = vermelho).
+     Usar sempre com texto junto; nunca só cor. Texto sobre elas: --texto. */
+  --atencao-baixo: #2ead5b;
+  --atencao-moderado: #f2c230;
+  --atencao-elevado: #e0453a;
+  --atencao-texto: #5c4300;
+
+  /* Superfícies */
+  --fundo: #f5f7f4;
+  --superficie: #ffffff;
+  --superficie-suave: #eaf0ea;
+
+  /* Texto */
+  --texto: #1b1f1d; /* 16:1 */
+  --texto-suave: #4b5751; /* 7:1 */
+  --texto-invertido: #ffffff;
+  --erro: #a3261d; /* 6.5:1 */
+  --erro-fundo: #fbeaea;
+
+  /* Bordas e foco */
+  --borda: #dce3dd; /* decorativa */
+  --borda-campo: #6b7871; /* 4.6:1, contorno de campo */
+  --foco: #1f6f4a;
+
+  /* Espaçamento, raio, sombra, tipografia */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --raio: 12px;
+  --raio-pequeno: 8px;
+  --raio-pill: 999px;
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --alvo-minimo: 44px;
+  --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tipo-base: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--tipo-base);
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-text-size-adjust: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Gravidade dos pontos de atenção */
+
+:root {
+  --gravidade-baixa: var(--atencao-baixo);
+  --gravidade-media: var(--atencao-moderado);
+  --gravidade-alta: var(--atencao-elevado);
+}

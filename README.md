@@ -1,0 +1,98 @@
+# Zonari: cuidar de quem é seu
+
+Zonari é um sistema de segurança comunitária por bairro. Ele cruza boletins de ocorrência da SSP-SP com relatos dos próprios moradores, dentro de uma grade de hexágonos (H3), para mostrar onde a atenção é necessária agora, e não o bairro inteiro.
+
+Este repositório é o MVP da equipe na GS CitizenTech (FIAP 2026, 4º ano de Engenharia de Software). Um único produto atravessa as sete disciplinas: cada uma entrega um componente que se encaixa no mesmo sistema.
+
+## 1. Ficha Técnica do MVP
+
+| Campo | Conteúdo |
+| --- | --- |
+| Nome do produto | Zonari (empresa e produto com a mesma marca) |
+| Cidadão e território | Moradores de bairros urbanos que querem saber o nível de atenção do espaço onde moram e circulam (um hexágono de ~170 m e os pontos de atenção dentro dele) e do trajeto de quem amam. O recorte é o espaço onde o problema acontece, nunca um quarteirão ou o bairro inteiro. Públicos planejados, ainda fora do MVP: prefeitura e guarda municipal (painel de hexágonos), condomínios e empresas (plano em grupo). MVP em São Paulo, hexágonos H3 de resolução 9. |
+| Problema, em uma frase | O cidadão vê o bairro inteiro como "perigoso" ou "seguro", sem granularidade nem confiança no dado. |
+| Proposta de valor | Atenção por hexágono, não por bairro, com confiança comunitária (um relato só conta depois de confirmado por outro morador) e sem expor localização em tempo real. |
+| Arquitetura: componentes | Um container no Azure App Service com a API FastAPI (5 contextos DDD) e o front React; banco Postgres no Supabase; OCR de comprovante (Visão) dentro do container; semente de hexágonos gerada pelo pipeline de Dados. Detalhes na seção 3. |
+| Fontes de dados | Boletins de ocorrência da SSP-SP, pelo pipeline de Dados (hoje a semente vem da amostra do pipeline, porque o portal da SSP está fora do ar); relatos de moradores (no pipeline atual, dados fictícios); comprovantes sintéticos para testar a Visão. |
+| Modelos de IA utilizados | OCR Tesseract (idioma português) com OpenCV, para ler comprovantes de endereço (Visão). LLM via OpenRouter, para escrever o aviso de cada hexágono (IA Generativa; hoje é uma CLI, ainda não integrada ao app). |
+| URL do MVP e repositório | MVP: a publicar no Azure App Service (ainda sem URL pública). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari |
+| Indicadores de impacto | Hexágonos ativos; relatos confirmados por semana; tempo médio de confirmação; contratos com prefeitura. |
+| ODS conectados | **ODS 9** (Indústria, inovação e infraestrutura) e **ODS 11** (Cidades e comunidades sustentáveis). Como contribui: **ODS 11, meta 11.7** (espaços públicos seguros e inclusivos): o mapa mostra o nível de atenção por hexágono, para indicar onde a segurança precisa de atenção sem rotular a região inteira. **ODS 9** (infraestrutura urbana): relatos de luz apagada e calçada ruim ficam no mapa como pontos de atenção, depois de confirmados por outro morador. Limites do MVP: os relatos não são encaminhados a órgão de zeladoria, e os BOs da SSP entram pela amostra do pipeline, não ao vivo. |
+
+## 2. Componentes por disciplina
+
+| Disciplina | Componente | Pasta | Estado real |
+| --- | --- | --- | --- |
+| Big Data Architecture & Data Integration | Dados: pipeline Airflow (DuckDB, camadas raw até gold) | `Entregaveis/Dados` | A etapa `exportar_app` gera a semente do mapa (`app/backend/seed/hexagonos.csv`), usada pelo backend. |
+| Applied Computer Vision | Visão: OCR do comprovante de residência | `Entregaveis/Visão.Computacional` | Importada pelo backend em `app/backend/zonari_api/moradia/infra.py` (rotas `/api/casa/ocr` e `/api/casa/confirmar`) e copiada para a imagem Docker. |
+| Generative AI for Engineering | IA Generativa: aviso do hexágono e bot de ajuda | `Entregaveis/IA.Generativa` | CLI no terminal. Não integrada ao app: a integração é um contrato JSON (`AvisoHexagono`), ainda não ligado à API. |
+| Robotic Process Automation | Automação: robô UiPath de triagem de relatos | `Entregaveis/RPA` | Robô e portal web local de demonstração. Não conectado à API do app. |
+| Secure DevOps Tools & Cloud Computing | Produção: container, CI/CD e deploy no Azure | `app/Dockerfile`, `.github/workflows/mvp.yml`, `app/DEPLOY.md` | A imagem vai ao GHCR a cada push em `main` ou `feat/mvp`. O deploy no App Service roda só em `main`, atrás do kill switch `ZONARI_DEPLOY_ATIVO`. |
+| Business Intelligence & Startup Development | Negócio e pitch | Fora do repositório | O Lean Canvas esboçado está em `docs/canvas/plano-do-produto.md`. Vídeo-pitch e PDF de entrega não estão no repo. |
+| Project-Based Maker Lab | Físico: redesenho de poste com QR code | Fora do repositório | Sem arquivos de CAD, fabricação ou MakerWorld no repo. |
+
+## 3. Arquitetura do MVP
+
+- Um único container (`app/Dockerfile`) roda no Azure App Service. `uvicorn zonari_api.main:app` serve a API em `/api/*` e o build do React em `/`.
+- O backend é organizado em DDD, com 5 contextos (identidade, territorio, atencao, moradia, circulo). Cada um tem `dominio`, `aplicacao`, `infra` e `api`.
+- Dados: Postgres no Supabase, via `DATABASE_URL`. Dev e testes usam SQLite pela mesma variável. Não há migrations: as tabelas são criadas no start.
+- Mapa: hexágonos H3 de resolução 9 com score por hexágono. A semente `app/backend/seed/hexagonos.csv` é carregada no start.
+- Visão roda dentro do container (Tesseract com idioma português e OpenCV). IA Generativa e RPA ficam fora do container.
+
+```mermaid
+flowchart LR
+    nav["Navegador (celular)"] -->|HTTPS| front
+    subgraph azure ["Azure App Service (1 container)"]
+        front["React (build estático)"]
+        api["FastAPI /api/*<br/>5 contextos DDD"]
+        ocr["Visão<br/>Tesseract + OpenCV"]
+        api --> ocr
+    end
+    api -->|DATABASE_URL| pg[("Postgres<br/>Supabase")]
+    airflow["Pipeline Airflow<br/>(Dados)"] -->|cópia manual| seed["seed/hexagonos.csv"]
+    seed -->|carga no start| api
+```
+
+## 4. Como rodar localmente
+
+Requisitos: Python 3.11 e Node 24 (as mesmas versões do CI).
+
+Backend, em `app/backend` (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+$env:ZONARI_AMBIENTE="dev"
+.venv\Scripts\python -m uvicorn zonari_api.main:app --reload
+```
+
+Frontend, em `app/frontend` (outro terminal):
+
+```powershell
+npm install
+npm run dev
+```
+
+O Vite envia `/api` para `http://localhost:8000`. Abra a URL que o Vite mostrar.
+
+Testes e build:
+
+- Backend, em `app/backend`: `.venv\Scripts\python -m pytest -q`
+- Frontend, em `app/frontend`: `npm run build`
+
+O OCR de comprovante exige o Tesseract instalado (ver `Entregaveis/Visão.Computacional/README.md`). O resto da API não depende dele.
+
+Detalhes: `app/backend/CLAUDE.md` (configuração, testes, segurança), `app/frontend/CLAUDE.md` (estrutura do front) e `app/CONTRATO.md` (endpoints, regras de score e de pontos).
+
+## 5. Mapa do repositório
+
+| Caminho | O que tem |
+| --- | --- |
+| `docs/oficial/` | Enunciado da GS (FIAP) e o PDF original |
+| `docs/canvas/` | Plano do produto (problema, proposta de valor, indicadores, Lean Canvas esboçado) e PoC |
+| `docs/reunioes/` | Registro de reuniões |
+| `Entregaveis/` | Um componente por disciplina: `Dados`, `IA.Generativa`, `RPA`, `Visão.Computacional` |
+| `app/` | MVP: `backend/` (FastAPI), `frontend/` (React), `CONTRATO.md`, `Dockerfile`, `DEPLOY.md` |
+| `.github/workflows/mvp.yml` | CI/CD: testes, imagem no GHCR e deploy no Azure |
+
+Backend, frontend e cada componente em `Entregaveis/` têm um `CLAUDE.md` com o detalhe técnico. Comece pelo da pasta que você vai mexer.

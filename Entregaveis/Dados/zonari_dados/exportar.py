@@ -33,3 +33,25 @@ def exportar(n: int = config.TOP_N_EXPORT) -> list[str]:
     con.close()
     print(f"[exportar] {len(saida)} hexágonos em {config.exportacao()}")
     return saida
+
+
+def exportar_app() -> str:
+    """Semente do mapa do MVP (app/backend/seed/hexagonos.csv). score = percent_rank do indice_atencao sobre TODOS os
+    hexágonos (4 casas); só indice_atencao > 0 (bos_90d > 0 já implica, pois indice = bos_90d + relatos_90d). Sem logradouro/lat/lon."""
+    con = config.conectar()
+    destino = config.saida() / "exportacao" / "app" / "hexagonos.csv"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    con.execute(f"""
+        COPY (
+          WITH t AS (
+            SELECT h3_r9 AS h3, percent_rank() OVER (ORDER BY indice_atencao) AS pr, indice_atencao, nivel_atencao,
+              bos_90d, bos_furto, bos_roubo, bos_contra_pessoa, bos_outros, total_relatos, bairro_principal AS bairro
+            FROM gold.atencao_hexagono)
+          SELECT h3, printf('%.4f', pr) AS score, nivel_atencao, bos_90d, bos_furto, bos_roubo,
+            bos_contra_pessoa, bos_outros, total_relatos, bairro
+          FROM t WHERE indice_atencao > 0 ORDER BY h3
+        ) TO '{destino.as_posix()}' (HEADER, DELIMITER ',')""")
+    n = con.execute(f"SELECT count(*) FROM read_csv('{destino.as_posix()}')").fetchone()[0]
+    con.close()
+    print(f"[exportar_app] {n} hexágonos em {destino}")
+    return str(destino)
