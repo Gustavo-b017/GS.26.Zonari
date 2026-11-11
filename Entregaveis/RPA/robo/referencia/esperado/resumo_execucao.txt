@@ -1,16 +1,13 @@
-ZONARI - TRIAGEM DE RELATOS (RPA)
-Status: OK
-Relatos lidos: 38
-Relatos aprovados (unicos): 20
-Duplicados agrupados: 3
-Total de confirmacoes: 23
-Enviados para revisao: 15
+Lidos: 38
+Aprovados: 18
+Revisao: 17
+Duplicados: 3
+Falhas: 0
+Pulados: 0
 Revisao por motivo:
-  - bairro invalido: 3
-  - categoria invalida: 2
-  - coordenada fora de sao paulo: 2
-  - coordenada invalida: 1
-  - erro de processamento: 2
-  - palavra de alerta: 2
-  - texto vazio ou curto: 3
-Erros de processamento: 2
+  - REVISAO: bairro invalido: 3
+  - REVISAO: categoria invalida: 2
+  - REVISAO: coordenada invalida: 3
+  - REVISAO: palavra de alerta: 2
+  - REVISAO: possivel dado pessoal: 4
+  - REVISAO: texto curto: 3

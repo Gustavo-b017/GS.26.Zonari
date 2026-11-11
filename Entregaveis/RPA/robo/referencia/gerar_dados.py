@@ -1,9 +1,10 @@
-"""Gera (seed fixa) Data/Input/relatos_recebidos.xlsx + Data/Config/*.csv e calcula as saídas esperadas.
+"""Gera (seed fixa) Data/Input/relatos_recebidos.xlsx limpo e o esperado em referencia/esperado/.
 
-Uso: python gerar_dados.py   (precisa de openpyxl)
-Saída esperada em referencia/esperado/ — compare com Data/Output/ depois de rodar o robô.
-Todos os dados são FICTÍCIOS: nomes inventados, CPFs com dígito verificador inválido, telefones (11) 90000-00NN.
+Uso: python referencia/gerar_dados.py   (precisa de openpyxl)
+Rode de novo para RESETAR a entrada depois de executar o robô (o robô escreve status/protocolo no próprio xlsx).
+Dados 100% FICTÍCIOS: nomes inventados, CPFs inválidos, telefones (11) 90000-00NN.
 """
+import csv
 import random
 from pathlib import Path
 
@@ -42,89 +43,65 @@ VALIDOS = [
     ("Vila Mariana", "golpe digital", "Falso aviso de entrega por mensagem pedindo pagamento de taxa, atenção."),
     ("Ipiranga", "roubo", "Roubo de celular na ciclovia no começo da noite, local pouco movimentado."),
     ("Jardim Paulista", " FURTO ", "Furto de bicicleta presa na grade do prédio, categoria digitada com caixa e espaços."),
+    ("Santo Amaro", "furto", "Furto de placa de trânsito na avenida principal, sinalização ficou prejudicada."),
+]
+TA = "Poste apagado na rua da escola, a calçada fica escura e perigosa à noite."
+TB = "Golpe do falso boleto sendo enviado por mensagem a moradores do bairro."
+# (bairro, categoria, texto, lat, lon): cada um cai num motivo de revisão (ou duplicado)
+OUTROS = [
+    ("Santana", "iluminação", TA, None, None), ("SANTANA", "iluminação", TA.upper(), None, None),
+    (" santana ", "iluminação", "  " + TA + "  ", None, None),
+    ("Liberdade", "golpe digital", TB, None, None), ("liberdade", "golpe digital", TB.lower(), None, None),
+    # texto curto
+    ("Lapa", "furto", "", None, None), ("Sé", "iluminação", "luz apagada", None, None),
+    ("Brás", "outro", "sem iluminação", None, None),
+    # bairro inválido
+    ("Atlântida", "furto", "Furto de fiação elétrica em rua sem saída, aconteceu na semana passada.", None, None),
+    ("", "roubo", "Roubo de celular na calçada em frente ao mercado, por volta das sete da noite.", None, None),
+    ("Narnia", "outro", "Buraco grande na calçada da avenida, pedestres desviam pela rua.", None, None),
+    # categoria inválida
+    ("Santana", "barulho", "Música muito alta na praça até tarde, difícil dormir nos dias de semana.", None, None),
+    ("Tatuapé", "assalto", "Assalto a pedestre na rua lateral à estação, houve duas ocorrências recentes.", None, None),
+    # coordenada fora de SP / não numérica
+    ("Santana", "furto", "Furto de celular no ponto de ônibus, vale atenção no fim da tarde.", "-22.9068", "-43.1729"),
+    ("Pinheiros", "roubo", "Roubo de bicicleta próximo ao parque, ocorrência no início da manhã.", "-22.9056", "-47.0608"),
+    ("Mooca", "outro", "Buraco grande na via principal, ônibus desviam e causam congestionamento.", "n/d", "-46.5990"),
+    # possível dado pessoal no texto
+    ("Pinheiros", "furto", "Fui furtado e registrei o BO com meu CPF, perto do ponto de ônibus da avenida.", None, None),
+    ("Bela Vista", "golpe digital", "Quem viu pode ligar no meu telefone, golpe por ligação aqui na Bela Vista.", None, None),
+    ("Mooca", "roubo", "Roubo de moto na esquina, me chamem no Whats depois das 18h para dar detalhes.", None, None),
+    ("Lapa", "furto", "Furto de carga de entrega, me liguem no onze nove oito sete seis cinco quatro três.", None, None),
+    # palavra de alerta (acusação a pessoa)
+    ("Brás", "furto", "O vizinho do número 40 é um bandido e vive roubando gente na rua.", None, None),
+    ("Itaim Bibi", "outro", "Tem um traficante conhecido ali na esquina, vão matar alguém um dia.", None, None),
 ]
 
 
 def cpf_invalido(rng):
     d = [rng.randint(0, 9) for _ in range(9)]
-    for n in (9, 10):  # dígitos verificadores corretos...
+    for n in (9, 10):
         s = sum(v * (n + 1 - i) for i, v in enumerate(d)) % 11
         d.append(0 if s < 2 else 11 - s)
-    d[-1] = (d[-1] + 1) % 10  # ...com o último trocado: inválido de propósito
+    d[-1] = (d[-1] + 1) % 10  # último dígito trocado: inválido de propósito
     s = "".join(map(str, d))
     return f"{s[:3]}.{s[3:6]}.{s[6:9]}-{s[9:]}"
 
 
 def montar_linhas():
     rng = random.Random(SEED)
-    itens = []
-
-    def add(bairro, cat, texto, lat=None, lon=None, carimbo=None):
-        centro = CENTRO.get(R.normalizar_bairro(bairro), CENTRO["SANTANA"])
-        itens.append(dict(bairro=bairro, categoria=cat, texto=texto, lat=lat, lon=lon, carimbo=carimbo, c=centro))
-
-    for b, c, t in VALIDOS:
-        add(b, c, t)
-    # duplicados: grupo A (3x, variando caixa/pontuação/grafia do bairro) e grupo B (2x)
-    ta = "Poste apagado na rua da escola, a calçada fica escura e perigosa à noite."
-    add("Santana", "iluminação", ta)
-    add("SANTANA", "iluminação", ta.upper())
-    add(" santana ", "iluminação", ta.replace(",", " -").rstrip("."))
-    tb = "Golpe do falso boleto sendo enviado por WhatsApp a moradores do bairro."
-    add("Liberdade", "golpe digital", tb)
-    add("liberdade", "golpe digital", tb + " ")
-    # CPF/telefone dentro do texto: mascarar, nunca descartar
-    add("Pinheiros", "furto", "Fui furtado e o BO saiu no meu CPF 123.456.789-00, perto do ponto de ônibus da avenida.")
-    add("Bela Vista", "golpe digital", "Quem viu pode ligar no (11) 90000-0004, golpe por telefone aqui na Bela Vista.")
-    add("Mooca", "roubo", "Roubo de moto na esquina, testemunhas podem falar comigo no 11 90000-0005 depois das 18h.")
-    add("Lapa", "furto", "Furto de carga de entrega, me chamem no 11 90000-0006 ou cite o CPF 98765432100 se precisar.")
-    # bairro inválido / vazio
-    add("Atlântida", "furto", "Furto de fiação elétrica em rua sem saída, aconteceu na semana passada.")
-    add("", "roubo", "Roubo de celular na calçada em frente ao mercado, por volta das sete da noite.")
-    # categoria inválida
-    add("Santana", "barulho", "Música muito alta na praça até tarde, difícil dormir nos dias de semana.")
-    add("Tatuapé", "assalto", "Assalto a pedestre na rua lateral à estação, houve duas ocorrências recentes.")
-    # coordenada fora da caixa de SP / inválida
-    add("Santana", "furto", "Furto de celular no ponto de ônibus, vale atenção no fim da tarde.", "-22.9068", "-43.1729")
-    add("Pinheiros", "roubo", "Roubo de bicicleta próximo ao parque, ocorrência no início da manhã.", "-22.9056", "-47.0608")
-    add("Mooca", "outro", "Buraco grande na via principal, ônibus desviam e causam congestionamento.", "n/d", "-46.5990")
-    # texto vazio ou curto
-    add("Lapa", "furto", "")
-    add("Sé", "iluminação", "luz apagada")
-    add("Brás", "outro", "sem iluminação")
-    # palavra de alerta (acusação a pessoa): revisão humana
-    add("Brás", "furto", "O vizinho do número 40 é um bandido e vive roubando gente na rua.")
-    add("Itaim Bibi", "outro", "Tem um traficante conhecido ali na esquina, vão matar alguém um dia.")
-    # carimbo ilegível: erro de processamento
-    add("Santo Amaro", "furto", "Furto de placa de trânsito na avenida principal, sinalização ficou prejudicada.",
-        carimbo="ontem à noite")
-    add("Ipiranga", "outro", "Calçada alagada em dia de chuva fraca, drenagem entupida na esquina.", carimbo="")
+    itens = [(b, c, t, None, None) for b, c, t in VALIDOS] + OUTROS
     rng.shuffle(itens)
-
     linhas = []
-    for i, it in enumerate(itens, 1):
-        cx, cy = it["c"]
-        lat = it["lat"] if it["lat"] is not None else f"{cx + rng.uniform(-0.004, 0.004):.6f}"
-        lon = it["lon"] if it["lon"] is not None else f"{cy + rng.uniform(-0.004, 0.004):.6f}"
-        carimbo = it["carimbo"] if it["carimbo"] is not None else (
-            f"2026-{rng.randint(6, 9):02d}-{rng.randint(1, 28):02d} "
-            f"{rng.randint(6, 23):02d}:{rng.randint(0, 59):02d}:{rng.randint(0, 59):02d}")
+    for i, (b, c, t, lat, lon) in enumerate(itens, 1):
+        cx, cy = CENTRO.get(R.norm_bairro(b), CENTRO["SANTANA"])
+        lat = lat or f"{cx + rng.uniform(-0.004, 0.004):.6f}"
+        lon = lon or f"{cy + rng.uniform(-0.004, 0.004):.6f}"
+        carimbo = (f"2026-{rng.randint(6, 9):02d}-{rng.randint(1, 28):02d} "
+                   f"{rng.randint(6, 23):02d}:{rng.randint(0, 59):02d}:{rng.randint(0, 59):02d}")
         linhas.append(dict(carimbo_data_hora=carimbo, nome=rng.choice(NOMES), telefone=f"(11) 90000-{i:04d}",
-                           cpf=cpf_invalido(rng), bairro=it["bairro"], categoria=it["categoria"],
-                           latitude=lat, longitude=lon, texto=it["texto"]))
+                           cpf=cpf_invalido(rng), bairro=b, categoria=c, latitude=lat, longitude=lon, texto=t,
+                           status="", protocolo=""))
     return linhas
-
-
-def escrever_config(cfg_dir: Path):
-    cfg_dir.mkdir(parents=True, exist_ok=True)
-
-    def w(nome, linhas):
-        (cfg_dir / nome).write_text("\n".join(linhas) + "\n", encoding="utf-8", newline="")
-
-    w("Config.csv", ["chave,valor", *[f"{k},{v}" for k, v in R.CONFIG.items()]])
-    w("bairros_validos.csv", ["valor", *R.BAIRROS])
-    w("categorias_validas.csv", ["valor", *R.CATEGORIAS])
-    w("palavras_alerta.csv", ["valor", *R.ALERTA])
 
 
 def escrever_xlsx(caminho: Path, linhas):
@@ -135,22 +112,33 @@ def escrever_xlsx(caminho: Path, linhas):
     ws.append(R.COLUNAS_ENTRADA)
     for l in linhas:
         ws.append([l[c] for c in R.COLUNAS_ENTRADA])
-    for row in ws.iter_rows(min_row=2):
-        for c in row:
-            c.number_format = "@"  # tudo texto: o robô lê AsText
+    for nome, cab, itens in (("Bairros", "bairro", R.BAIRROS), ("Categorias", "categoria", R.CATEGORIAS)):
+        w = wb.create_sheet(nome)
+        w.append([cab])
+        for v in itens:
+            w.append([v])
+    for w in wb.worksheets:
+        for row in w.iter_rows(min_row=2):
+            for c in row:
+                c.number_format = "@"  # tudo texto: o robô lê AsText
+        w.column_dimensions["A"].width = 22
+    ws.column_dimensions["I"].width = 70
     wb.save(caminho)
 
 
 def main():
     linhas = montar_linhas()
-    escrever_config(ROBO / "Data" / "Config")
     escrever_xlsx(ROBO / "Data" / "Input" / "relatos_recebidos.xlsx", linhas)
-    aprov, rev, lidos = R.processar(linhas)
+    saida, aprov, cont = R.processar(linhas)
     esp = ROBO / "referencia" / "esperado"
     esp.mkdir(exist_ok=True)
-    R.escrever_csv(esp / "relatos_aprovados.csv", aprov, R.COLUNAS_SAIDA)
-    R.escrever_csv(esp / "relatos_revisao.csv", rev, R.COLUNAS_SAIDA + ["motivo"])
-    (esp / "resumo_execucao.txt").write_text(R.montar_resumo(lidos, aprov, rev), encoding="utf-8", newline="")
+    (esp / "relatos_aprovados.csv").write_text(R.csv_texto(aprov), encoding="utf-8", newline="")
+    with open(esp / "status_esperado.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["linha_excel", "status", "protocolo"])
+        for i, l in enumerate(saida, 2):
+            w.writerow([i, l["status"], l["protocolo"]])
+    (esp / "resumo_execucao.txt").write_text(R.resumo(cont, saida), encoding="utf-8", newline="")
     print((esp / "resumo_execucao.txt").read_text(encoding="utf-8"))
 
 

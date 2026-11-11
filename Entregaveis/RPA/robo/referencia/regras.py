@@ -1,145 +1,132 @@
-"""Regras de triagem de relatos (referência em Python, espelho exato do robô UiPath).
+"""Regras de triagem (referência em Python). Espelho exato do Main.xaml: mesmas regras, mesma ordem.
 
-Cada função tem um equivalente em Workflows/*.xaml; manter os dois em sincronia.
+Se mudar uma regra aqui, mude a expressão correspondente no Main.xaml (sequence "Triar relatos") e vice-versa.
 """
 import csv
 import re
-import unicodedata
-from datetime import datetime
 
 COLUNAS_SAIDA = ["relato_id", "bairro", "latitude", "longitude", "categoria", "data", "texto", "confirmacoes"]
-COLUNAS_ENTRADA = ["carimbo_data_hora", "nome", "telefone", "cpf", "bairro", "categoria", "latitude", "longitude", "texto"]
+COLUNAS_ENTRADA = ["carimbo_data_hora", "nome", "telefone", "cpf", "bairro", "categoria", "latitude", "longitude",
+                   "texto", "status", "protocolo"]
 
-CPF_RE = r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}"
-TEL_RE = r"\(?\d{2}\)?\s?9?\d{4}-?\d{4}"
-CPF_MASK = "***.***.***-**"
-TEL_MASK = "(**) *****-****"
-NUM_RE = r"-?[0-9]+(\.[0-9]+)?"
+MIN_TEXTO = 15
+LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = -24.01, -23.35, -46.83, -46.36
+FALHA = "FALHA NO ENVIO"
 
-CONFIG = {  # espelha Data/Config/Config.csv
-    "min_caracteres": "15",
-    "lat_min": "-24.01", "lat_max": "-23.35",
-    "lon_min": "-46.83", "lon_max": "-46.36",
-    "tentativas_leitura": "3",
-}
-
-BAIRROS = ["BARRA FUNDA", "BELA VISTA", "BOM RETIRE", "BRAS", "CAMPO LIMPO", "CAPAO REDONDO", "CONSOLACAO",
+BAIRROS = ["BARRA FUNDA", "BELA VISTA", "BOM RETIRO", "BRAS", "CAMPO LIMPO", "CAPAO REDONDO", "CONSOLACAO",
            "GRAJAU", "IPIRANGA", "ITAIM BIBI", "ITAQUERA", "JABAQUARA", "JARDIM PAULISTA", "LAPA", "LIBERDADE",
            "MOOCA", "MORUMBI", "PERDIZES", "PINHEIROS", "REPUBLICA", "SANTA CECILIA", "SANTANA", "SANTO AMARO",
            "SE", "TATUAPE", "VILA MARIANA"]
 CATEGORIAS = ["furto", "golpe digital", "iluminação", "outro", "perturbação", "roubo"]
-ALERTA = ["bandido", "matar", "matou", "assassino", "traficante", "vagabundo", "ladrao", "linchar"]
+
+ACENTOS = [("Á", "A"), ("À", "A"), ("Â", "A"), ("Ã", "A"), ("É", "E"), ("Ê", "E"), ("Í", "I"),
+           ("Ó", "O"), ("Ô", "O"), ("Õ", "O"), ("Ú", "U"), ("Ç", "C")]
+DADO_PESSOAL = ["cpf", "telefone", "whats", "onze nove"]  # heurística: citação de dado pessoal, inclusive fone por extenso
+ALERTA = ["bandido", "matar", "matou", "assassino", "traficante", "vagabundo", "linchar", "ladrão"]
+NUM_RE = r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?"  # o que Double.TryParse(Float, InvariantCulture) aceita (sem NaN/Infinity)
 
 
-def sem_acento(s: str) -> str:
-    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+def norm_bairro(b) -> str:
+    s = (b or "").strip().upper()
+    for de, para in ACENTOS:
+        s = s.replace(de, para)
+    return s
 
 
-def mascarar(texto: str) -> str:
-    """LGPD: colapsa espaços, mascara CPF e depois telefone."""
-    t = re.sub(r"\s+", " ", texto or "").strip()
-    t = re.sub(CPF_RE, CPF_MASK, t)
-    return re.sub(TEL_RE, TEL_MASK, t)
+def numero(s):
+    """Retorna float ou None (mesmo critério do TryParse do robô)."""
+    return float(s) if re.fullmatch(NUM_RE, s) else None
 
 
-def normalizar_bairro(b: str) -> str:
-    return re.sub(r"\s+", " ", sem_acento((b or "").strip())).upper()
+def triar(linha: dict, vistas: set) -> str:
+    """Status de uma linha ainda não processada, na ordem do robô. 'REGISTRAR' = segue para o portal."""
+    texto = (linha.get("texto") or "").strip()
+    bairro = norm_bairro(linha.get("bairro"))
+    categoria = (linha.get("categoria") or "").strip().lower()
+    lat, lon = numero((linha.get("latitude") or "").strip()), numero((linha.get("longitude") or "").strip())
+    baixo = texto.lower()
+    if len(texto) < MIN_TEXTO:
+        return "REVISAO: texto curto"
+    if bairro not in BAIRROS:
+        return "REVISAO: bairro invalido"
+    if categoria not in CATEGORIAS:
+        return "REVISAO: categoria invalida"
+    if lat is None or lon is None or not (LAT_MIN <= lat <= LAT_MAX and LON_MIN <= lon <= LON_MAX):
+        return "REVISAO: coordenada invalida"
+    if any(p in baixo for p in DADO_PESSOAL):
+        return "REVISAO: possivel dado pessoal"
+    if any(p in baixo for p in ALERTA):
+        return "REVISAO: palavra de alerta"
+    if chave(linha) in vistas:
+        return "DUPLICADO"
+    return "REGISTRAR"
 
 
-def normalizar_texto(t: str) -> str:
-    """Chave de duplicidade: sem acento, minúsculo, só [a-z0-9] separados por 1 espaço."""
-    return re.sub(r"[^a-z0-9]+", " ", sem_acento(t).lower()).strip()
+def chave(linha: dict) -> str:
+    return norm_bairro(linha.get("bairro")) + "|" + (linha.get("texto") or "").strip().lower()
 
 
-def dentro_de_sp(lat: float, lon: float, cfg=CONFIG) -> bool:
-    return (float(cfg["lat_min"]) <= lat <= float(cfg["lat_max"])
-            and float(cfg["lon_min"]) <= lon <= float(cfg["lon_max"]))
+def processar(linhas: list[dict], enviar=lambda registro: True):
+    """Roda o robô sobre as linhas (dicts com COLUNAS_ENTRADA; status/protocolo vazios = limpo).
 
-
-def triar(carimbo, bairro, categoria, lat, lon, texto_mascarado, cfg=CONFIG, bairros=BAIRROS,
-          categorias=CATEGORIAS, alerta=ALERTA) -> dict:
-    """Retorna campos normalizados + motivo ('' = aprovado). Carimbo inválido levanta ValueError."""
-    r = {"texto": texto_mascarado}
-    r["bairro"] = normalizar_bairro(bairro)
-    r["categoria"] = (categoria or "").strip().lower()
-    r["latitude"] = (lat or "").strip().replace(",", ".")
-    r["longitude"] = (lon or "").strip().replace(",", ".")
-    r["data"] = datetime.strptime((carimbo or "").strip(), "%Y-%m-%d %H:%M:%S").strftime("%Y-%m-%d")
-    tn = normalizar_texto(texto_mascarado)
-    r["chave"] = r["bairro"] + "|" + tn
-    motivo = ""
-    coord_ok = all(re.fullmatch(NUM_RE, v) for v in (r["latitude"], r["longitude"]))  # igual ao robô: só -?dígitos[.dígitos]
-    if coord_ok:
-        la, lo = float(r["latitude"]), float(r["longitude"])
-    if len(texto_mascarado) < int(cfg["min_caracteres"]):
-        motivo = "texto vazio ou curto"
-    elif r["bairro"] not in bairros:
-        motivo = "bairro invalido"
-    elif r["categoria"] not in categorias:
-        motivo = "categoria invalida"
-    elif not coord_ok:
-        motivo = "coordenada invalida"
-    elif not dentro_de_sp(la, lo, cfg):
-        motivo = "coordenada fora de sao paulo"
-    elif any(p in tn for p in alerta):
-        motivo = "palavra de alerta"
-    r["motivo"] = motivo
-    return r
-
-
-def processar(linhas: list[dict], cfg=CONFIG):
-    """linhas = dicts com COLUNAS_ENTRADA. Retorna (aprovados, revisao, lidos); dicts com COLUNAS_SAIDA (+motivo)."""
-    aprovados, revisao, indice = [], [], {}
+    `enviar(registro)` simula o portal: devolve True/False (False = falha de envio). O protocolo é ZN-NNNN
+    sequencial, começando depois do maior já gravado nas linhas (reexecução). Devolve (linhas atualizadas,
+    registros aprovados, contadores).
+    """
+    saida, aprovados, vistas = [], [], set()
+    cont = dict(lidos=0, aprovados=0, revisao=0, duplicados=0, falhas=0, pulados=0)
+    prox = 1 + max([int(l["protocolo"][3:]) for l in linhas if (l.get("protocolo") or "").startswith("ZN-")] or [0])
     for l in linhas:
-        texto = mascarar(l.get("texto"))  # LerRelatos: nome/telefone/cpf nunca passam daqui
-        try:
-            r = triar(l.get("carimbo_data_hora"), l.get("bairro"), l.get("categoria"),
-                      l.get("latitude"), l.get("longitude"), texto, cfg)
-            ok, motivo = r["motivo"] == "", r["motivo"]
-        except Exception:
-            r = {"bairro": (l.get("bairro") or "").strip(), "categoria": (l.get("categoria") or "").strip(),
-                 "latitude": (l.get("latitude") or "").strip(), "longitude": (l.get("longitude") or "").strip(),
-                 "data": "", "texto": texto, "chave": ""}
-            ok, motivo = False, "erro de processamento"
-        if ok and r["chave"] in indice:
-            aprovados[indice[r["chave"]]]["confirmacoes"] += 1
-        elif ok:
-            indice[r["chave"]] = len(aprovados)
-            aprovados.append({"relato_id": f"rpa-{len(aprovados) + 1:04d}", **{k: r[k] for k in COLUNAS_SAIDA[1:7]},
-                              "confirmacoes": 1})
+        l = dict(l)
+        cont["lidos"] += 1
+        atual = (l.get("status") or "").strip()
+        if atual and atual != FALHA:
+            cont["pulados"] += 1
+            if atual == "APROVADO":
+                vistas.add(chave(l))
+            saida.append(l)
+            continue
+        st = triar(l, vistas)
+        if st == "REGISTRAR":
+            reg = dict(bairro=norm_bairro(l["bairro"]), categoria=l["categoria"].strip().lower(),
+                       data=(l["carimbo_data_hora"] or "").strip().ljust(10)[:10].strip(),
+                       latitude=l["latitude"].strip(), longitude=l["longitude"].strip(), texto=l["texto"].strip())
+            if enviar(reg):
+                reg["relato_id"], reg["confirmacoes"] = f"ZN-{prox:04d}", 1
+                prox += 1
+                aprovados.append(reg)
+                l["protocolo"], st = reg["relato_id"], "APROVADO"
+                vistas.add(chave(l))
+                cont["aprovados"] += 1
+            else:
+                st = FALHA
+                cont["falhas"] += 1
+        elif st == "DUPLICADO":
+            cont["duplicados"] += 1
         else:
-            revisao.append({"relato_id": f"rev-{len(revisao) + 1:04d}", **{k: r[k] for k in COLUNAS_SAIDA[1:7]},
-                            "confirmacoes": 1, "motivo": motivo})
-    return aprovados, revisao, len(linhas)
+            cont["revisao"] += 1
+        l["status"] = st
+        saida.append(l)
+    return saida, aprovados, cont
 
 
-def escrever_csv(caminho, linhas, colunas):
-    """Só o texto e o motivo vão entre aspas (igual ao robô); separador vírgula, LF, UTF-8 sem BOM."""
-    def q(v):
-        return '"' + str(v).replace('"', '""') + '"'
-    with open(caminho, "w", encoding="utf-8", newline="") as f:
-        f.write(",".join(colunas) + "\n")
-        for l in linhas:
-            f.write(",".join(q(l[c]) if c in ("texto", "motivo") else str(l[c]) for c in colunas) + "\n")
+def csv_texto(aprovados: list[dict]) -> str:
+    """Mesmo CSV do botão exportar do portal: UTF-8 sem BOM, vírgula, LF, aspas só quando preciso."""
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(COLUNAS_SAIDA)
+    for a in aprovados:
+        w.writerow([a[c] for c in COLUNAS_SAIDA])
+    return buf.getvalue()
 
 
-def montar_resumo(lidos, aprovados, revisao, cabecalho=()):
-    por_motivo = {}
-    for r in revisao:
-        por_motivo[r["motivo"]] = por_motivo.get(r["motivo"], 0) + 1
-    total_conf = sum(a["confirmacoes"] for a in aprovados)
-    linhas = ["ZONARI - TRIAGEM DE RELATOS (RPA)", *cabecalho, "Status: OK",
-              f"Relatos lidos: {lidos}",
-              f"Relatos aprovados (unicos): {len(aprovados)}",
-              f"Duplicados agrupados: {total_conf - len(aprovados)}",
-              f"Total de confirmacoes: {total_conf}",
-              f"Enviados para revisao: {len(revisao)}",
-              "Revisao por motivo:",
-              *[f"  - {m}: {n}" for m, n in sorted(por_motivo.items())],
-              f"Erros de processamento: {por_motivo.get('erro de processamento', 0)}"]
+def resumo(cont: dict, saida: list[dict]) -> str:
+    por = {}
+    for l in saida:
+        if l["status"].startswith("REVISAO"):
+            por[l["status"]] = por.get(l["status"], 0) + 1
+    linhas = [f"Lidos: {cont['lidos']}", f"Aprovados: {cont['aprovados']}", f"Revisao: {cont['revisao']}",
+              f"Duplicados: {cont['duplicados']}", f"Falhas: {cont['falhas']}", f"Pulados: {cont['pulados']}",
+              "Revisao por motivo:", *[f"  - {m}: {n}" for m, n in sorted(por.items())]]
     return "\n".join(linhas) + "\n"
-
-
-def ler_csv(caminho):
-    with open(caminho, encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
