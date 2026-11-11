@@ -19,6 +19,7 @@ export { ImagemPrevia } from './components/ImagemPrevia';
 export { Textarea } from './primitives/Textarea';
 export { Pictograma, TRACOS_PICTOGRAMA, type NomePictograma } from './primitives/Pictograma';
 export { Fab } from './components/Fab';
+export { BotaoMapa } from './components/BotaoMapa';
 export { ChipGroup, type OpcaoChip } from './components/ChipGroup';
 export { Avatar } from './components/Avatar';
 export { Nota } from './components/Nota';

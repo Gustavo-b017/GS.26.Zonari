@@ -1,6 +1,7 @@
 import { cellToBoundary, cellToLatLng, cellToParent, getHexagonEdgeLengthAvg } from 'h3-js';
 import type { GeoJSONSource, GeoJSONSourceSpecification, Map as MapaGl } from 'maplibre-gl';
 import type { HexagonoResumo } from '../../shared/tipos';
+import { abaixoDosPontos } from './CamadaBase';
 import { corDoScore } from './cor';
 
 const ID_CONTORNO = 'hex-contorno';
@@ -48,12 +49,26 @@ function definirContornos(mapa: MapaGl, celulas: Celula[]): void {
   }
   mapa.addSource(ID_CONTORNO, { type: 'geojson', data: dados });
   // contorno quase invisível: linha escura a 6%, na mesma resolução do calor
-  mapa.addLayer({
-    id: ID_CONTORNO,
-    type: 'line',
-    source: ID_CONTORNO,
-    paint: { 'line-color': '#1b1f1d', 'line-opacity': 0.06, 'line-width': 1 },
-  });
+  // abaixo do destaque (se já existe) e dos pins
+  mapa.addLayer({ id: ID_CONTORNO, type: 'line', source: ID_CONTORNO, paint: {} }, mapa.getLayer('hex-destaque') ? 'hex-destaque' : abaixoDosPontos(mapa));
+  aplicarContorno(mapa);
+}
+
+// estado do contorno por mapa, aplicado também quando a camada nasce depois
+const estados = new WeakMap<MapaGl, { visivel: boolean; satelite: boolean }>();
+
+function aplicarContorno(mapa: MapaGl): void {
+  const { visivel, satelite } = estados.get(mapa) ?? { visivel: false, satelite: false };
+  if (!mapa.getLayer(ID_CONTORNO)) return;
+  mapa.setPaintProperty(ID_CONTORNO, 'line-color', visivel && satelite ? '#ffffff' : '#1b1f1d');
+  mapa.setPaintProperty(ID_CONTORNO, 'line-opacity', visivel ? (satelite ? 0.85 : 0.55) : 0.06);
+  mapa.setPaintProperty(ID_CONTORNO, 'line-width', visivel ? 1.2 : 1);
+}
+
+/** Realça (ou volta ao sutil) o contorno dos hexágonos; vale também para a camada criada depois. */
+export function mostrarHexagonos(mapa: MapaGl, visivel: boolean, satelite: boolean): void {
+  estados.set(mapa, { visivel, satelite });
+  aplicarContorno(mapa);
 }
 
 /**
