@@ -1,70 +1,64 @@
 # Guia: abrir e rodar o robô no UiPath Studio 26
 
-Projeto `ZonariTriagemRelatos` (Windows, VB). Todos os dados são fictícios (CPFs inválidos, telefones `(11) 90000-00NN`).
+Projeto `ZonariTriagemRelatos` (Windows, VB). Um único `Main.xaml`. Dados fictícios (CPFs inválidos, telefones `(11) 90000-00NN`).
+
+Fluxo, igual ao das aulas: **planilha > navegador > grava de volta na planilha**. O moderador lia cada relato da planilha do formulário, conferia e digitava os válidos no Portal Zonari. O robô faz isso.
 
 ## 1. Abrir
 
-1. Studio > **Abrir** > selecione `project.json` desta pasta (`Entregaveis/RPA/robo/`).
-2. Se o Studio pedir para restaurar pacotes, aceite (ou **Gerenciar Pacotes** e confira): `UiPath.System.Activities 26.4.0-preview`, `UiPath.Excel.Activities 3.6.0-preview`, `UiPath.UIAutomation.Activities 25.10.32` (marque "incluir pré-lançamento" se necessário).
-3. Abra `Main.xaml`. Se algum sub-workflow der erro de validação, veja a seção 5.
+1. Studio > **Abrir** > `project.json` desta pasta (`Entregaveis/RPA/robo/`). Aceite restaurar os pacotes: `UiPath.System.Activities 26.4.0-preview`, `UiPath.Excel.Activities 3.6.0-preview`, `UiPath.UIAutomation.Activities 25.10.32` (marque "incluir pré-lançamento" se pedir).
+2. Abra `Main.xaml`. Estrutura (cada bloco é uma Sequence nomeada, com anotação explicando a etapa):
+   `Inicializar` > `Excel Process Scope > Use Excel File > [Ler configuração, Triar relatos]` > `Finalizar`.
 
-## 2. Rodar
+## 2. Preparar e rodar
 
-- Excel instalado é necessário (atividades modernas de Excel). Feche `Data/Input/relatos_recebidos.xlsx` se estiver aberto (o robô tenta 3 vezes, mas aberto até o fim = erro fatal registrado no resumo).
-- **Depurar arquivo > Executar** em `Main.xaml`.
-- O robô usa `Environment.CurrentDirectory` como raiz (no Studio é a pasta do projeto). Se as saídas não aparecerem em `Data/Output/`, troque a atribuição "Pasta raiz do projeto" em `Main.xaml` por um caminho fixo.
+1. **Edge** instalado, extensão do UiPath para Edge habilitada (Studio > Ferramentas > Extensões da UiPath). Se os seletores não acharem a página, em `edge://extensions` marque "Permitir acesso a URLs de arquivo" na extensão UiPath (o portal abre como `file:///`).
+2. Excel instalado. `Data/Input/relatos_recebidos.xlsx` **fechado**.
+3. Entrada limpa: rode `python referencia/gerar_dados.py` (reseta a planilha: o robô escreve nela mesmo).
+4. Base do portal limpa: abra `portal/index.html` no Edge e clique **Limpar base** (o protocolo `ZN-0001` só repete se a base estiver vazia).
+5. **Depurar arquivo > Executar** em `Main.xaml`.
 
-## 3. Onde ver o resultado
+## 3. O que acontece na tela
 
-- Painel **Saída (Output)**: logs `[Inicializar]`, `[LerRelatos]`, `[TriarRelato]`, `[RegistrarRelato]` (Warn = revisão, Error = linha com erro), `[GravarSaidas]`, `[GerarResumo]`.
-- `Data/Output/relatos_aprovados.csv`: esquema do MVP `relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes`.
-- `Data/Output/relatos_revisao.csv`: mesmas colunas + `motivo`.
-- `Data/Output/resumo_execucao.txt`: lidos, aprovados, duplicados agrupados, revisão por motivo, erros, duração.
-- Conferência: compare com `referencia/esperado/` (mesmas regras em Python). Só as linhas `Inicio` e `Duracao` do resumo diferem. Esperado: **38 lidos, 20 aprovados, 3 duplicados agrupados (23 confirmações), 15 em revisão** (texto vazio/curto 3, bairro inválido 3, categoria inválida 2, coordenada fora de SP 2, coordenada inválida 1, palavra de alerta 2, erro de processamento 2).
-- Os CSVs/TXT são gravados por `InvokeMethod` `File.WriteAllText(..., New UTF8Encoding(False))`: UTF-8 sem BOM (o pipeline de Dados lê `utf-8` sem `sig`).
+1. O Excel abre a planilha (some em segundo plano); o robô monta as listas de bairros e categorias válidos.
+2. Linha por linha: aplica as regras. Revisão/duplicado: só grava o status na coluna J. Válido: o Edge abre o portal (na 1ª vez; depois reaproveita a aba), o robô digita os 6 campos, clica **Registrar**, lê o protocolo, grava o protocolo na coluna K e o status `APROVADO` na J.
+3. No fim, clica **Exportar CSV** no portal (o Edge baixa `relatos_aprovados.csv` na pasta **Downloads**, no esquema do pipeline de Dados) e mostra um Message Box com o resumo.
 
-## 4. O que printar para a entrega
+**Esperado com a entrada limpa:** 38 lidos, **18 aprovados** (`ZN-0001` a `ZN-0018`), **17 em revisão** (texto curto 3, bairro inválido 3, categoria inválida 2, coordenada inválida 3, possível dado pessoal 4, palavra de alerta 2), **3 duplicados**, 0 falhas, 0 pulados. Conferência linha a linha: `referencia/esperado/status_esperado.csv`; CSV do portal: `referencia/esperado/relatos_aprovados.csv`; resumo: `referencia/esperado/resumo_execucao.txt`.
 
-1. `Main.xaml` aberto no designer, Try Catch global e loop expandidos (mostra a orquestração).
-2. `Workflows/TriarRelato.xaml` (regras: normalização, Ifs de motivo) e, se couber, `LerRelatos.xaml` (Retry Scope + Excel + máscara LGPD).
-3. Painel **Saída** com os logs da execução completa.
-4. Pasta `Data/Output/` no Explorer com os 3 arquivos, e `relatos_aprovados.csv` aberto.
-5. `.xaml` entregues: `Main.xaml` e `Workflows/*.xaml` (ou o projeto inteiro em zip).
+Rodar de novo sem resetar: todas as linhas com status são puladas (`Pulados: 38`), nada é reenviado. Só `FALHA NO ENVIO` é refeita.
 
-## 5. Plano B: se algum .xaml não abrir
+## 4. Resiliência (só com o que foi dado em aula)
 
-Causa mais provável: propriedade de uma atividade que muda entre versões do pacote. Tente primeiro abrir os outros arquivos (cada sub-workflow é independente). Depois recrie só o que falhou, atividade por atividade. Variáveis e argumentos têm os mesmos nomes do XAML (ver `x:Members` no arquivo ou o painel Argumentos de um workflow que abriu).
+- **Reexecução idempotente:** o status na coluna J é a memória do robô; linha já processada é pulada. `Save after each row = Yes` no For Each Excel Row grava a planilha a cada linha, então uma parada no meio não perde o que já foi feito.
+- **Validação antes de digitar:** 6 regras (If / Else If) rodam antes de abrir o navegador; o portal ainda revalida (campos obrigatórios, data, números).
+- **Conferência do envio:** o portal zera o campo `protocolo` a cada clique em Registrar. Protocolo vazio no Get Text = `FALHA NO ENVIO` (o robô segue para a próxima linha).
+- **Propriedades das atividades de UI:** `ContinueOnError = True` (Type Into, Click, Get Text e os cartões do navegador: um erro de elemento não derruba o robô, vira falha de envio); `Timeout = 15` s nas atividades e 30 s no cartão; **Verify**: Type Into em modo Auto (`VerifyExecutionTypeIntoOptions Mode=Appears`), Click sem verificação; cartão do navegador com `OpenMode = IfNotOpen`, `AttachMode = ByInstance`, `CloseMode = Never` (reaproveita a aba, não fecha o Edge).
+- **LGPD:** nome, telefone e CPF (colunas B, C, D) nunca são lidos nem digitados.
 
-**Atividades mais sensíveis a versão:** `Retry Scope` (LerRelatos), `Build Data Table` (Inicializar, LerRelatos), `Path Exists`/`Create Folder`. Substituições:
+## 5. Se o seletor não bater (reindicar o alvo)
 
-- Retry Scope: use `While` com `TryCatch` e contador (3 tentativas, `Delay` 2 s).
-- Build Data Table: `Assign out_dtX = New DataTable()` e depois `Assign colAux = out_dtX.Columns.Add("coluna")` por coluna (colunas em `Inicializar.xaml`/`LerRelatos.xaml`; `colAux` tipo `DataColumn`).
-- Path Exists/Create Folder: `Assign blnExiste = System.IO.Directory.Exists(caminho)` e `System.IO.Directory.CreateDirectory(caminho)` via Invoke Code.
-- Escrita de arquivo já usa `Invoke Method` (`System.IO.File.WriteAllText` com `UTF8Encoding(False)`); no passo à mão, faça igual (não use `Write Text File`: pode gravar BOM).
+Os alvos usam o `id` dos elementos do portal, ex.: `<webctrl id='bairro' tag='INPUT' />`, escopo `<html app='msedge.exe' title='Portal Zonari*' />`. Ids: `bairro`, `categoria`, `data`, `latitude`, `longitude`, `texto` (TEXTAREA), `registrar`, `protocolo` (SPAN), `exportar`.
+Se uma atividade ficar com alvo vermelho ou der "elemento não encontrado": abra o portal no Edge, clique na atividade (Type Into / Click / Get Text), **Indicate target on screen** e clique no campo certo; confirme que o Edge está na tela. Repita por atividade (9 alvos + `exportar`). Se a janela do Studio mostrar outro título de aba, ajuste o escopo (`title='Portal Zonari*'`).
 
-**Fluxo mínimo à mão (Main com tudo em sequência, ~20 atividades):**
+## 6. O que printar para a entrega
 
-1. Variáveis: `strRaiz`, `dicConfig`, `lstBairros`, `lstCategorias`, `lstAlerta` (`List<String>`), `dtEntrada`, `dtAprovados`, `dtRevisao` (`DataTable`), `dicIndice` (`Dictionary<String,Int32>`).
-2. `Assign` `strRaiz = Environment.CurrentDirectory`; `Log Message` "início".
-3. `Assign` das 4 listas: `File.ReadAllLines(Path.Combine(strRaiz,"Data","Config","<arquivo>.csv"), Encoding.UTF8).Skip(1)...` (expressões completas em `Inicializar.xaml`).
-4. `Build Data Table` para `dtAprovados` (relato_id, bairro, latitude, longitude, categoria, data, texto, confirmacoes, chave) e `dtRevisao` (mesmas, com `motivo` no lugar de `chave`).
-5. `Retry Scope` > `Use Excel File` (`Data\Input\relatos_recebidos.xlsx`) > `For Each Excel Row` (intervalo `A2:I5000`, sem cabeçalho; colunas A, E, F, G, H, I).
-6. Dentro: 3 `Assign` na variável de texto (espaços, regex CPF, regex telefone) e `Add Data Row` em `dtEntrada`.
-7. `For Each Row` em `dtEntrada` > `Try Catch`.
-8. Try: `Assign` das saídas normalizadas (bairro, categoria, data, chave) e `If` encadeados que preenchem `strMotivo` (texto curto, bairro, categoria, coordenada, caixa de SP, palavra de alerta).
-9. `If strMotivo = ""`: se `dicIndice.ContainsKey(chave)` soma 1 em `confirmacoes`; senão `Add Data Row` em `dtAprovados` e `Assign dicIndice(chave)`. Senão `Add Data Row` em `dtRevisao`.
-10. Catch: `Log Message` Error e `Add Data Row` em `dtRevisao` com motivo `erro de processamento`.
-11. Fora do loop: `For Each Row` em cada tabela montando o texto CSV (`Assign`), `Invoke Method` `File.WriteAllText` x2 (CSVs) e do resumo, `Log Message` fim.
+1. `Main.xaml` aberto com as Sequences recolhidas (visão geral) e depois "Triar relatos" expandida (mostra o If / Else If).
+2. O ramo "Registrar no portal" expandido (Use Browser > Type Into x6 > Click > Get Text > Write Cell).
+3. O portal no Edge com a tabela de relatos registrados e o `ZN-00NN` visível.
+4. A planilha depois da execução, com as colunas `status` e `protocolo` preenchidas.
+5. O Message Box do resumo e o `relatos_aprovados.csv` baixado.
 
-Regras exatas (iguais ao Python em `referencia/regras.py`):
+## 7. Plano B: montar à mão (lista de atividades na ordem)
 
-| Etapa | Regra |
-|---|---|
-| Texto | colapsa espaços; CPF `\d{3}\.?\d{3}\.?\d{3}-?\d{2}` vira `***.***.***-**`; telefone `\(?\d{2}\)?\s?9?\d{4}-?\d{4}` vira `(**) *****-****` (CPF primeiro) |
-| Bairro | trim, sem acento, maiúsculo; precisa estar em `bairros_validos.csv` |
-| Categoria | trim, minúscula; precisa estar em `categorias_validas.csv` |
-| Data | carimbo `yyyy-MM-dd HH:mm:ss` vira `yyyy-MM-dd`; falha = `erro de processamento` |
-| Coordenada | só `-?[0-9]+(\.[0-9]+)?` (após trocar `,` por `.`); valida por Regex e converte com `Double.Parse` invariante (`TryParse` com ByRef não funciona em expressão do Studio) |
-| Ordem dos motivos | texto < 15 chars, bairro, categoria, coordenada inválida, fora da caixa de SP (lat -24.01..-23.35, lon -46.83..-46.36), palavra de alerta |
-| Duplicado | mesma chave `BAIRRO|texto normalizado` entre aprovados: 1 relato, `confirmacoes` = ocorrências |
-| IDs | aprovados `rpa-0001...`; revisão `rev-0001...` |
+Se algum trecho do XAML não abrir, monte um `Main` novo só com estas atividades:
+
+1. **Sequence** com variáveis (`raiz`, `urlPortal`, `strBairrosValidos`, `strCategoriasValidas`, `strChavesVistas` String; contadores Int32).
+2. **Assign** (x9): raiz, URL do portal, listas `"|"`, contadores 0.
+3. **Excel Process Scope > Use Excel File** (caminho da planilha, Save changes = Yes).
+4. **For Each Excel Row** em `Excel.Sheet("Bairros").Range("A2:A500")` + **Assign** que concatena `valor & "|"`; idem para `Categorias`.
+5. **For Each Excel Row** em `Excel.Sheet("Respostas").Range("A2:K500")` (sem cabeçalho; colunas por letra, ex. `CurrentRow.ByField("E").AsText`).
+6. Dentro: **Assign** (status atual, bairro normalizado, categoria, lat, lon, texto, data, chave, TryParse das coordenadas) e **If / Else If** com os 7 motivos, na ordem: texto curto, bairro, categoria, coordenada, dado pessoal, alerta, duplicado (expressões em `Main.xaml`/`referencia/regras.py`). Pular (status já preenchido) é o primeiro `If`.
+7. No `Else`: **Use Browser** (Edge, URL do portal) > **Type Into** x6 > **Click** `registrar` > **Get Text** `protocolo` > **If** protocolo preenchido > **Write Cell** coluna K.
+8. **If / Else If** protocolo vazio: `FALHA NO ENVIO`, senão `APROVADO`. **Write Cell** coluna J com o status.
+9. Fim: **Use Browser** > **Click** `exportar`; **Message Box** com o resumo.
