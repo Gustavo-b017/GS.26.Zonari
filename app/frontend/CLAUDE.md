@@ -5,6 +5,7 @@ Front do MVP. Consome a API do `app/backend` (contrato em `app/CONTRATO.md`). Bu
 ## Como rodar
 
 - `npm install`
+- Completo (API + front juntos): `node app/dev.mjs` na raiz do repo.
 - `npm run dev`: Vite na porta padrão, `/api` vai por proxy para `http://localhost:8000`.
 - `npm run build`: `tsc --noEmit` + `vite build`. Precisa estar verde antes de entregar.
 

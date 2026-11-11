@@ -55,25 +55,29 @@ flowchart LR
 
 ## 4. Como rodar localmente
 
-Requisitos: Python 3.11 e Node 24 (as mesmas versões do CI).
+Pré-requisitos: Python 3.11+ e Node 24.
 
-Backend, em `app/backend` (PowerShell):
+Setup da primeira vez (uma vez só):
 
 ```powershell
+cd app/backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-$env:ZONARI_AMBIENTE="dev"
-.venv\Scripts\python -m uvicorn zonari_api.main:app --reload
+cd ../frontend
+npm install
+cd ../..
 ```
 
-Frontend, em `app/frontend` (outro terminal):
+Depois, na raiz do repo, um comando sobe API e front juntos:
 
 ```powershell
-npm install
-npm run dev
+node app/dev.mjs
 ```
 
-O Vite envia `/api` para `http://localhost:8000`. Abra a URL que o Vite mostrar.
+Abra `http://localhost:5173` (app) · API em `http://localhost:8000/api/health`. Ctrl+C derruba os dois. O script usa `ZONARI_AMBIENTE=dev` e um `JWT_SECRET` fixo de desenvolvimento (se já houver `JWT_SECRET` no ambiente, ele é respeitado).
+
+- Banco local é SQLite em `app/backend/zonari.db`. Para zerar os dados, pare o script e apague esse arquivo.
+- OCR do comprovante exige o Tesseract instalado localmente. Sem ele, o resto do app funciona normalmente.
 
 Testes e build:
 
