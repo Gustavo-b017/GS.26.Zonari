@@ -1,13 +1,13 @@
 # features/moradia: cadastro da casa do morador
 
-Foto do comprovante -> OCR da Visão -> morador confirma/corrige o endereço -> casa salva (ou pin manual). Contrato em `app/CONTRATO.md` (Casa do morador, `/api/casa/*`).
+Tela de escolha com 3 caminhos: foto do comprovante (OCR da Visão, morador confirma/corrige), digitar o endereço, ou marcar no mapa. Contrato em `app/CONTRATO.md` (Casa do morador, `/api/casa/*`).
 
 ## Arquivos
 
-- `CadastroCasaScreen.tsx`: tela; etapas `foto` > `enviando` > `revisao` > `sucesso`, ou `pin` quando `endereco_nao_localizado`. Recebe `atualizando`, `aoConcluir`, `aoVoltar`.
-- `useCadastroCasa.ts`: estado da tela, chamadas, mensagens de erro (413/422 do OCR). `origem` = `ocr_corrigido` se algum campo mudou em relação ao OCR, senão `ocr_confirmado`.
+- `CadastroCasaScreen.tsx`: tela; etapas `escolha` (3 `OpcaoCartao`) > `enviando` > `revisao` (OCR) | `digitar` | `pin` > `sucesso`. Foco vai ao `h1` a cada troca de etapa; "Voltar" em toda etapa (exceto `enviando`/`sucesso`) leva à `escolha`; na `escolha`, "Voltar" chama `aoVoltar`. Recebe `atualizando` (sem uso visual), `aoConcluir`, `aoVoltar`.
+- `useCadastroCasa.ts`: estado, chamadas, mensagens de erro. `origem` = `digitado` sem OCR; com OCR, `ocr_corrigido` se algum campo mudou, senão `ocr_confirmado`. `endereco_nao_localizado` mostra "Não encontramos esse endereço..." e abre o pin; `retornoPin` guarda a etapa de onde veio ("Corrigir endereço" só aparece se não veio direto do mapa). Digitar começa com UF `SP` e cidade `São Paulo`.
 - `EnderecoForm.tsx`: 7 campos do endereço (complemento opcional). Validação de obrigatório é nativa (`required`).
-- `PinManual.tsx`: MapLibre (estilo CARTO Positron, centro SP) com pin fixo no centro; "Minha casa é aqui" envia o centro para `POST /api/casa/manual`.
+- `PinManual.tsx`: MapLibre (estilo CARTO Positron, centro SP) com pin fixo; "Usar minha localização" (`navigator.geolocation`, aviso amigável se negado/indisponível) centraliza o mapa; "Minha casa é aqui" envia o centro para `POST /api/casa/manual`.
 - `api.ts`: endpoints `/casa/*` e `obterCasa` (404 vira `null`). Usado também por `identidade/PerfilScreen.tsx`.
 
 ## Regras e cuidados

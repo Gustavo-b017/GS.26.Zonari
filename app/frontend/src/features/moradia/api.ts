@@ -7,7 +7,7 @@ export const ocrCasa = (imagem: File) => {
   return requisitar<RespostaOcrCasa>('POST', '/casa/ocr', { formulario });
 };
 
-export type OrigemConfirmacao = 'ocr_confirmado' | 'ocr_corrigido';
+export type OrigemConfirmacao = 'ocr_confirmado' | 'ocr_corrigido' | 'digitado';
 
 export const confirmarCasa = (endereco: Endereco, origem: OrigemConfirmacao) =>
   requisitar<Casa>('POST', '/casa/confirmar', { corpo: { endereco, origem } });

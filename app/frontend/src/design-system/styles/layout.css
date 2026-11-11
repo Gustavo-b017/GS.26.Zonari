@@ -76,3 +76,8 @@
   color: var(--texto-suave);
 }
 
+
+/* Foco programático ao trocar de etapa: o título não é interativo, sem anel. */
+.cabecalho h1:focus {
+  outline: none;
+}

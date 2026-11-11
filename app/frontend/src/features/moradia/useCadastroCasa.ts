@@ -4,7 +4,13 @@ import type { Casa, Endereco, EnderecoOcr, RespostaOcrCasa } from '../../shared/
 import { casaManual, confirmarCasa, ocrCasa, type OrigemConfirmacao } from './api';
 
 export type CamposEndereco = Record<keyof Endereco, string>;
-export type Etapa = 'foto' | 'enviando' | 'revisao' | 'pin' | 'sucesso';
+export type Etapa = 'escolha' | 'enviando' | 'revisao' | 'digitar' | 'pin' | 'sucesso';
+
+const MSG_NAO_LOCALIZADO = 'Não encontramos esse endereço. Marque sua casa no mapa.';
+
+function camposIniciais(): CamposEndereco {
+  return { ...camposDe(null), uf: 'SP', cidade: 'São Paulo' };
+}
 
 export const CAMPOS_ENDERECO: (keyof Endereco)[] = [
   'logradouro',
@@ -60,12 +66,13 @@ function msgOcr(err: unknown): string {
 }
 
 export function useCadastroCasa() {
-  const [etapa, setEtapa] = useState<Etapa>('foto');
+  const [etapa, setEtapa] = useState<Etapa>('escolha');
+  const [retornoPin, setRetornoPin] = useState<Etapa>('escolha');
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [ocr, setOcr] = useState<RespostaOcrCasa | null>(null);
-  const [original, setOriginal] = useState<CamposEndereco>(() => camposDe(null));
-  const [campos, setCampos] = useState<CamposEndereco>(() => camposDe(null));
+  const [original, setOriginal] = useState<CamposEndereco>(camposIniciais);
+  const [campos, setCampos] = useState<CamposEndereco>(camposIniciais);
   const [casa, setCasa] = useState<Casa | null>(null);
   const [errosCampo, setErrosCampo] = useState<ErrosCampos>({});
   const [errosGerais, setErrosGerais] = useState<string[]>([]);
@@ -85,14 +92,14 @@ export function useCadastroCasa() {
       setEtapa('revisao');
     } catch (err) {
       setErro(msgOcr(err));
-      setEtapa('foto');
+      setEtapa('escolha');
     } finally {
       setOcupado(false);
     }
   }
 
   async function confirmar() {
-    const origem: OrigemConfirmacao = editado ? 'ocr_corrigido' : 'ocr_confirmado';
+    const origem: OrigemConfirmacao = !ocr ? 'digitado' : editado ? 'ocr_corrigido' : 'ocr_confirmado';
     setErro(null);
     setErrosCampo({});
     setErrosGerais([]);
@@ -104,10 +111,19 @@ export function useCadastroCasa() {
       const naoLocalizado = err instanceof ApiError && err.codigo === 'endereco_nao_localizado';
       const invalido = err instanceof ApiError && err.codigo === 'endereco_invalido';
       const { porCampo, gerais } = invalido ? errosDeEndereco(err.erros) : { porCampo: {}, gerais: [] };
-      setErro(err instanceof ApiError ? err.message : 'Não foi possível confirmar agora. Tente de novo.');
+      setErro(
+        naoLocalizado
+          ? MSG_NAO_LOCALIZADO
+          : err instanceof ApiError
+            ? err.message
+            : 'Não foi possível confirmar agora. Tente de novo.',
+      );
       setErrosCampo(porCampo);
       setErrosGerais(gerais);
-      if (naoLocalizado) setEtapa('pin');
+      if (naoLocalizado) {
+        setRetornoPin(ocr ? 'revisao' : 'digitar');
+        setEtapa('pin');
+      }
     } finally {
       setOcupado(false);
     }
@@ -126,18 +142,29 @@ export function useCadastroCasa() {
     }
   }
 
-  function voltar() {
-    setErro(null);
-    setEtapa(ocr ? 'revisao' : 'foto');
+  /** Volta do pin para o formulário de onde veio (se houve). */
+  function corrigirEndereco() {
+    setEtapa(retornoPin);
   }
 
-  function recomecar() {
+  function irParaEscolha() {
     setErro(null);
     setErrosCampo({});
     setErrosGerais([]);
     setOcr(null);
     setCasa(null);
-    setEtapa('foto');
+    setEtapa('escolha');
+  }
+
+  function escolherDigitar() {
+    setCampos(camposIniciais());
+    setOriginal(camposIniciais());
+    setEtapa('digitar');
+  }
+
+  function escolherMapa() {
+    setRetornoPin('escolha');
+    setEtapa('pin');
   }
 
   function setCampo(campo: keyof Endereco, valor: string) {
@@ -164,7 +191,10 @@ export function useCadastroCasa() {
     enviarFoto,
     confirmar,
     salvarPin,
-    voltar,
-    recomecar,
+    retornoPin,
+    corrigirEndereco,
+    irParaEscolha,
+    escolherDigitar,
+    escolherMapa,
   };
 }
