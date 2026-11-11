@@ -1,0 +1,134 @@
+from pathlib import Path
+
+import pytest
+
+from zonari_api.territorio import aplicacao
+from zonari_api.territorio.infra import Hexagono
+
+SEED = Path(__file__).resolve().parents[2] / "seed" / "hexagonos.csv"
+A = "89a81000317ffff"  # semente, base 0.8349, furto 2
+B = "89a81000817ffff"  # semente, base 0.4
+D = "89a81000999ffff"  # semente, base 0 (fora da lista)
+C = "89a81000853ffff"  # sem semente: só pontos confirmados
+
+
+@pytest.fixture
+def semente(banco):
+    with banco() as db:
+        db.add_all(
+            [
+                Hexagono(h3=A, score_base=0.8349, bos_90d=1, bos_furto=2, bairro="CIDADE ADEMAR"),
+                Hexagono(h3=B, score_base=0.4, bos_90d=0),
+                Hexagono(h3=D, score_base=0.0),
+            ]
+        )
+        db.commit()
+
+
+@pytest.fixture
+def atencao(monkeypatch):
+    from zonari_api.atencao import aplicacao as atencao_app
+
+    dados = {"confirmados": {}, "pontos": {}, "usuarios": [], "h3s": []}
+
+    def confirmados(db, h3s=None):
+        dados["h3s"].append(h3s)
+        return {h: n for h, n in dados["confirmados"].items() if h3s is None or h in h3s}
+
+    def pontos(db, h3, usuario_id):
+        dados["usuarios"].append(usuario_id)
+        return list(dados["pontos"].get(h3, []))
+
+    monkeypatch.setattr(atencao_app, "confirmados_ativos_por_h3", confirmados)
+    monkeypatch.setattr(atencao_app, "pontos_do_hex", pontos)
+    return dados
+
+
+def test_listar_semente_com_score_e_pontos_so_confirmados(client, semente, atencao):
+    atencao["confirmados"] = {A: 1, C: 2}
+    r = client.get("/api/hexagonos")
+    assert r.status_code == 200
+    por_h3 = {x["h3"]: x for x in r.json()}
+    assert set(por_h3) == {A, B, C}  # D tem score 0 e fica fora
+    assert por_h3[A] == {"h3": A, "score": 0.9149, "nivel": "elevado", "bos_90d": 1, "pontos_ativos": 1}
+    assert por_h3[B]["nivel"] == "baixo"
+    assert por_h3[C]["score"] == 0.16
+
+
+def test_detalhe_hexagono_da_semente(client, semente, atencao):
+    r = client.get(f"/api/hexagonos/{A}")
+    assert r.status_code == 200
+    corpo = r.json()
+    assert corpo["score"] == 0.8349
+    assert corpo["nivel"] == "moderado"
+    assert corpo["bos_por_categoria"] == {"furto": 2, "roubo": 0, "contra_pessoa": 0, "outros": 0}
+    assert corpo["bairro"] == "CIDADE ADEMAR"
+    assert corpo["pontos"] == []
+
+
+def test_detalhe_so_pontos_sem_semente(client, semente, atencao):
+    atencao["confirmados"] = {C: 2}
+    atencao["pontos"] = {C: [{"id": 7, "tipo": "rua_deserta"}]}
+    corpo = client.get(f"/api/hexagonos/{C}").json()
+    assert corpo["score"] == 0.16
+    assert corpo["bairro"] is None
+    assert corpo["bos_90d"] == 0
+    assert corpo["pontos"] == [{"id": 7, "tipo": "rua_deserta"}]
+
+
+def test_detalhe_inexistente_sem_pontos_404(client, semente, atencao):
+    assert client.get("/api/hexagonos/89a81000111ffff").status_code == 404
+
+
+def test_h3_invalido_422(client, semente, atencao):
+    r = client.get("/api/hexagonos/xyz")
+    assert r.status_code == 422
+    assert r.json() == {"detail": "Hexágono inválido."}
+
+
+def test_detalhe_token_ausente_ou_invalido_nao_e_erro(client, semente, atencao):
+    assert client.get(f"/api/hexagonos/{A}").status_code == 200
+    assert client.get(f"/api/hexagonos/{A}", headers={"Authorization": "Bearer lixo"}).status_code == 200
+    assert atencao["usuarios"] == [None, None]
+
+
+def test_detalhe_com_token_passa_usuario_para_pontos(client, semente, atencao):
+    token = client.post(
+        "/api/auth/registrar", json={"nome": "Ana", "email": "ana@exemplo.com", "senha": "senha-forte-1"}
+    ).json()["token"]
+    client.get(f"/api/hexagonos/{A}", headers={"Authorization": f"Bearer {token}"})
+    assert atencao["usuarios"] == [1]
+
+
+def test_carregar_semente_idempotente(banco):
+    with banco() as db:
+        assert aplicacao.carregar_semente(db, SEED) == 285
+        assert aplicacao.carregar_semente(db, SEED) == 285
+        assert db.query(Hexagono).count() == 285
+        assert db.get(Hexagono, A).score_base == 0.8349
+
+
+CABECALHO = "h3,score,nivel_atencao,bos_90d,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro\n"
+
+
+def test_carregar_semente_segunda_carga_atualiza_sem_duplicar(banco, tmp_path):
+    csv_arq = tmp_path / "semente.csv"
+    csv_arq.write_text(CABECALHO + f"{A},0.5,baixo,1,0,0,0,1,0,CENTRO\n{B},0.1,baixo,0,0,0,0,0,0,\n", encoding="utf-8")
+    with banco() as db:
+        assert aplicacao.carregar_semente(db, csv_arq) == 2
+        csv_arq.write_text(CABECALHO + f"{A},0.7,baixo,3,1,1,0,1,0,CENTRO\n", encoding="utf-8")
+        assert aplicacao.carregar_semente(db, csv_arq) == 1
+        assert db.query(Hexagono).count() == 2
+        atualizado = db.get(Hexagono, A)
+        assert atualizado.score_base == 0.7
+        assert atualizado.bos_90d == 3
+        assert db.get(Hexagono, B).score_base == 0.1  # fora do CSV da 2ª carga: mantido
+
+
+def test_score_de_consulta_so_o_hexagono(banco, atencao):
+    with banco() as db:
+        db.add(Hexagono(h3=A, score_base=0.5))
+        db.commit()
+        atencao["confirmados"] = {A: 1, C: 2}
+        assert aplicacao.score_de(db, A) == (0.58, "moderado")
+    assert atencao["h3s"][-1] == [A]
