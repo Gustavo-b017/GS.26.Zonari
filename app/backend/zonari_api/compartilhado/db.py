@@ -7,7 +7,8 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from zonari_api.compartilhado.config import DATABASE_URL
 
-_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+# SQLite: uso entre threads do FastAPI. Postgres: sem prepared statements (o pooler de transação do Supabase, porta 6543, não os suporta).
+_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {"prepare_threshold": None}
 engine = create_engine(DATABASE_URL, connect_args=_args, pool_pre_ping=True)
 SessaoLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
