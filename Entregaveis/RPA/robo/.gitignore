@@ -1,6 +1,5 @@
-# saídas geradas pelo robô (o aluno roda e compara com referencia/esperado/)
-Data/Output/*
-!Data/Output/.gitkeep
+# nada gerado pelo robo no repo: o status volta na propria planilha e o CSV sai pelo Downloads do Edge
+# (para resetar a planilha: python referencia/gerar_dados.py)
 .local/
 .screenshots/
 # Studio

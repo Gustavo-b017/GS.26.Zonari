@@ -1,7 +1,7 @@
 {
   "name": "ZonariTriagemRelatos",
   "projectId": "a1d826fc-db92-4404-a58f-f6f9f8bd7175",
-  "description": "Robo de triagem de relatos de moradores do Zonari: le a planilha de respostas, remove dados pessoais (LGPD), normaliza bairro e categoria, agrupa duplicados, separa o que precisa de revisao humana e gera o CSV de relatos aprovados no esquema do MVP.",
+  "description": "Robo de triagem de relatos do Zonari: le a planilha de respostas (Excel), aplica as regras de triagem, registra no Portal Zonari (Edge) so os relatos validos e grava status e protocolo de volta na planilha. Dado pessoal nunca sai da planilha.",
   "main": "Main.xaml",
   "dependencies": {
     "UiPath.Excel.Activities": "[3.6.0-preview]",
