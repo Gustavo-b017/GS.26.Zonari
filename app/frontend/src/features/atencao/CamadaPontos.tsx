@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Map as MapaGl, GeoJSONSource, ExpressionSpecification, MapMouseEvent, PointLike } from 'maplibre-gl';
 import { Alert, BottomSheet, Button, Fab, Mira, TRACOS_PICTOGRAMA, type NomePictograma } from '../../design-system';
-import type { Gravidade, Ponto } from '../../shared/tipos';
+import type { Gravidade, Ponto, TipoPonto } from '../../shared/tipos';
 import { ROTULO_TIPO } from './api';
 import { ListaPontos, MSG_OCULTADO } from './ListaPontos';
 import { NovoPontoSheet } from './NovoPontoSheet';
@@ -9,6 +9,7 @@ import { usePontos } from './usePontos';
 
 export const FONTE_PONTOS = 'pontos';
 const CAMADAS = ['pontos-grupo', 'pontos-pin'];
+const TODAS = ['pontos-grupo', 'pontos-grupo-miolo', 'pontos-grupo-n', 'pontos-pin'];
 const NUM: Record<Gravidade, number> = { baixa: 1, media: 2, alta: 3 };
 const ANEL: Record<Gravidade, number> = { baixa: 4, media: 6, alta: 8 }; // espessura também diferencia (não só cor)
 const GRAVIDADES: Gravidade[] = ['baixa', 'media', 'alta'];
@@ -128,18 +129,32 @@ export function pontoNoToque(mapa: MapaGl, ponto: { x: number; y: number }) {
     [ponto.x - MARGEM_TOQUE, ponto.y - MARGEM_TOQUE],
     [ponto.x + MARGEM_TOQUE, ponto.y + MARGEM_TOQUE],
   ];
-  return mapa.queryRenderedFeatures(caixa, { layers: CAMADAS })[0];
+  const layers = CAMADAS.filter((id) => mapa.getLayer(id) && mapa.getLayoutProperty(id, 'visibility') !== 'none');
+  if (!layers.length) return undefined;
+  return mapa.queryRenderedFeatures(caixa, { layers })[0];
 }
 
-function CamadaPontos({ mapa, pontos, onPonto }: { mapa: MapaGl; pontos: Ponto[]; onPonto: (p: Ponto) => void }) {
-  const ref = useRef({ pontos, onPonto });
-  ref.current = { pontos, onPonto };
+function CamadaPontos({
+  mapa,
+  pontos,
+  visivel,
+  tipo,
+  onPonto,
+}: {
+  mapa: MapaGl;
+  pontos: Ponto[];
+  visivel: boolean;
+  tipo: TipoPonto | null;
+  onPonto: (p: Ponto) => void;
+}) {
+  const ref = useRef({ pontos, onPonto, visivel });
+  ref.current = { pontos, onPonto, visivel };
 
   useEffect(() => {
     montarCamadas(mapa);
     function tocar(e: MapMouseEvent) {
       const f = pontoNoToque(mapa, e.point);
-      if (!f) return;
+      if (!f || !ref.current.visivel) return;
       if (f.properties.cluster_id !== undefined) {
         const fonte = mapa.getSource(FONTE_PONTOS) as GeoJSONSource;
         const centro = (f.geometry as unknown as { coordinates: [number, number] }).coordinates;
@@ -162,13 +177,20 @@ function CamadaPontos({ mapa, pontos, onPonto }: { mapa: MapaGl; pontos: Ponto[]
   useEffect(() => {
     (mapa.getSource(FONTE_PONTOS) as GeoJSONSource | undefined)?.setData({
       type: 'FeatureCollection',
-      features: pontos.map((p) => ({
-        type: 'Feature',
-        geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
-        properties: { id: p.id, tipo: p.tipo, gravidade: p.gravidade, g: NUM[p.gravidade], confirmado: p.confirmado },
-      })),
+      features: pontos
+        .filter((p) => !tipo || p.tipo === tipo)
+        .map((p) => ({
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+          properties: { id: p.id, tipo: p.tipo, gravidade: p.gravidade, g: NUM[p.gravidade], confirmado: p.confirmado },
+        })),
     });
-  }, [mapa, pontos]);
+  }, [mapa, pontos, tipo]);
+
+  useEffect(() => {
+    // depende de `mapa` para reaplicar após o remonte das camadas (o efeito de montagem roda antes)
+    for (const id of TODAS) if (mapa.getLayer(id)) mapa.setLayoutProperty(id, 'visibility', visivel ? 'visible' : 'none');
+  }, [mapa, visivel]);
 
   return null;
 }
@@ -180,10 +202,14 @@ interface PontosNoMapaProps {
   /** Muda quando algo foi criado/confirmado em outro lugar: recarrega os pins. */
   versao: number;
   onMudou: () => void;
+  /** false esconde pins/bolhas e desliga o toque neles (Fab "Relatar" segue ativo). */
+  visivel?: boolean;
+  /** Só este tipo no mapa; null/undefined = todos. */
+  tipo?: TipoPonto | null;
 }
 
 /** Pins (com agrupamento), detalhe do pin tocado e fluxo de relatar: Fab > mira no centro do mapa > formulário. */
-export function PontosNoMapa({ mapa, versao, onMudou }: PontosNoMapaProps) {
+export function PontosNoMapa({ mapa, versao, onMudou, visivel = true, tipo = null }: PontosNoMapaProps) {
   const { pontos, erro } = usePontos(mapa, versao);
   const [aberto, setAberto] = useState<Ponto | null>(null);
   const [etapa, setEtapa] = useState<Etapa>('ocioso');
@@ -221,7 +247,7 @@ export function PontosNoMapa({ mapa, versao, onMudou }: PontosNoMapaProps) {
 
   return (
     <>
-      <CamadaPontos mapa={mapa} pontos={pontos} onPonto={setAberto} />
+      <CamadaPontos mapa={mapa} pontos={pontos} visivel={visivel} tipo={tipo} onPonto={setAberto} />
       {erro && <Alert tom="erro">{erro}</Alert>}
       {aviso && <Alert tom="info">{aviso}</Alert>}
       {etapa === 'ocioso' && <Fab icone="plus" rotulo="Relatar" onClick={() => { setAviso(null); setEtapa('posicionar'); }} />}
