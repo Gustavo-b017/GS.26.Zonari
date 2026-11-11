@@ -6,14 +6,14 @@ aplicados a dois processos do Zonari. Assessment da triagem em `assessment/resul
 ## 1. Os dois candidatos
 | | Triagem de relatos de moradores | Download dos BOs da SSP-SP |
 |---|---|---|
-| O que é | Validar, anonimizar, deduplicar e separar relatos de formulário/planilha antes de alimentar o Zonari | Baixar as planilhas públicas de ocorrências da SSP-SP |
+| O que é | Validar, deduplicar e separar relatos de planilha e registrar os válidos no Portal Zonari (tela de moderação do MVP) antes de alimentar o pipeline | Baixar as planilhas públicas de ocorrências da SSP-SP |
 | Quem faz hoje | Moderador voluntário, à mão | Código Python/HTTP no pipeline de Dados (`Entregaveis/Dados/zonari_dados/extrair*`) |
-| Interface disponível | Formulário/planilha (sem API própria, o app ainda não tem backend de relatos) | URL de download estável, acesso HTTP direto |
+| Interface disponível | Planilha Excel e interface web (Portal Zonari) operada pela tela; sem API própria, o MVP ainda não tem backend de relatos | URL de download estável, acesso HTTP direto |
 
 ## 2. Matriz de critérios
 | Critério (fonte) | Triagem de relatos | Download SSP-SP |
 |---|---|---|
-| Baseado em regras (eliminatória) | Sim: bairro/categoria válidos, caixa de SP, tamanho, regex de CPF/telefone, palavras de alerta; o que for ambíguo vai à revisão humana | Sim, mas trivial (baixar arquivo) |
+| Baseado em regras (eliminatória) | Sim: bairro/categoria válidos, caixa de SP, tamanho, indício de dado pessoal (cpf, telefone, whats) e palavras de alerta; o que for ambíguo vai à revisão humana | Sim, mas trivial (baixar arquivo) |
 | Entrada digital e estruturada (eliminatória) | Digital e estruturada (campos fixos; só o texto é livre) | Digital e estruturada |
 | Estabilidade em 6 meses (adiamento) | Muito pequena no processo, nenhuma nos aplicativos (planilha/CSV) | Estável, mas a SSP pode mudar layout/URL |
 | Estrutura de dados (peso 40%) | 80% ou mais estruturado: 0 | Estruturado |
@@ -23,7 +23,7 @@ aplicados a dois processos do Zonari. Assessment da triagem em `assessment/resul
 | Máquina virtual / OCR | Não / não: sem multiplicador | Não / não |
 | **Esforço (assessment)** | **11%: Low Effort** | Low Effort (se fosse avaliado) |
 | Alto volume e repetitivo (bom candidato) | Sim: 80 relatos/dia, diário | Não: 1 download por ciclo do pipeline, volume de execuções baixo |
-| Muito uso de sistemas / interface sem API | Sim: o formulário/planilha é a única interface | Não: existe interface programática (HTTP) |
+| Muito uso de sistemas / interface sem API | Sim: planilha e portal web só têm interface de tela | Não: existe interface programática (HTTP) |
 | Erro manual frequente | Sim (digitação, dado pessoal esquecido) | Não |
 | Tempo operacional alto | 5,3 h/dia | Segundos, por script |
 | Sinais de inviável (decisão 100% humana, fluxo mutável, dado não estruturado) | Nenhum forte; julgamento fica só nas exceções | Nenhum |
@@ -35,19 +35,19 @@ máquina do robô) e mais lento que `requests` em Python dentro do pipeline. Int
 O processo passa nos filtros técnicos, mas falha no que o material pede para confirmar: não há trabalho humano repetitivo a eliminar.
 
 **Triagem de relatos: RPA é adequado hoje.** Regras claras, dado estruturado, alto volume, trabalho humano repetitivo e, principalmente,
-nenhuma API: moradores e associações só dispõem do formulário/planilha. O robô entra exatamente nessa lacuna e deixa o julgamento
-(o que é ambíguo, o que pode ofender o tom "atenção") com o moderador, na fila de exceções.
+nenhuma API: o portal ainda não expõe API e os relatos chegam em planilha. O robô entra exatamente nessa lacuna (Use Browser: Type Into, Click, Get Text no portal) e deixa o julgamento
+(o que é ambíguo, o que pode ofender o tom "atenção") com o moderador, nos relatos marcados `REVISAO`/`DUPLICADO`.
 
 ## 4. Avaliação crítica: RPA é solução tática
-- RPA é a ponte enquanto o relato entra por planilha. Com o app próprio (formulário no app, backend, banco), a validação nativa no
-  backend faz o mesmo de forma mais robusta: schema e checagem de bairro/categoria/coordenada no cadastro, máscara de dados pessoais
-  antes de gravar, deduplicação por consulta ao banco e rejeição imediata com mensagem ao morador. Nesse cenário o robô vira custo
-  sem benefício e deve ser desligado.
+- O portal é nosso: o robô digita numa tela que a própria equipe controla, o que é um sinal de que RPA é solução tática. Quando o
+  MVP tiver backend, a validação nativa no cadastro (schema, bairro/categoria/coordenada, dado pessoal, deduplicação por consulta ao
+  banco, rejeição imediata com mensagem ao morador) substitui o robô, que passa a ser custo sem benefício e deve ser desligado.
 - Justificam o RPA agora: prazo (entrega acadêmica), ausência de backend de relatos, e custo zero no piloto (UiPath Community).
   Com licença comercial, o payback é de cerca de 10 meses e o retorno do 1º ano é pequeno (ver business case): não é decisão óbvia.
-- Pontos de atenção do robô: acoplado ao layout da planilha (muda coluna, quebra), regex de CPF/telefone não cobre todo dado pessoal
-  em texto livre (por isso a revisão humana), e as palavras de alerta exigem manutenção de lista.
-- Reaproveitamento: as regras do robô (validações, máscaras, esquema `relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes`)
+- Pontos de atenção do robô: acoplado ao layout da planilha (muda coluna, quebra) e aos `id` dos elementos do portal (seletores), a heurística de dado pessoal
+  não cobre todo texto livre (por isso a revisão humana), as palavras de alerta exigem manutenção de lista, e Try Catch/Retry Scope
+  não foram usados por restrição didática (só componentes dados em aula).
+- Reaproveitamento: as regras do robô (validações, esquema `relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes`)
   são a especificação das validações do backend futuro; nada se perde na migração.
 
 ## 5. Decisão

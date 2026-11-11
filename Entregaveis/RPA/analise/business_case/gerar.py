@@ -76,20 +76,20 @@ Diagramas em `../bpm/`; diagnóstico RPA vs. API em `../diagnostico_rpa_vs_api.m
 ## 1. Dor
 Moradores e associações de bairro enviam relatos por formulário. Hoje um moderador voluntário copia cada relato, procura duplicados,
 apaga dados pessoais (nome, CPF, telefone, inclusive escritos no texto), confere bairro, categoria e coordenada, decide publicar ou
-segurar e digita na planilha consolidada que alimenta o Zonari. São {p['relatos_dia']} relatos/dia x {p['aht_min']} min = {r['h_dia']:.1f} h/dia
+segurar e digita o relato no Portal Zonari (tela de moderação do MVP). São {p['relatos_dia']} relatos/dia x {p['aht_min']} min = {r['h_dia']:.1f} h/dia
 de trabalho repetitivo, com erro humano (5%) e risco LGPD quando um CPF escapa para o mapa público.
 
 ## 2. Benefícios
 - Tempo: {pct(p['beneficio'])} do trabalho sai do moderador ({d(r['h_lib'])} h/ano liberadas, {r['h_lib_mes']:.0f} h/mês); ele só revisa a fila de exceções.
-- LGPD: mascaramento de CPF/telefone e remoção de colunas pessoais acontecem sempre, pela mesma regra.
+- LGPD: nome, CPF e telefone nunca saem da planilha (o robô só digita 6 campos não pessoais) e texto com indício de dado pessoal vai à revisão, sempre pela mesma regra.
 - Tempo de publicação: a triagem roda todo dia no mesmo horário, sem depender da disponibilidade do voluntário.
 - Padronização: mesmas regras (bairro, categoria, caixa geográfica de SP, tamanho do texto, palavras de alerta) para todo relato.
-- Rastreabilidade: log por relato e `resumo_execucao.txt` por execução; duplicados viram 1 relato com `confirmacoes`.
+- Rastreabilidade: status e protocolo `ZN-NNNN` gravados por relato na própria planilha e resumo em Message Box por execução; duplicados são marcados `DUPLICADO` e não enviados.
 
 ## 3. Sistemas, FTE, frequência e tempo
 | Item | Valor |
 |---|---|
-| Sistemas | Planilha/formulário de relatos (entrada), arquivos CSV do pipeline de Dados do Zonari (saída): 2 a 3 aplicativos |
+| Sistemas | Planilha Excel de relatos (entrada e resultado) e Portal Zonari no navegador (interface web, operada pela tela): 2 a 3 aplicativos |
 | Frequência | Diária (execução agendada) |
 | Volume | {p['relatos_dia']} relatos/dia ({d(r['volume_mes'])}/mês) |
 | Tempo manual (AHT) | {p['aht_min']} min/relato = {r['h_dia']:.1f} h/dia = {d(r['h_ano'])} h/ano |
@@ -154,10 +154,10 @@ Volume do piloto: {d(r['volume_mes'])}/mês ({p['relatos_dia']}/dia). Com licen�
 | Risco | Mitigação |
 |---|---|
 | Baixo volume deixa o retorno marginal com licença comercial | Usar Community no piloto; revisar no ponto de virada; diluir em portfólio |
-| Mudança no formato do formulário/planilha quebra o robô | Validar colunas na leitura; erro vai ao `Try Catch` global e notifica o moderador |
-| Mascaramento deixa passar dado pessoal em texto livre | Regex de CPF/telefone + fila de revisão humana + teste com amostras sintéticas |
+| Mudança no formato do formulário/planilha quebra o robô | Validar antes de digitar; conferir o protocolo devolvido pelo portal (`FALHA NO ENVIO` é refeito na execução seguinte); `Try Catch` não usado por restrição didática |
+| Mascaramento deixa passar dado pessoal em texto livre | Palavras-chave (cpf, telefone, whats) no texto + fila de revisão humana + teste com amostras sintéticas |
 | Falso positivo/negativo nas palavras de alerta | Lista versionada; relato duvidoso vai para revisão, nunca é descartado em silêncio |
-| Volume real diferente do estimado | Medir com `resumo_execucao.txt` e recalcular este documento |
+| Volume real diferente do estimado | Medir com o resumo da execução e a coluna de status e recalcular este documento |
 | Robô vira dívida quando o app tiver backend próprio | Tratar como solução tática; migrar a validação para o backend (ver diagnóstico) |
 
 ## 9. Benefícios não financeiros
@@ -200,12 +200,12 @@ def preencher_ppt(r, modelo):
                 novo.remove(extra)
 
     um_run(S[4], "Triagem de relatos de moradores")
-    um_run(S[6], "Robô UiPath valida, anonimiza e separa relatos antes de publicar no Zonari")
+    um_run(S[6], "Robô UiPath valida e separa relatos e registra os válidos no Portal Zonari")
     um_run(S[29], "Area: Moderação comunitária (Zonari)")
     lista(S[8], "Pontos de dor:", ["Cópia manual de 80 relatos/dia", "CPF/telefone no texto (risco LGPD)", "Duplicados e erro de digitação"])
     lista(S[19], "Benefícios", ["83% do trabalho automatizado", "LGPD e regras padronizadas", "Moderador só revisa exceções"])
     lista(S[2], "Risco", ["Volume baixo: licença comercial paga pouco", "Mudança no formulário quebra o robô"])
-    um_run(S[22], "Sistemas Envolvidos: Planilha xlsx e CSV do pipeline de Dados")
+    um_run(S[22], "Sistemas Envolvidos: Planilha xlsx e Portal Zonari (web)")
     um_run(S[23], f"Quantidade de FTE: {r['fte']:.2f}".replace(".", ","))
     um_run(S[24], f"Quantas vezes acontece: {p['relatos_dia']}/dia")
     um_run(S[25], f"Tempo de Execução: {r['h_dia']:.1f}h/dia".replace(".", ","))

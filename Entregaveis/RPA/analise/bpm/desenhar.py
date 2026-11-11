@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape
 from modelos import AS_IS, TO_BE
 
 AQUI = Path(__file__).parent
-X0, COLW, TW, TH, EV, GW = 70, 138, 126, 58, 34, 46  # x inicial, coluna, tarefa, evento, gateway
+X0, COLW, TW, TH, EV, GW = 70, 118, 106, 70, 34, 46  # x inicial, coluna, tarefa, evento, gateway
 TOP = 34  # espaço do título dentro da pool
 
 
@@ -58,6 +58,9 @@ def caminho(g, a):
         return [(sx, sy), (tx, sy), (tx, ty)]
     if so + en in ("bl", "tl"):
         return [(sx, sy), (sx, ty), (tx, ty)]
+    if so + en in ("bt", "tb"):
+        my = (sy + ty) / 2
+        return [(sx, sy), (tx, ty)] if abs(sx - tx) < 1 else [(sx, sy), (sx, my), (tx, my), (tx, ty)]
     if so + en == "tt":
         yy = min(sy, ty) - lift
         return [(sx, sy), (sx, yy), (tx, yy), (tx, ty)]
@@ -97,7 +100,7 @@ def bpmn_xml(m):
          'xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" '
          'xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
          f'id="Defs_{m["arquivo"]}" targetNamespace="http://zonari/rpa" exporter="desenhar.py" exporterVersion="1">',
-         f'  <error id="{E}" name="Falha na leitura da planilha" errorCode="READ_FAIL"/>',
+         *([f'  <error id="{E}" name="Falha na leitura da planilha" errorCode="READ_FAIL"/>'] if any(n[1] == "errb" for n in m["nos"]) else []),
          f'  <collaboration id="Collab_{m["arquivo"]}">',
          f'    <participant id="{pool}" name="{escape(m["nome"])}" processRef="{P}"/>', '  </collaboration>',
          f'  <process id="{P}" isExecutable="false">', '    <laneSet id="Lanes">']
@@ -176,7 +179,7 @@ def png(m, destino):
         cx, cy = x + w / 2, y + h / 2
         if k == "task":
             ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=7", fc=C["tarefa"], ec=C["linha"], lw=1.4))
-            ax.text(cx, cy, "\n".join(textwrap.wrap(nome, 22, break_long_words=False)), ha="center", va="center", fontsize=7.6, linespacing=1.15)
+            ax.text(cx, cy, "\n".join(textwrap.wrap(nome, 17, break_long_words=False)), ha="center", va="center", fontsize=7.8, linespacing=1.15)
             continue
         if k in ("xor", "and"):
             ax.add_patch(Polygon([(cx, y), (x + w, cy), (cx, y + h), (x, cy)], fc=C["gw"], ec=C["linha"], lw=1.4))
@@ -189,9 +192,9 @@ def png(m, destino):
                 ax.plot([cx, cx], [cy - d - 2, cy + d + 2], color=C["linha"], lw=2.2)
             txt = "\n".join(textwrap.wrap(nome, 18))
             if any(a[0] == i and a[3] == "t" for a in m["arestas"]):  # topo ocupado pelo laço
-                ax.text(cx + 8, y + h + 14, txt, ha="left", va="center", fontsize=7.6, weight="bold")
+                ax.text(cx - 6, y + h + 14, chr(10).join(textwrap.wrap(nome, 12)), ha="right", va="center", fontsize=8.2, weight="bold")
             else:
-                ax.text(cx, y - 4, txt, ha="center", va="bottom", fontsize=7.6, weight="bold")
+                ax.text(cx, y - 4, txt, ha="center", va="bottom", fontsize=8.2, weight="bold")
             continue
         ax.add_patch(Circle((cx, cy), w / 2, fc={"start": C["ini"], "end": C["fim"]}.get(k, "white"),
                             ec=C["linha"], lw=3.4 if k == "end" else 1.5))
@@ -203,10 +206,10 @@ def png(m, destino):
         if k == "errb":
             ax.add_patch(Polygon([(cx - 4, cy + 8), (cx - 1, cy - 1), (cx + 2, cy + 2), (cx + 5, cy - 9),
                                   (cx + 1, cy + 1), (cx - 2, cy - 2)], fc=C["linha"], ec=C["linha"]))
-            ax.text(cx + EV / 2 + 4, cy + 4, "\n".join(textwrap.wrap(nome, 18)), ha="left", va="center", fontsize=7.6)
+            ax.text(cx + EV / 2 + 4, cy + 4, "\n".join(textwrap.wrap(nome, 18)), ha="left", va="center", fontsize=8.2)
         else:
-            ax.text(cx, cy + h / 2 + 3, "\n".join(textwrap.wrap(nome, 18)), ha="center", va="top", fontsize=7.6)
-    fig.savefig(destino, dpi=170)
+            ax.text(cx, cy + h / 2 + 3, "\n".join(textwrap.wrap(nome, 18)), ha="center", va="top", fontsize=8.2)
+    fig.savefig(destino, dpi=150)
     plt.close(fig)
 
 

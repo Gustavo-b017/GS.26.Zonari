@@ -6,20 +6,20 @@ Diagramas em `../bpm/`; diagnóstico RPA vs. API em `../diagnostico_rpa_vs_api.m
 ## 1. Dor
 Moradores e associações de bairro enviam relatos por formulário. Hoje um moderador voluntário copia cada relato, procura duplicados,
 apaga dados pessoais (nome, CPF, telefone, inclusive escritos no texto), confere bairro, categoria e coordenada, decide publicar ou
-segurar e digita na planilha consolidada que alimenta o Zonari. São 80 relatos/dia x 4 min = 5.3 h/dia
+segurar e digita o relato no Portal Zonari (tela de moderação do MVP). São 80 relatos/dia x 4 min = 5.3 h/dia
 de trabalho repetitivo, com erro humano (5%) e risco LGPD quando um CPF escapa para o mapa público.
 
 ## 2. Benefícios
 - Tempo: 83% do trabalho sai do moderador (1.151 h/ano liberadas, 96 h/mês); ele só revisa a fila de exceções.
-- LGPD: mascaramento de CPF/telefone e remoção de colunas pessoais acontecem sempre, pela mesma regra.
+- LGPD: nome, CPF e telefone nunca saem da planilha (o robô só digita 6 campos não pessoais) e texto com indício de dado pessoal vai à revisão, sempre pela mesma regra.
 - Tempo de publicação: a triagem roda todo dia no mesmo horário, sem depender da disponibilidade do voluntário.
 - Padronização: mesmas regras (bairro, categoria, caixa geográfica de SP, tamanho do texto, palavras de alerta) para todo relato.
-- Rastreabilidade: log por relato e `resumo_execucao.txt` por execução; duplicados viram 1 relato com `confirmacoes`.
+- Rastreabilidade: status e protocolo `ZN-NNNN` gravados por relato na própria planilha e resumo em Message Box por execução; duplicados são marcados `DUPLICADO` e não enviados.
 
 ## 3. Sistemas, FTE, frequência e tempo
 | Item | Valor |
 |---|---|
-| Sistemas | Planilha/formulário de relatos (entrada), arquivos CSV do pipeline de Dados do Zonari (saída): 2 a 3 aplicativos |
+| Sistemas | Planilha Excel de relatos (entrada e resultado) e Portal Zonari no navegador (interface web, operada pela tela): 2 a 3 aplicativos |
 | Frequência | Diária (execução agendada) |
 | Volume | 80 relatos/dia (1.733/mês) |
 | Tempo manual (AHT) | 4 min/relato = 5.3 h/dia = 1.387 h/ano |
@@ -84,10 +84,10 @@ Volume do piloto: 1.733/mês (80/dia). Com licença comercial a folga é pequena
 | Risco | Mitigação |
 |---|---|
 | Baixo volume deixa o retorno marginal com licença comercial | Usar Community no piloto; revisar no ponto de virada; diluir em portfólio |
-| Mudança no formato do formulário/planilha quebra o robô | Validar colunas na leitura; erro vai ao `Try Catch` global e notifica o moderador |
-| Mascaramento deixa passar dado pessoal em texto livre | Regex de CPF/telefone + fila de revisão humana + teste com amostras sintéticas |
+| Mudança no formato do formulário/planilha quebra o robô | Validar antes de digitar; conferir o protocolo devolvido pelo portal (`FALHA NO ENVIO` é refeito na execução seguinte); `Try Catch` não usado por restrição didática |
+| Mascaramento deixa passar dado pessoal em texto livre | Palavras-chave (cpf, telefone, whats) no texto + fila de revisão humana + teste com amostras sintéticas |
 | Falso positivo/negativo nas palavras de alerta | Lista versionada; relato duvidoso vai para revisão, nunca é descartado em silêncio |
-| Volume real diferente do estimado | Medir com `resumo_execucao.txt` e recalcular este documento |
+| Volume real diferente do estimado | Medir com o resumo da execução e a coluna de status e recalcular este documento |
 | Robô vira dívida quando o app tiver backend próprio | Tratar como solução tática; migrar a validação para o backend (ver diagnóstico) |
 
 ## 9. Benefícios não financeiros
