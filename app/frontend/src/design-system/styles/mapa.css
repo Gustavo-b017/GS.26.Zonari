@@ -2,9 +2,7 @@
 
 .mapa {
   position: relative;
-  /* cancela o padding de .conteudo: mapa em tela cheia acima da TabBar */
-  margin: calc(-1 * var(--espaco-4));
-  height: calc(100% + 2 * var(--espaco-4));
+  height: 100%; /* .conteudo:has(> .mapa) zera o padding: tela cheia acima da TabBar */
   overflow: hidden;
 }
 
@@ -81,14 +79,14 @@
 
 .mapa-fixo {
   position: relative;
-  height: min(60dvh, 420px);
-  min-height: 280px;
+  flex: 1; /* ocupa o espaço entre o cabeçalho e os botões da etapa */
+  min-height: 200px;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   overflow: hidden;
 }
 
-.mapa-fixo__mapa {
+.mapa-fixo .mapa-fixo__mapa { /* especificidade > .maplibregl-map (position: relative) */
   position: absolute;
   inset: 0;
 }

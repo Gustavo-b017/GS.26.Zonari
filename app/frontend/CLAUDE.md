@@ -34,7 +34,8 @@ Stack: React 19, Vite 8, TypeScript 6. `maplibre-gl` e `h3-js` são usados por `
 - Cor de atenção (verde/amarelo/vermelho) sempre acompanhada de texto. Vocabulário: "atenção", nunca "perigo".
 - Contraste AA: texto usa `--texto`, `--texto-suave` ou `--erro`; cores de atenção só como preenchimento (texto escuro em cima).
 - Alvo de toque >= 44px (`--alvo-minimo`). Inputs com 16px para não dar zoom no iOS.
-- Safe-area: `body` tem padding de topo/laterais; `.tabbar` tem padding inferior.
+- Safe-area: `body` tem padding de topo/laterais; `.tabbar` tem padding inferior. Altura da página é `100dvh` (tokens.css).
+- Mapa: aba Mapa = `.conteudo:has(> .mapa)` sem padding, `.mapa` com `height: 100%` (legenda/Fab flutuam por cima). Container do MapLibre precisa de seletor com especificidade > `.maplibregl-map` (o CSS dele carrega depois e põe `position: relative`, colapsando a altura). `.mapa-fixo` é `flex: 1` dentro de `.tela--cheia` (etapa pin da casa).
 - Token em localStorage (`zonari.token`) com try/catch; sem storage a sessão fica só em memória.
 - Cross-feature: `PerfilScreen` importa `obterCasa` de `moradia/api.ts`.
 - Os tipos de `shared/tipos.ts` seguem o contrato; ids são `number` (contrato não especifica), `RespostaOcrCasa` é `Record<string, unknown>` até a Visão fixar o formato.

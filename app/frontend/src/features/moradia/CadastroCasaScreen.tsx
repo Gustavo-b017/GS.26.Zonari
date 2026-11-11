@@ -56,7 +56,7 @@ export function CadastroCasaScreen({ aoConcluir, aoVoltar }: CadastroCasaScreenP
   );
 
   return (
-    <main className="tela">
+    <main className={c.etapa === 'pin' ? 'tela tela--cheia' : 'tela'}>
       <ScreenHeader
         titulo={TITULO[c.etapa]}
         apoio={c.etapa === 'escolha' ? 'Só você vê a localização. A foto é lida e descartada.' : undefined}
@@ -143,14 +143,14 @@ export function CadastroCasaScreen({ aoConcluir, aoVoltar }: CadastroCasaScreenP
         )}
 
       {c.etapa === 'pin' && (
-        <Card>
+        <>
           <PinManual ocupado={c.ocupado} onMarcar={(lat, lng) => void c.salvarPin(lat, lng)} />
           {c.retornoPin !== 'escolha' && (
             <Button variant="ghost" block onClick={c.corrigirEndereco}>
               Corrigir endereço
             </Button>
           )}
-        </Card>
+        </>
       )}
 
       {c.etapa === 'sucesso' && c.casa && (
