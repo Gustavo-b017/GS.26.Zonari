@@ -1,0 +1,55 @@
+/* Cartão de opção: escolha entre caminhos com o mesmo peso. */
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--espaco-4);
+  font: inherit;
+  color: var(--texto);
+  text-align: left;
+  background: var(--superficie);
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+
+.opcao:hover {
+  background: var(--cor-marca-suave);
+}
+
+.opcao:focus-visible,
+.sr-only:focus-visible + .opcao {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.opcao__icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  color: var(--cor-marca);
+  background: var(--cor-marca-suave);
+  border-radius: var(--raio-pequeno);
+}
+
+.opcao__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.opcao__titulo {
+  font-weight: 600;
+}
+
+.opcao__descricao {
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}

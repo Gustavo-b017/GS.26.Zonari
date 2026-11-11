@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 
-export type NomeIcone = 'mapa' | 'circulo' | 'perfil' | 'pin' | 'luz' | 'camera' | 'plus' | 'check' | 'info' | 'x' | 'alerta';
+export type NomeIcone = 'mapa' | 'circulo' | 'perfil' | 'pin' | 'luz' | 'camera' | 'plus' | 'check' | 'info' | 'x' | 'alerta' | 'cadeado' | 'lapis' | 'casa';
 
 // Traços 24x24 com stroke herdado de currentColor (ver tokens.css).
 const ICONES: Record<NomeIcone, ReactElement> = {
@@ -44,6 +44,14 @@ const ICONES: Record<NomeIcone, ReactElement> = {
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   x: <path d="M6 6l12 12M18 6 6 18" />,
+  cadeado: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
+  casa: <path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20" />,
+  lapis: <path d="M4 20l1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3" />,
   alerta: (
     <>
       <path d="M12 3 2.5 20h19L12 3Z" />

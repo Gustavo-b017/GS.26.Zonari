@@ -10,6 +10,7 @@ Pins sobre o mapa de calor, relato de ponto novo e confirmação do ponto de out
   - Relatar: Fab "Relatar" > etapa `posicionar` (mira fixa no centro + "Usar minha localização" opcional, com tratamento de negação) > "Confirmar local" captura o centro > `NovoPontoSheet`. "Mudar o local no mapa" volta à mira sem perder o formulário.
 - `NovoPontoSheet.tsx`: chips de tipo (obrigatório), descrição (contador 140), envio. Resposta com `agrupado` vira "Já havia um relato igual aqui: contamos o seu como confirmação."; erros (409, 422...) mostram `ApiError.erros` (ou a mensagem) em `Alert`; 422 de validação vem já em PT-BR pelo `api-client`. Sucesso anuncia via `Alert` (role=status) e chama `onMudou`.
 - `ListaPontos.tsx`: lista com tipo, descrição, confirmações, gravidade em texto (`Badge`) e "Confirmar" (`!meu && !ja_confirmei`), senão "Você relatou"/"Você confirmou". Usada no detalhe do pin e em `territorio/DetalheHexagono`.
+  - Moderação: se `usuario.papel === 'operador'` (via `useSessao`), botão danger "Ocultar ponto" abre confirmação em BottomSheet e chama `ocultarPonto`. Sucesso = `Alert` role=status (`MSG_OCULTADO`), depois `onOcultado` (opcional; o pin fecha o detalhe e mostra o aviso) e `onMudou`. Erro (403/404) fica no sheet. Morador não vê o botão; a regra é do backend.
 
 Cuidados:
 - A mira some quando o formulário abre: o sheet modal cobre o centro do mapa, então o local é capturado antes (dois passos).

@@ -1,0 +1,98 @@
+/* Aba Perfil: cabeçalho, estatísticas, cartão da casa, lista de privacidade */
+
+.avatar--grande {
+  width: 72px;
+  height: 72px;
+  font-size: 1.75rem;
+}
+
+.perfil-cab {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+.perfil-cab .avatar {
+  flex-shrink: 0;
+}
+
+.perfil-cab__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.perfil-cab__nome,
+.perfil-cab__email {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-cab__email {
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.estatisticas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espaco-2);
+}
+
+.estatistica {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  padding: var(--espaco-3) var(--espaco-2);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.estatistica__valor {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--cor-marca-forte);
+}
+
+.estatistica__rotulo {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.perfil-casa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.perfil-casa__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.lista-icones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rodape {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--texto-suave);
+}

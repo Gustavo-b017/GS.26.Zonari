@@ -8,6 +8,7 @@ from zonari_api.atencao import dominio
 from zonari_api.atencao.infra import Confirmacao, Ponto
 from zonari_api.compartilhado.db import agora
 from zonari_api.compartilhado.geo import celula
+from zonari_api.compartilhado.tempo import iso_utc
 
 MSG_JA_RELATOU = "Você já relatou isto aqui."
 MSG_JA_CONFIRMOU = "Você já confirmou este ponto."
@@ -36,8 +37,8 @@ def _dict(ponto: Ponto, confirmacoes: int, usuario_id: int | None, ja_confirmei:
         "confirmacoes": confirmacoes,
         "confirmado": dominio.confirmado(confirmacoes),
         "gravidade": dominio.gravidade(confirmacoes),
-        "criado_em": ponto.criado_em,
-        "expira_em": ponto.expira_em,
+        "criado_em": iso_utc(ponto.criado_em),  # ponto único de datas dos pontos; hexágono devolve este dict sem DTO
+        "expira_em": iso_utc(ponto.expira_em),
         "meu": ponto.autor_id == usuario_id,
         "ja_confirmei": ja_confirmei,
     }
@@ -151,3 +152,15 @@ def confirmados_ativos_por_h3(db: Session, h3s: list[str] | None = None) -> dict
 
 def pontos_do_hex(db: Session, h3: str, usuario_id: int | None) -> list[dict]:
     return _listar(db, [Ponto.h3 == h3], usuario_id)
+
+
+def contar_do_usuario(db: Session, usuario_id: int) -> tuple[int, int]:
+    """(relatos, confirmacoes) do usuário, só de pontos não ocultos (inclui expirados)."""
+    relatos = db.scalar(
+        select(func.count()).select_from(Ponto).where(Ponto.autor_id == usuario_id, Ponto.oculto.is_(False))
+    ) or 0
+    confirmacoes = db.scalar(
+        select(func.count()).select_from(Confirmacao).join(Ponto, Ponto.id == Confirmacao.ponto_id)
+        .where(Confirmacao.usuario_id == usuario_id, Ponto.oculto.is_(False))
+    ) or 0
+    return relatos, confirmacoes

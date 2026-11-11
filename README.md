@@ -15,7 +15,7 @@ Este repositório é o MVP da equipe na GS CitizenTech (FIAP 2026, 4º ano de En
 | Arquitetura: componentes | Um container no Azure App Service com a API FastAPI (5 contextos DDD) e o front React; banco Postgres no Supabase; OCR de comprovante (Visão) dentro do container; semente de hexágonos gerada pelo pipeline de Dados. Detalhes na seção 3. |
 | Fontes de dados | Boletins de ocorrência da SSP-SP, pelo pipeline de Dados (hoje a semente vem da amostra do pipeline, porque o portal da SSP está fora do ar); relatos de moradores (no pipeline atual, dados fictícios); comprovantes sintéticos para testar a Visão. |
 | Modelos de IA utilizados | OCR Tesseract (idioma português) com OpenCV, para ler comprovantes de endereço (Visão). LLM via OpenRouter, para escrever o aviso de cada hexágono (IA Generativa; hoje é uma CLI, ainda não integrada ao app). |
-| URL do MVP e repositório | MVP: a publicar no Azure App Service (ainda sem URL pública). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari |
+| URL do MVP e repositório | MVP no ar desde 11/11/2026 (Azure App Service, East US): https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net. Repositório: https://github.com/Gustavo-b017/GS.26.Zonari |
 | Indicadores de impacto | Hexágonos ativos; relatos confirmados por semana; tempo médio de confirmação; contratos com prefeitura. |
 | ODS conectados | **ODS 9** (Indústria, inovação e infraestrutura) e **ODS 11** (Cidades e comunidades sustentáveis). Como contribui: **ODS 11, meta 11.7** (espaços públicos seguros e inclusivos): o mapa mostra o nível de atenção por hexágono, para indicar onde a segurança precisa de atenção sem rotular a região inteira. **ODS 9** (infraestrutura urbana): relatos de luz apagada e calçada ruim ficam no mapa como pontos de atenção, depois de confirmados por outro morador. Limites do MVP: os relatos não são encaminhados a órgão de zeladoria, e os BOs da SSP entram pela amostra do pipeline, não ao vivo. |
 
@@ -55,25 +55,29 @@ flowchart LR
 
 ## 4. Como rodar localmente
 
-Requisitos: Python 3.11 e Node 24 (as mesmas versões do CI).
+Pré-requisitos: Python 3.11+ e Node 24.
 
-Backend, em `app/backend` (PowerShell):
+Setup da primeira vez (uma vez só):
 
 ```powershell
+cd app/backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-$env:ZONARI_AMBIENTE="dev"
-.venv\Scripts\python -m uvicorn zonari_api.main:app --reload
+cd ../frontend
+npm install
+cd ../..
 ```
 
-Frontend, em `app/frontend` (outro terminal):
+Depois, na raiz do repo, um comando sobe API e front juntos:
 
 ```powershell
-npm install
-npm run dev
+node app/dev.mjs
 ```
 
-O Vite envia `/api` para `http://localhost:8000`. Abra a URL que o Vite mostrar.
+Abra `http://localhost:5173` (app) · API em `http://localhost:8000/api/health`. Ctrl+C derruba os dois. O script usa `ZONARI_AMBIENTE=dev` e um `JWT_SECRET` fixo de desenvolvimento (se já houver `JWT_SECRET` no ambiente, ele é respeitado).
+
+- Banco: sem configuração, é SQLite em `app/backend/zonari.db` (para zerar, pare o script e apague o arquivo). Para usar o Supabase, copie `app/backend/.env.example` para `app/backend/.env` e cole a `DATABASE_URL` (Transaction pooler, porta 6543). Atenção: é o **mesmo banco da produção**; dados de teste aparecem no app publicado. Nunca commitar o `.env` (já está no `.gitignore`). O script mostra qual banco usou, sem exibir a URL.
+- OCR do comprovante exige o Tesseract instalado localmente. Sem ele, o resto do app funciona normalmente.
 
 Testes e build:
 

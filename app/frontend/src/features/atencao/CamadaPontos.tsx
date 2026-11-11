@@ -3,7 +3,7 @@ import type { Map as MapaGl, GeoJSONSource, ExpressionSpecification, MapMouseEve
 import { Alert, BottomSheet, Button, Fab, Mira, TRACOS_PICTOGRAMA, type NomePictograma } from '../../design-system';
 import type { Gravidade, Ponto } from '../../shared/tipos';
 import { ROTULO_TIPO } from './api';
-import { ListaPontos } from './ListaPontos';
+import { ListaPontos, MSG_OCULTADO } from './ListaPontos';
 import { NovoPontoSheet } from './NovoPontoSheet';
 import { usePontos } from './usePontos';
 
@@ -251,7 +251,16 @@ export function PontosNoMapa({ mapa, versao, onMudou }: PontosNoMapaProps) {
         onCriado={criado}
       />
       <BottomSheet aberto={aberto !== null} titulo={aberto ? ROTULO_TIPO[aberto.tipo] : 'Ponto de atenção'} onFechar={() => setAberto(null)}>
-        {aberto && <ListaPontos pontos={[aberto]} onMudou={onMudou} />}
+        {aberto && (
+          <ListaPontos
+            pontos={[aberto]}
+            onMudou={onMudou}
+            onOcultado={() => {
+              setAberto(null);
+              setAviso(MSG_OCULTADO);
+            }}
+          />
+        )}
       </BottomSheet>
     </>
   );

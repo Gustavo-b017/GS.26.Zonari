@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Membro } from '../../shared/tipos';
+import { obterCasa } from '../moradia/api';
 import { entrarCirculo, gerarConvite, listarCirculo, removerMembro } from './api';
 
 export type EstadoCirculo = { status: 'carregando' } | { status: 'erro' } | { status: 'ok'; membros: Membro[] };
@@ -7,6 +8,18 @@ export type EstadoCirculo = { status: 'carregando' } | { status: 'erro' } | { st
 /** Lista do círculo. Toda ação recarrega a lista depois, mesmo se falhar (ex.: 409 mostra o estado real). */
 export function useCirculo() {
   const [estado, setEstado] = useState<EstadoCirculo>({ status: 'carregando' });
+
+  const [semCasa, setSemCasa] = useState(false);
+
+  useEffect(() => {
+    let ativo = true;
+    obterCasa()
+      .then((casa) => ativo && setSemCasa(casa === null))
+      .catch(() => undefined);
+    return () => {
+      ativo = false;
+    };
+  }, []);
 
   const recarregar = useCallback(async () => {
     try {
@@ -31,6 +44,7 @@ export function useCirculo() {
 
   return {
     estado,
+    semCasa,
     recarregar,
     gerarConvite: () => acao(gerarConvite),
     entrar: (codigo: string) => acao(() => entrarCirculo(codigo)),

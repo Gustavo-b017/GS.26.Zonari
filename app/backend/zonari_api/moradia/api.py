@@ -29,7 +29,7 @@ class ConfirmarIn(BaseModel):
     @field_validator("origem")
     @classmethod
     def _origem(cls, v: str) -> str:
-        return dominio.validar_origem(v, dominio.ORIGENS_OCR)
+        return dominio.validar_origem(v, dominio.ORIGENS_CONFIRMAR)
 
 
 class ManualIn(BaseModel):

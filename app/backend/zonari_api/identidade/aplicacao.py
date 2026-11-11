@@ -52,3 +52,12 @@ def tem_casa(db: Session, usuario_id: int) -> bool:
     from zonari_api.moradia.aplicacao import tem_casa as _tem_casa  # import aqui: evita ciclo identidade <-> moradia
 
     return _tem_casa(db, usuario_id)
+
+
+def resumo(db: Session, usuario_id: int) -> dict:
+    # imports dentro da função: atencao e circulo leem identidade, evita ciclo
+    from zonari_api.atencao import aplicacao as atencao
+    from zonari_api.circulo import aplicacao as circulo
+
+    relatos, confirmacoes = atencao.contar_do_usuario(db, usuario_id)
+    return {"relatos": relatos, "confirmacoes": confirmacoes, "membros_circulo": circulo.contar_membros(db, usuario_id)}

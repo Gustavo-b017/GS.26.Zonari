@@ -5,6 +5,7 @@ Front do MVP. Consome a API do `app/backend` (contrato em `app/CONTRATO.md`). Bu
 ## Como rodar
 
 - `npm install`
+- Completo (API + front juntos): `node app/dev.mjs` na raiz do repo.
 - `npm run dev`: Vite na porta padrão, `/api` vai por proxy para `http://localhost:8000`.
 - `npm run build`: `tsc --noEmit` + `vite build`. Precisa estar verde antes de entregar.
 
@@ -14,16 +15,16 @@ Stack: React 19, Vite 8, TypeScript 6. `maplibre-gl` e `h3-js` são usados por `
 
 - `design-system/`: ÚNICO lugar de componente visual.
   - `tokens.css`: tokens (`:root`) e base (reset, body, foco, safe-area).
-  - `styles/`: estilos dos componentes (classes `botao`, `campo`, `cartao`, `alerta`, `tabbar`, `sheet`...), um arquivo por grupo (`layout`, `formularios`, `primitives`, `sheet`, `listas`, `mapa`, `atencao`), <= 300 linhas cada; `index.css` os importa na ordem da cascata.
-  - `primitives/`: Button (+IconButton), Campo (Input + Field), Icon (set SVG inline), Pictograma (tipos de ponto, também usado no canvas do mapa), Textarea, Badge, Card, Spinner.
-  - `components/`: TabBar, ScreenHeader, Alert, EmptyState, BottomSheet, Fab, ChipGroup (radios em chips), Mira (pin fixo no centro do mapa).
+  - `styles/`: estilos dos componentes (classes `botao`, `campo`, `cartao`, `alerta`, `tabbar`, `sheet`...), um arquivo por grupo (`layout`, `formularios`, `primitives`, `sheet`, `listas`, `mapa`, `atencao`, `circulo`, `opcao`), <= 300 linhas cada; `index.css` os importa na ordem da cascata.
+  - `primitives/`: Button (+IconButton), Campo (Input + Field), Icon (set SVG inline), Pictograma (tipos de ponto, também usado no canvas do mapa), Textarea, Badge, Card (`titulo` opcional vira h2), Spinner.
+  - `components/`: TabBar, ScreenHeader, Alert, EmptyState, BottomSheet, Fab, OpcaoCartao (escolha com ícone + título + descrição; com `onEscolherArquivo` vira rótulo de input de foto), OpcaoCartao (escolha com ícone + título + descrição; com `onEscolherArquivo` vira rótulo de input de foto), ChipGroup (radios em chips), Mira (pin fixo no centro do mapa), Avatar (iniciais, cor neutra pelo nome), Nota (aviso inline compacto com ação), Secao (título h2 + contagem), Texto (apoio pequeno, ícone opcional), Estatistica (número grande + rótulo, 3 em grid na aba Perfil), PerfilCabecalho (linha: Avatar `grande` 72px à esquerda + bloco com nome h1 e e-mail truncados com reticências + selo opcional); estilos em `styles/perfil.css`. `ScreenHeader` aceita `alinhar="esquerda"` (padrão centro) e `tituloRef` (foco no h1 ao trocar de etapa).
   - `index.ts`: exporta tudo. Telas importam só daqui.
 - `shared/`: `api-client.ts` (fetch, token Bearer, `ApiError` com `detail` PT-BR, `erros` (string[], inclui 422 Pydantic traduzido), `corpo` (JSON bruto), `sinal` (AbortSignal, AbortError não vira ApiError), 401 limpa sessão), `sessao.tsx` (contexto `SessaoProvider` / `useSessao`), `tipos.ts` (tipos do contrato).
 - `features/<contexto>/`: `api.ts` (endpoints do contexto, tipados) + telas.
-  - `identidade/`: `EntrarScreen`, `PerfilScreen`.
+  - `identidade/`: `EntrarScreen`; `PerfilScreen` (cabeçalho `PerfilCabecalho`, seção "Minha participação" com 3 `Estatistica` de `GET /me/resumo` via `obterResumo`, Card "Minha casa" com Badge de `rotuloNivel` + "Ver no mapa"/"Atualizar casa" ou "Cadastrar minha casa", seção "Privacidade", "Sair" ghost; erro de resumo/casa vira texto/alerta suave). Sem excluir conta (pendência LGPD).
   - `territorio/`: mapa de calor (ver `features/territorio/CLAUDE.md`). `circulo/`: `CirculoScreen` (ver `features/circulo/CLAUDE.md`).
   - `atencao/`: pins agrupados, relatar e confirmar ponto (ver `features/atencao/CLAUDE.md`). `moradia/`: ver `features/moradia/CLAUDE.md`.
-- `App.tsx`: sem sessão mostra `EntrarScreen`; com sessão, shell com `TabBar`. Aba vem de `location.hash` (`#mapa`, `#circulo`, `#perfil`; `#casa` abre o cadastro em tela cheia). Convite "Cadastrar minha casa" só nas abas Círculo/Perfil (no mapa empurraria o mapa para baixo).
+- `App.tsx`: sem sessão mostra `EntrarScreen`; com sessão, shell com `TabBar`. Aba vem de `location.hash` (`#mapa`, `#circulo`, `#perfil`; `#casa` abre o cadastro em tela cheia). Sem convite global para cadastrar casa: o Perfil tem o botão e o Círculo tem uma `Nota` própria.
 - `main.tsx`: monta `SessaoProvider` > `App` e importa `tokens.css` e `styles/index.css`.
 
 ## Regras
@@ -33,7 +34,8 @@ Stack: React 19, Vite 8, TypeScript 6. `maplibre-gl` e `h3-js` são usados por `
 - Cor de atenção (verde/amarelo/vermelho) sempre acompanhada de texto. Vocabulário: "atenção", nunca "perigo".
 - Contraste AA: texto usa `--texto`, `--texto-suave` ou `--erro`; cores de atenção só como preenchimento (texto escuro em cima).
 - Alvo de toque >= 44px (`--alvo-minimo`). Inputs com 16px para não dar zoom no iOS.
-- Safe-area: `body` tem padding de topo/laterais; `.tabbar` tem padding inferior.
+- Safe-area: `body` tem padding de topo/laterais; `.tabbar` tem padding inferior. Altura da página é `100dvh` (tokens.css).
+- Mapa: aba Mapa = `.conteudo:has(> .mapa)` sem padding, `.mapa` com `height: 100%` (legenda/Fab flutuam por cima). Container do MapLibre precisa de seletor com especificidade > `.maplibregl-map` (o CSS dele carrega depois e põe `position: relative`, colapsando a altura). `.mapa-fixo` é `flex: 1` dentro de `.tela--cheia` (etapa pin da casa).
 - Token em localStorage (`zonari.token`) com try/catch; sem storage a sessão fica só em memória.
 - Cross-feature: `PerfilScreen` importa `obterCasa` de `moradia/api.ts`.
 - Os tipos de `shared/tipos.ts` seguem o contrato; ids são `number` (contrato não especifica), `RespostaOcrCasa` é `Record<string, unknown>` até a Visão fixar o formato.

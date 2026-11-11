@@ -1,6 +1,4 @@
 """Rotas do círculo e DTOs. Só traduz HTTP <-> aplicacao."""
-from datetime import datetime
-
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -9,13 +7,14 @@ from zonari_api.circulo import aplicacao
 from zonari_api.compartilhado import limite
 from zonari_api.compartilhado.db import get_db
 from zonari_api.compartilhado.seguranca import Principal, usuario_atual
+from zonari_api.compartilhado.tempo import DataUTC
 
 router = APIRouter(prefix="/api/circulo", tags=["circulo"])
 
 
 class ConviteOut(BaseModel):
     codigo: str
-    expira_em: datetime
+    expira_em: DataUTC
 
 
 class EntrarIn(BaseModel):

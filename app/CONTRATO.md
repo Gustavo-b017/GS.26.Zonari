@@ -92,7 +92,7 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 
 ## Casa do morador
 
-- Foto do comprovante -> OCR (Visão) -> morador confirma ou corrige o endereço -> geocodificação da Visão.
+- Três entradas [DECIDIDO 2026-11-11]: (a) foto do comprovante -> OCR (Visão) -> morador confirma ou corrige (origem `ocr_confirmado`/`ocr_corrigido`); (b) morador digita o endereço (origem `digitado`, mesma rota `POST /api/casa/confirmar`); (c) marca direto no mapa (`POST /api/casa/manual`, origem `manual`). (a) e (b) passam pela validação e geocodificação da Visão.
 - Se `endereco_nao_localizado`, o morador arrasta o pin no mapa e confirma.
 - Guarda `lat`, `lng` e `h3` da casa visíveis **só para o próprio morador**; a foto nunca é gravada; o círculo vê só o nível de atenção em texto.
 
@@ -109,6 +109,7 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 | `POST /api/auth/registrar` (público) | `{nome, email, senha}` (senha >= 8) | `{token, usuario}` |
 | `POST /api/auth/login` (público) | `{email, senha}` | `{token, usuario}` |
 | `GET /api/me` | - | `usuario` |
+| `GET /api/me/resumo` | - | `{relatos, confirmacoes, membros_circulo}` (contagens do próprio usuário: pontos que criou, confirmações que deu, membros no círculo) |
 | `GET /api/hexagonos` (público) | - | `[{h3, score, nivel, bos_90d, pontos_ativos}]` (todos com score > 0) |
 | `GET /api/hexagonos/{h3}` (público) | - | `{h3, score, nivel, bos_90d, bos_por_categoria{furto,roubo,contra_pessoa,outros}, bairro, pontos:[ponto]}` |
 | `GET /api/pontos` (público) | `?bbox=minLng,minLat,maxLng,maxLat` | `[ponto]` (ativos, não ocultos) |
@@ -131,3 +132,4 @@ Tipos:
 - `membro` = `{usuario_id, nome, nivel_casa, tem_casa}` (`nivel_casa` null se o membro não cadastrou a casa)
 
 Erros: `{"detail": "<mensagem em PT-BR>"}`; 401 sem token/token inválido.
+Datas: o banco guarda UTC sem fuso; a API sempre serializa em ISO 8601 **com fuso** (`...Z` ou `+00:00`), para o navegador converter para o horário local.

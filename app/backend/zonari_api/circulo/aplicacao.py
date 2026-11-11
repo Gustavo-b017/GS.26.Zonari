@@ -1,5 +1,5 @@
 """Casos de uso do círculo. Recebem a Session; leem outros contextos só pela aplicacao deles."""
-from sqlalchemy import and_, delete, or_, select
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -65,6 +65,10 @@ def remover(db: Session, usuario_id: int, membro_id: int) -> None:
     if db.execute(delete(MembroCirculo).where(vinculo)).rowcount == 0:
         raise NaoMembro()
     db.commit()
+
+
+def contar_membros(db: Session, usuario_id: int) -> int:
+    return db.scalar(select(func.count()).select_from(MembroCirculo).where(MembroCirculo.usuario_id == usuario_id)) or 0
 
 
 def _membro(db: Session, usuario_id: int) -> dict:

@@ -121,6 +121,21 @@ def test_confirmar_fora_de_sp_vira_nao_localizado(client, territorio, localiza):
     assert r.json()["codigo"] == "endereco_nao_localizado"
 
 
+def test_confirmar_digitado_grava_origem_digitado(client, territorio, localiza):
+    h = _token(client)
+    r = client.post("/api/casa/confirmar", headers=h, json={"endereco": ENDERECO, "origem": "digitado"})
+    assert r.status_code == 200
+    assert r.json()["origem"] == "digitado"
+    assert client.get("/api/casa", headers=h).json()["origem"] == "digitado"
+
+
+def test_confirmar_digitado_passa_pela_validacao(client, territorio, localiza):
+    localiza["valor"] = None
+    r = client.post("/api/casa/confirmar", headers=_token(client), json={"endereco": ENDERECO, "origem": "digitado"})
+    assert r.status_code == 422
+    assert r.json()["codigo"] == "endereco_nao_localizado"
+
+
 def test_confirmar_origem_invalida_422(client, territorio, localiza):
     r = client.post("/api/casa/confirmar", headers=_token(client), json={"endereco": ENDERECO, "origem": "manual"})
     assert r.status_code == 422

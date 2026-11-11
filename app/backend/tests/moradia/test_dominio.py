@@ -26,6 +26,13 @@ def test_validar_origem():
         dominio.validar_origem("qualquer")
 
 
+def test_origens_do_confirmar_aceitam_digitado_e_recusam_manual():
+    assert dominio.validar_origem("digitado", dominio.ORIGENS_CONFIRMAR) == "digitado"
+    assert dominio.validar_origem("ocr_corrigido", dominio.ORIGENS_CONFIRMAR) == "ocr_corrigido"
+    with pytest.raises(ValueError):
+        dominio.validar_origem("manual", dominio.ORIGENS_CONFIRMAR)
+
+
 def test_revisao_sem_motivo_nao_reforca():
     endereco = {"logradouro": "R. X", "numero": "1", "bairro": "B", "cidade": "C", "uf": "SP", "cep": "01000-000"}
     reforcada, aviso = dominio.revisao(endereco, 0.9)

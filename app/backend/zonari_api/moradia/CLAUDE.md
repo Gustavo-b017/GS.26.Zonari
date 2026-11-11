@@ -6,13 +6,13 @@ Cadastro da casa por foto de comprovante (OCR da Visão), confirmação do ender
 
 - `POST /ocr` (multipart `imagem`): lê o comprovante, não grava nada. 413 se > 10 MB; 422 se > 25 MP (`Imagem grande demais (máx. 25 MP)`) ou se não é PNG/JPEG.
 - Saídas `confirmar`, `manual` e `GET` seguem o DTO `CasaOut` (`lat, lng, h3, nivel, score, origem`, formato `casa` do contrato).
-- `POST /confirmar` `{endereco, origem}`: valida (Visão) + geocodifica + grava. 422 `{codigo: endereco_invalido | endereco_nao_localizado, erros}`.
+- `POST /confirmar` `{endereco, origem}`: valida (Visão) + geocodifica + grava. `origem` em `ORIGENS_CONFIRMAR` (`ocr_confirmado|ocr_corrigido|digitado`; default `ocr_confirmado`). 422 `{codigo: endereco_invalido | endereco_nao_localizado, erros}`.
 - `POST /manual` `{lat, lng}`: pin no mapa; fora de SP -> 422 `{codigo: coordenada_fora_de_sp}`.
 - `GET ""`: casa ou 404.
 
 ## Regras (o que quebra se mexer errado)
 
-- `dominio.py`: bbox de SP (`BBOX_SP`), origens (`ORIGENS_OCR` = `ocr_confirmado|ocr_corrigido`; `manual` só pelo pin), limite de 10 MB e `revisao()` (reforçada se confiança < 0,70 ou campo obrigatório vazio). Sem FastAPI/SQLAlchemy.
+- `dominio.py`: bbox de SP (`BBOX_SP`), origens (`ORIGENS_OCR` = `ocr_confirmado|ocr_corrigido`; `ORIGENS_CONFIRMAR` = OCR + `digitado`, usada no `/confirmar`; `manual` só pelo pin), limite de 10 MB e `revisao()` (reforçada se confiança < 0,70 ou campo obrigatório vazio). Sem FastAPI/SQLAlchemy.
 - Geocodificação fora de SP vira `endereco_nao_localizado`, mesmo se a Visão devolver ponto (ex.: Nominatim).
 - `infra.py` é o único lugar que importa a Visão (`pipeline`, `geo`, `cv2`). Importações são **lazy** (dentro da função): `pipeline.ocr` exige Tesseract ao ser importado, então nada aqui pode rodar no import do app. O caminho vem de `VISAO_PATH` (padrão `<repo>/Entregaveis/Visão.Computacional`) e é adicionado com `append`.
 - `ler_comprovante` devolve a saída de `/comprovantes/ocr` da Visão sem `bbox_endereco`, `intermediarios` e `texto_bruto`, com `imagem_corrigida_base64` e `revisao_reforcada`/`aviso`.

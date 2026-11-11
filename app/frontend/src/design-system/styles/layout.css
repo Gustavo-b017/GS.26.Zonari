@@ -13,6 +13,12 @@
   padding: var(--espaco-4);
 }
 
+/* Aba Mapa: o mapa ocupa todo o conteúdo, sem padding (TabBar fica abaixo, fora do .conteudo). */
+.conteudo:has(> .mapa) {
+  padding: 0;
+  overflow: hidden;
+}
+
 .tela,
 .entrada {
   display: flex;
@@ -20,6 +26,10 @@
   gap: var(--espaco-4);
   max-width: 420px;
   margin: 0 auto;
+}
+
+.tela--cheia {
+  height: 100%; /* etapa com mapa: o mapa (flex: 1) ocupa o que sobra */
 }
 
 .entrada {
@@ -67,8 +77,17 @@
   text-align: center;
 }
 
+.cabecalho--esquerda {
+  text-align: left;
+}
+
 .cabecalho__apoio {
   margin: 0;
   color: var(--texto-suave);
 }
 
+
+/* Foco programático ao trocar de etapa: o título não é interativo, sem anel. */
+.cabecalho h1:focus {
+  outline: none;
+}

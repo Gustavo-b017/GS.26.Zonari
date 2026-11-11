@@ -5,8 +5,9 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 ## Rodar e testar
 
 - Venv: `.venv/` (Python 3.11). Instalar: `.venv/Scripts/python -m pip install -r requirements.txt`.
-- Dev: `ZONARI_AMBIENTE=dev .venv/Scripts/python -m uvicorn zonari_api.main:app --reload` (PowerShell: `$env:ZONARI_AMBIENTE="dev"`). Cria `zonari.db` aqui (gitignored).
-- Testes: `.venv/Scripts/python -m pytest -q` → 139 passed, 1 skipped (teste de OCR real, pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
+- Dev completo (API + front, Windows/Linux/macOS): `node app/dev.mjs` na raiz do repo (define `ZONARI_AMBIENTE=dev` e `JWT_SECRET` de dev). Lê `app/backend/.env` (`DATABASE_URL`, copiar de `.env.example`) com precedência ambiente > .env > padrões; com `DATABASE_URL` postgres liga o Supabase, que é o **mesmo banco da produção**. Sem o arquivo, SQLite.
+- Dev só API: `ZONARI_AMBIENTE=dev .venv/Scripts/python -m uvicorn zonari_api.main:app --reload` (PowerShell: `$env:ZONARI_AMBIENTE="dev"`). Cria `zonari.db` aqui (gitignored).
+- Testes: `.venv/Scripts/python -m pytest -q` → 150 passed, 1 skipped (teste de OCR real, pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
 
 ## Configuração (env, `compartilhado/config.py`)
 
@@ -54,7 +55,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 
 ## Não óbvio
 
-- Datas UTC naive (`agora()`): o SQLite devolve datetime sem fuso.
+- Datas UTC naive (`agora()`): o SQLite devolve datetime sem fuso. Saída sempre com fuso: campos datetime dos DTOs usam `DataUTC` (`compartilhado/tempo.py`); `atencao/aplicacao._dict` usa `iso_utc` porque o hexágono devolve pontos sem DTO.
 - Bcrypt: senha com mais de 72 bytes é recusada em `identidade/dominio.py` (`SENHA_MAX_BYTES`).
 - `identidade.aplicacao.tem_casa` delega a `moradia.aplicacao.tem_casa` (import dentro da função). Testes que stubam `zonari_api.moradia.aplicacao` em `sys.modules` precisam fornecer `tem_casa` também.
 - Carga da semente é upsert idempotente, mas lê a tabela inteira (`ponytail:` em `territorio/aplicacao.py`).

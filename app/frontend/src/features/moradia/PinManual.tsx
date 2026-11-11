@@ -16,6 +16,8 @@ export function PinManual({ ocupado, onMarcar }: PinManualProps) {
   const elMapa = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<MapLibre | null>(null);
   const [falhou, setFalhou] = useState(false);
+  const [buscando, setBuscando] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
 
   useEffect(() => {
     if (!elMapa.current) return;
@@ -39,14 +41,42 @@ export function PinManual({ ocupado, onMarcar }: PinManualProps) {
     onMarcar(lat, lng);
   }
 
+  function usarMinhaLocalizacao() {
+    setAviso(null);
+    if (!navigator.geolocation) {
+      setAviso('Seu aparelho não oferece localização. Arraste o mapa até sua casa.');
+      return;
+    }
+    setBuscando(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setBuscando(false);
+        mapaRef.current?.jumpTo({ center: [coords.longitude, coords.latitude], zoom: 17 });
+      },
+      (e) => {
+        setBuscando(false);
+        setAviso(
+          e.code === e.PERMISSION_DENIED
+            ? 'A localização está bloqueada neste aparelho. Arraste o mapa até sua casa.'
+            : 'Não conseguimos obter sua localização agora. Arraste o mapa até sua casa.',
+        );
+      },
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }
+
   return (
     <>
-      <p>Arraste o mapa até a sua casa. O pin fica no centro.</p>
+      <p>Arraste o mapa até o pino ficar sobre sua casa.</p>
       {falhou ? (
-        <Alert tom="erro">Não conseguimos carregar o mapa neste aparelho. Volte e confirme o endereço.</Alert>
+        <Alert tom="erro">Não conseguimos carregar o mapa neste aparelho. Volte e digite o endereço.</Alert>
       ) : (
         <MapaFixo ref={elMapa} rotulo="Mapa para marcar sua casa" />
       )}
+      {aviso && <Alert tom="atencao">{aviso}</Alert>}
+      <Button variant="secondary" block loading={buscando} disabled={falhou} onClick={usarMinhaLocalizacao}>
+        Usar minha localização
+      </Button>
       <Button block loading={ocupado} disabled={falhou} onClick={marcar}>
         Minha casa é aqui
       </Button>

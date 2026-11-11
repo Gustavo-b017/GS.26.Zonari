@@ -110,3 +110,14 @@ def me(principal: Principal = Depends(usuario_atual), db: Session = Depends(get_
     if usuario is None:
         raise HTTPException(401, "Token inválido ou expirado.", headers={"WWW-Authenticate": "Bearer"})
     return _saida(usuario, db)
+
+
+class ResumoOut(BaseModel):
+    relatos: int
+    confirmacoes: int
+    membros_circulo: int
+
+
+@router.get("/api/me/resumo", response_model=ResumoOut)
+def resumo(principal: Principal = Depends(usuario_atual), db: Session = Depends(get_db)):
+    return aplicacao.resumo(db, principal.usuario_id)

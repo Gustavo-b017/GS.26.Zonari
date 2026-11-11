@@ -1,6 +1,4 @@
 """Rotas de pontos de atenção e DTOs. Só traduz HTTP <-> aplicacao."""
-from datetime import datetime
-
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
@@ -9,6 +7,7 @@ from sqlalchemy.orm import Session
 from zonari_api.atencao import aplicacao, dominio
 from zonari_api.compartilhado.db import get_db
 from zonari_api.compartilhado.seguranca import Principal, exigir_operador, ler_token, usuario_atual
+from zonari_api.compartilhado.tempo import DataUTC
 
 router = APIRouter(prefix="/api/pontos", tags=["atencao"])
 _bearer_opcional = HTTPBearer(auto_error=False)
@@ -31,8 +30,8 @@ class PontoOut(BaseModel):
     confirmacoes: int
     confirmado: bool
     gravidade: str
-    criado_em: datetime
-    expira_em: datetime
+    criado_em: DataUTC
+    expira_em: DataUTC
     meu: bool
     ja_confirmei: bool
 
