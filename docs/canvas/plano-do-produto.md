@@ -9,7 +9,7 @@
 
 **Zonari** é o produto: um sistema de segurança comunitária por bairro que cruza boletins de ocorrência da SSP-SP com relatos dos próprios moradores dentro de uma grade de hexágonos (H3), para apontar onde a atenção é necessária agora — não o bairro inteiro.
 
-- **Para quem:** o morador usa no dia a dia para saber o nível de atenção do próprio quarteirão e do trajeto de quem ele ama; a prefeitura e a guarda municipal usam o painel de hexágonos como sinal de alerta; condomínios e empresas contratam planos em grupo.
+- **Para quem:** o morador usa no dia a dia para saber o nível de atenção do espaço onde mora e circula (um hexágono e seus pontos de atenção) e do trajeto de quem ele ama; a prefeitura e a guarda municipal usam o painel de hexágonos como sinal de alerta; condomínios e empresas contratam planos em grupo.
 - **Diferencial:** não é um mapa de crime que só reage ao que já aconteceu — é um sistema de confiança comunitária, com peso por confirmação de vizinhos e um círculo de proteção sem localização em tempo real, vendido como "cuidar de quem é seu", não como medo.
 - **Status nesta etapa:** nome, conceito e arquitetura por disciplina fechados nesta sessão. Falta validar com 2–3 moradores reais antes do pitch e confirmar com o professor Reinaldo o que a disciplina de GenAI vai exigir.
 
@@ -21,13 +21,13 @@ Segurança pública é, de forma consistente, a maior preocupação do brasileir
 - Ao longo de 2026 o indicador oscilou entre 41% e 52%, sempre na liderança. [SBT News](https://sbtnews.sbt.com.br/noticia/brasil/quase-metade-dos-brasileiros-cita-crime-e-violencia-como-principal-preocupacao-corrupcao-aparece-em-2-lugar) · [Portal Tela](https://www.portaltela.com/noticias/politica/2026/02/27/49-dos-brasileiros-apontam-crime-e-violencia-como-principais-preocupacoes/)
 - O Brasil está acima da média mundial: no levantamento global da Ipsos, 45% dos brasileiros citam crime e violência contra 32% da média dos 30 países pesquisados. [Poder360](https://www.poder360.com.br/poder-pesquisas/crime-e-violencia-sao-a-maior-preocupacao-dos-brasileiros-diz-ipsos/)
 
-No cotidiano, o que mais pesa costuma ser mais concreto do que a estatística nacional: medo de andar a pé à noite, furto de celular na rua, golpe digital e falta de informação confiável sobre o que está acontecendo no próprio quarteirão.
+No cotidiano, o que mais pesa costuma ser mais concreto do que a estatística nacional: medo de andar a pé à noite, furto de celular na rua, golpe digital e falta de informação confiável sobre o que está acontecendo no próprio entorno.
 
 ## Proposta de valor e diferencial
 
 Quatro elementos sustentam o produto, do dado à marca.
 
-**Grade hexagonal (H3).** O H3 é o sistema de indexação hexagonal e hierárquico que a Uber criou e abriu como código aberto, usado para agrupar eventos espaciais em células de tamanho comparável em qualquer cidade. [Uber Engineering](https://www.uber.com/en-US/blog/h3/) Isso resolve o problema do bairro: um hexágono é menor que um bairro inteiro e maior que um endereço, então o alerta não estigmatiza a região toda — só o quarteirão que precisa de atenção.
+**Grade hexagonal (H3).** O H3 é o sistema de indexação hexagonal e hierárquico que a Uber criou e abriu como código aberto, usado para agrupar eventos espaciais em células de tamanho comparável em qualquer cidade. [Uber Engineering](https://www.uber.com/en-US/blog/h3/) Isso resolve o problema do bairro: um hexágono é menor que um bairro inteiro e maior que um endereço, então o alerta não estigmatiza a região toda — só o espaço onde o problema realmente acontece.
 
 **Três camadas de dado por hexágono**
 
