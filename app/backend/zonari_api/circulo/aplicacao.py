@@ -37,6 +37,9 @@ def entrar(db: Session, usuario_id: int, codigo: str) -> dict:
     if db.execute(delete(Convite).where(Convite.codigo == convite.codigo)).rowcount != 1:
         db.rollback()
         raise CodigoInvalido()
+    from zonari_api.localizacao import aplicacao as localizacao  # import dentro da função: evita ciclo entre contextos
+
+    localizacao.esquecer_vinculo(db, usuario_id, dono_id)  # entrar começa sem compartilhamento (apaga órfão de corrida)
     db.add_all([
         MembroCirculo(usuario_id=usuario_id, membro_id=dono_id),
         MembroCirculo(usuario_id=dono_id, membro_id=usuario_id),
@@ -62,9 +65,17 @@ def remover(db: Session, usuario_id: int, membro_id: int) -> None:
         and_(MembroCirculo.usuario_id == usuario_id, MembroCirculo.membro_id == membro_id),
         and_(MembroCirculo.usuario_id == membro_id, MembroCirculo.membro_id == usuario_id),
     )
+    from zonari_api.localizacao import aplicacao as localizacao  # import dentro da função: evita ciclo entre contextos
+
     if db.execute(delete(MembroCirculo).where(vinculo)).rowcount == 0:
         raise NaoMembro()
+    localizacao.esquecer_vinculo(db, usuario_id, membro_id)
     db.commit()
+
+
+def membro_ids(db: Session, usuario_id: int) -> set[int]:
+    """Porta para outros contextos: ids dos membros atuais do círculo."""
+    return set(db.scalars(select(MembroCirculo.membro_id).where(MembroCirculo.usuario_id == usuario_id)))
 
 
 def contar_membros(db: Session, usuario_id: int) -> int:

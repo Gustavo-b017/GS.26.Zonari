@@ -7,7 +7,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 - Venv: `.venv/` (Python 3.11). Instalar: `.venv/Scripts/python -m pip install -r requirements.txt`.
 - Dev completo (API + front, Windows/Linux/macOS): `node app/dev.mjs` na raiz do repo (define `ZONARI_AMBIENTE=dev` e `JWT_SECRET` de dev). Lê `app/backend/.env` (`DATABASE_URL`, copiar de `.env.example`) com precedência ambiente > .env > padrões; com `DATABASE_URL` postgres liga o Supabase, que é o **mesmo banco da produção**. Sem o arquivo, SQLite.
 - Dev só API: `ZONARI_AMBIENTE=dev .venv/Scripts/python -m uvicorn zonari_api.main:app --reload` (PowerShell: `$env:ZONARI_AMBIENTE="dev"`). Cria `zonari.db` aqui (gitignored).
-- Testes: `.venv/Scripts/python -m pytest -q` → 150 passed, 1 skipped (teste de OCR real, pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
+- Testes: `.venv/Scripts/python -m pytest -q` → 173 passed, 1 skipped (teste de OCR real, pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
 
 ## Configuração (env, `compartilhado/config.py`)
 
@@ -19,7 +19,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 
 ## Estrutura (`zonari_api/`)
 
-- `main.py`: composição. Importa os modelos de todos os contextos, inclui os 5 routers, middleware de corpo e headers, handler 422, `GET /api/health` e fallback SPA. Lifespan: `Base.metadata.create_all` (não há migrations) e carga da semente via `territorio.aplicacao.carregar_semente`.
+- `main.py`: composição. Importa os modelos de todos os contextos, inclui os 6 routers, middleware de corpo e headers, handler 422, `GET /api/health` e fallback SPA. Lifespan: `Base.metadata.create_all` (não há migrations) e carga da semente via `territorio.aplicacao.carregar_semente`.
 - `compartilhado/` (não importa contexto): `config.py`, `db.py` (Base, engine, `get_db`, `agora()`), `seguranca.py` (bcrypt, JWT, `Principal`, `ler_token`, `usuario_atual`, `exigir_operador`), `geo.py` (H3 res 9), `limite.py` (limitador em memória).
 - Contextos, cada um com as 4 camadas `dominio.py` (puro) · `aplicacao.py` (casos de uso, recebe `Session`) · `infra.py` (modelos, repositório, adaptadores) · `api.py` (rotas e DTOs; só traduz HTTP):
 
@@ -30,6 +30,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 | atencao | `/api/pontos` (GET público; POST, confirmar, ocultar) | `zonari_api/atencao/CLAUDE.md` |
 | moradia | `/api/casa` (ocr, confirmar, manual, GET) | `zonari_api/moradia/CLAUDE.md` |
 | circulo | `/api/circulo` (convite, entrar, GET, DELETE) | `zonari_api/circulo/CLAUDE.md` |
+| localizacao | `/api/localizacao` (compartilhamento GET/PUT, posicao PUT, membros GET) | `zonari_api/localizacao/CLAUDE.md` |
 
 ## Regras de dependência
 
@@ -49,6 +50,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
   - `identidade`: registro 5/h por IP; login 10/15 min por IP (toda tentativa) e 5 **falhas**/15 min por par e-mail+IP (`checar(..., contar=False)` antes, `registrar` após 401), para ninguém travar a conta alheia de outro IP.
   - O IP vem de `request.client.host`: correto só com o uvicorn subindo com `--proxy-headers --forwarded-allow-ips=*` (ver seção Deploy de `app/CONTRATO.md`).
   - `circulo`: `entrar` 10/15 min por usuário.
+  - `localizacao`: `PUT /posicao` 20/min por usuário.
   - Chaves vencidas são varridas (a cada 60 s) e há teto de 50 mil chaves, para o dicionário não crescer sem limite.
   - `ponytail:` estado em memória do processo. Com várias instâncias o limite fica por instância; trocar por Redis ou limite no gateway do Azure.
 - Erros: `{"detail": "<mensagem PT-BR>"}`. O handler 422 devolve só o primeiro erro de validação.
