@@ -63,7 +63,7 @@ $env:ZONARI_FONTE = "ssp"; $env:ZONARI_SSP_ANOS = "2025"; .venv\Scripts\python -
 | exportar | top N hexágonos (padrão 10) em JSON no formato de `IA.Generativa/dados/` |
 | exportar_app | CSV da semente do mapa do MVP: `data/exportacao/app/hexagonos.csv` (uma linha por hexágono com `indice_atencao > 0`; colunas `h3,score,nivel_atencao,bos_90d,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`; `score` = percent_rank de `indice_atencao` sobre todos os hexágonos, 4 casas, 0..1). Sem logradouro, número nem lat/lon. Task final da DAG |
 
-Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída real de `exportar_app` (dado SSP real, relatos fictícios). Regerar e recopiar quando a gold mudar.
+Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exportar_app`. Hoje vem da execução com `ZONARI_FONTE=amostra` (285 hexágonos), porque o portal da SSP estava fora do ar em 11/11/2026; trocar pela execução com `ZONARI_FONTE=ssp` (ver `docs/engineering/pending/`). Regerar e recopiar quando a gold mudar.
 
 `indice_atencao` = BOs + relatos dos últimos 90 dias (relativos à maior data de BO). `nivel_atencao`: `elevado` no top 10% (percent_rank >= 0.9), `moderado` >= 0.5, `baixo` no resto e nos hexágonos sem ocorrência recente. Vocabulário de "atenção", nunca "perigo".
 
