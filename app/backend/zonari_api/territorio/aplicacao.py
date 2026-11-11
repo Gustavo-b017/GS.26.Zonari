@@ -84,7 +84,7 @@ def listar(db: Session) -> list[dict]:
                 "h3": h3,
                 "score": valor,
                 "nivel": dominio.nivel(valor),
-                "bos_90d": hexo.bos_90d if hexo else 0,
+                "bos_12m": hexo.bos_12m if hexo else 0,
                 "pontos_ativos": n,
                 "estimado": hexo is None and h3 in estimadas,
             }
@@ -105,7 +105,7 @@ def detalhe(db: Session, h3: str, usuario_id: int | None) -> dict:
         "h3": h3,
         "score": valor,
         "nivel": nivel,
-        "bos_90d": hexo.bos_90d if hexo else 0,
+        "bos_12m": hexo.bos_12m if hexo else 0,
         "bos_por_categoria": {
             "furto": hexo.bos_furto if hexo else 0,
             "roubo": hexo.bos_roubo if hexo else 0,

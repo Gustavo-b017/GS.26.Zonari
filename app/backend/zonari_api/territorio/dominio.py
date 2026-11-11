@@ -40,7 +40,7 @@ def linha_semente(linha: dict[str, str]) -> dict:
     return {
         "h3": validar_h3(linha["h3"]),
         "score_base": float(linha["score"]),
-        "bos_90d": int(linha["bos_90d"]),
+        "bos_12m": int(linha["bos_12m"]),
         "bos_furto": int(linha["bos_furto"]),
         "bos_roubo": int(linha["bos_roubo"]),
         "bos_contra_pessoa": int(linha["bos_contra_pessoa"]),
