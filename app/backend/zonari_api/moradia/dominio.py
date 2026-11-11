@@ -4,8 +4,10 @@ Sem FastAPI/SQLAlchemy."""
 # lat_min, lat_max, lng_min, lng_max
 BBOX_SP = (-24.01, -23.35, -46.83, -46.36)
 ORIGENS_OCR = ("ocr_confirmado", "ocr_corrigido")
+ORIGEM_DIGITADO = "digitado"
+ORIGENS_CONFIRMAR = (*ORIGENS_OCR, ORIGEM_DIGITADO)  # aceitas em POST /confirmar
 ORIGEM_MANUAL = "manual"
-ORIGENS = (*ORIGENS_OCR, ORIGEM_MANUAL)
+ORIGENS = (*ORIGENS_CONFIRMAR, ORIGEM_MANUAL)
 LIMITE_IMAGEM_BYTES = 10 * 1024 * 1024
 CAMPOS_OBRIGATORIOS = ("logradouro", "numero", "bairro", "cidade", "uf", "cep")
 AVISO_OCR = "Endereço sugerido por OCR: exige confirmação ou correção do usuário em /api/casa/confirmar."

@@ -7,7 +7,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 - Venv: `.venv/` (Python 3.11). Instalar: `.venv/Scripts/python -m pip install -r requirements.txt`.
 - Dev completo (API + front, Windows/Linux/macOS): `node app/dev.mjs` na raiz do repo (define `ZONARI_AMBIENTE=dev` e `JWT_SECRET` de dev). Lê `app/backend/.env` (`DATABASE_URL`, copiar de `.env.example`) com precedência ambiente > .env > padrões; com `DATABASE_URL` postgres liga o Supabase, que é o **mesmo banco da produção**. Sem o arquivo, SQLite.
 - Dev só API: `ZONARI_AMBIENTE=dev .venv/Scripts/python -m uvicorn zonari_api.main:app --reload` (PowerShell: `$env:ZONARI_AMBIENTE="dev"`). Cria `zonari.db` aqui (gitignored).
-- Testes: `.venv/Scripts/python -m pytest -q` → 139 passed, 1 skipped (teste de OCR real, pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
+- Testes: `.venv/Scripts/python -m pytest -q` → 144 passed, 1 skipped (teste de OCR real, pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
 
 ## Configuração (env, `compartilhado/config.py`)
 

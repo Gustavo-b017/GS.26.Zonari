@@ -92,7 +92,7 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 
 ## Casa do morador
 
-- Foto do comprovante -> OCR (Visão) -> morador confirma ou corrige o endereço -> geocodificação da Visão.
+- Três entradas [DECIDIDO 2026-11-11]: (a) foto do comprovante -> OCR (Visão) -> morador confirma ou corrige (origem `ocr_confirmado`/`ocr_corrigido`); (b) morador digita o endereço (origem `digitado`, mesma rota `POST /api/casa/confirmar`); (c) marca direto no mapa (`POST /api/casa/manual`, origem `manual`). (a) e (b) passam pela validação e geocodificação da Visão.
 - Se `endereco_nao_localizado`, o morador arrasta o pin no mapa e confirma.
 - Guarda `lat`, `lng` e `h3` da casa visíveis **só para o próprio morador**; a foto nunca é gravada; o círculo vê só o nível de atenção em texto.
 
