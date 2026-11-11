@@ -18,8 +18,8 @@ def semente(banco):
     with banco() as db:
         db.add_all(
             [
-                Hexagono(h3=A, score_base=0.8349, bos_90d=1, bos_furto=2, bairro="CIDADE ADEMAR"),
-                Hexagono(h3=B, score_base=0.4, bos_90d=0),
+                Hexagono(h3=A, score_base=0.8349, bos_12m=1, bos_furto=2, bairro="CIDADE ADEMAR"),
+                Hexagono(h3=B, score_base=0.4, bos_12m=0),
                 Hexagono(h3=D, score_base=0.0),
             ]
         )
@@ -51,7 +51,7 @@ def test_listar_semente_com_score_e_pontos_so_confirmados(client, semente, atenc
     assert r.status_code == 200
     por_h3 = {x["h3"]: x for x in r.json()}
     assert set(por_h3) == {A, B, C}  # D tem score 0 e fica fora
-    assert por_h3[A] == {"h3": A, "score": 0.9149, "nivel": "elevado", "bos_90d": 1, "pontos_ativos": 1, "estimado": False}
+    assert por_h3[A] == {"h3": A, "score": 0.9149, "nivel": "elevado", "bos_12m": 1, "pontos_ativos": 1, "estimado": False}
     assert por_h3[B]["nivel"] == "baixo"
     assert por_h3[C]["score"] == 0.16
 
@@ -73,7 +73,7 @@ def test_detalhe_so_pontos_sem_semente(client, semente, atencao):
     corpo = client.get(f"/api/hexagonos/{C}").json()
     assert corpo["score"] == 0.16
     assert corpo["bairro"] is None
-    assert corpo["bos_90d"] == 0
+    assert corpo["bos_12m"] == 0
     assert corpo["pontos"] == [{"id": 7, "tipo": "rua_deserta"}]
 
 
@@ -86,7 +86,7 @@ def test_detalhe_celula_valida_fora_da_semente_200_vazio(client, semente, atenca
     r = client.get(f"/api/hexagonos/{vazia}")
     assert r.status_code == 200
     assert r.json() == {
-        "h3": vazia, "score": 0.0, "nivel": "baixo", "bos_90d": 0,
+        "h3": vazia, "score": 0.0, "nivel": "baixo", "bos_12m": 0,
         "bos_por_categoria": {"furto": 0, "roubo": 0, "contra_pessoa": 0, "outros": 0},
         "bairro": None, "pontos": [], "estimado": False,
     }
@@ -118,13 +118,13 @@ def test_detalhe_com_token_passa_usuario_para_pontos(client, semente, atencao):
 
 def test_carregar_semente_idempotente(banco):
     with banco() as db:
-        assert aplicacao.carregar_semente(db, SEED) == 285
-        assert aplicacao.carregar_semente(db, SEED) == 285
-        assert db.query(Hexagono).count() == 285
-        assert db.get(Hexagono, A).score_base == 0.8349
+        assert aplicacao.carregar_semente(db, SEED) == 978
+        assert aplicacao.carregar_semente(db, SEED) == 978
+        assert db.query(Hexagono).count() == 978
+        assert db.get(Hexagono, A).score_base == 0.9081
 
 
-CABECALHO = "h3,score,nivel_atencao,bos_90d,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro\n"
+CABECALHO = "h3,score,nivel_atencao,bos_12m,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro\n"
 
 
 def test_carregar_semente_segunda_carga_atualiza_sem_duplicar(banco, tmp_path):
@@ -137,7 +137,7 @@ def test_carregar_semente_segunda_carga_atualiza_sem_duplicar(banco, tmp_path):
         assert db.query(Hexagono).count() == 2
         atualizado = db.get(Hexagono, A)
         assert atualizado.score_base == 0.7
-        assert atualizado.bos_90d == 3
+        assert atualizado.bos_12m == 3
         assert db.get(Hexagono, B).score_base == 0.1  # fora do CSV da 2ª carga: mantido
 
 
@@ -164,7 +164,7 @@ def anel(banco):
 
 def test_listar_inclui_estimado_com_media_e_flag(client, anel, atencao):
     por_h3 = {x["h3"]: x for x in client.get("/api/hexagonos").json()}
-    assert por_h3[X] == {"h3": X, "score": 0.6, "nivel": "moderado", "bos_90d": 0, "pontos_ativos": 0, "estimado": True}
+    assert por_h3[X] == {"h3": X, "score": 0.6, "nivel": "moderado", "bos_12m": 0, "pontos_ativos": 0, "estimado": True}
     assert all(not por_h3[h]["estimado"] for h in VIZ[:3])
 
 
@@ -182,7 +182,7 @@ def test_detalhe_estimado_usa_media_e_pontos_proprios(client, anel, atencao):
     assert corpo["estimado"] is True
     assert corpo["score"] == 0.68
     assert corpo["nivel"] == "moderado"
-    assert corpo["bairro"] is None and corpo["bos_90d"] == 0
+    assert corpo["bairro"] is None and corpo["bos_12m"] == 0
 
 
 def test_detalhe_semente_nao_e_estimado(client, anel, atencao):

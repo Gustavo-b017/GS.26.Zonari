@@ -29,12 +29,12 @@ export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => v
     );
 
   const d = carga.dados;
-  if (!d.estimado && d.score === 0 && d.bos_90d === 0 && d.pontos.length === 0)
+  if (!d.estimado && d.score === 0 && d.bos_12m === 0 && d.pontos.length === 0)
     return (
       <EmptyState
         icone="check"
         titulo="Sem registros recentes aqui"
-        texto={d.bairro ? `Nenhum registro nos últimos 90 dias em ${d.bairro}.` : 'Nenhum registro nos últimos 90 dias.'}
+        texto={d.bairro ? `Nenhum registro nos últimos 12 meses em ${d.bairro}.` : 'Nenhum registro nos últimos 12 meses.'}
       />
     );
 
@@ -55,8 +55,8 @@ export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => v
         )}
         {!d.estimado && (
           <>
-            <dt>Registros (90 dias)</dt>
-            <dd>{d.bos_90d}</dd>
+            <dt>BOs no último ano</dt>
+            <dd>{d.bos_12m}</dd>
             {CATEGORIA.map(([chave, rotulo]) => (
               <Fragment key={chave}>
                 <dt>{rotulo}</dt>

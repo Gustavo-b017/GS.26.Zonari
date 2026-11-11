@@ -11,7 +11,7 @@ class Hexagono(Base):
     h3: Mapped[str] = mapped_column(String(20), primary_key=True)
     score_base: Mapped[float] = mapped_column(Float, default=0.0)
     nivel_atencao: Mapped[str] = mapped_column(String(12), default="baixo")
-    bos_90d: Mapped[int] = mapped_column(Integer, default=0)
+    bos_12m: Mapped[int] = mapped_column(Integer, default=0)
     bos_furto: Mapped[int] = mapped_column(Integer, default=0)
     bos_roubo: Mapped[int] = mapped_column(Integer, default=0)
     bos_contra_pessoa: Mapped[int] = mapped_column(Integer, default=0)

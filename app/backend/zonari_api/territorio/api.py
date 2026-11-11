@@ -16,7 +16,7 @@ class HexagonoResumoOut(BaseModel):
     h3: str
     score: float
     nivel: str
-    bos_90d: int
+    bos_12m: int
     pontos_ativos: int
     estimado: bool
 
@@ -32,7 +32,7 @@ class HexagonoDetalheOut(BaseModel):
     h3: str
     score: float
     nivel: str
-    bos_90d: int
+    bos_12m: int
     bos_por_categoria: BosCategoriaOut
     bairro: str | None
     pontos: list[dict]

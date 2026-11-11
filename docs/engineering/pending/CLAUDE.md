@@ -3,7 +3,7 @@
 Questões abertas: falta o dono decidir ou falta construir. Cada arquivo traz o estado atual com `path:linha`, por que importa, as opções, o caminho provável, como fechar e o dono. Ao fechar: decisão vai para `decisions/` (se tiver valor próprio) ou some; o arquivo sai desta pasta.
 
 Dados:
-- **2026-11-11-dados-ssp-completos.md** — portal da SSP fora do ar; a semente do app veio da amostra (285 hexágonos).
+- **2026-11-11-dados-ssp-completos.md** — portal da SSP fora do ar; a semente do app veio da amostra (978 hexágonos, 12 meses).
 - **2026-11-11-dados-numpy-pin.md** — `numpy==2.5.4` no `requirements.txt` do pipeline não instala no venv Python 3.11 local.
 
 Infra e produto:

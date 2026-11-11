@@ -27,7 +27,7 @@ def test_linha_semente_ignora_nivel_atencao_do_csv():
         "h3": "89a81000317ffff",
         "score": "0.8349",
         "nivel_atencao": "baixo",
-        "bos_90d": "1",
+        "bos_12m": "1",
         "bos_furto": "2",
         "bos_roubo": "0",
         "bos_contra_pessoa": "0",
