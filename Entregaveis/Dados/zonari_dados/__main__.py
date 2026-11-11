@@ -3,7 +3,7 @@ import sys
 
 from . import bronze, config, exportar, extrair, gold, qualidade, raw, silver
 
-ETAPAS = ["extrair", "raw", "bronze", "silver", "gold", "qualidade", "exportar"]
+ETAPAS = ["extrair", "raw", "bronze", "silver", "gold", "qualidade", "exportar", "exportar_app"]
 
 
 def main(etapas: list[str]) -> None:
@@ -23,6 +23,8 @@ def main(etapas: list[str]) -> None:
             qualidade.gerar()
         elif e == "exportar":
             exportar.exportar()
+        elif e == "exportar_app":
+            exportar.exportar_app()
         else:
             sys.exit(f"etapa desconhecida: {e} (use {ETAPAS})")
 
