@@ -6,9 +6,20 @@ export function Lista({ children }: { children: ReactNode }) {
 }
 
 /** Linha de lista: título, apoio opcional (texto ou Badge) e ação à direita. */
-export function ListItem({ titulo, apoio, acao }: { titulo: string; apoio?: ReactNode; acao?: ReactNode }) {
+export function ListItem({
+  titulo,
+  apoio,
+  acao,
+  avatar,
+}: {
+  titulo: string;
+  apoio?: ReactNode;
+  acao?: ReactNode;
+  avatar?: ReactNode;
+}) {
   return (
     <li className="lista__item">
+      {avatar}
       <div className="lista__texto">
         <span className="lista__titulo">{titulo}</span>
         {apoio && <span className="lista__apoio">{apoio}</span>}

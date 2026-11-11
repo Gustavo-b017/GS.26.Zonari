@@ -1,4 +1,4 @@
-import { Badge, Button, ListItem } from '../../design-system';
+import { Avatar, Badge, IconButton, ListItem } from '../../design-system';
 import type { Membro, Nivel } from '../../shared/tipos';
 
 const NIVEL: Record<Nivel, string> = {
@@ -16,13 +16,10 @@ export function MembroItem({ membro, onRemover }: { membro: Membro; onRemover: (
 
   return (
     <ListItem
+      avatar={<Avatar nome={membro.nome} />}
       titulo={membro.nome}
       apoio={apoio}
-      acao={
-        <Button variant="ghost" aria-label={`Remover ${membro.nome}`} onClick={() => onRemover(membro)}>
-          Remover
-        </Button>
-      }
+      acao={<IconButton icone="x" rotulo={`Remover ${membro.nome}`} onClick={() => onRemover(membro)} />}
     />
   );
 }

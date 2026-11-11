@@ -1,10 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { Alert, BottomSheet, Button, Card, EmptyState, Field, Input, Lista, ScreenHeader, Spinner } from '../../design-system';
+import { Alert, BottomSheet, Button, Card, Field, Input, Lista, Nota, ScreenHeader, Secao, Spinner, Texto } from '../../design-system';
 import { ApiError } from '../../shared/api-client';
 import type { Membro } from '../../shared/tipos';
 import { ConviteSheet } from './ConviteSheet';
 import { MembroItem } from './MembroItem';
 import { useCirculo } from './useCirculo';
+
+const irParaCasa = () => {
+  window.location.hash = 'casa';
+};
 
 function mensagemEntrar(err: unknown): string {
   if (err instanceof ApiError && err.status === 404) return 'Código inválido ou expirado. Peça um novo código.';
@@ -13,8 +17,9 @@ function mensagemEntrar(err: unknown): string {
 }
 
 export function CirculoScreen() {
-  const { estado, recarregar, gerarConvite, entrar, remover } = useCirculo();
+  const { estado, semCasa, recarregar, gerarConvite, entrar, remover } = useCirculo();
   const [convidando, setConvidando] = useState(false);
+  const [digitando, setDigitando] = useState(false);
   const [codigo, setCodigo] = useState('');
   const [enviandoCodigo, setEnviandoCodigo] = useState(false);
   const [erroEntrar, setErroEntrar] = useState<string | null>(null);
@@ -22,6 +27,12 @@ export function CirculoScreen() {
   const [paraRemover, setParaRemover] = useState<Membro | null>(null);
   const [removendo, setRemovendo] = useState(false);
   const [erroRemover, setErroRemover] = useState<string | null>(null);
+
+  function abrirCodigo() {
+    setErroEntrar(null);
+    setEntrou(false);
+    setDigitando(true);
+  }
 
   async function enviarCodigo(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,9 +82,32 @@ export function CirculoScreen() {
   return (
     <main className="tela">
       <ScreenHeader
-        titulo="Meu círculo de proteção"
-        apoio="Família e amigos veem só o nível de atenção da sua região, nunca onde você está."
+        alinhar="esquerda"
+        titulo="Meu círculo"
+        apoio="Quem você ama vê só o nível de atenção da sua região."
       />
+
+      {semCasa && (
+        <Nota
+          acao={
+            <Button variant="ghost" onClick={irParaCasa}>
+              Cadastrar casa
+            </Button>
+          }
+        >
+          Seus membros ainda não veem o nível da sua região.
+        </Nota>
+      )}
+
+      <Card titulo="Convide quem você ama">
+        <p>Gere um código e envie para quem você quer no seu círculo.</p>
+        <Button block onClick={() => setConvidando(true)}>
+          Gerar código de convite
+        </Button>
+        <Button variant="ghost" block onClick={abrirCodigo}>
+          Tenho um código
+        </Button>
+      </Card>
 
       {estado.status === 'carregando' && <Spinner rotulo="Carregando seu círculo" />}
 
@@ -86,35 +120,29 @@ export function CirculoScreen() {
         </>
       )}
 
-      {estado.status === 'ok' && estado.membros.length === 0 && (
-        <EmptyState
-          icone="circulo"
-          titulo="Seu círculo ainda está vazio"
-          texto="Convide família e amigos para acompanhar a atenção da região de cada um."
-          acao={<Button onClick={() => setConvidando(true)}>Convidar</Button>}
-        />
+      {estado.status === 'ok' && (
+        <Secao titulo="Membros" contagem={estado.membros.length}>
+          {estado.membros.length === 0 ? (
+            <Texto>Ninguém no círculo ainda.</Texto>
+          ) : (
+            <Card>
+              <Lista>
+                {estado.membros.map((membro) => (
+                  <MembroItem key={membro.usuario_id} membro={membro} onRemover={abrirRemocao} />
+                ))}
+              </Lista>
+            </Card>
+          )}
+        </Secao>
       )}
 
-      {estado.status === 'ok' && estado.membros.length > 0 && (
-        <>
-          <Button block onClick={() => setConvidando(true)}>
-            Convidar
-          </Button>
-          <Card>
-            <Lista>
-              {estado.membros.map((membro) => (
-                <MembroItem key={membro.usuario_id} membro={membro} onRemover={abrirRemocao} />
-              ))}
-            </Lista>
-          </Card>
-        </>
-      )}
+      <Texto icone="cadeado">Ninguém vê sua localização. Nada fica salvo do seu trajeto.</Texto>
 
-      <Card>
+      <BottomSheet aberto={digitando} titulo="Entrar em um círculo" onFechar={() => setDigitando(false)}>
         <form className="formulario" onSubmit={enviarCodigo} noValidate>
           <Field
             id="codigo-convite"
-            label="Tenho um código"
+            label="Código de convite"
             ajuda="Use o código que alguém do círculo gerou para você."
             erro={erroEntrar}
           >
@@ -128,11 +156,11 @@ export function CirculoScreen() {
             />
           </Field>
           {entrou && <Alert tom="info">Você entrou no círculo.</Alert>}
-          <Button type="submit" variant="secondary" block loading={enviandoCodigo}>
+          <Button type="submit" block loading={enviandoCodigo}>
             Entrar no círculo
           </Button>
         </form>
-      </Card>
+      </BottomSheet>
 
       <ConviteSheet aberto={convidando} onFechar={() => setConvidando(false)} gerar={gerarConvite} />
 

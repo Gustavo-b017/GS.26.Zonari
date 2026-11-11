@@ -1,17 +1,17 @@
-# features/circulo: Meu círculo de proteção
+# features/circulo: Meu círculo
 
-Aba "Meu círculo" (`CirculoScreen`): lista os membros mútuos com o nível de atenção da casa de cada um (texto + Badge), gera código de convite, entra com código e remove membro. Nunca mostra mapa nem localização.
+Aba "Meu círculo" (`CirculoScreen`), de cima para baixo: `ScreenHeader` à esquerda, `Nota` "Seus membros ainda não veem..." (só sem casa, link `#casa`), Card "Convide quem você ama" ("Gerar código de convite" + ghost "Tenho um código"), seção "Membros · N" (avatar, nome, Badge de atenção ou "Ainda não cadastrou a casa", IconButton remover), nota de privacidade com cadeado. Nunca mostra mapa nem localização.
 
 ## Arquivos
 
 - `api.ts`: endpoints `/circulo/*` (convite, entrar, listar, remover).
-- `useCirculo.ts`: estado da lista (`carregando | erro | ok`) e ações. Toda ação recarrega a lista, inclusive quando falha.
-- `CirculoScreen.tsx`: tela; estado vazio, lista, form "Tenho um código", BottomSheet de confirmação de remoção.
+- `useCirculo.ts`: estado da lista (`carregando | erro | ok`), `semCasa` (via `obterCasa` de moradia; falha = não mostra a Nota) e ações. Toda ação recarrega a lista, inclusive quando falha.
+- `CirculoScreen.tsx`: tela; vazio é uma linha de `Texto` na seção; BottomSheet "Entrar em um círculo" (campo de código) e BottomSheet de confirmação de remoção.
 - `ConviteSheet.tsx`: BottomSheet que gera um código a cada abertura (e em "Tentar de novo").
-- `MembroItem.tsx`: linha do membro. Sem casa cadastrada mostra "Ainda não cadastrou a casa".
+- `MembroItem.tsx`: linha do membro (Avatar + IconButton "x" com aria-label). Sem casa cadastrada mostra "Ainda não cadastrou a casa".
 
 ## Regras
 
 - Erro de entrar: 404 vira "código inválido ou expirado", 409 vira "já faz parte ou é o seu próprio código". Demais erros usam a mensagem da API.
-- Peças visuais usadas (`ListItem`/`Lista`, `CodigoConvite`) estão em `design-system/components`.
+- Peças visuais usadas (`ListItem`/`Lista`, `CodigoConvite`, `Avatar`, `Nota`, `Secao`, `Texto`) estão em `design-system/components`.
 - Validade mostrada vem de `expira_em` da API (48 h); o front não recalcula.

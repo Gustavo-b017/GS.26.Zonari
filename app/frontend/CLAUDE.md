@@ -14,16 +14,16 @@ Stack: React 19, Vite 8, TypeScript 6. `maplibre-gl` e `h3-js` são usados por `
 
 - `design-system/`: ÚNICO lugar de componente visual.
   - `tokens.css`: tokens (`:root`) e base (reset, body, foco, safe-area).
-  - `styles/`: estilos dos componentes (classes `botao`, `campo`, `cartao`, `alerta`, `tabbar`, `sheet`...), um arquivo por grupo (`layout`, `formularios`, `primitives`, `sheet`, `listas`, `mapa`, `atencao`), <= 300 linhas cada; `index.css` os importa na ordem da cascata.
-  - `primitives/`: Button (+IconButton), Campo (Input + Field), Icon (set SVG inline), Pictograma (tipos de ponto, também usado no canvas do mapa), Textarea, Badge, Card, Spinner.
-  - `components/`: TabBar, ScreenHeader, Alert, EmptyState, BottomSheet, Fab, ChipGroup (radios em chips), Mira (pin fixo no centro do mapa).
+  - `styles/`: estilos dos componentes (classes `botao`, `campo`, `cartao`, `alerta`, `tabbar`, `sheet`...), um arquivo por grupo (`layout`, `formularios`, `primitives`, `sheet`, `listas`, `mapa`, `atencao`, `circulo`), <= 300 linhas cada; `index.css` os importa na ordem da cascata.
+  - `primitives/`: Button (+IconButton), Campo (Input + Field), Icon (set SVG inline), Pictograma (tipos de ponto, também usado no canvas do mapa), Textarea, Badge, Card (`titulo` opcional vira h2), Spinner.
+  - `components/`: TabBar, ScreenHeader, Alert, EmptyState, BottomSheet, Fab, ChipGroup (radios em chips), Mira (pin fixo no centro do mapa), Avatar (iniciais, cor neutra pelo nome), Nota (aviso inline compacto com ação), Secao (título h2 + contagem), Texto (apoio pequeno, ícone opcional). `ScreenHeader` aceita `alinhar="esquerda"` (padrão centro).
   - `index.ts`: exporta tudo. Telas importam só daqui.
 - `shared/`: `api-client.ts` (fetch, token Bearer, `ApiError` com `detail` PT-BR, `erros` (string[], inclui 422 Pydantic traduzido), `corpo` (JSON bruto), `sinal` (AbortSignal, AbortError não vira ApiError), 401 limpa sessão), `sessao.tsx` (contexto `SessaoProvider` / `useSessao`), `tipos.ts` (tipos do contrato).
 - `features/<contexto>/`: `api.ts` (endpoints do contexto, tipados) + telas.
   - `identidade/`: `EntrarScreen`, `PerfilScreen`.
   - `territorio/`: mapa de calor (ver `features/territorio/CLAUDE.md`). `circulo/`: `CirculoScreen` (ver `features/circulo/CLAUDE.md`).
   - `atencao/`: pins agrupados, relatar e confirmar ponto (ver `features/atencao/CLAUDE.md`). `moradia/`: ver `features/moradia/CLAUDE.md`.
-- `App.tsx`: sem sessão mostra `EntrarScreen`; com sessão, shell com `TabBar`. Aba vem de `location.hash` (`#mapa`, `#circulo`, `#perfil`; `#casa` abre o cadastro em tela cheia). Convite "Cadastrar minha casa" só nas abas Círculo/Perfil (no mapa empurraria o mapa para baixo).
+- `App.tsx`: sem sessão mostra `EntrarScreen`; com sessão, shell com `TabBar`. Aba vem de `location.hash` (`#mapa`, `#circulo`, `#perfil`; `#casa` abre o cadastro em tela cheia). Sem convite global para cadastrar casa: o Perfil tem o botão e o Círculo tem uma `Nota` própria.
 - `main.tsx`: monta `SessaoProvider` > `App` e importa `tokens.css` e `styles/index.css`.
 
 ## Regras
