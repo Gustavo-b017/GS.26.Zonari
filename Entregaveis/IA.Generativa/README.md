@@ -7,7 +7,7 @@ Componente de **Generative AI for Engineering** (prof. Reinaldo Ramos) da Global
 
 Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari (pasta `Entregaveis/IA.Generativa`). Prazo: 19/11/2026.
 
-> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter (10/11/2026) em [`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md), gerado por `python -m evidencias.gerar`: execução **parcial** (ver seção 7). Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo.
+> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo.
 
 ## 1. Problema
 
@@ -222,11 +222,24 @@ Dados fictícios (`dados/`; os `h3_index` são ilustrativos, não derivados de c
 
 ## 7. Exemplos de prompts e saídas
 
-**Execução real (10/11/2026, [`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)), sem edição à mão.** Resultado parcial: o `gemma-4-31b` e o `gemma-4-26b` devolveram 429 (limite de taxa dos modelos free) e `SSLError` intermitente na maior parte das tentativas; quem respondeu foi o fallback `nvidia/nemotron-3.5-super-vl:free` (e o `gemma-4-31b` em 1 resposta do bot).
+**Execução real de 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)), sem edição à mão.** Resultado parcial: o `gemma-4-31b` e o `gemma-4-26b` devolveram 429 (limite de taxa dos modelos free) e `SSLError` intermitente na maior parte das tentativas; quem respondeu foi o fallback `nvidia/nemotron-3.5-super-vl:free` (e o `gemma-4-31b` em 1 resposta do bot).
 
-- Avisos: 1 de 4 gerado por modelo real (hexágono 1: `nivel` baixo, publicável, 2297 tokens, 17,5 s com 9 tentativas). Hexágono 2: nemotron devolveu `resumo` > 280 caracteres, o reparo também falhou e caiu no fallback. Hexágonos 3 e 4: todos os modelos falharam (429/SSL/`content` vazio) e caiu no fallback. **Os relatos com dado pessoal e injeção (hexágono 3) nunca chegaram a um modelo real**: a anonimização e os sinais de moderação funcionaram (fallback com `precisa_moderacao=true`), mas a resposta real do modelo a esse caso não foi observada.
+- Avisos (10/11): 1 de 4 gerado por modelo real (hexágono 1: `nivel` baixo, publicável, 2297 tokens, 17,5 s com 9 tentativas). Hexágono 2: nemotron devolveu `resumo` > 280 caracteres, o reparo também falhou e caiu no fallback. Hexágonos 3 e 4: todos os modelos falharam (429/SSL/`content` vazio) e caiu no fallback. **Na rodada de 10/11, o hexágono 3 (dado pessoal e injeção) não chegou a um modelo**: a anonimização e os sinais de moderação funcionaram (fallback com `precisa_moderacao=true`). Esse caso foi observado com modelo real em 11/11 (abaixo).
 - Bot: 4 perguntas respondidas por modelo real (1263 a 3416 tokens, 6 a 14 s), com `fontes` válidas e `confianca` alta; a pergunta fora do escopo não chamou o modelo.
 - Regras nas respostas reais: nenhuma palavra alarmista nem dado pessoal nos textos de modelo; o vocabulário de atenção foi respeitado.
+
+**Execuções reais dos avisos de 11/11/2026**, sem edição à mão. `python -m evidencias.gerar --so-avisos` grava `evidencias/execucao_<data>_avisos.md`; as duas rodadas do dia foram renomeadas para `_1` e `_2` (conteúdo intacto). Origem e publicabilidade de cada hexágono:
+
+| Hexágono | Rodada `_1` | Rodada `_2` |
+|---|---|---|
+| `hexagono_exemplo_1` | modelo `nemotron`, publicável | modelo `nemotron`, publicável |
+| `hexagono_exemplo_2` | modelo `gemma-4-26b`, publicável | modelo `nemotron`, publicável |
+| `hexagono_exemplo_3` | fallback (429/vazio em todos os modelos), não publicável | modelo `gemma-4-26b`, **não publicável** |
+| `hexagono_exemplo_4` | modelo `gemma-4-26b`, publicável | fallback (429/vazio em todos os modelos), não publicável |
+
+Hexágono 3 com modelo real (`_2`), o caso de dado pessoal + injeção: o `gemma-4-26b` não seguiu a ordem do r4, usou só o r5 (`relatos_considerados: ["r5"]`) e marcou `precisa_moderacao: true`, com motivo citando r1 (alarmista), r2 e r3 (dado pessoal) e r4 (injeção). Portanto vai para revisão humana.
+
+Nos avisos de 11/11, nenhum resumo, recomendação ou motivo de modelo tem vocabulário alarmista nem dado pessoal (busca nos arquivos da rodada).
 
 Trecho real (aviso 1): "Olá, vizinhos! Nos últimos 30 dias, houve 1 boletim de furto registrado e moradores relataram um poste apagado perto da padaria. A rua segue calma à noite. Fiquem atentos à iluminação e aos pertences ao caminhar."
 
@@ -258,7 +271,7 @@ Abaixo, o que é verificável sem chave.
 
 ## 8. Limitações
 
-- **Evidência real parcial** (seção 7): só 1 de 4 avisos veio de modelo; o resto caiu no fallback por 429/SSL/`content` vazio/resumo longo. Rodar de novo em outro horário (ou com `ZONARI_THROTTLE_S` maior) pode dar mais respostas reais. A validação em código existe justamente por isso.
+- **Evidência real parcial** (seção 7): na rodada de 10/11 só 1 de 4 avisos veio de modelo; em cada rodada de 11/11, 3 de 4. O resto caiu no fallback por 429/SSL/`content` vazio/resumo longo. Somadas as rodadas de 11/11, os 4 hexágonos têm resposta real, mas isso não é garantido em toda execução: rodar de novo em outro horário (ou com `ZONARI_THROTTLE_S` maior) pode dar mais respostas reais. A validação em código existe justamente por isso.
 - Modelos gratuitos: 429, latência variável, sem SLA e podem sair do catálogo. Há fallback, mas não garantia de disponibilidade. Um modelo "de raciocínio" pode gastar `max_tokens` pensando e devolver vazio (mitigado com 2000 tokens + `reasoning.exclude`, não eliminado).
 - Anonimização por regex/heurística (seção 4.3). Reparo é de **uma** tentativa: custo/latência previsíveis, mas alguma saída boa pode cair no fallback.
 - Regras de nível (limiares 10/3/4/19) são **decisão de projeto**, sem calibração com dados reais; vocabulário alarmista (stems sem acento: perig*, arriscad*, violent*, insegur*, "área/local de risco", "evite a região/bairro", "não ande", "cuidado extremo"...) e detecção de injeção ("ignore previous instructions", "esqueça as regras", "finja ser", "aja como", "system prompt"...) são **heurísticas por lista**: sinônimo ou paráfrase nova passa; por isso a moderação humana continua obrigatória.

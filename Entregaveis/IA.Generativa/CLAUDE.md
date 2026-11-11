@@ -25,4 +25,4 @@ Bot: `recuperacao` (seções `##` de `base_conhecimento/*.md`, id `arquivo.md#Se
 
 ## Pendências reais
 
-Evidência real parcial em `evidencias/execucao_2026-11-10.md` (1 de 4 avisos por modelo; resto em fallback por 429/SSL/vazio/resumo >280). Rerodar avisos com modelo real (corte do resumo já implementado): `python -m evidencias.gerar --so-avisos`, e commitar `execucao_<data>_avisos.md`. Sem integração com o app/pipeline de Dados (BOs fictícios).
+Evidência real (parcial por 429/SSL/vazio): bot e avisos em `evidencias/execucao_2026-11-10.md` (1 de 4 avisos por modelo); avisos em `evidencias/execucao_2026-11-11_avisos_1.md` e `_2.md` (3 de 4 por rodada; somadas, os 4 hexágonos têm resposta real; hex 3 com dado pessoal+injeção só em `_2`, não publicável). Ver README seção 7. Sem integração com o app/pipeline de Dados (BOs fictícios).
