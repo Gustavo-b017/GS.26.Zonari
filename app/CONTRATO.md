@@ -26,6 +26,7 @@ zonari_api/
   atencao/                   # Ponto de atenção, Confirmacao, expiração, moderação
   moradia/                   # Casa do morador, comprovante (adaptador da Visão), pin manual
   circulo/                   # Convite, MembroCirculo, nível da casa dos membros
+  localizacao/               # Posição ao vivo, allowlist de compartilhamento (última posição, TTL 120 s)
   <contexto>/
     dominio.py               # entidades/objetos de valor/regras PURAS (sem FastAPI, sem SQLAlchemy); testadas sem banco
     aplicacao.py             # casos de uso: orquestram domínio + repositório; recebem Session/portas por parâmetro
@@ -42,7 +43,8 @@ Regras: domínio não importa infra nem api; api não fala com o banco direto (c
 | territorio | `score_de(db, h3) -> tuple[float, str]` (score, nivel; h3 fora da semente = score só dos pontos); `carregar_semente(db, caminho_csv) -> int` (idempotente; chamada no lifespan do `main.py`) | `atencao.aplicacao.confirmados_ativos_por_h3` |
 | atencao | `confirmados_ativos_por_h3(db, h3s: list[str] \| None = None) -> dict[str, int]`; `pontos_do_hex(db, h3, usuario_id: int \| None) -> list[dict]` (formato `ponto`) | `compartilhado.geo.celula` |
 | moradia | `tem_casa(db, usuario_id) -> bool`; `nivel_da_casa(db, usuario_id) -> str \| None` | `territorio.aplicacao.score_de`; Visão (`pipeline.executar.processar`, `geo.geocodificar`) num adaptador em `moradia/infra.py` |
-| circulo | (nada) | `identidade.aplicacao.obter`, `moradia.aplicacao.nivel_da_casa` |
+| circulo | `membro_ids(db, usuario_id) -> set[int]` (ids dos membros atuais) | `identidade.aplicacao.obter`, `moradia.aplicacao.nivel_da_casa`, `localizacao.aplicacao.esquecer_vinculo` (em `remover`, import dentro da função) |
+| localizacao | `esquecer_vinculo(db, a, b)` (sem commit; chamado por `circulo.remover`) | `circulo.aplicacao.membro_ids`, `identidade.aplicacao.obter` |
 | identidade | `obter`, `tem_casa` (delegando a `moradia.aplicacao.tem_casa`, import dentro da função para não criar ciclo) | - |
 
 Para evitar ciclo de import entre contextos, a chamada a outro contexto é feita com import dentro da função.
@@ -53,7 +55,7 @@ Para evitar ciclo de import entre contextos, a chamada a outro contexto é feita
 app/frontend/src/
   design-system/             # ÚNICO lugar de componente visual: tokens.css, primitives (Button, IconButton, Input, Field, Select, Textarea, Badge, Card, Spinner, Icon), components (BottomSheet, TabBar, EmptyState, Alert, Toast, ScreenHeader). Não conhece API, usuário nem regra de negócio.
   shared/                    # api-client (fetch, token, erro), sessão (auth context), utilitários
-  features/<contexto>/       # identidade, territorio (mapa de calor), atencao (pins), moradia (cadastro da casa), circulo
+  features/<contexto>/       # identidade, territorio (mapa de calor), atencao (pins), moradia (cadastro da casa), circulo, localizacao (compartilhar posição com o círculo)
     api.ts                   # chamadas do contexto (tipos do contrato)
     use*.ts                  # hooks de estado/dados
     *Screen.tsx / partes      # telas compõem SÓ componentes do design-system
@@ -99,7 +101,17 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 ## Círculo de proteção
 
 - Morador gera código de convite (6 caracteres, válido 48 h). Quem entra com o código passa a ser membro mútuo.
-- Lista mostra nome e o nível de atenção do hexágono da casa de cada membro, em texto. Nunca localização.
+- Lista mostra nome e o nível de atenção do hexágono da casa de cada membro, em texto. Nunca lat/lng/h3 da casa.
+- Localização ao vivo só chega a quem o morador escolheu (seção abaixo).
+
+## Localização ao vivo no círculo [DECIDIDO 2026-11-11]
+
+- Desligada por padrão. Allowlist por membro: "Todo o círculo" = todos os ids atuais; membro novo não entra sozinho.
+- Consentimento explícito antes do primeiro envio. Só a última posição, sem histórico; vale 120 s; vencidas são apagadas nas leituras.
+- Envio a cada 20 s só com o app aberto (sem segundo plano). Indicador fixo com "Parar".
+- Remover membro do círculo apaga os compartilhamentos nos dois sentidos.
+- `GET /api/localizacao/membros` só devolve quem autorizou e ainda é do círculo (autorização no backend).
+- Decisão: `docs/engineering/decisions/2026-11-11-localizacao-ao-vivo-no-circulo.md`. Detalhe: `app/backend/zonari_api/localizacao/CLAUDE.md`.
 
 ## Endpoints (JSON; autenticados com `Authorization: Bearer <token>` salvo indicação)
 
@@ -124,12 +136,17 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 | `POST /api/circulo/entrar` | `{codigo}` | `membro` (404 inválido/expirado, 409 já membro ou próprio) |
 | `GET /api/circulo` | - | `[membro]` |
 | `DELETE /api/circulo/{usuario_id}` | - | 204 |
+| `GET /api/localizacao/compartilhamento` | - | `{membro_ids}` |
+| `PUT /api/localizacao/compartilhamento` | `{membro_ids}` (<= 50; substitui o conjunto) | `{membro_ids}` (422 se algum id não é membro do círculo) |
+| `PUT /api/localizacao/posicao` | `{lat, lng}` | 204 (409 sem compartilhamento ativo; 429 acima de 20/min) |
+| `GET /api/localizacao/membros` | - | `[posicao_ao_vivo]` |
 
 Tipos:
 - `usuario` = `{id, nome, email, papel, tem_casa}`
 - `ponto` = `{id, tipo, descricao, lat, lng, h3, confirmacoes, confirmado, gravidade, criado_em, expira_em, meu, ja_confirmei}` (+ `agrupado` só na resposta do POST). `GET /api/pontos` aceita token opcional para preencher `meu`/`ja_confirmei` (sem token = false).
 - `casa` = `{lat, lng, h3, nivel, score, origem}`
 - `membro` = `{usuario_id, nome, nivel_casa, tem_casa}` (`nivel_casa` null se o membro não cadastrou a casa)
+- `posicao_ao_vivo` = `{usuario_id, nome, lat, lng, atualizada_em}` (só quem autorizou o morador; `atualizada_em` com fuso)
 
 Erros: `{"detail": "<mensagem em PT-BR>"}`; 401 sem token/token inválido.
 Datas: o banco guarda UTC sem fuso; a API sempre serializa em ISO 8601 **com fuso** (`...Z` ou `+00:00`), para o navegador converter para o horário local.
