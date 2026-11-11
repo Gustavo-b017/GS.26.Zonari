@@ -9,7 +9,7 @@ Decisões fechadas pelo dono do produto. Cada arquivo traz título, `[DECIDIDO A
 - **2026-11-11-agrupamento-e-gravidade.md** — mesmo tipo a 50 m vira confirmação; gravidade por número de confirmações; cluster de pins; calor agregado por zoom com máximo.
 - **2026-11-11-circulo-membros-nivel-da-casa.md** — convite por código de 6 caracteres; o círculo vê só o nível da casa em texto, nunca localização.
 - **2026-11-11-pin-manual-sem-geocoder-externo.md** — endereço não localizado → o morador arrasta o pin; nenhum endereço vai a serviço externo; lat/lng da casa visíveis só ao dono.
-- **2026-11-11-deploy-ghcr-app-service-b1.md** — GitHub Actions → GHCR → Azure App Service, com kill switch `ZONARI_DEPLOY_ATIVO`.
+- **2026-11-11-deploy-ghcr-app-service-b1.md** — GitHub Actions → GHCR → Azure App Service B1 em East US (motivo: política de regiões da assinatura), com kill switch `ZONARI_DEPLOY_ATIVO`.
 - **2026-11-11-entrega-genai-link-da-pasta.md** — entrega de Generative AI é o link do repositório na pasta `Entregaveis/IA.Generativa`, com prints reais.
 - **2026-11-11-ods-e-recorte-geografico.md** — ODS declarados 9 e 11; o recorte é o hexágono H3 res 9 e os pontos de atenção dentro dele, nunca quarteirão ou bairro inteiro.
 - **2026-11-11-supabase-schema-privado.md** — projeto `zonari` (FIAP, free, sa-east-1); tabelas no schema `zonari`, fora da Data API, sem acesso de `anon`/`authenticated`.

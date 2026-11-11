@@ -5,6 +5,8 @@ Passo a passo para publicar o MVP e deixá-lo com URL pública, HTTPS, deploy au
 - **[DONO]**: ação manual no portal (Supabase, Azure, GitHub).
 - **[CI]**: executado pelo workflow `.github/workflows/mvp.yml`.
 
+Estado em 11/11/2026: o deploy foi feito e está no ar em https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net. Os itens de monitoramento (teste de disponibilidade e regra de alerta) ainda não foram criados: ver `docs/engineering/pending/2026-11-11-monitoramento-alertas-portal.md`.
+
 Segredos (`DATABASE_URL`, `JWT_SECRET`, publish profile): nunca commitar, nunca colar em chat nem em print. Os valores vão só para os locais indicados abaixo.
 
 ## 1. Banco: Supabase [DONO]
@@ -25,11 +27,17 @@ Observação: projetos free do Supabase pausam quando ficam inativos. Abrir o pa
 
 ## 2. Azure [DONO]
 
-1. **Resource group**: criar (ex.: `rg-zonari`) numa região de sua escolha.
-2. **App Service plan**: Linux, tier **B1**.
-3. **Web App**: publicar como **Container**, sistema **Linux**, no plano acima. Em Container, imagem de registro externo: `ghcr.io/gustavo-b017/zonari:latest`. Sem credenciais, porque o pacote será público (passo 3.4).
-4. Na criação, em Monitoring, criar um **Application Insights** na mesma região do Web App.
-5. **Configuration > Application settings**: adicionar as variáveis abaixo e salvar (salvar reinicia o app).
+Região: o Web App, o App Service plan e o Application Insights ficam em **East US**. A assinatura de estudante da FIAP tem política de regiões permitidas (southcentralus, northcentralus, eastus, southafricanorth, mexicocentral), e Brazil South é bloqueado. O Resource Group pode ficar em outra região permitida.
+
+1. **Resource group**: criar `rg-zonari`. Região livre entre as permitidas.
+2. **App Service plan**: nome `plan-zonari`, sistema Linux, tier **B1**, região East US.
+3. **Web App**: nome `zonari-gs`, publicar como **Contêiner**, sistema **Linux**, no plano acima, região East US.
+   - Aba **Contêiner**: desligar **Suporte a Sidecar**. O `azure/webapps-deploy@v2` troca a imagem no modo de contêiner único.
+   - Origem: **Outros registros de contêiner**; acesso **Público**; servidor `https://ghcr.io`; imagem `gustavo-b017/zonari:latest`; comando de inicialização vazio. Sem credenciais, porque o pacote será público (passo 3.5).
+   - Aba **Banco de dados**: não criar nada. O banco é o Supabase (passo 1).
+   - **Proteger o nome de host padrão exclusivo**: se ligado, o domínio ganha sufixo (ex.: `zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net`), e não `<nome>.azurewebsites.net`. Anotar a URL que aparece em **Visão geral** do Web App: ela é a URL do MVP, usada nos passos 4.5 e no health check do workflow.
+4. Na criação, em **Monitoramento**, criar um **Application Insights** (`appi-zonari`) na mesma região do Web App.
+5. **Configuração > Configurações do aplicativo**: adicionar as variáveis abaixo e salvar (salvar reinicia o app).
 
    | Nome | Valor |
    | --- | --- |
@@ -37,7 +45,7 @@ Observação: projetos free do Supabase pausam quando ficam inativos. Abrir o pa
    | `JWT_SECRET` | segredo com 32 caracteres ou mais, gerado com o comando abaixo |
    | `ZONARI_AMBIENTE` | `producao` |
    | `WEBSITES_PORT` | `8000` (porta em que o container escuta) |
-   | `APPLICATIONINSIGHTS_CONNECTION_STRING` | connection string do Application Insights (página Overview do recurso) |
+   | `APPLICATIONINSIGHTS_CONNECTION_STRING` | connection string do Application Insights (página Visão geral do recurso) |
 
    Gerar o `JWT_SECRET` (no seu computador):
 
@@ -46,24 +54,25 @@ Observação: projetos free do Supabase pausam quando ficam inativos. Abrir o pa
    ```
 
    Trocar o `JWT_SECRET` depois invalida todos os logins. Não é preciso configurar a Visão: o `Dockerfile` já define `VISAO_PATH` e `TESSDATA_PREFIX`.
-6. **Configuration > General settings**: **HTTPS Only** = On e **Always On** = On.
-7. **Monitoring > Health check**: habilitar, com o caminho `/api/health`.
-8. **Monitoring > Alerts > Create alert rule**, com o Web App como recurso:
-   - Sinal: métrica **Http 5xx** do App Service, agregação Total, limite **maior que 5**, janela de **5 minutos**.
-   - Action group com e-mail da equipe.
-   - Opcional: teste de disponibilidade do Application Insights apontando para `https://<app>.azurewebsites.net/api/health`.
+6. **Configuração > Configurações gerais**: **HTTPS Only** = Ligado e **Always On** = Ligado.
+7. **Monitoramento > Verificação de integridade**: habilitar, com o caminho `/api/health`.
+8. **Alertas** (ainda não criados, ver `docs/engineering/pending/2026-11-11-monitoramento-alertas-portal.md`):
+   - Grupo de ações `ag-zonari`, com notificação por e-mail para a equipe.
+   - Regra de alerta com o Web App como recurso: sinal **Http Server Errors** (erros 5xx do App Service), agregação Total, condição **maior que 5**, janela de **5 minutos**, ação `ag-zonari`.
+   - Teste de disponibilidade **Standard** do Application Insights (`appi-zonari`): URL `/api/health` na URL do Web App, intervalo de **5 minutos**, **5 locais**, verificação de HTTP **200**, com alerta ligado.
 
 ## 3. GitHub [DONO]
 
-1. **Settings > Environments > New environment**: nome `producao`.
-2. **Settings > Secrets and variables > Actions > Secrets**: criar `AZURE_WEBAPP_PUBLISH_PROFILE`. O valor é o XML do publish profile, baixado em **Web App > Overview > Download publish profile**. Apagar o arquivo baixado depois de colar.
-3. **Settings > Secrets and variables > Actions > Variables**: criar
-   - `AZURE_WEBAPP_NAME` = nome do Web App (sem `.azurewebsites.net`);
+1. **Configurações > Environments > New environment**: nome `producao`.
+2. **Antes de baixar o perfil de publicação** (Azure): ligar **Autenticação básica de publicação do SCM** no Web App. Ela vem desligada por padrão.
+3. **Configurações > Secrets and variables > Actions > Secrets**: criar `AZURE_WEBAPP_PUBLISH_PROFILE`. O valor é o XML do perfil de publicação, baixado em **Web App > Visão geral > Baixar perfil de publicação** (depois do passo 2 do GitHub, ou seja, com a autenticação básica já ligada). Apagar o arquivo baixado depois de colar.
+4. **Configurações > Secrets and variables > Actions > Variables**: criar
+   - `AZURE_WEBAPP_NAME` = nome do Web App (`zonari-gs`, sem o domínio);
    - `ZONARI_DEPLOY_ATIVO` = `true`.
 
    Kill switch: com `false`, o job de deploy é pulado. A imagem continua sendo construída e publicada no GHCR.
-4. **Packages > zonari > Package settings > Change visibility > Public**. Só é possível depois do primeiro build (passo 4.1), porque o pacote é criado nele.
-5. Conferir o que foi cadastrado (só nomes aparecem, nunca valores):
+5. **Pacotes > zonari > Configurações do pacote > Alterar visibilidade > Público**. Só é possível depois do primeiro build (passo 4.1), porque o pacote é criado nele. O Web App puxa a imagem sem credenciais, então o pacote precisa estar público antes do primeiro deploy.
+6. Conferir o que foi cadastrado (só nomes aparecem, nunca valores):
 
    ```
    gh secret list
@@ -74,33 +83,48 @@ Observação: projetos free do Supabase pausam quando ficam inativos. Abrir o pa
 ## 4. Primeiro deploy
 
 1. **[CI]** Push em `feat/mvp` dispara o workflow `MVP Zonari`. Ele roda os jobs `testes` e `imagem`. O job `deploy` não roda nessa branch.
-2. **[DONO]** Em **Actions**, conferir que o run está verde. Depois, tornar o pacote `zonari` público (passo 3.4).
+2. **[DONO]** Em **Actions**, conferir que o run está verde. Depois, tornar o pacote `zonari` público (passo 3.5).
 3. **[DONO]** Abrir PR de `feat/mvp` para `main` e fazer o merge.
-4. **[CI]** O push em `main` roda `testes` > `imagem` > `deploy` (se `ZONARI_DEPLOY_ATIVO` for `true`) > health check, que tenta `/api/health` por até 10 vezes, com 15 segundos entre tentativas.
+4. **[CI]** O push em `main` roda `testes` > `imagem` > `deploy` (se `ZONARI_DEPLOY_ATIVO` for `true`) > health check. O health check usa a URL que o próprio deploy devolve (`steps.deploy.outputs.webapp-url`), porque o domínio pode ter sufixo; tenta `/api/health` por até 10 vezes, com 15 segundos entre tentativas.
 5. **[DONO] Verificação:**
    - Actions: os jobs `Testes (backend e frontend)`, `Imagem Docker (GHCR)` e `Deploy (Azure App Service)` em verde, e o passo "Health check em produção" com sucesso.
-   - No navegador ou no terminal: `curl https://<AZURE_WEBAPP_NAME>.azurewebsites.net/api/health` deve responder `{"status":"ok"}` com HTTP 200.
-   - Em Web App > Log stream, a linha `Application startup complete` indica que o app subiu.
+   - No navegador ou no terminal: `curl <URL-do-Web-App>/api/health` deve responder `{"status":"ok"}` com HTTP 200. A URL é a da **Visão geral** do Web App (no MVP: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net).
+   - Em Web App > **Fluxo de log** (Log stream), a linha `Application startup complete` indica que o app subiu.
 
-Se o health check falhar, olhar o Log stream. Duas causas comuns, já tratadas pelo código com erro explícito na inicialização:
+Se o health check falhar, olhar o Fluxo de log. Duas causas comuns, já tratadas pelo código com erro explícito na inicialização:
 
 - `DATABASE_URL` ausente em produção: `RuntimeError` ao importar a app.
 - `JWT_SECRET` com menos de 32 caracteres: `RuntimeError` ao importar a app.
 
 O pooler de transação do Supabase (porta 6543) não aceita statements preparados do psycopg 3; por isso `compartilhado/db.py` cria o engine Postgres com `prepare_threshold=None`. Se mesmo assim aparecer `prepared statement ... does not exist` nos logs, use a connection string do **Session pooler** (porta 5432).
 
-## 5. Custo e evidências para a disciplina
+## 5. Primeiro operador [DONO]
 
-Estimativa mensal (conferir na Azure Pricing Calculator antes de entregar):
+O papel padrão de quem se cadastra é `morador`. Para ter um operador:
+
+1. Criar a conta pelo app, com o e-mail que será operador.
+2. No SQL Editor do Supabase, no projeto `zonari`:
+
+   ```sql
+   update zonari.usuarios set papel = 'operador' where email = '<email>';
+   ```
+
+A mudança vale na hora (conferido em 11/11/2026).
+
+## 6. Custo e evidências para a disciplina
+
+Custo real, valor exibido no portal Azure em 11/11/2026:
 
 | Item | Custo |
 | --- | --- |
-| App Service plan B1 Linux | cerca de US$ 13 |
+| App Service plan B1 Linux (East US) | US$ 12,41 por mês |
 | Application Insights | nível gratuito até 5 GB por mês |
 | GHCR (pacote público) | gratuito |
 | Supabase (plano free) | gratuito |
 | GitHub Actions (repositório público) | gratuito |
-| Total | cerca de US$ 13 por mês |
+| Total | cerca de US$ 12,41 por mês |
+
+Um App Service parado continua cobrando. Ao terminar a correção ou a entrega, apagar o Resource Group `rg-zonari` (ele contém o plano, o Web App e o Application Insights).
 
 O que entra no PDF da disciplina de DevOps (prints sem segredos visíveis: mascarar `DATABASE_URL` e `JWT_SECRET`):
 
@@ -109,6 +133,6 @@ O que entra no PDF da disciplina de DevOps (prints sem segredos visíveis: masca
 - Pacote GHCR público.
 - Web App em execução, com HTTPS Only, Always On e health check configurados.
 - `/api/health` respondendo 200 na URL pública.
-- Application Insights recebendo requisições e a regra de alerta criada.
+- Application Insights recebendo requisições e a regra de alerta criada (pendente, ver topo deste arquivo).
 - Estimativa de custo (tabela acima).
 - Links clicáveis: URL do MVP e repositório. Ficha Técnica abrindo o `README.md`.
