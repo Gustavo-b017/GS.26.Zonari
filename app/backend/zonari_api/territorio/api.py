@@ -18,6 +18,7 @@ class HexagonoResumoOut(BaseModel):
     nivel: str
     bos_90d: int
     pontos_ativos: int
+    estimado: bool
 
 
 class BosCategoriaOut(BaseModel):
@@ -35,6 +36,7 @@ class HexagonoDetalheOut(BaseModel):
     bos_por_categoria: BosCategoriaOut
     bairro: str | None
     pontos: list[dict]
+    estimado: bool
 
 
 def _usuario_opcional(cred: HTTPAuthorizationCredentials | None = Depends(_bearer)) -> int | None:

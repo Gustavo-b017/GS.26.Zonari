@@ -4,12 +4,20 @@ import re
 PESO_CONFIRMACAO = 0.08
 LIMITE_MODERADO = 0.5
 LIMITE_ELEVADO = 0.9
+VIZINHOS_MINIMOS = 3
 _H3 = re.compile(r"[0-9a-f]{15}")
 
 
 def score(score_base: float, confirmados: int) -> float:
     """Base da gold + 0,08 por ponto confirmado e ativo, limitado a 1. Arredondado em 4 casas."""
     return round(min(1.0, score_base + PESO_CONFIRMACAO * confirmados), 4)
+
+
+def estimar_base(bases_vizinhos: list[float], minimo: int = VIZINHOS_MINIMOS) -> float | None:
+    """Base estimada de uma célula sem dados: média das bases dos vizinhos com dados; None se houver menos de `minimo`."""
+    if len(bases_vizinhos) < minimo:
+        return None
+    return sum(bases_vizinhos) / len(bases_vizinhos)
 
 
 def nivel(score_valor: float) -> str:

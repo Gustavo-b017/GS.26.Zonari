@@ -39,3 +39,8 @@ def test_linha_semente_ignora_nivel_atencao_do_csv():
     assert "nivel_atencao" not in dados
     assert dados["score_base"] == 0.8349
     assert dados["bairro"] is None
+
+
+def test_estimar_base_exige_3_vizinhos_e_tira_media():
+    assert dominio.estimar_base([0.5, 0.7]) is None
+    assert dominio.estimar_base([0.3, 0.6, 0.9]) == pytest.approx(0.6)

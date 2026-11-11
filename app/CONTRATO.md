@@ -76,6 +76,7 @@ Regras: tela nunca cria botão/input/dialog/estilo inline; precisou de peça vis
 - `nivel` derivado do score, mesmos cortes da gold do pipeline: `baixo` < 0,5 <= `moderado` < 0,9 <= `elevado`. O `nivel_atencao` do CSV é ignorado pelo app (o nível é recalculado a partir do score, que inclui os pontos confirmados).
 - Semente: `app/backend/seed/hexagonos.csv` (colunas `h3,score,nivel_atencao,bos_90d,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`). Hoje vem da amostra do pipeline (285 hexágonos) porque o portal da SSP está fora do ar; trocar pela execução real (`ZONARI_FONTE=ssp`) assim que voltar.
 - Mapa: hexágonos com contorno quase invisível; o preenchimento é desenhado num canvas sobreposto com desfoque, de modo que vizinhos de cores diferentes formam degradê (mapa de calor).
+- Hexágono sem dados (`estimado: true` em `/api/hexagonos`): célula fora da semente com >= 3 vizinhos de `h3.grid_ring(h3, 1)` na semente com `score_base > 0` usa a média deles como base; score = `min(1, base + 0,08 * confirmados da própria célula)`, nível pela regra normal, `bos_90d` 0, `bairro` null. Estimativa não entra na média de outra célula; célula da semente é sempre `estimado: false`.
 
 ## Ponto de atenção (pin)
 
@@ -122,8 +123,8 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 | `POST /api/auth/login` (público) | `{email, senha}` | `{token, usuario}` |
 | `GET /api/me` | - | `usuario` |
 | `GET /api/me/resumo` | - | `{relatos, confirmacoes, membros_circulo}` (contagens do próprio usuário: pontos que criou, confirmações que deu, membros no círculo) |
-| `GET /api/hexagonos` (público) | - | `[{h3, score, nivel, bos_90d, pontos_ativos}]` (todos com score > 0) |
-| `GET /api/hexagonos/{h3}` (público) | - | `{h3, score, nivel, bos_90d, bos_por_categoria{furto,roubo,contra_pessoa,outros}, bairro, pontos:[ponto]}` |
+| `GET /api/hexagonos` (público) | - | `[{h3, score, nivel, bos_90d, pontos_ativos, estimado}]` (todos com score > 0; inclui células estimadas) |
+| `GET /api/hexagonos/{h3}` (público) | - | `{h3, score, nivel, bos_90d, bos_por_categoria{furto,roubo,contra_pessoa,outros}, bairro, pontos:[ponto], estimado}` (célula res 9 válida sem dados: vazio; 404 célula inválida ou outra resolução) |
 | `GET /api/pontos` (público) | `?bbox=minLng,minLat,maxLng,maxLat` | `[ponto]` (ativos, não ocultos) |
 | `POST /api/pontos` | `{tipo, descricao?, lat, lng}` | `ponto` (201) |
 | `POST /api/pontos/{id}/confirmar` | - | `ponto` (409 se autor ou já confirmou) |
