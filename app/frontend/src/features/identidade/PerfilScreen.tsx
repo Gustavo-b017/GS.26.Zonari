@@ -106,7 +106,7 @@ export function PerfilScreen() {
         <Card>
           <ul className="lista-icones">
             <li>
-              <Texto icone="cadeado">Sua localização exata fica só com você</Texto>
+              <Texto icone="cadeado">Sua localização só é compartilhada se você ligar, com quem você escolher</Texto>
             </li>
             <li>
               <Texto icone="circulo">Seu círculo vê apenas o nível de atenção</Texto>

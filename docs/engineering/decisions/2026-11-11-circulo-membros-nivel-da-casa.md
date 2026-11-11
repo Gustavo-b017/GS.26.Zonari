@@ -1,5 +1,7 @@
 # Círculo de proteção: convite e nível da casa
 
+> Revisada em 2026-11-11 pela decisão [localização ao vivo no círculo](2026-11-11-localizacao-ao-vivo-no-circulo.md): o círculo passa a ver a posição ao vivo de quem ligou o compartilhamento com ele. O restante desta decisão continua valendo.
+
 [DECIDIDO 2026-11-11]
 
 **Contexto.** O círculo deve permitir que moradores acompanhem a atenção uns dos outros sem expor onde ninguém mora.

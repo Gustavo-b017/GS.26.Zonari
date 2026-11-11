@@ -14,4 +14,5 @@ Morador gera código de 6 caracteres (válido 48 h, uso único) e quem entra vir
 - Entrar grava as duas linhas de `MembroCirculo`; remover apaga as duas. Remover de quem não é membro = 404.
 - Código é consumido por `DELETE ... rowcount`, não por leitura + delete, para não aceitar duas entradas em corrida.
 - `nivel_casa` vem de `moradia.aplicacao.nivel_da_casa` com import dentro de `_membro`; `tem_casa` = `nivel_casa is not None`. Sem casa cadastrada, o nível é `None`.
+- `membro_ids(db, usuario_id) -> set[int]` é a porta usada por `localizacao`. `remover` chama `localizacao.aplicacao.esquecer_vinculo` (import dentro da função) antes do commit, para o corte de localização ser atômico com a saída do círculo. `entrar` também a chama (mesma transação) antes de gravar o vínculo, para nunca herdar compartilhamento órfão.
 - Expiração compara com `agora()` UTC naive, como o resto do backend.

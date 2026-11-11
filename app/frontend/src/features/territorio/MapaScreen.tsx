@@ -5,6 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { latLngToCell } from 'h3-js';
 import { Alert, BottomSheet, Button, Legenda, MapaPalco, Spinner } from '../../design-system';
 import { PinCasa } from '../moradia/PinCasa';
+import { CamadaMembros } from '../localizacao/CamadaMembros';
 import { pontoNoToque, PontosNoMapa } from '../atencao/CamadaPontos';
 import { criarCamadaCalor } from './CamadaCalor';
 import { GRADIENTE_CSS } from './cor';
@@ -91,6 +92,7 @@ export function MapaScreen({ children }: { children?: ReactNode }) {
         )}
         {mapa && dados?.casa && <PinCasa mapa={mapa} casa={dados.casa} />}
         {mapa && <PontosNoMapa mapa={mapa} versao={versao} onMudou={mudou} />}
+        {mapa && <CamadaMembros mapa={mapa} />}
       </MapaPalco>
       <MapaContexto.Provider value={mapa}>{mapa && children}</MapaContexto.Provider>
       <BottomSheet aberto={selecionado !== null} titulo="Atenção nesta área" onFechar={() => setSelecionado(null)}>

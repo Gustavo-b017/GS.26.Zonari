@@ -19,6 +19,11 @@
   overflow: hidden;
 }
 
+/* Indicador de compartilhamento de localização, entre o conteúdo e a TabBar. */
+.envio-posicao {
+  padding: var(--espaco-2) var(--espaco-4) 0;
+}
+
 .tela,
 .entrada {
   display: flex;

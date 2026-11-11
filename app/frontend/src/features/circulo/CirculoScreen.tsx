@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Alert, BottomSheet, Button, Card, Field, Input, Lista, Nota, ScreenHeader, Secao, Spinner, Texto } from '../../design-system';
 import { ApiError } from '../../shared/api-client';
 import type { Membro } from '../../shared/tipos';
+import { CompartilharLocalizacao } from './CompartilharLocalizacao';
 import { ConviteSheet } from './ConviteSheet';
 import { MembroItem } from './MembroItem';
 import { useCirculo } from './useCirculo';
@@ -136,7 +137,9 @@ export function CirculoScreen() {
         </Secao>
       )}
 
-      <Texto icone="cadeado">Ninguém vê sua localização. Nada fica salvo do seu trajeto.</Texto>
+      {estado.status === 'ok' && <CompartilharLocalizacao membros={estado.membros} />}
+
+      <Texto icone="cadeado">Só quem você escolher vê sua localização, e só enquanto você compartilha. Nada do seu trajeto fica salvo.</Texto>
 
       <BottomSheet aberto={digitando} titulo="Entrar em um círculo" onFechar={() => setDigitando(false)}>
         <form className="formulario" onSubmit={enviarCodigo} noValidate>
