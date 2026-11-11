@@ -1,0 +1,133 @@
+# Contrato do MVP Zonari (andaime de construção)
+
+Fonte única do contrato entre `app/frontend` e `app/backend` enquanto o MVP é construído.
+Ao concluir, o que estiver implementado migra para os `CLAUDE.md` de cada pasta e este arquivo é removido.
+
+## Arquitetura [DECIDIDO 2026-11-11]
+
+- Um container no Azure App Service: FastAPI (`app/backend`) serve a API em `/api/*` e o build do React (`app/frontend/dist`) em `/`.
+- Front: React + Vite + TypeScript, mobile-first (alvo 360x640, funciona em 320 px), MapLibre GL + h3-js, mapa base CARTO Positron (sem chave).
+- Banco: Postgres (Supabase, só como banco) via `DATABASE_URL`; testes e dev local usam SQLite (`sqlite:///./zonari.db`) pela mesma URL.
+- Auth própria: JWT (HS256, `JWT_SECRET` por env), senha com bcrypt. Papéis: `morador` (padrão) e `operador` (modera pontos).
+- Visão: o backend importa `pipeline` e `geo` de `Entregaveis/Visão.Computacional` (via `PYTHONPATH`), sem copiar código.
+- Dados: semente `app/backend/seed/hexagonos.csv` exportada da gold do pipeline (`Entregaveis/Dados`).
+- H3 resolução 9, São Paulo. Vocabulário: "atenção", nunca "perigo".
+
+## Backend em DDD [DECIDIDO 2026-11-11]
+
+Pacote `app/backend/zonari_api/`, um módulo por contexto delimitado, sempre com as mesmas 4 camadas:
+
+```
+zonari_api/
+  main.py                    # composição: cria o app, inclui os routers de cada contexto, serve o front
+  compartilhado/             # kernel compartilhado: config.py, db.py (Base, engine, get_db), seguranca.py (JWT/bcrypt, usuario_atual, exigir_operador), geo.py (h3 res 9)
+  identidade/                # Usuario, papéis, registrar/login/me
+  territorio/                # Hexagono, score e nível (regra de cor), carga da semente
+  atencao/                   # Ponto de atenção, Confirmacao, expiração, moderação
+  moradia/                   # Casa do morador, comprovante (adaptador da Visão), pin manual
+  circulo/                   # Convite, MembroCirculo, nível da casa dos membros
+  <contexto>/
+    dominio.py               # entidades/objetos de valor/regras PURAS (sem FastAPI, sem SQLAlchemy); testadas sem banco
+    aplicacao.py             # casos de uso: orquestram domínio + repositório; recebem Session/portas por parâmetro
+    infra.py                 # modelos SQLAlchemy (tabelas do contexto) + repositório + adaptadores externos
+    api.py                   # APIRouter + DTOs Pydantic de entrada/saída; só traduz HTTP <-> caso de uso
+```
+
+Regras: domínio não importa infra nem api; api não fala com o banco direto (chama aplicacao); um contexto não importa o `infra` de outro: consulta o outro pela `aplicacao` dele (ex.: circulo pede o nível da casa a `moradia.aplicacao`, que pede o score a `territorio.aplicacao`). Regra de negócio fica em `dominio.py` com teste unitário; os testes de API cobrem o fluxo HTTP. Arquivo <= 300 linhas; se um contexto crescer, a camada vira pasta.
+
+### Portas entre contextos (funções públicas de `aplicacao.py`; `db` = Session)
+
+| Contexto | Expõe | Usa |
+|---|---|---|
+| territorio | `score_de(db, h3) -> tuple[float, str]` (score, nivel; h3 fora da semente = score só dos pontos); `carregar_semente(db, caminho_csv) -> int` (idempotente; chamada no lifespan do `main.py`) | `atencao.aplicacao.confirmados_ativos_por_h3` |
+| atencao | `confirmados_ativos_por_h3(db, h3s: list[str] \| None = None) -> dict[str, int]`; `pontos_do_hex(db, h3, usuario_id: int \| None) -> list[dict]` (formato `ponto`) | `compartilhado.geo.celula` |
+| moradia | `tem_casa(db, usuario_id) -> bool`; `nivel_da_casa(db, usuario_id) -> str \| None` | `territorio.aplicacao.score_de`; Visão (`pipeline.executar.processar`, `geo.geocodificar`) num adaptador em `moradia/infra.py` |
+| circulo | (nada) | `identidade.aplicacao.obter`, `moradia.aplicacao.nivel_da_casa` |
+| identidade | `obter`, `tem_casa` (delegando a `moradia.aplicacao.tem_casa`, import dentro da função para não criar ciclo) | - |
+
+Para evitar ciclo de import entre contextos, a chamada a outro contexto é feita com import dentro da função.
+
+## Frontend: features + design system [DECIDIDO 2026-11-11]
+
+```
+app/frontend/src/
+  design-system/             # ÚNICO lugar de componente visual: tokens.css, primitives (Button, IconButton, Input, Field, Select, Textarea, Badge, Card, Spinner, Icon), components (BottomSheet, TabBar, EmptyState, Alert, Toast, ScreenHeader). Não conhece API, usuário nem regra de negócio.
+  shared/                    # api-client (fetch, token, erro), sessão (auth context), utilitários
+  features/<contexto>/       # identidade, territorio (mapa de calor), atencao (pins), moradia (cadastro da casa), circulo
+    api.ts                   # chamadas do contexto (tipos do contrato)
+    use*.ts                  # hooks de estado/dados
+    *Screen.tsx / partes      # telas compõem SÓ componentes do design-system
+  App.tsx                    # shell e navegação por abas
+```
+
+Regras: tela nunca cria botão/input/dialog/estilo inline; precisou de peça visual nova, ela nasce no design-system. Regra de negócio (cores do score, validação) não fica no componente visual: a cor vem de uma função do feature `territorio`.
+
+## Deploy (requisitos já conhecidos)
+
+- O container sobe com `uvicorn zonari_api.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips=*`: atrás do front-end do Azure, sem isso `request.client.host` é o IP do proxy e o limitador de tentativas bloqueia todos os usuários juntos.
+- Env obrigatórias em produção: `DATABASE_URL`, `JWT_SECRET` (>= 32), `ZONARI_AMBIENTE=producao` (ausente já vale produção). Imagem precisa do Tesseract com `por.traineddata` (Visão) e `VISAO_PATH` apontando para a cópia de `Entregaveis/Visão.Computacional` dentro da imagem.
+
+## Regra de cor e score [DECIDIDO 2026-11-11]
+
+- `score` (0..1) por hexágono = percentil do `indice_atencao` da gold (BOs + relatos 90 dias) + 0,08 por ponto de atenção **confirmado e ativo** no hexágono, limitado a 1.
+- Cor contínua: 0 = verde `#2EAD5B`, 0,5 = amarelo `#F2C230`, 1 = vermelho `#E0453A` (pedido do dono; substitui a paleta "sem vermelho" do PoC).
+- `nivel` derivado do score, mesmos cortes da gold do pipeline: `baixo` < 0,5 <= `moderado` < 0,9 <= `elevado`. O `nivel_atencao` do CSV é ignorado pelo app (o nível é recalculado a partir do score, que inclui os pontos confirmados).
+- Semente: `app/backend/seed/hexagonos.csv` (colunas `h3,score,nivel_atencao,bos_90d,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`). Hoje vem da amostra do pipeline (285 hexágonos) porque o portal da SSP está fora do ar; trocar pela execução real (`ZONARI_FONTE=ssp`) assim que voltar.
+- Mapa: hexágonos com contorno quase invisível; o preenchimento é desenhado num canvas sobreposto com desfoque, de modo que vizinhos de cores diferentes formam degradê (mapa de calor).
+
+## Ponto de atenção (pin)
+
+- Tipos: `luz_apagada`, `rua_deserta`, `calcada_ruim`, `outro`. Descrição opcional, até 140 caracteres, recusada se contiver CPF, telefone, e-mail ou placa.
+- Conta no score só depois de 1 confirmação de outro morador (o autor não confirma o próprio; cada morador confirma uma vez). Expira 30 dias após a criação.
+- `operador` pode ocultar um ponto (moderação).
+
+## Agrupamento por proximidade e gravidade [DECIDIDO 2026-11-11]
+
+Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
+- BOs: já chegam agregados por hexágono H3 res 9 desde a gold do pipeline (o app nunca vê BO individual).
+- Pontos na criação: novo ponto do **mesmo tipo a até 50 m** de um ponto ativo vira **confirmação do existente** em vez de criar outro (resposta 200 com o ponto existente e `agrupado: true`; se quem envia é o autor ou já confirmou, 409 "Você já relatou isto aqui."). Assim 10 vizinhos relatando o mesmo poste geram 1 ponto com 9 confirmações.
+- `gravidade` do ponto (derivada, no domínio): `baixa` = 0 confirmações, `media` = 1 a 2, `alta` = 3 ou mais. Campo novo no tipo `ponto`.
+- Mapa, pins: fonte GeoJSON do MapLibre com `cluster: true` (raio 50 px, até zoom 16); a bolha mostra a quantidade de pontos e a cor da **maior gravidade** do grupo (`clusterProperties`); toque na bolha aproxima.
+- Mapa, calor: zoom >= 13 desenha res 9; zoom 11-12 agrega no pai res 8; zoom < 11 no pai res 7 (h3-js `cellToParent`), com score do grupo = **máximo** dos filhos (não esconder um hexágono elevado na média).
+
+## Casa do morador
+
+- Foto do comprovante -> OCR (Visão) -> morador confirma ou corrige o endereço -> geocodificação da Visão.
+- Se `endereco_nao_localizado`, o morador arrasta o pin no mapa e confirma.
+- Guarda `lat`, `lng` e `h3` da casa visíveis **só para o próprio morador**; a foto nunca é gravada; o círculo vê só o nível de atenção em texto.
+
+## Círculo de proteção
+
+- Morador gera código de convite (6 caracteres, válido 48 h). Quem entra com o código passa a ser membro mútuo.
+- Lista mostra nome e o nível de atenção do hexágono da casa de cada membro, em texto. Nunca localização.
+
+## Endpoints (JSON; autenticados com `Authorization: Bearer <token>` salvo indicação)
+
+| Método e rota | Corpo / query | Resposta |
+|---|---|---|
+| `GET /api/health` (público) | - | `{"status":"ok"}` |
+| `POST /api/auth/registrar` (público) | `{nome, email, senha}` (senha >= 8) | `{token, usuario}` |
+| `POST /api/auth/login` (público) | `{email, senha}` | `{token, usuario}` |
+| `GET /api/me` | - | `usuario` |
+| `GET /api/hexagonos` (público) | - | `[{h3, score, nivel, bos_90d, pontos_ativos}]` (todos com score > 0) |
+| `GET /api/hexagonos/{h3}` (público) | - | `{h3, score, nivel, bos_90d, bos_por_categoria{furto,roubo,contra_pessoa,outros}, bairro, pontos:[ponto]}` |
+| `GET /api/pontos` (público) | `?bbox=minLng,minLat,maxLng,maxLat` | `[ponto]` (ativos, não ocultos) |
+| `POST /api/pontos` | `{tipo, descricao?, lat, lng}` | `ponto` (201) |
+| `POST /api/pontos/{id}/confirmar` | - | `ponto` (409 se autor ou já confirmou) |
+| `POST /api/pontos/{id}/ocultar` (operador) | - | `ponto` (403 se não operador) |
+| `POST /api/casa/ocr` | multipart `imagem` (<= 10 MB) | saída de `/comprovantes/ocr` da Visão |
+| `POST /api/casa/confirmar` | `{endereco:{logradouro,numero,complemento?,bairro,cidade,uf,cep}, origem}` | `casa` ou 422 `{codigo:"endereco_invalido"|"endereco_nao_localizado", erros}` |
+| `POST /api/casa/manual` | `{lat, lng}` | `casa` |
+| `GET /api/casa` | - | `casa` ou 404 |
+| `POST /api/circulo/convite` | - | `{codigo, expira_em}` |
+| `POST /api/circulo/entrar` | `{codigo}` | `membro` (404 inválido/expirado, 409 já membro ou próprio) |
+| `GET /api/circulo` | - | `[membro]` |
+| `DELETE /api/circulo/{usuario_id}` | - | 204 |
+
+Tipos:
+- `usuario` = `{id, nome, email, papel, tem_casa}`
+- `ponto` = `{id, tipo, descricao, lat, lng, h3, confirmacoes, confirmado, gravidade, criado_em, expira_em, meu, ja_confirmei}` (+ `agrupado` só na resposta do POST). `GET /api/pontos` aceita token opcional para preencher `meu`/`ja_confirmei` (sem token = false).
+- `casa` = `{lat, lng, h3, nivel, score, origem}`
+- `membro` = `{usuario_id, nome, nivel_casa, tem_casa}` (`nivel_casa` null se o membro não cadastrou a casa)
+
+Erros: `{"detail": "<mensagem em PT-BR>"}`; 401 sem token/token inválido.
