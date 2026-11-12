@@ -7,7 +7,7 @@ Componente de **Generative AI for Engineering** (prof. Reinaldo Ramos) da Global
 
 Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari (pasta `Entregaveis/IA.Generativa`). Prazo: 19/11/2026.
 
-> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo. Prints reais do terminal da CLI (7 PNGs, 11/11/2026) em [`evidencias/prints/`](evidencias/prints/), na seção 7.
+> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo. Prints reais do terminal da CLI (7 PNGs) e do app integrado (2 PNGs, 08 e 10; o print de chat com resposta e fontes está pendente: cota diária do OpenRouter esgotada em 12/11/2026), todos em viewport mobile 390px, em [`evidencias/prints/`](evidencias/prints/), na seção 7.
 
 ## 1. Problema
 
@@ -225,22 +225,26 @@ Dados fictícios (`dados/`; os `h3_index` são ilustrativos, não derivados de c
 
 ### Prints de execução
 
-Gerados por `python -m evidencias.prints` (cada comando roda de verdade; a saída é a capturada, sem edição, fotografada em estilo terminal PowerShell). Execução de 11/11/2026.
+Gerados por `python -m evidencias.prints` (cada comando roda de verdade; a saída é a capturada, sem edição, fotografada em estilo terminal PowerShell, viewport mobile de 390px). Regra: todos os prints em tela mobile (390px).
 
 1. ![Testes](evidencias/prints/01_testes.png)
    `pytest -v`: 83 testes passam (últimas 40 linhas da saída).
 2. ![Modelos](evidencias/prints/02_modelos.png)
    `python -m zonari_ia modelos`: catálogo `:free` vigente, com contexto e `response_format` de cada um.
 3. ![Aviso moderado](evidencias/prints/03_aviso_moderado.png)
-   Aviso do hexágono 2 gerado por modelo real (`origem=modelo`, `publicavel=True`, 1 reparo).
+   Hexágono 2 em 12/11/2026: cota diária dos modelos free do OpenRouter esgotada (429, `free-models-per-day`), então saiu `origem=fallback`, `publicavel=False`. Resposta real de modelo a esse hexágono: [`execucao_2026-11-11_avisos_1.md`](evidencias/execucao_2026-11-11_avisos_1.md).
 4. ![Aviso com anonimização](evidencias/prints/04_aviso_anonimizacao.png)
-   Hexágono 3 nesta execução caiu no fallback (`origem=fallback`, `publicavel=False`): mostra a contagem de dado pessoal removido antes do envio e os motivos de moderação (429/resposta vazia e os sinais de entrada). A resposta de modelo a esse hexágono está em [`execucao_2026-11-11_avisos_2.md`](evidencias/execucao_2026-11-11_avisos_2.md).
+   Hexágono 3, também `origem=fallback` (429): mostra a contagem de dado pessoal removido antes do envio e os motivos de moderação. Resposta de modelo a esse hexágono: [`execucao_2026-11-11_avisos_2.md`](evidencias/execucao_2026-11-11_avisos_2.md).
 5. ![Pergunta](evidencias/prints/05_pergunta.png)
-   `pergunta`: resposta com fonte real (`04-erros-comuns.md#endereco_nao_localizado`) e `confianca: alta`.
+   `pergunta` em 12/11/2026 (ver o próprio print: resposta do modelo ou fallback por 429 da cota diária).
 6. ![Chat](evidencias/prints/06_chat.png)
-   `chat` com 2 perguntas: a do círculo de proteção é respondida com fonte; a fora do escopo devolve "não sei" sem chamar o modelo (`tentativas=0`).
+   `chat` com 2 perguntas: a do círculo de proteção caiu no fallback por 429; a fora do escopo devolve "não sei" sem chamar o modelo (`tentativas=0`).
 7. ![Erro sem chave](evidencias/prints/07_erro_sem_chave.png)
    Sem `OPENROUTER_API_KEY`: erro controlado `LLM: OPENROUTER_API_KEY ausente`.
+8. ![App: aviso do hexágono](evidencias/prints/08_app_aviso_hexagono.png)
+   Sheet do hexágono no app integrado (390px) com o resumo por IA publicado.
+9. ![App: chat sem resposta](evidencias/prints/10_app_chat_sem_resposta.png)
+    Pergunta fora da base: o bot não encontra trecho relevante e não chama o modelo.
 
 **Execução real de 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)), sem edição à mão.** Resultado parcial: o `gemma-4-31b` e o `gemma-4-26b` devolveram 429 (limite de taxa dos modelos free) e `SSLError` intermitente na maior parte das tentativas; quem respondeu foi o fallback `nvidia/nemotron-3.5-super-vl:free` (e o `gemma-4-31b` em 1 resposta do bot).
 
