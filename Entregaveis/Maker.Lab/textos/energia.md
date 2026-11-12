@@ -17,6 +17,7 @@ Todos os valores de consumo são ESTIMATIVA de projeto (corrente típica de data
 | Horas de LED aceso por noite | 2 h (cenário base); 4 h (pessimista) | ESTIMATIVA: PIR acende ~30 s por chegada |
 | Refresh completo do e-ink (anti-ghosting) | 1 por hora, ~4 s | ESTIMATIVA; desprezível (~1 mAh/dia) |
 | Perdas do painel (temperatura, sujeira, carga) | 30% | ESTIMATIVA |
+| Sombra parcial (totem sob copa de árvore, visto em campo em 2026-11-12) | não incluída nas perdas de 30% | pior caso a medir; um dos 2 totens visitados está nessa situação |
 
 ## 2. Consumo por dia
 
@@ -57,6 +58,7 @@ Duas células 18650 em paralelo, capacidade real ~2.500 mAh cada (os anúncios d
 - **Média e inverno:** 3 W basta nos cenários A e B base (geração 7,4-9,0 Wh contra 3,2-5,6 Wh). A margem no inverno do cenário B base é 1,3x, apertada.
 - **Cenário A (Wi-Fi):** 3 W sobra, inclusive em dias nublados.
 - **Cenário B (LTE) com LED por 4 h:** 3 W não basta (8,0 Wh contra 7,4 Wh no inverno). Recomendação para a produção com LTE: **painel de 5 W / 6 V (geração média 15 Wh, inverno 12 Wh, nublado 4,2 Wh) e 2 células 18650**, ou reduzir o LED (menos horas, 0,5 W) e atualizar a cada 120 s fora do horário de pico.
-- O painel de 5 W (referência: 270 x 170 mm no Usinainfo, `capex.md`) é maior que a caixa do protótipo (200 mm de largura). Na produção a cunha solar precisa de beiral maior. O protótipo mantém ~3 W.
-- Cuidado de eletrônica [DECIDIDO 2026-11-11]: o TP4056 aceita só 4,5-5,5 V de entrada, e um painel de 6 V em circuito aberto passa disso (daria para queimá-lo). Por isso o projeto usa **controlador solar para uma célula Li-ion: CN3791 MPPT 6 V** (alternativa: CN3065), no lugar do TP4056. O CN3791 carrega só 1 célula (ou 2 em paralelo, que contam como 1) e não serve para LiFePO4 nem para pacote em série. Fica na caixa da unidade superior (ver `redesign.md`).
+- O painel de 5 W (referência: 270 x 170 mm no Usinainfo, `capex.md`) é maior que a caixa do protótipo (200 mm de largura). Na produção a cunha solar precisa de beiral maior (o chapéu do topo cobre 270 x 172 mm no protótipo). O protótipo mantém ~3 W.
+- Cuidado de eletrônica [DECIDIDO 2026-11-11]: o TP4056 aceita só 4,5-5,5 V de entrada, e um painel de 6 V em circuito aberto passa disso (daria para queimá-lo). Por isso o projeto usa **controlador solar para uma célula Li-ion: CN3791 MPPT 6 V** (alternativa: CN3065), no lugar do TP4056. O CN3791 carrega só 1 célula (ou 2 em paralelo, que contam como 1) e não serve para LiFePO4 nem para pacote em série. Fica na caixa da unidade superior, no topo do totem (ver `redesign.md`).
+- **Sombra:** um dos totens fica sob copa de árvore. Com sombra parcial no painel, a geração cai além dos 30% assumidos (valor não medido); nesses pontos vale o painel de 5 W ou o cenário Wi-Fi com LED reduzido. O painel fica no alto do totem (a partir de ~2,4 m), o que ajuda a sair da sombra baixa, mas não da copa.
 - Esses números devem ser medidos em bancada com um multímetro (corrente média em sono, em atualização e com LED) antes de dimensionar a produção.

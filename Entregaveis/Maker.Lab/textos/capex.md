@@ -1,6 +1,6 @@
 # CAPEX e OPEX
 
-Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoje redireciona para MakerHero (www.filipeflop.com responde 301 para www.makerhero.com). Páginas de busca da MakerHero e do Mercado Livre responderam 403 à leitura automática, e a Eletrogate e a Usinainfo só abriram por links de produto. Por isso vários itens ficam como ESTIMATIVA ou NÃO CONFIRMADO. Preço de loja muda; confirmar antes de comprar.
+Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoje redireciona para MakerHero (www.filipeflop.com responde 301 para www.makerhero.com). Páginas de busca da MakerHero e do Mercado Livre responderam 403 à leitura automática, e a Eletrogate e a Usinainfo só abriram por links de produto. Por isso vários itens ficam como ESTIMATIVA ou NÃO CONFIRMADO. Os itens novos do redesign de 2026-11-12 (barras roscadas M6, porcas, arruelas, EVA, MDF da placa de rota) não foram cotados: são ESTIMATIVA. Preço de loja muda; confirmar antes de comprar.
 
 ## 1. Itens com preço confirmado em loja brasileira
 
@@ -25,16 +25,18 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 | Controlador solar CN3791 MPPT 6 V (Li-ion, 1 célula) | substitui o TP4056, que aceita só 4,5-5,5 V e não suporta painel de 6 V | NÃO ENCONTRADO preço em R$ (busca de 2026-11-11 só retornou lojas de outros países). ESTIMATIVA R$ 25-45 (módulo importado; conferir no Mercado Livre) | https://soldered.com/product/mppt-li-ion-cn3791-charger-board/ |
 | Fiação, eletroduto metálico e conectores entre as duas unidades | cabo do e-ink até a caixa superior | ESTIMATIVA R$ 20-30 | n/d |
 | Policarbonato compacto 3 mm (produção) | anti-impacto | R$ 187-220 por m2 (anúncios do Mercado Livre sem URL exata; `pesquisa/capex.md`) | https://lista.mercadolivre.com.br/ |
-| Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm | ESTIMATIVA R$ 30 (usina de corte a laser cobra à parte) | n/d |
-| Filamento PETG + TPU | ~3,20 kg com quantidades do `fabricacao/LEIA-ME.txt` (~128 h de impressão): PETG ~1,95 kg + TPU ~1,25 kg (calço 4x de ~313 g) | ESTIMATIVA R$ 320-480 (R$ 100-150/kg, mesmo preço do PETG aplicado ao TPU; TPU costuma ser mais caro, então pode estar subestimado) | n/d |
-| Parafusos M3/M5, porcas, abraçadeira inox, parafuso antifurto | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
+| Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm; o CAD completo usa ~4 chapas (placa de rota, chapa traseira e as peças menores do chapéu, tampa, espelho e painel) | ESTIMATIVA R$ 30 por chapa, R$ 120 no total (sem cotação; usina de corte a laser cobra à parte) | n/d |
+| Placa de rota (MDF 3 mm, 300 x 400 mm, gravada) | substitui a folha de papel; já contada nas ~4 chapas acima | ESTIMATIVA: custo é o da chapa + ~19 min de laser | n/d |
+| Filamento PETG | ~602 g com quantidades do `fabricacao/LEIA-ME.txt` (~24 h de impressão, CAD completo); o kit mínimo usa ~46 g | ESTIMATIVA R$ 100-150 (1 carretel de 1 kg a R$ 100-150/kg; sem cotação). Não há mais TPU: o calço foi descartado | n/d |
+| Fixação sem furar: 8 barras roscadas M6x130 (4 por unidade), 16 porcas M6, 16 arruelas largas M6, EVA antiderrapante 2 mm | substitui cinta/abraçadeira e calço | NÃO COTADO. ESTIMATIVA R$ 40-80 (protótipo, aço zincado); inox e porca antifurto na produção: ESTIMATIVA R$ 120 | n/d |
+| Parafusos M3, porcas M3 (incl. baixas), arruelas, insertos | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
 | Módulo LTE SIM7600 | Cat-4 | NÃO ENCONTRADO em R$. Referência fora do Brasil: EUR 84,90 (Botnroll). ESTIMATIVA R$ 400-500 | https://botnroll.com/pt/gsm/5313-m-dulo-comunica-es-cat4-sim7600g-h-4g-150mbps-50mbps-e-posicionamento-gnss-dfrobot-tel0162.html |
 
 ## 3. Total
 
-**Protótipo (1 unidade, Wi-Fi, sem LTE, sem frete): R$ 1.135 a R$ 1.690 (ESTIMATIVA; o kit mínimo de fabricação, só laser + moldura do display, usa uma fração do filamento e da chapa).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapa laser 30; filamento 320-480; parafusos 25. O e-paper responde por 40-44% do total e a impressão 3D por ~28%. Com LTE: +R$ 400-500 (ESTIMATIVA).
+**Protótipo do CAD completo (2 unidades, Wi-Fi, sem LTE, sem frete): R$ 1.045 a R$ 1.530 (ESTIMATIVA; o kit mínimo de fabricação, 2 peças a laser + moldura do display, usa uma fração do filamento e das chapas).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapas laser (inclui a placa de rota) 120; filamento 100-150; barras M6, porcas, arruelas e EVA 40-80; parafusos M3 25. O e-paper responde por 43-49% do total e a impressão 3D por ~10% (antes ~28%: o calço de TPU e a abraçadeira saíram). Com LTE: +R$ 400-500 (ESTIMATIVA).
 
-**Produção (lote de 100, sem LTE): R$ 450 a R$ 700 por unidade (ESTIMATIVA de baixa confiança, sem cotação).** Premissas: e-paper em atacado (R$ 250-400), policarbonato e parafuso antifurto (+R$ 100), restante como no protótipo com desconto de escala. Com LTE e painel de 5 W: +R$ 250-400.
+**Produção (lote de 100, sem LTE): R$ 450 a R$ 700 por unidade (ESTIMATIVA de baixa confiança, sem cotação).** Premissas: e-paper em atacado (R$ 250-400), policarbonato e parafuso antifurto (+R$ 100), restante como no protótipo com desconto de escala. O chapéu de alumínio dobrado em U e as chapas de leitura em alumínio ou policarbonato não foram cotados (fora da faixa). Com LTE e painel de 5 W: +R$ 250-400.
 
 ## 4. Comparação com abrigo novo (qualitativa)
 

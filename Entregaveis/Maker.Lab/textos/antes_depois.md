@@ -2,15 +2,16 @@
 
 ## 1. Tabela antes x depois
 
-| Critério | Antes (placa no poste) | Depois (módulo no poste) |
+| Critério | Antes (totem com folha de papel) | Depois (módulo no totem) |
 | --- | --- | --- |
-| Informação | Nenhuma de chegada; só a identificação da parada | Próximos ônibus e minutos de espera no e-ink (API Olho Vivo); sem dado, mostra "sem dados" com a hora da última atualização |
+| Informação | Nenhuma de chegada; só a folha de rotas de papel | Próximos ônibus e minutos de espera no e-ink (API Olho Vivo); sem dado, mostra "sem dados" com a hora da última atualização |
+| Identificação e rotas | Folha de papel colada (R. Cardoso de Almeida, nº 414): descasca, cola raspada e adesivo arrancado vistos em campo (2026-11-12), vulnerável a chuva | **Placa de rota durável** em MDF gravado a laser (alumínio ou policarbonato na produção), mesmo lugar (1,35 a 1,75 m), com nome do ponto e as 4 linhas; ícones oficiais intactos |
 | Iluminação | Sem luz própria; depende de poste de rua | LED com sensor de presença, alimentado por painel solar |
 | Visibilidade de trás/esquina | Passageiro de costas para a calçada, sem ver quem chega | Espelho convexo Ø180 mm voltado para fora (unidade superior) |
 | Altura de leitura | Não se aplica (sem tela) | Tela com centro a ~1,50 m em unidade própria, legível para baixa visão, idosos e cadeirantes (altura ESTIMATIVA de projeto) |
 | Tempo exposto (estimativa) | Espera inteira no ponto (média SP 24 min, zona leste 27 min) | Menos tempo no ponto: a pessoa chega perto da hora do ônibus (conta abaixo) |
 | Energia | Não usa | Autônomo: painel solar de ~3 W, controlador CN3791 e bateria na unidade superior (`energia.md`) |
-| Obra necessária | Nenhuma | Nenhuma obra civil: duas abraçadeiras no poste existente, ligadas por cabo em eletroduto; instalação em horas |
+| Obra necessária | Nenhuma | Nenhuma obra civil e nenhum furo no totem: 2 sanduíches de chapas prensados por barras roscadas M6, ligados por cabo em eletroduto; instalação em horas (ESTIMATIVA, não testada em campo) |
 | Exige celular/app/QR | Para saber a chegada, sim (app Olho Vivo) | Não: informação passiva |
 
 ## 2. A conta do tempo exposto (ESTIMATIVA, não é medição)

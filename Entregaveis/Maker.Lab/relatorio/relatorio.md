@@ -2,24 +2,24 @@
 
 ## 1. Resumo e mapa da rubrica
 
-**Cidadão afetado e problema.** Quem espera ônibus em ponto de bairro de São Paulo que só tem a placa da SPTrans presa no poste: sem previsão de chegada, sem luz e sem ver quem se aproxima por trás. Idosos, pessoas com baixa visão, cadeirantes e mulheres que esperam à noite são os mais afetados (seção 2).
+**Cidadão afetado e problema.** Quem espera ônibus em ponto de bairro de São Paulo que só tem o totem da SPTrans com uma folha de rotas de papel: sem previsão de chegada, sem luz e sem ver quem se aproxima por trás. Idosos, pessoas com baixa visão, cadeirantes e mulheres que esperam à noite são os mais afetados (seção 2).
 
-**Solução.** Duas unidades fixadas ao poste existente, sem obra civil, ligadas por cabo em eletroduto metálico. A **unidade superior** (a partir de 2,74 m, fora do alcance de vandalismo) leva painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. A **unidade de leitura** (centro da tela a ~1,50 m) leva só o e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo, SPTrans). A solução é passiva: sem app, sem QR code.
+**Solução.** Duas unidades presas ao totem existente **sem furar** (o totem é patrimônio da SPTrans), por sanduíches de chapas a laser prensados com barras roscadas M6, ligadas por cabo em eletroduto metálico. A **unidade de leitura** tem na frente uma **placa de rota** durável (MDF gravado a laser, no lugar da folha de papel que descasca) e, atrás, o e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo, SPTrans), centro da tela a ~1,50 m. A **unidade superior** é um "chapéu" no topo do totem (acima de 2,37 m, fora do alcance de vandalismo) com painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva: sem app, sem QR code.
 
-**Evidência.** CAD do original e do redesign (seções 3 e 4), kit mínimo de fabricação com 1 peça a laser e 1 impressa em 3D (seções 5 e 6), antes e depois com ODS (seção 7) e publicação no MakerWorld (seção 8). O módulo é a parte física do Zonari, app de mapa de risco por hexágono H3 para quem anda a pé em SP.
+**Evidência.** CAD do original e do redesign (seções 3 e 4), kit mínimo de fabricação com peças a laser (painel e placa de rota) e 1 impressa em 3D (seções 5 e 6), antes e depois com ODS (seção 7) e publicação no MakerWorld (seção 8). O módulo é a parte física do Zonari, app de mapa de risco por hexágono H3 para quem anda a pé em SP.
 
 **Mapa da rubrica para as seções deste PDF**
 
 | Etapa | Critério da rubrica (pontos) | O que o enunciado pede | Seção | Pág. |
 | --- | --- | --- | --- | --- |
-| 01 e 02 Escolher, observar e medir | Diagnóstico do original (2,0) | Fotos no local, medidas em croqui, quem é afetado | 2. Diagnóstico do original | 3 |
-| 03 Modelar o original | Modelo do original (2,0) | CAD simplificado ao que importa | 3. Modelo do original em CAD | 6 |
-| 04 Redesenhar | Modelo do redesign (3,0) | Versão melhorada em CAD, lado a lado com o original | 4. Modelo do redesign em CAD, lado a lado | 7 |
-| 05 Fabricar | Peças fabricadas (3,0) | 1 peça a laser e 1 em 3D, arquivos e fotos | 5. Peças fabricadas: arquivos; 6. Peças fabricadas: fotos | 10 e 12 |
-| 06 Comparar e publicar | Antes e depois e ODS (2,0) | O que falhava, o que mudou, ganho, ODS | 7. Antes e depois e ODS | 13 |
-| 06 Comparar e publicar | Publicação no MakerWorld (1,5) | Título, descrição, fotos, arquivos, crédito da peça baixada, link no PDF | 8. Publicação no MakerWorld | 14 |
-| Entrega | Organização do PDF (0,5) | Seções do enunciado e links clicáveis | Este mapa, sumário e seção 11 | 18 |
-| Bônus | Peça baixada integrada (+0,5) | Função real no projeto, creditada com link | 8. Publicação no MakerWorld (crédito) | 14 |
+| 01 e 02 Escolher, observar e medir | Diagnóstico do original (2,0) | Fotos no local, medidas em croqui, quem é afetado | 2. Diagnóstico do original | 4 |
+| 03 Modelar o original | Modelo do original (2,0) | CAD simplificado ao que importa | 3. Modelo do original em CAD | 8 |
+| 04 Redesenhar | Modelo do redesign (3,0) | Versão melhorada em CAD, lado a lado com o original | 4. Modelo do redesign em CAD, lado a lado | 9 |
+| 05 Fabricar | Peças fabricadas (3,0) | 1 peça a laser e 1 em 3D, arquivos e fotos | 5. Peças fabricadas: arquivos; 6. Peças fabricadas: fotos | 13 e 16 |
+| 06 Comparar e publicar | Antes e depois e ODS (2,0) | O que falhava, o que mudou, ganho, ODS | 7. Antes e depois e ODS | 17 |
+| 06 Comparar e publicar | Publicação no MakerWorld (1,5) | Título, descrição, fotos, arquivos, crédito da peça baixada, link no PDF | 8. Publicação no MakerWorld | 18 |
+| Entrega | Organização do PDF (0,5) | Seções do enunciado e links clicáveis | Este mapa, sumário e seção 11 | 23 |
+| Bônus | Peça baixada integrada (+0,5) | Função real no projeto, creditada com link | 8. Publicação no MakerWorld (crédito) | 18 |
 
 Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, seção 10) e Apêndice C (especificação de fabricação).
 
@@ -35,26 +35,32 @@ Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, 
 
 Fotos no local, medidas em croqui e quem é afetado (rubrica Diagnóstico).
 
-![Foto de campo 1: o ponto de ônibus de longe (de dia)](../campo/ponto_longe.jpg)
+![Foto de campo 1: o totem de ônibus de longe, R. Cardoso de Almeida (2026-11-12)](../campo/ponto_longe.jpg)
 
-![Foto de campo 2: a placa de perto, com régua ou trena à vista](../campo/placa_perto.jpg)
+![Foto de campo 2: a folha de rotas de papel de perto](../campo/folha_rotas.jpg)
 
-![Foto de campo 3: a fixação da placa no poste](../campo/fixacao_poste.jpg)
+![Foto de campo 3: a base do totem chumbada no piso](../campo/fixacao_totem.jpg)
 
-![Croqui cotado do original (gerado do CAD; medidas em mm, valores PADRAO até a medição de campo)](../renders/cotas_original.png)
+![Foto de campo 4: lata de energético de 473 ml (Ø66) como escala da profundidade](../campo/escala_lata.jpg)
+
+![Foto de campo 5: adesivo arrancado e cola raspada na face do totem](../campo/adesivo_arrancado.jpg)
+
+![Croqui cotado do original (gerado do CAD; medidas em mm, ESTIMATIVA por foto; largura a medir com trena)](../renders/cotas_original.png)
 
 
 ### 1. Objeto escolhido
 
-O objeto é o **ponto de ônibus de bairro da SPTrans que só tem a placa/totem de identificação presa no poste**: sem abrigo, sem luz própria e sem informação de quando o ônibus chega. O conjunto real é uma chapa metálica fixada com fitas ou abraçadeiras em um poste (concreto, metálico ou madeira, conforme a concessionária de energia). O GeoSampa descreve a parada como espaço demarcado por totem ou cobertura (fonte: base GeoSampa "Pontos de ônibus", https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/api/records/6f855861-ad76-4905-b3e4-93203ed05b2c).
+O objeto é o **totem de identificação do ponto de ônibus da SPTrans**, visto em campo em 2026-11-12 na R. Cardoso de Almeida (folha "R. Cardoso de Almeida, nº 414", de 14/05/2026; fotos de 2 totens). É um **perfil metálico retangular oco, marrom, independente, chumbado no piso** (sem flange visível, topo reto e aberto). Não é poste nem placa presa em poste. Na face frontal têm a folha de rotas de papel (centro ~1,6 m), o ícone de cadeirante (~1,97 m) e o ícone de ônibus (~2,20 m). Ali passam as linhas 175P/10 Ana Rosa, 875A/10 Perdizes, 875P/10 Metrô Ana Rosa e 975A/10 Metrô Ana Rosa. Não há abrigo, luz própria nem previsão de chegada. O GeoSampa descreve a parada como espaço demarcado por totem ou cobertura (fonte: base GeoSampa "Pontos de ônibus", https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/api/records/6f855861-ad76-4905-b3e4-93203ed05b2c).
+
+**Problemas vistos no campo.** A folha de rotas é de papel colado: vulnerável a chuva e a arranque. Sob o ícone do totem há adesivo arrancado e cola raspada (`campo/adesivo_arrancado.jpg`). Um dos 2 totens fica sob copa de árvore, o que dá sombra parcial a um painel solar.
 
 ### 2. Qual é a falha
 
-1. **Sem informação de chegada.** A informação existe online (app/site Olho Vivo, http://olhovivo.sptrans.com.br/), mas não no poste. Quem não tem celular, plano de dados ou bateria não tem como saber.
+1. **Sem informação de chegada.** A informação existe online (app/site Olho Vivo, http://olhovivo.sptrans.com.br/), mas não no ponto. Quem não tem celular, plano de dados ou bateria não tem como saber.
 2. **Sem luz própria e sem visibilidade.** A pessoa espera no escuro, sem ver quem se aproxima por trás ou pela esquina.
 3. **Sem abrigo.** Sol e chuva. O programa municipal de 2 mil novos abrigos (maio/2026) é a resposta oficial, mas não cita previsão de chegada (fonte: https://diariodotransporte.com.br/2026/05/22/cidade-de-sao-paulo-tera-dois-mil-abrigos-de-onibus-onde-nao-havia-cobertura/).
 4. **Painel de previsão é piloto.** O "Itinerário Digital" tem painéis com previsão em tempo real em 12 pontos (2025; dados Cittamobi/SPTrans, GPS a cada 30 s). Não foi encontrada expansão planejada (fontes: https://prefeitura.sp.gov.br/web/obras/w/itiner%C3%A1rio-digital-leva-inova%C3%A7%C3%A3o-e-acessibilidade-%C3%A0s-paradas-de-%C3%B4nibus-de-s%C3%A3o-paulo e https://diariodotransporte.com.br/2025/11/20/sptrans-mostra-na-arena-antp-como-a-virada-digital-deve-reorganizar-o-transporte-por-onibus-em-sao-paulo/).
-5. **Não há dado público de quantos pontos têm só placa, nem de iluminação por ponto.** Não foi encontrado número oficial atualizado (a licitação de 2020 previa 4,8 mil abrigos e 500 totens para mais de 4 mil endereços de parada; https://diariodotransporte.com.br/2020/07/28/sptrans-abre-licitacao-para-instalacao-e-reforma-de-pontos-e-abrigos-de-onibus/).
+5. **Não há dado público de quantos pontos têm só o totem, nem de iluminação por ponto.** Não foi encontrado número oficial atualizado (a licitação de 2020 previa 4,8 mil abrigos e 500 totens para mais de 4 mil endereços de parada; https://diariodotransporte.com.br/2020/07/28/sptrans-abre-licitacao-para-instalacao-e-reforma-de-pontos-e-abrigos-de-onibus/).
 
 ### 3. Quem é afetado
 
@@ -63,7 +69,7 @@ O objeto é o **ponto de ônibus de bairro da SPTrans que só tem a placa/totem 
 | Quem espera ônibus em SP | Espera longa e sem previsão | Espera média de 24 min em 2024, 3 min a mais que em 2023; 27 min na zona leste (Rede Nossa São Paulo, Viver em SP 2024; relatório: https://nossasaopaulo.org.br/wp-content/uploads/2019/01/Viver-em-SP-2024_Mobilidade_resumida.pdf; número lido em notícia, confirmar no PDF) |
 | Mulheres | Assédio e violência no deslocamento | 97% já sofreram assédio em transporte (2019, 1.081 mulheres; amostra não probabilística, patrocinada por empresa de aplicativo; https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2019-06/pesquisa-mostra-que-97-das-mulheres-sofreram-assedio-em-transporte). Pesquisa de 2024 (mais de 4 mil mulheres): 71% relatam violência ao se deslocar; entre as vítimas, 45% dizem que foi no ônibus (resumo em https://pt.org.br/transporte-ameaca-de-assalto-estupro-sequestro-e-importunacao-assustam-brasileiras/; confirmar no relatório original) |
 | Trabalhadores de turno | Esperam à noite/madrugada sem previsão | ESTIMATIVA: principal público do painel |
-| Idosos e pessoas com deficiência | Sem abrigo nem informação legível | Abrigos novos são a resposta oficial (fonte acima) |
+| Idosos e pessoas com deficiência | Sem abrigo; folha de rotas de papel pequena e vulnerável | Abrigos novos são a resposta oficial (fonte acima) |
 | Quem não tem smartphone ou dados | Dependem da informação física | Percentual em SP: não encontrado |
 | Moradores de periferia | Espera maior, menos cobertura | 27 min na zona leste (fonte acima); cobertura de abrigo/painel por bairro: não encontrada |
 
@@ -71,28 +77,30 @@ Limite dos dados: não há índice de crime por ponto de ônibus publicado pela 
 
 ### 4. Contexto visual (Street View)
 
-O diagnóstico não envolve visita noturna nem entrevistas. A situação noturna é inferida dos dados públicos acima e do Street View de paradas de bairro (busca: https://www.google.com/maps/search/ponto+de+onibus+sao+paulo; referências adicionais em `pesquisa/referencias_visuais.md`). Cada print de Street View usado deve citar o endereço e a data da imagem. **Foto de campo de dia: pendente (ver 'Fotos de campo' abaixo).**
+O diagnóstico usa uma visita de dia (2026-11-12), sem visita noturna nem entrevistas. A situação noturna é inferida dos dados públicos acima e do Street View de paradas de bairro (busca: https://www.google.com/maps/search/ponto+de+onibus+sao+paulo; referências adicionais em `pesquisa/referencias_visuais.md`). Cada print de Street View usado deve citar o endereço e a data da imagem. As fotos de campo de dia estão na seção 5.
 
 ### 5. Fotos de campo (dia) e medidas (croqui)
 
-As três fotos (ponto de longe, placa de perto, fixação no poste) e o croqui cotado estão no início desta seção do relatório; nomes de arquivo em `campo/LEIA-ME.md`.
+Fotos de 2026-11-12 (nomes em `campo/LEIA-ME.md`): ponto de longe, folha de rotas de perto, base chumbada no piso, lata de energético de 473 ml como escala de profundidade e adesivo arrancado. O croqui cotado está em `renders/cotas_original.png`.
 
-| Medida | Valor usado no CAD hoje | Situação |
+| Medida | Valor usado no CAD | Fonte e confiança |
 | --- | --- | --- |
-| Largura da placa (`PLACA_L`) | valor padrão em `cad/parametros.py` | medida de campo pendente |
-| Altura da placa (`PLACA_A`) | valor padrão | medida de campo pendente |
-| Circunferência do poste (`POSTE_CIRC`) | valor padrão (diâmetro estimado 150-190 mm a 2 m; tabela NBR 8451 não extraída) | medida de campo pendente |
-| Espessura da chapa (`PLACA_E`) | valor padrão | medida de campo pendente |
-| Altura de instalação da placa (`ALTURA_INSTALACAO`) | valor padrão | medida de campo pendente |
-| Altura da unidade superior (espelho no ponto mais baixo) | 2.740 mm ou mais | requisito do projeto (decisão), não é norma |
+| Profundidade do totem (`TOTEM_P`) | 90 mm | ESTIMATIVA por foto: lata de 473 ml (Ø66) encostada no perfil, 2 fotos (85 a 90 mm); confiança média-alta |
+| Largura da face frontal (`TOTEM_L`) | 240 mm | ESTIMATIVA por foto, comparada à folha da SPTrans e ao piso tátil (faixa 230 a 260); confiança média-baixa: **medir com trena** |
+| Altura do totem (`TOTEM_A`) | 2.400 mm | ESTIMATIVA: fotos indicam 2,3 a 2,5 m; o dono disse "no máximo 2,5 m" |
+| Espessura da parede (`TOTEM_PAREDE`) | 2 mm | PADRAO (desconhecida) |
+| Folha de rotas | 1,35 a 1,85 m do piso | ESTIMATIVA por foto |
+| Ícone de cadeirante | centro ~1,97 m | ESTIMATIVA por foto |
+| Ícone de ônibus | centro ~2,20 m | ESTIMATIVA por foto |
 | Altura do centro da tela (unidade de leitura) | ~1.500 mm | valor de projeto (ESTIMATIVA; faixa da NBR 9050 não confirmada) |
+| Topo da unidade superior (espelho no ponto mais baixo) | espelho a ~2.372 mm, acima do topo do totem | valor do CAD (`cad/parametros.py`), não é norma |
 
-As medidas da placa SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). Por isso a medida em campo, com trena e croqui, faz parte do entregável. O croqui cotado do original é gerado em `renders/cotas_original.png`.
+As medidas da SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). O CAD suporta largura de 220 a 260 mm e profundidade de 80 a 100 mm; fora disso a verificação do CAD falha. Medir com trena (prioridade: largura) e trocar `TOTEM_L/P/A` em `cad/parametros.py` fecha o diagnóstico.
 
 
 ## 3. Etapa 03: Modelo do original em CAD
 
-O original foi simplificado ao que importa para o problema: um poste cilíndrico (D170 mm, estimativa; faixa suportada D150 a D190) e a chapa da placa (300 x 400 x 2 mm, estimativa) presa a ele na altura de 2.300 a 2.700 mm. O modelo é paramétrico (`cad/parametros.py`): ao medir o ponto, troca-se o valor e o CAD, os renders e os arquivos de fabricação se regeneram. As medidas ainda são as do padrão, até a visita de campo (seção 2).
+O original foi simplificado ao que importa: o **totem retangular oco** (240 x 90 mm, altura 2.400 mm, chumbado no piso), a folha de rotas de papel (z 1,35 a 1,85 m) e os ícones de cadeirante (centro ~1,97 m) e de ônibus (centro ~2,20 m). A profundidade (90 mm) vem de foto com a lata de 473 ml como escala (confiança média-alta); a largura (240 mm) foi estimada pela folha da SPTrans e pelo piso tátil (confiança média-baixa, **medir com trena**); a altura vem de fotos (2,3 a 2,5 m; o dono disse "no máximo 2,5 m"). Todas são ESTIMATIVA. O modelo é paramétrico (`cad/parametros.py`, `TOTEM_L/P/A`): ao medir o totem, troca-se o valor e o CAD, os renders e os arquivos de fabricação se regeneram (seção 2).
 
 ![Modelo do original em CAD](../renders/original.png)
 
@@ -108,35 +116,42 @@ A imagem abaixo põe o original (esquerda) e o redesign (direita) na mesma escal
 
 ![Vista explodida do redesign](../renders/explodida.png)
 
+![Redesign visto por trás: caixa do e-ink na chapa traseira e eletroduto](../renders/redesign_traseira.png)
 
-[DECIDIDO 2026-11-11] O redesign são **duas unidades presas ao mesmo poste**, ligadas por cabo em eletroduto metálico:
 
-- **Unidade superior** (a partir de 2,74 m; o espelho é o ponto mais baixo): painel solar, caixa de eletrônica e bateria, LED com PIR e espelho convexo. Fora do alcance de vandalismo.
-- **Unidade de leitura** (centro da tela a ~1,50 m): só o e-ink de 7,5" em caixa reforçada, sem bateria nem eletrônica exposta. Motivo: leitura confortável para todos, inclusive baixa visão, idosos e cadeirantes.
+[DECIDIDO 2026-11-12, após visita de campo] O totem metálico da SPTrans é patrimônio público e não pode ser furado. O redesign usa **duas unidades presas ao próprio totem por pressão**, ligadas por cabo em eletroduto metálico:
+
+- **Unidade de leitura** (centro da tela a ~1,50 m): "sanduíche" de duas chapas a laser de 300 x 400 mm, um pouco mais largas que o totem, prensadas por 4 barras roscadas M6 que passam pelos lados do totem. A chapa da **frente é a placa de rota** (MDF gravado a laser, z 1.350 a 1.750 mm), que substitui a folha de papel que descasca. A chapa de **trás** carrega a caixa do e-ink de 7,5", na face traseira. Os ícones oficiais da frente (cadeirante e ônibus) ficam livres.
+- **Unidade superior** ("chapéu" em U invertido no topo): chapa horizontal apoiada no topo do totem (2.400 mm) e 2 chapas verticais curtas (2.310 a 2.400 mm, acima do ícone de ônibus), presas por barra roscada M6. Em cima: caixa de eletrônica e bateria, LED com PIR e espelho convexo, com o painel solar a 23° como "chapéu" contra a chuva. Pilha de 2.372 a 2.562 mm (espelho no ponto mais baixo).
 
 ### 1. Componentes
 
 | Unidade | Componente | Função | Spec |
 | --- | --- | --- | --- |
 | Superior | Painel solar | Energia sem tomada | ~3 W / 6 V, inclinado 23° (latitude de SP), voltado ao norte |
-| Superior | Caixa de eletrônica e bateria | Abriga ESP32, controlador solar e bateria | ESP32, controlador solar CN3791 MPPT 6 V (o TP4056 não aceita painel de 6 V; ver `energia.md`), 1-2 células 18650 |
-| Superior | LED + sensor PIR | Luz só quando há gente | LED ~1 W; PIR HC-SR501 |
+| Superior | Caixa de eletrônica e bateria | Abriga ESP32, controlador solar e bateria | ESP32, controlador CN3791 MPPT 6 V (o TP4056 não aceita painel de 6 V; ver `energia.md`), 1-2 células 18650 |
+| Superior | LED + sensor PIR | Luz só quando há gente | LED ~1 W; PIR HC-SR501; alojamento pendurado sob a aba do chapéu |
 | Superior | Espelho convexo | Ver quem vem por trás/esquina | Ø180 mm, inclinado 18° para baixo, 25° de giro |
+| Superior | Chapéu (chapa horizontal + 2 verticais) | Apoia a unidade no topo do totem | MDF 3 mm no protótipo; na produção, UMA chapa de alumínio dobrada em U |
 | Leitura | Display e-ink | Previsão do próximo ônibus | 7,5" 800x480 (área visível 163 x 98 mm); dados da API Olho Vivo (SPTrans) |
-| Leitura | Caixa reforçada | Protege o e-ink | Janela de policarbonato 6 mm (produção), parafusos antifurto, abraçadeira própria |
-| Ambas | Abraçadeira bipartida + calço | Fixa no poste sem obra | PETG impresso em 3D; calço em TPU compensa a diferença de diâmetro do poste; parafuso antifurto na produção |
-| Entre as duas | Cabo em eletroduto metálico | Leva dados e energia ao e-ink | Eletroduto metálico contra corte e vandalismo |
+| Leitura | Caixa reforçada | Protege o e-ink | Janela de policarbonato 6 mm (produção), parafusos antifurto |
+| Leitura | Placa de rota (frente) | Identifica o ponto, durável | MDF 3 mm, 300 x 400 mm, gravado: ícone, nome do ponto e as 4 linhas (175P/10, 875A/10, 875P/10, 975A/10) |
+| Leitura | Chapa traseira | Carrega a caixa do display | 300 x 400 mm, face traseira do totem; sem gravação |
+| Ambas | Barra roscada M6x130 + porca + arruela larga + EVA 2 mm | Prende o sanduíche sem furar | 4 barras por unidade, a ±140 mm do eixo (fora da seção máxima do totem); EVA antiderrapante entre chapa e totem; porca antifurto na produção |
+| Entre as duas | Cabo em eletroduto metálico (Ø20 mm) | Leva dados e energia ao e-ink | Pela face traseira, ao lado da caixa de leitura; só representado nos renders |
 
-O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do original e do redesign.
+O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do original e do redesign. A cinta/abraçadeira e o calço do desenho de 2026-11-11 foram descartados: a barra roscada com EVA é o que prende.
 
 ### 2. Decisões de projeto
 
-- **Por que passivo (sem app, sem QR, sem campanha).** Foi descartada a placa de poste com QR code: é frágil, exige conscientização do usuário e o QR adesivo malicioso (quishing) é um vetor de golpe. A informação fica no poste, sem exigir celular.
-- **Por que no poste existente.** O poste e a placa já estão em todo ponto. Prender o módulo nele evita obra civil, licença de calçada e prazo de licitação de abrigo.
-- **Por que duas unidades.** Painel, bateria, LED e espelho precisam estar altos (a partir de 2,74 m: valor de projeto, não de norma) para ficar fora do alcance de vandalismo e ver por cima de quem está na calçada. Já o display, para leitura confortável, fica com o centro a ~1,50 m (ESTIMATIVA de projeto; a faixa exata da NBR 9050:2020 não foi confirmada, então o texto não cita norma). Separar resolve as duas coisas: a unidade de leitura baixa não guarda bateria nem eletrônica, só a tela atrás de policarbonato de 6 mm (produção) com parafusos antifurto, e quem tem baixa visão, é idoso ou cadeirante lê sem olhar para cima. Com uma única caixa e a tela no alto, a leitura exigiria olhar para cima.
+- **Por que passivo (sem app, sem QR, sem campanha).** Foi descartada a placa com QR code: é frágil, exige conscientização do usuário e o QR adesivo malicioso (quishing) é um vetor de golpe. A informação fica no totem, sem exigir celular.
+- **Por que no totem existente, sem furar.** O totem já está em cada ponto e é da SPTrans: furar não é opção. Prensar duas chapas com barras que passam pelos lados evita obra, furo e licença. Faixa suportada: largura 220 a 260 mm e profundidade 80 a 100 mm (o aperto das porcas absorve a diferença; as chapas não mudam).
+- **Por que a placa de rota na frente.** A folha de papel da SPTrans descasca (adesivo arrancado, cola raspada) e é vulnerável a chuva. A placa de MDF gravado ocupa o mesmo lugar (z 1,35 a 1,75 m), repete o nome do ponto e as linhas e deixa os ícones oficiais livres. Na produção, alumínio ou policarbonato.
+- **Por que a tela fica atrás.** A frente é de quem espera o ônibus e já tem a placa de rota; a caixa do e-ink na face traseira não cobre folha nem ícone e fica protegida pela chapa.
+- **Por que duas unidades.** Painel, bateria, LED e espelho precisam estar altos (acima do topo do totem, 2,4 m) para ficar fora do alcance de vandalismo e ver por cima de quem está na calçada. O display, para leitura confortável, fica com o centro a ~1,50 m (ESTIMATIVA de projeto; a faixa da NBR 9050 não foi confirmada, então o texto não cita norma). A unidade de leitura não guarda bateria nem eletrônica.
 - **Por que e-ink.** Consome só na atualização, é legível sob sol direto e não tem backlight que atraia vandalismo ou ofusque. É o tipo de display usado em pilotos solares de pontos de ônibus em outras cidades (Sydney, Filadélfia/SEPTA, Dubai; links em `pesquisa/referencias_visuais.md`; fontes de fornecedor e imprensa setorial).
-- **Por que 23°.** Latitude de SP (cerca de 23,5° S). Inclinação igual à latitude maximiza a geração anual de painel fixo voltado ao norte (CRESESB/SunData; slides de curso da USP citam 23° como ótimo para SP). Ajuda também a escorrer chuva e poeira.
-- **Por que PIR para a luz.** A luz fica apagada quase toda a noite (economia de energia) e acende quando alguém chega.
+- **Por que 23°.** Latitude de SP (cerca de 23,5° S). Inclinação igual à latitude maximiza a geração anual de painel fixo voltado ao norte (CRESESB/SunData; slides de curso da USP citam 23° como ótimo para SP). Ajuda também a escorrer chuva e poeira. Observação de campo: um dos totens fica sob copa de árvore; ali o painel tem sombra parcial e a geração cai (efeito não medido; ver `energia.md`).
+- **Por que PIR para a luz.** A luz fica apagada quase toda a noite (economia) e acende quando alguém chega.
 - **Por que espelho.** O passageiro fica de frente para a rua e de costas para a calçada. O espelho convexo dá campo de visão amplo de quem se aproxima.
 - **Como a segurança melhora (lógica).** Quem sabe que o ônibus chega em 12 min espera em local seguro e sai na hora: o tempo exposto cai. A conta está em `antes_depois.md`. Não há medição de campo do efeito: é argumento, não resultado.
 
@@ -144,50 +159,57 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 
 | Item | Produção | Protótipo |
 | --- | --- | --- |
-| Carcaça e frente | Policarbonato compacto anti-impacto 3 mm | PETG impresso em 3D (calço em TPU) |
+| Chapéu do topo | Uma chapa de alumínio dobrada em U | MDF 3 mm cortado a laser (chapa horizontal + 2 verticais) |
+| Placa de rota e chapa traseira | Alumínio ou policarbonato | MDF 3 mm gravado/cortado a laser |
+| Carcaças | Policarbonato compacto anti-impacto 3 mm | PETG impresso em 3D |
 | Janela da unidade de leitura | Policarbonato 6 mm | Painel frontal em MDF ou acrílico 3 mm (corte a laser) |
 | Display | e-ink real com ESP32 | Simulado, gravado a laser no painel frontal (funcional é upgrade opcional) |
 | Espelho | Espelho de segurança convexo Ø180 mm | Disco de acrílico espelhado |
-| Parafusos | Antifurto (snake-eye/pino) | M3 e M5 comuns |
-| Altura | Unidade superior a partir de 2,74 m; centro da tela a ~1,50 m | Modelo/protótipo em bancada; não instalado em via pública |
+| Fixação | Barra roscada M6 inox, porca antifurto, EVA | Barra roscada M6 comum, porcas e EVA |
+| Parafusos | Antifurto (snake-eye/pino) | M3 e M6 comuns |
+| Altura | Pilha da unidade superior de 2,37 a 2,56 m; centro da tela a ~1,50 m | Modelo/protótipo em bancada; não instalado em via pública |
 
 ### 4. Alternativas descartadas
 
 | Alternativa | Por que foi descartada |
 | --- | --- |
-| Placa de poste com QR code | Frágil; exige conscientização; QR adesivo malicioso (quishing); depende de celular e dados |
+| Placa com QR code | Frágil; exige conscientização; QR adesivo malicioso (quishing); depende de celular e dados |
+| Cinta/abraçadeira bipartida com calço (desenho de 2026-11-11) | Era para poste cilíndrico; o objeto real é um perfil retangular, e a cinta não segura sem furar |
+| Furar o totem | Patrimônio da SPTrans |
 | Luminária de pedestre | CAPEX alto, exige obra e rede elétrica |
 | Abrigo novo completo | A prefeitura já executa 2 mil abrigos (2026); obra civil, licitação, concessionária; não cabe em protótipo |
 | Painel comercial de previsão | Só 12 pontos piloto em SP; preço não encontrado |
 | App ou QR para a previsão | Reintroduz o problema do QR e exige celular |
 
-O que é fabricado (kit mínimo: `painel_frontal_tela` e `moldura_display`) está na seção 5 do relatório.
+O que é fabricado (kit mínimo: `painel_frontal_tela`, `placa_rota`, `moldura_display` e o teste de encaixe) está na seção 5 do relatório. A chapa traseira não entra no kit.
 
 
 ## 5. Etapa 05: Peças fabricadas, arquivos de fabricação
 
-[DECIDIDO 2026-11-11] **Kit mínimo:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Montadas, formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 em 3D. O CAD completo (10 STL e 5 peças de laser, já contando as do kit e o teste de encaixe; ~128 h de impressão no total, estimativa) fica como material opcional. Pasta do kit no GitHub: [fabricacao/kit_minimo](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo).
+[DECIDIDO 2026-11-11, revisado em 2026-11-12] **Kit mínimo:** `painel_frontal_tela` e `placa_rota` (corte e gravação a laser) e `moldura_display` (impressão 3D), mais o teste de encaixe. Painel e moldura montados formam o protótipo da tela da unidade de leitura; a placa de rota (MDF 300 x 400 mm) é a chapa frontal do sanduíche e substitui a folha de papel. Cumprem a exigência de 1 peça a laser e 1 em 3D. A chapa traseira não entra no kit. O CAD completo (7 STL e 8 peças de laser, já contando as do kit e o teste de encaixe; ~24 h de impressão e ~602 g de filamento, ~66 min de laser; estimativas) fica como material opcional. Pasta do kit no GitHub: [fabricacao/kit_minimo](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo).
 
 ![Render do kit mínimo (painel frontal a laser + moldura impressa)](../renders/kit_minimo.png)
+
+![Placa de rota em DXF (corte vermelho, gravação preta)](../renders/kit_placa_dxf.png)
 
 ### 5.1 Procedimento de fabricação
 
 1. **Teste de encaixe primeiro.** Imprimir e cortar a peça de teste (`kit_minimo/teste_encaixe.stl` e `teste_encaixe.dxf/.svg`) antes das peças reais. Ela serve para validar o encaixe do painel na moldura sem gastar a peça real (detalhes em `kit_minimo/LEIA-ME.txt`).
 2. **Medir e ajustar.** Com paquímetro, conferir se o painel de 3 mm assenta no rebaixo com folga de 0,3 mm por lado. Se apertar ou folgar, ajustar a folga em `cad/parametros.py` e regenerar.
-3. **Peças reais.** Cortar `painel_frontal_tela` (gravar primeiro, cortar depois) e imprimir `moldura_display`. Parâmetros de laser e de impressão estão em `kit_minimo/LEIA-ME.txt`.
+3. **Peças reais.** Cortar `painel_frontal_tela` e `placa_rota` (gravar primeiro, cortar depois; a placa de rota é 400 x 300 mm, girada 90° na mesa) e imprimir `moldura_display`. Parâmetros de laser e de impressão estão em `kit_minimo/LEIA-ME.txt`.
 4. **Montagem com 4x M3x10 escareado + arruela + porca** nos furos alinhados (Ø3,5) do painel e da moldura, escareado 90° (detalhes: `kit_minimo/LEIA-ME.txt`).
 5. **Fotos** do corte, da moldura impressa e do conjunto montado, salvas em `campo/prototipo/` (nomes em `campo/LEIA-ME.md`).
 
-Para levar ao laboratório: [fabricacao/folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf), 1 página com as duas peças, materiais e parâmetros.
+Para levar ao laboratório: [fabricacao/folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf), 1 página com as peças do kit, materiais e parâmetros.
 
 ### 5.2 Arquivos (DXF/SVG e STL)
 
 | Pasta (link) | Arquivos |
 | --- | --- |
-| [kit_minimo/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo) (fabricar primeiro) | LEIA-ME.txt (5 KB); moldura_display.3mf (13 KB); moldura_display.stl (60 KB); painel_frontal_tela.dxf (50 KB); painel_frontal_tela.svg (15 KB); teste_encaixe.dxf (19 KB); teste_encaixe.stl (16 KB); teste_encaixe.svg (1 KB) |
+| [kit_minimo/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo) (fabricar primeiro) | LEIA-ME.txt (6 KB); moldura_display.3mf (13 KB); moldura_display.stl (60 KB); painel_frontal_tela.dxf (47 KB); painel_frontal_tela.svg (15 KB); placa_rota.dxf (95 KB); placa_rota.svg (43 KB); teste_encaixe.dxf (18 KB); teste_encaixe.stl (16 KB); teste_encaixe.svg (1 KB) |
 | [folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf) | 1 página para o laboratório |
-| [impressao_3d/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d) (CAD completo, STL) | abracadeira_frente.stl (72 KB); abracadeira_tras.stl (57 KB); alojamento_led_pir.stl (27 KB); caixa_display.stl (102 KB); caixa_eletronica.stl (111 KB); calco_poste.stl (13 KB); moldura_display.stl (60 KB); moldura_espelho.stl (50 KB); suporte_solar_inclinado.stl (32 KB); teste_encaixe.stl (16 KB) |
-| [laser/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser) (CAD completo, DXF e SVG) | espelho_disco.dxf (18 KB); espelho_disco.svg (1 KB); painel_frontal_tela.dxf (50 KB); painel_frontal_tela.svg (15 KB); placa_parada_redesenhada.dxf (52 KB); placa_parada_redesenhada.svg (19 KB); tampa_eletronica.dxf (19 KB); tampa_eletronica.svg (1 KB); teste_encaixe.dxf (19 KB); teste_encaixe.svg (1 KB) |
+| [impressao_3d/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d) (CAD completo, STL) | alojamento_led_pir.stl (19 KB); caixa_display.stl (75 KB); caixa_eletronica.stl (73 KB); moldura_display.stl (60 KB); moldura_espelho.stl (37 KB); suporte_solar_inclinado.stl (23 KB); teste_encaixe.stl (16 KB) |
+| [laser/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser) (CAD completo, DXF e SVG) | chapa_traseira.dxf (18 KB); chapa_traseira.svg (1 KB); chapa_vertical_topo.dxf (17 KB); chapa_vertical_topo.svg (1 KB); chapeu_topo.dxf (19 KB); chapeu_topo.svg (1 KB); espelho_disco.dxf (17 KB); espelho_disco.svg (1 KB); painel_frontal_tela.dxf (47 KB); painel_frontal_tela.svg (15 KB); placa_rota.dxf (95 KB); placa_rota.svg (43 KB); tampa_eletronica.dxf (17 KB); tampa_eletronica.svg (1 KB); teste_encaixe.dxf (18 KB); teste_encaixe.svg (1 KB) |
 
 ### 5.3 Tempos e massas (estimativas do CAD)
 
@@ -196,20 +218,20 @@ Fonte: `fabricacao/LEIA-ME.txt`, texto integral no Apêndice C. Tempo e massa s�
 | Peça | Processo | Dimensões (mm) | Tempo e massa (estimativa) |
 | --- | --- | --- | --- |
 | painel_frontal_tela (kit) | laser | 200.0 x 140.0 | ~9 min |
+| placa_rota (kit) | laser | 400.0 x 300.0 | ~19 min |
 | teste_encaixe (kit) | laser | 61.0 x 20.0 | ~5 min |
 | moldura_display (kit) | impressão 3D | 152.6 x 212.6 x 6.3 | ~1 h 38 min, ~42 g |
 | teste_encaixe (kit) | impressão 3D | 26.8 x 42.8 x 6.3 | ~0 h 08 min, ~4 g |
+| chapa_traseira | laser | 400.0 x 300.0 | ~7 min |
 | tampa_eletronica | laser | 120.0 x 90.0 | ~6 min |
-| placa_parada_redesenhada | laser | 400.0 x 300.0 | ~31 min |
+| chapeu_topo | laser | 270.0 x 172.0 | ~6 min |
+| chapa_vertical_topo | laser | 300.0 x 93.0 | ~6 min |
 | espelho_disco | laser | 180.0 x 180.0 | ~7 min |
-| caixa_display | impressão 3D | 140.0 x 200.0 x 40.0 | ~9 h 30 min, ~244 g |
-| caixa_eletronica | impressão 3D | 90.0 x 120.0 x 45.0 | ~4 h 02 min, ~103 g |
+| caixa_display | impressão 3D | 140.0 x 200.0 x 40.0 | ~9 h 29 min, ~244 g |
+| caixa_eletronica | impressão 3D | 90.0 x 120.0 x 45.0 | ~4 h 02 min, ~104 g |
 | suporte_solar_inclinado | impressão 3D | 134.4 x 186.0 x 69.0 | ~4 h 51 min, ~114 g |
 | alojamento_led_pir | impressão 3D | 40.0 x 90.0 x 28.0 | ~0 h 58 min, ~23 g |
-| moldura_espelho | impressão 3D | 109.1 x 188.8 x 240.4 | ~3 h 15 min, ~76 g |
-| abracadeira_frente | impressão 3D | 109.0 x 243.0 x 100.0 | ~14 h 19 min, ~368 g |
-| abracadeira_tras | impressão 3D | 103.0 x 243.0 x 100.0 | ~11 h 55 min, ~306 g |
-| calco_poste | impressão 3D | 94.8 x 190.6 x 96.0 | ~12 h 47 min, ~313 g |
+| moldura_espelho | impressão 3D | 109.1 x 188.8 x 240.5 | ~3 h 15 min, ~76 g |
 
 ### 5.4 Pranchas das peças
 
@@ -219,28 +241,29 @@ Fonte: `fabricacao/LEIA-ME.txt`, texto integral no Apêndice C. Tempo e massa s�
 
 ## 6. Etapa 05: Peças fabricadas, fotos do protótipo
 
-![Foto do protótipo 1: painel frontal cortado e gravado a laser (tela simulada)](../campo/prototipo/laser.jpg)
+![Foto do protótipo 1: painel frontal e placa de rota cortados e gravados a laser (tela simulada)](../campo/prototipo/laser.jpg)
 
 ![Foto do protótipo 2: moldura do display impressa em 3D](../campo/prototipo/impressao_3d.jpg)
 
 ![Foto do protótipo 3: unidade de leitura montada (painel frontal + moldura)](../campo/prototipo/montado.jpg)
 
-![Foto do protótipo 4 (opcional): unidade de leitura no poste ou em bancada, ao lado do original](../campo/prototipo/no_poste.jpg)
+![Foto do protótipo 4 (opcional): unidade de leitura no totem ou em bancada, ao lado do original](../campo/prototipo/no_poste.jpg)
 
 ## 7. Etapa 06: Antes e depois e ODS
 
 
 ### 1. Tabela antes x depois
 
-| Critério | Antes (placa no poste) | Depois (módulo no poste) |
+| Critério | Antes (totem com folha de papel) | Depois (módulo no totem) |
 | --- | --- | --- |
-| Informação | Nenhuma de chegada; só a identificação da parada | Próximos ônibus e minutos de espera no e-ink (API Olho Vivo); sem dado, mostra "sem dados" com a hora da última atualização |
+| Informação | Nenhuma de chegada; só a folha de rotas de papel | Próximos ônibus e minutos de espera no e-ink (API Olho Vivo); sem dado, mostra "sem dados" com a hora da última atualização |
+| Identificação e rotas | Folha de papel colada (R. Cardoso de Almeida, nº 414): descasca, cola raspada e adesivo arrancado vistos em campo (2026-11-12), vulnerável a chuva | **Placa de rota durável** em MDF gravado a laser (alumínio ou policarbonato na produção), mesmo lugar (1,35 a 1,75 m), com nome do ponto e as 4 linhas; ícones oficiais intactos |
 | Iluminação | Sem luz própria; depende de poste de rua | LED com sensor de presença, alimentado por painel solar |
 | Visibilidade de trás/esquina | Passageiro de costas para a calçada, sem ver quem chega | Espelho convexo Ø180 mm voltado para fora (unidade superior) |
 | Altura de leitura | Não se aplica (sem tela) | Tela com centro a ~1,50 m em unidade própria, legível para baixa visão, idosos e cadeirantes (altura ESTIMATIVA de projeto) |
 | Tempo exposto (estimativa) | Espera inteira no ponto (média SP 24 min, zona leste 27 min) | Menos tempo no ponto: a pessoa chega perto da hora do ônibus (conta abaixo) |
 | Energia | Não usa | Autônomo: painel solar de ~3 W, controlador CN3791 e bateria na unidade superior (`energia.md`) |
-| Obra necessária | Nenhuma | Nenhuma obra civil: duas abraçadeiras no poste existente, ligadas por cabo em eletroduto; instalação em horas |
+| Obra necessária | Nenhuma | Nenhuma obra civil e nenhum furo no totem: 2 sanduíches de chapas prensados por barras roscadas M6, ligados por cabo em eletroduto; instalação em horas (ESTIMATIVA, não testada em campo) |
 | Exige celular/app/QR | Para saber a chegada, sim (app Olho Vivo) | Não: informação passiva |
 
 ### 2. A conta do tempo exposto (ESTIMATIVA, não é medição)
@@ -280,7 +303,7 @@ Link da publicação: LINK PENDENTE
 | --- | --- | --- |
 | Título (até 60 caracteres) | `textos/makerworld.md` | texto pronto para colar |
 | Descrição (PT e EN) | `textos/makerworld.md` | texto pronto para colar |
-| Fotos reais do protótipo | `campo/prototipo/` | depende da fabricação (seção 6) |
+| Fotos reais do protótipo (inclui a placa de rota gravada) | `campo/prototipo/` | depende da fabricação (seção 6) |
 | Arquivos (kit mínimo primeiro) | `fabricacao/kit_minimo/` e demais pastas (seção 5.2) | prontos no repositório |
 | Crédito da peça baixada | `textos/makerworld.md` | pendente: autor e licença a verificar no navegador |
 | Link no PDF | `campo/makerworld_link.txt` | pendente até a publicação |
@@ -309,6 +332,7 @@ Todos os valores de consumo são ESTIMATIVA de projeto (corrente típica de data
 | Horas de LED aceso por noite | 2 h (cenário base); 4 h (pessimista) | ESTIMATIVA: PIR acende ~30 s por chegada |
 | Refresh completo do e-ink (anti-ghosting) | 1 por hora, ~4 s | ESTIMATIVA; desprezível (~1 mAh/dia) |
 | Perdas do painel (temperatura, sujeira, carga) | 30% | ESTIMATIVA |
+| Sombra parcial (totem sob copa de árvore, visto em campo em 2026-11-12) | não incluída nas perdas de 30% | pior caso a medir; um dos 2 totens visitados está nessa situação |
 
 ### 2. Consumo por dia
 
@@ -349,15 +373,16 @@ Duas células 18650 em paralelo, capacidade real ~2.500 mAh cada (os anúncios d
 - **Média e inverno:** 3 W basta nos cenários A e B base (geração 7,4-9,0 Wh contra 3,2-5,6 Wh). A margem no inverno do cenário B base é 1,3x, apertada.
 - **Cenário A (Wi-Fi):** 3 W sobra, inclusive em dias nublados.
 - **Cenário B (LTE) com LED por 4 h:** 3 W não basta (8,0 Wh contra 7,4 Wh no inverno). Recomendação para a produção com LTE: **painel de 5 W / 6 V (geração média 15 Wh, inverno 12 Wh, nublado 4,2 Wh) e 2 células 18650**, ou reduzir o LED (menos horas, 0,5 W) e atualizar a cada 120 s fora do horário de pico.
-- O painel de 5 W (referência: 270 x 170 mm no Usinainfo, `capex.md`) é maior que a caixa do protótipo (200 mm de largura). Na produção a cunha solar precisa de beiral maior. O protótipo mantém ~3 W.
-- Cuidado de eletrônica [DECIDIDO 2026-11-11]: o TP4056 aceita só 4,5-5,5 V de entrada, e um painel de 6 V em circuito aberto passa disso (daria para queimá-lo). Por isso o projeto usa **controlador solar para uma célula Li-ion: CN3791 MPPT 6 V** (alternativa: CN3065), no lugar do TP4056. O CN3791 carrega só 1 célula (ou 2 em paralelo, que contam como 1) e não serve para LiFePO4 nem para pacote em série. Fica na caixa da unidade superior (ver `redesign.md`).
+- O painel de 5 W (referência: 270 x 170 mm no Usinainfo, `capex.md`) é maior que a caixa do protótipo (200 mm de largura). Na produção a cunha solar precisa de beiral maior (o chapéu do topo cobre 270 x 172 mm no protótipo). O protótipo mantém ~3 W.
+- Cuidado de eletrônica [DECIDIDO 2026-11-11]: o TP4056 aceita só 4,5-5,5 V de entrada, e um painel de 6 V em circuito aberto passa disso (daria para queimá-lo). Por isso o projeto usa **controlador solar para uma célula Li-ion: CN3791 MPPT 6 V** (alternativa: CN3065), no lugar do TP4056. O CN3791 carrega só 1 célula (ou 2 em paralelo, que contam como 1) e não serve para LiFePO4 nem para pacote em série. Fica na caixa da unidade superior, no topo do totem (ver `redesign.md`).
+- **Sombra:** um dos totens fica sob copa de árvore. Com sombra parcial no painel, a geração cai além dos 30% assumidos (valor não medido); nesses pontos vale o painel de 5 W ou o cenário Wi-Fi com LED reduzido. O painel fica no alto do totem (a partir de ~2,4 m), o que ajuda a sair da sombra baixa, mas não da copa.
 - Esses números devem ser medidos em bancada com um multímetro (corrente média em sono, em atualização e com LED) antes de dimensionar a produção.
 
 
 ## 10. Apêndice B: CAPEX e OPEX
 
 
-Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoje redireciona para MakerHero (www.filipeflop.com responde 301 para www.makerhero.com). Páginas de busca da MakerHero e do Mercado Livre responderam 403 à leitura automática, e a Eletrogate e a Usinainfo só abriram por links de produto. Por isso vários itens ficam como ESTIMATIVA ou NÃO CONFIRMADO. Preço de loja muda; confirmar antes de comprar.
+Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoje redireciona para MakerHero (www.filipeflop.com responde 301 para www.makerhero.com). Páginas de busca da MakerHero e do Mercado Livre responderam 403 à leitura automática, e a Eletrogate e a Usinainfo só abriram por links de produto. Por isso vários itens ficam como ESTIMATIVA ou NÃO CONFIRMADO. Os itens novos do redesign de 2026-11-12 (barras roscadas M6, porcas, arruelas, EVA, MDF da placa de rota) não foram cotados: são ESTIMATIVA. Preço de loja muda; confirmar antes de comprar.
 
 ### 1. Itens com preço confirmado em loja brasileira
 
@@ -382,16 +407,18 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 | Controlador solar CN3791 MPPT 6 V (Li-ion, 1 célula) | substitui o TP4056, que aceita só 4,5-5,5 V e não suporta painel de 6 V | NÃO ENCONTRADO preço em R$ (busca de 2026-11-11 só retornou lojas de outros países). ESTIMATIVA R$ 25-45 (módulo importado; conferir no Mercado Livre) | https://soldered.com/product/mppt-li-ion-cn3791-charger-board/ |
 | Fiação, eletroduto metálico e conectores entre as duas unidades | cabo do e-ink até a caixa superior | ESTIMATIVA R$ 20-30 | n/d |
 | Policarbonato compacto 3 mm (produção) | anti-impacto | R$ 187-220 por m2 (anúncios do Mercado Livre sem URL exata; `pesquisa/capex.md`) | https://lista.mercadolivre.com.br/ |
-| Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm | ESTIMATIVA R$ 30 (usina de corte a laser cobra à parte) | n/d |
-| Filamento PETG + TPU | ~3,20 kg com quantidades do `fabricacao/LEIA-ME.txt` (~128 h de impressão): PETG ~1,95 kg + TPU ~1,25 kg (calço 4x de ~313 g) | ESTIMATIVA R$ 320-480 (R$ 100-150/kg, mesmo preço do PETG aplicado ao TPU; TPU costuma ser mais caro, então pode estar subestimado) | n/d |
-| Parafusos M3/M5, porcas, abraçadeira inox, parafuso antifurto | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
+| Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm; o CAD completo usa ~4 chapas (placa de rota, chapa traseira e as peças menores do chapéu, tampa, espelho e painel) | ESTIMATIVA R$ 30 por chapa, R$ 120 no total (sem cotação; usina de corte a laser cobra à parte) | n/d |
+| Placa de rota (MDF 3 mm, 300 x 400 mm, gravada) | substitui a folha de papel; já contada nas ~4 chapas acima | ESTIMATIVA: custo é o da chapa + ~19 min de laser | n/d |
+| Filamento PETG | ~602 g com quantidades do `fabricacao/LEIA-ME.txt` (~24 h de impressão, CAD completo); o kit mínimo usa ~46 g | ESTIMATIVA R$ 100-150 (1 carretel de 1 kg a R$ 100-150/kg; sem cotação). Não há mais TPU: o calço foi descartado | n/d |
+| Fixação sem furar: 8 barras roscadas M6x130 (4 por unidade), 16 porcas M6, 16 arruelas largas M6, EVA antiderrapante 2 mm | substitui cinta/abraçadeira e calço | NÃO COTADO. ESTIMATIVA R$ 40-80 (protótipo, aço zincado); inox e porca antifurto na produção: ESTIMATIVA R$ 120 | n/d |
+| Parafusos M3, porcas M3 (incl. baixas), arruelas, insertos | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
 | Módulo LTE SIM7600 | Cat-4 | NÃO ENCONTRADO em R$. Referência fora do Brasil: EUR 84,90 (Botnroll). ESTIMATIVA R$ 400-500 | https://botnroll.com/pt/gsm/5313-m-dulo-comunica-es-cat4-sim7600g-h-4g-150mbps-50mbps-e-posicionamento-gnss-dfrobot-tel0162.html |
 
 ### 3. Total
 
-**Protótipo (1 unidade, Wi-Fi, sem LTE, sem frete): R$ 1.135 a R$ 1.690 (ESTIMATIVA; o kit mínimo de fabricação, só laser + moldura do display, usa uma fração do filamento e da chapa).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapa laser 30; filamento 320-480; parafusos 25. O e-paper responde por 40-44% do total e a impressão 3D por ~28%. Com LTE: +R$ 400-500 (ESTIMATIVA).
+**Protótipo do CAD completo (2 unidades, Wi-Fi, sem LTE, sem frete): R$ 1.045 a R$ 1.530 (ESTIMATIVA; o kit mínimo de fabricação, 2 peças a laser + moldura do display, usa uma fração do filamento e das chapas).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapas laser (inclui a placa de rota) 120; filamento 100-150; barras M6, porcas, arruelas e EVA 40-80; parafusos M3 25. O e-paper responde por 43-49% do total e a impressão 3D por ~10% (antes ~28%: o calço de TPU e a abraçadeira saíram). Com LTE: +R$ 400-500 (ESTIMATIVA).
 
-**Produção (lote de 100, sem LTE): R$ 450 a R$ 700 por unidade (ESTIMATIVA de baixa confiança, sem cotação).** Premissas: e-paper em atacado (R$ 250-400), policarbonato e parafuso antifurto (+R$ 100), restante como no protótipo com desconto de escala. Com LTE e painel de 5 W: +R$ 250-400.
+**Produção (lote de 100, sem LTE): R$ 450 a R$ 700 por unidade (ESTIMATIVA de baixa confiança, sem cotação).** Premissas: e-paper em atacado (R$ 250-400), policarbonato e parafuso antifurto (+R$ 100), restante como no protótipo com desconto de escala. O chapéu de alumínio dobrado em U e as chapas de leitura em alumínio ou policarbonato não foram cotados (fora da faixa). Com LTE e painel de 5 W: +R$ 250-400.
 
 ### 4. Comparação com abrigo novo (qualitativa)
 
@@ -425,9 +452,12 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 ```
 FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
 
-Poste: D170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada D150-190) | placa 300x400x2 mm
-Ordem vertical no poste (mm do chao): tela e-ink centro 1500 (altura dos olhos) < placa SPTrans 2300-2700 < unidade superior 2740-2949 (fora do alcance).
-Duas unidades, cada uma com a MESMA abracadeira + calco. Eletroduto metalico D20 liga as duas (so representado nos renders).
+Totem retangular oco: 240 x 90 x 2400 mm, parede 2 (ESTIMATIVA de foto 2026-11-12 + lata 473 ml; largura: MEDIR COM TRENA; faixa suportada 220-260 x 80-100). Nao se fura o totem.
+Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem (300 mm), prensadas por 4 barras roscadas M6x130 por unidade, que passam pelos lados (a +-140 mm do eixo, fora da secao maxima 260); EVA 2 mm na face de dentro.
+Face frontal: icones intactos (cadeirante centro 1970, onibus centro 2200, topo 2290); zona proibida a pecas: 1350-2300 mm, exceto a placa de rota.
+Unidade de LEITURA: sanduiche z 1350-1750 (placa_rota na FRENTE, gravada, no lugar da folha; chapa_traseira na face TRASEIRA carrega a caixa); tela centro 1500 mm.
+Unidade SUPERIOR ("chapeu"): chapeu_topo (horizontal, sobre o topo 2400) + 2 chapa_vertical_topo (z 2310-2400, U invertido, linguetas nos rasgos do chapeu); pilha 2372-2562 (LED/PIR sob a aba, espelho a 2372 mm, painel solar a 23 graus como telhado).
+PRODUCAO: o chapeu + chapas verticais viram UMA chapa de aluminio dobrada em U (o laser/MDF e a versao de prototipo); chapas de leitura em aluminio ou policarbonato. Eletroduto metalico D20 pela face traseira liga as duas unidades (so representado nos renders).
 
 ==============================================================================
 KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.
@@ -443,10 +473,11 @@ IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), j
 
 LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
   painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1625 mm2 | ~9 min 
+  placa_rota.dxf/.svg: 400.0 x 300.0 mm | corte 1390 mm, gravacao 6737 mm2 | ~19 min girada 90 graus para caber
   PECA DE TESTE (cortar ANTES): canto do painel + 3 linhas de gravacao + quadrado de 20 mm para medir o kerf
   teste_encaixe.dxf/.svg: 61.0 x 20.0 mm | corte 187 mm, gravacao 34 mm2 | ~5 min 
 
-  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 38 min + laser ~9 min (ESTIMATIVAS).
+  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 38 min + laser ~27 min (ESTIMATIVAS).
 
 ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
   Os 4 furos M3 (passagem 3.5 no painel e na moldura) estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x10 ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16. Detalhes: kit_minimo/LEIA-ME.txt.
@@ -456,49 +487,45 @@ ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldu
 CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.
 ==============================================================================
 
-IMPRESSAO 3D (impressao_3d/*.stl). abracadeira_frente/tras e calco_poste valem para AS DUAS unidades (abracadeiras 2x cada; calco_poste.stl e UMA meia-casca: 4x no total).
+IMPRESSAO 3D (impressao_3d/*.stl): so as caixas e acessorios; a fixacao e toda a laser (sanduiche).
 Folga de encaixe: 0.3 mm.
  UNIDADE DE LEITURA:
-  caixa_display.stl: 140.0 x 200.0 x 40.0 mm | 226 cm3 | ~9 h 30 min, ~244 g (ESTIMATIVA +-40%)
+  caixa_display.stl: 140.0 x 200.0 x 40.0 mm | 226 cm3 | ~9 h 29 min, ~244 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 25% (reforcada) | sem suporte (frente para cima); passagem do cabo flat em ponte curta
  UNIDADE SUPERIOR:
-  caixa_eletronica.stl: 90.0 x 120.0 x 45.0 mm | 96 cm3 | ~4 h 02 min, ~103 g (ESTIMATIVA +-40%)
+  caixa_eletronica.stl: 90.0 x 120.0 x 45.0 mm | 96 cm3 | ~4 h 02 min, ~104 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima)
   suporte_solar_inclinado.stl: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
   alojamento_led_pir.stl: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
-  moldura_espelho.stl: 109.1 x 188.8 x 240.4 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
+  moldura_espelho.stl: 109.1 x 188.8 x 240.5 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
- COMUNS (abracadeira + calco, por unidade):
-  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 19 min, ~368 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
-  abracadeira_tras.stl: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~11 h 55 min, ~306 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
-  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 304 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
-      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; 1 STL = 1 meia-casca
-  Total CAD completo (kit + restante, com quantidades): ~128 h de impressao.
+  Total CAD completo (kit + restante, com quantidades): ~24 h e ~602 g de filamento (ESTIMATIVA).
 
-Abracadeira: furo da luva dimensionado para D190; o calco de TPU compensa o poste menor (espessura 11.3 mm para D170; ~20 mm em D150; 0 em D190).
-Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
+Sanduiche: as chapas cobrem L 220-260 e as barras de 130 mm cobrem P 80-100 (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.
+Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.
 
 LASER (CAD completo):
+  chapa_traseira.dxf/.svg: 400.0 x 300.0 mm | corte 1390 mm, gravacao 0 mm2 | ~7 min girada 90 graus para caber
   tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 14112 mm2 | ~31 min girada 90 graus para caber
+  chapeu_topo.dxf/.svg: 270.0 x 172.0 mm | corte 879 mm, gravacao 0 mm2 | ~6 min 
+  chapa_vertical_topo.dxf/.svg: 300.0 x 93.0 mm | corte 792 mm, gravacao 0 mm2 | ~6 min  | CORTAR 2x (frente e tras)
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
+  Total de laser do CAD completo (kit + restante, com quantidades): ~66 min (ESTIMATIVA; cada chapa tem ~5 min de preparo).
 Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
            PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
 Unidades mm. Texto convertido em curvas (sem fonte).
 
-Parafusos e insertos (CAD completo; contar 2 abracadeiras):
-  M5x30 inox + porca M5 + arruela, 8x (2 abracadeiras x 4; producao: parafuso ANTIFURTO snake-eye/pino)
-  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x12, 4x (caixa -> bloco da abracadeira)
-  UNIDADE SUPERIOR: M3x12, 4x (caixa eletronica -> bloco) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR) | M3x12 + porca M3, 2x (braco do espelho)
-  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas e nos furos dos blocos.
+Parafusos e ferragens (CAD completo):
+  SANDUICHE (fixacao sem furar o totem): 8x barra roscada M6 de 130 mm (4 na leitura + 4 no topo; inox, producao: porca ANTIFURTO/trava) | 16x porca M6 | 16x arruela larga M6 (Ø18) | tira de EVA/borracha antiderrapante 2 mm (comprar; 2 tiras por chapa, face de dentro)
+  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x10 + porca M3 BAIXA (DIN 439, 1.8 mm), 4x (caixa -> chapa traseira; a porca cabe na folga de 2 mm de EVA)
+  UNIDADE SUPERIOR: M3x12 + porca M3, 4x (caixa eletronica -> chapeu_topo; montar na bancada, porca dentro da caixa) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR -> aba do chapeu, porca embaixo da aba) | M3x12 + porca M3, 2x (braco do espelho)
+  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas.
   Comprar: espelho convexo acrilico D180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5 pol Waveshare + driver | eletroduto metalico D20 mm.
 
 Unidade de leitura (producao): caixa reforcada (parede 3.2 mm), e-ink no rebaixo da placa-suporte, janela de policarbonato 6 mm no lugar do painel de laser, parafusos antifurto; sem bateria nem eletronica exposta. Cabo entra pelo prensa-cabo lateral +Y (D12).
 Unidade superior: caixa eletronica 120x90x45 mm (ESP32, controlador solar, 18650) fechada pela tampa a laser; cunha solar 23 graus (latitude de SP), face para o norte, painel ~3 W / 6 V colado no bolsao.
-Espelho: D180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.
+Espelho: D180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do totem: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.
 Producao: policarbonato anti-impacto, parafuso antifurto.
 ```
