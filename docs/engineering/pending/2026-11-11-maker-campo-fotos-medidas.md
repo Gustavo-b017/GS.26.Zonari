@@ -1,18 +1,18 @@
-# Maker Lab: fotos de campo e medidas do ponto
+# Maker Lab: medir o totem com trena
 
-Status: aberto · levantado em 2026-11-11
+Status: parcialmente resolvido (fotos feitas em 2026-11-12) · levantado em 2026-11-11
 
 **O que é.**
-- Faltam as 3 fotos de campo de dia (ponto de longe, placa de perto, fixação) em `Entregaveis/Maker.Lab/campo/` (nomes em `campo/LEIA-ME.md`).
-- `Entregaveis/Maker.Lab/cad/parametros.py` usa valores PADRAO em `PLACA_L`, `PLACA_A`, `PLACA_E`, `POSTE_CIRC` e `ALTURA_INSTALACAO` (estimativas; as medidas da placa SPTrans não são públicas, `pesquisa/dimensoes.md`).
-- O PDF mostra "FOTO PENDENTE" nas seções 3 (diagnóstico) e as medidas aparecem como "medida de campo pendente" em `textos/diagnostico.md`.
+- Fotos de campo: feitas (5 em `Entregaveis/Maker.Lab/campo/`: `ponto_longe`, `folha_rotas`, `fixacao_totem`, `escala_lata`, `adesivo_arrancado`). O PDF não tem mais "FOTO PENDENTE" de campo.
+- Medidas: estimadas por foto (`TOTEM_L` 240, `TOTEM_P` 90, `TOTEM_A` 2.400 mm em `cad/parametros.py`). Profundidade com lata de 473 ml como escala (confiança média-alta); largura pela folha da SPTrans e piso tátil (confiança média-baixa); altura 2,3-2,5 m por foto (dono: "no máximo 2,5 m"). Espessura da parede (2 mm) é PADRAO.
+- Falta trena: **largura (prioridade)**, depois profundidade e altura.
 
-**Por que importa.** O diagnóstico vale 2,0 pontos e exige fotos no local e medidas em croqui. Sem as medidas, abraçadeira e calço são dimensionados para um poste estimado.
+**Por que importa.** O sanduíche de chapas cobre largura de 220 a 260 mm e profundidade de 80 a 100 mm; fora disso o CAD falha. O diagnóstico exige croqui com medidas reais.
 
-**Em jogo.** Nota do diagnóstico e ajuste real da abraçadeira.
+**Em jogo.** Nota do diagnóstico e encaixe das barras M6 (4 por unidade, a ±140 mm do eixo).
 
-**Caminho provável.** Uma ida ao ponto, de dia, com trena e fita métrica.
+**Caminho provável.** Uma ida ao totem com trena (ou pedir a medida a quem esteja lá).
 
-**Como fechar.** Soltar as 3 fotos, anotar as medidas e trocar os valores em `parametros.py`; rodar `python gerar.py` em `cad/` e depois em `relatorio/`; apagar o aviso de medida pendente em `textos/diagnostico.md`.
+**Como fechar.** Trocar `TOTEM_L/P/A` em `parametros.py`, rodar `python gerar.py` em `cad/` e depois em `relatorio/`, tirar o "ESTIMATIVA" das medidas em `textos/diagnostico.md` e apagar este arquivo.
 
 **Dono.** Gustavo.

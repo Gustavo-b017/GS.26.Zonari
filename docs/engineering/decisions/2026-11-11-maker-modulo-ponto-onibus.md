@@ -24,6 +24,19 @@
 - Luminária de pedestre: CAPEX alto.
 - Abrigo completo e painel comercial de previsão: obra, licitação e preço fora de escopo de protótipo.
 
+## [DECIDIDO 2026-11-12] Revisão após campo
+
+Visita ao ponto (R. Cardoso de Almeida, nº 414; folha da SPTrans de 14/05/2026; 2 totens fotografados). O histórico acima fica; onde houver conflito, vale esta seção.
+
+- **Objeto: poste → totem.** O objeto real é um totem metálico independente (perfil retangular oco marrom, chumbado no piso), não "placa presa em poste cilíndrico Ø170". Seção ~240 x 90 mm, altura ~2.400 mm (dono: "no máximo 2,5 m"). Profundidade medida por foto com lata de 473 ml (Ø66) como escala, confiança média-alta; largura estimada pela folha da SPTrans e pelo piso tátil, confiança média-baixa (medir com trena); tudo ESTIMATIVA. Face frontal: folha de rotas de papel (1,35-1,85 m), ícone de cadeirante (~1,97 m), ícone de ônibus (~2,20 m). Linhas do ponto: 175P/10, 875A/10, 875P/10, 975A/10.
+- **Problemas vistos:** adesivo arrancado sob o ícone, cola raspada, folha de papel vulnerável; um dos totens fica sob copa de árvore (sombra parcial no painel solar, não medida).
+- **Fixação: abraçadeira bipartida + calço → cinta → sanduíche de chapas, sem furar.** O totem é patrimônio da SPTrans. Duas chapas a laser de 300 x 400 mm, um pouco mais largas que o totem, prensadas por 4 barras roscadas M6x130 que passam pelos lados (EVA antiderrapante 2 mm). Cinta/abraçadeira e calço descartados.
+- **Unidade de leitura:** frente = **placa de rota** (MDF gravado a laser) que substitui a folha de papel que descasca; trás = chapa traseira com a caixa do e-ink 7,5", **tela na face traseira**, centro a 1,50 m (substitui "caixa na frente, na altura do poste"). Ícones oficiais livres.
+- **Unidade superior: "base a ≥ 2,74 m / 2,4 m" → "chapéu" no topo do totem.** U invertido: chapa horizontal sobre o topo + 2 chapas verticais curtas (2,31-2,40 m, acima do ícone de ônibus), presas por barra roscada (travamento de pressão). Pilha de ~2,37 a 2,56 m com caixa eletrônica, LED+PIR, espelho Ø180 mm e painel solar a 23° como telhado. Na produção, 1 chapa de alumínio dobrada em U.
+- **Kit mínimo: `painel_frontal_tela` + `moldura_display` → + `placa_rota` (laser) + teste de encaixe.** A chapa traseira não entra no kit. CAD completo: 7 STL, 8 peças de laser (~24 h, ~602 g; estimativas); impressão cai de ~128 h porque abraçadeira e calço saíram.
+- **CAPEX:** abraçadeira, cinta e TPU saem; entram barras roscadas M6, porcas, arruelas, EVA e MDF da placa de rota (ESTIMATIVA, sem cotação).
+- **Pendente:** medir o totem com trena (largura primeiro) e trocar `TOTEM_L/P/A` em `parametros.py`; fabricar o kit.
+
 **Onde está no código.**
 - `Entregaveis/Maker.Lab/CLAUDE.md`: mapa da pasta e fluxo parâmetros, CAD, fabricação, PDF.
 - `Entregaveis/Maker.Lab/cad/`: CAD paramétrico; `Entregaveis/Maker.Lab/textos/`: balanço de energia, CAPEX e antes e depois; `Entregaveis/Maker.Lab/relatorio/`: gerador do PDF.

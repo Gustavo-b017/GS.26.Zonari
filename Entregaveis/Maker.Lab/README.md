@@ -4,7 +4,7 @@ Entrega da disciplina Project-Based Maker Lab (professor Caio Rodrigues de Sousa
 
 ## O que é
 
-O objeto é o ponto de ônibus de bairro que só tem a placa da SPTrans presa no poste: sem previsão de chegada, sem luz, sem ver quem se aproxima por trás. O redesign são duas unidades presas ao mesmo poste, sem obra, ligadas por cabo em eletroduto metálico. Unidade superior (a partir de 2,74 m; espelho no ponto mais baixo): painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. Unidade de leitura (centro da tela a ~1,50 m): só o display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), em caixa reforçada, para leitura confortável por baixa visão, idosos e cadeirantes. A solução é passiva (sem app, sem QR code). Decisão e alternativas descartadas: `docs/engineering/decisions/2026-11-11-maker-modulo-ponto-onibus.md`.
+O objeto é o totem da SPTrans do ponto de ônibus de bairro (perfil metálico retangular oco, ~240 x 90 x 2.400 mm, chumbado no piso; visto na R. Cardoso de Almeida, nº 414, em 2026-11-12): só uma folha de rotas de papel que descasca, sem previsão de chegada, sem luz, sem ver quem se aproxima por trás. O redesign são duas unidades presas ao próprio totem **sem furar** (patrimônio da SPTrans): sanduíches de chapas a laser prensados por barras roscadas M6 que passam pelos lados, ligados por cabo em eletroduto metálico. Unidade de leitura: **placa de rota** durável (MDF gravado) na frente, no lugar da folha, e, atrás, o display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), centro da tela a ~1,50 m, para leitura confortável por baixa visão, idosos e cadeirantes. Unidade superior: "chapéu" no topo do totem (a partir de ~2,37 m; espelho no ponto mais baixo) com painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva (sem app, sem QR code). Decisão e alternativas descartadas: `docs/engineering/decisions/2026-11-11-maker-modulo-ponto-onibus.md`.
 
 ## Estrutura
 
@@ -15,7 +15,7 @@ O objeto é o ponto de ônibus de bairro que só tem a placa da SPTrans presa no
 | `renders/` | PNGs do original, redesign, lado a lado, cotas e vista explodida |
 | `pesquisa/` | Pesquisa bruta com fontes (dimensões, diagnóstico, Olho Vivo, CAPEX, MakerWorld) |
 | `textos/` | Textos do trabalho: diagnóstico, redesign, energia, CAPEX, antes e depois, MakerWorld |
-| `campo/` | Onde soltar as fotos de campo e do protótipo e o link do MakerWorld |
+| `campo/` | Fotos de campo (feitas em 2026-11-12), fotos do protótipo e o link do MakerWorld; `Poste/` guarda as fotos brutas |
 | `relatorio/` | Gerador do PDF único de entrega |
 
 ## Como regerar
@@ -34,17 +34,17 @@ O PDF lê os PNGs de `renders/`, os arquivos de `fabricacao/`, os textos de `tex
 
 ## Checklist do aluno: o que falta
 
-Os números dos textos que dependem de campo estão marcados como pendentes.
+Os números que dependem de campo estão marcados ESTIMATIVA.
 
-1. Ir ao ponto de dia e tirar as 3 fotos de campo (nomes em `campo/LEIA-ME.md`).
-2. Medir: placa (largura, altura, espessura), circunferência do poste e altura da base da placa. Trocar `PLACA_L`, `PLACA_A`, `PLACA_E`, `POSTE_CIRC` e `ALTURA_INSTALACAO` em `cad/parametros.py` e rodar `python gerar.py` em `cad/`. As linhas marcadas PADRAO são estimativas.
+1. Fotos de campo: feitas em 2026-11-12 (5 fotos em `campo/`, nomes em `campo/LEIA-ME.md`).
+2. Medir o totem com trena: **largura primeiro** (estimada em 240 mm por foto, confiança média-baixa; o CAD aceita 220 a 260), depois profundidade (90 mm, medida por foto com lata de 473 ml; aceita 80 a 100) e altura (2.400 mm; o dono disse "no máximo 2,5 m"). Trocar `TOTEM_L`, `TOTEM_P` e `TOTEM_A` em `cad/parametros.py` e rodar `python gerar.py` em `cad/`, depois `python gerar.py` em `relatorio/`. Se a medida cair fora da faixa, o CAD avisa.
 3. Fabricar o **kit mínimo** [DECIDIDO 2026-11-11], nesta ordem (parâmetros e parafusos M3 em `fabricacao/kit_minimo/LEIA-ME.txt`; 1 página para levar ao laboratório: `fabricacao/folha_fabricacao.pdf`):
    1. Imprimir e cortar a **peça de teste de encaixe** (`fabricacao/kit_minimo/teste_encaixe.stl`, `.dxf` ou `.svg`).
    2. **Medir** o encaixe com paquímetro e **ajustar** a folga em `cad/parametros.py` se precisar (depois `python gerar.py` em `cad/`).
-   3. Só então fabricar as **peças reais**: cortar e gravar `painel_frontal_tela` (MDF ou acrílico 3 mm, ~9 min) e imprimir `moldura_display` (~1 h 38 min, ~42 g, estimativas). Montar com 4x M3x10 escareado + arruela + porca.
+   3. Só então fabricar as **peças reais**: cortar e gravar `painel_frontal_tela` (MDF ou acrílico 3 mm, ~9 min) e `placa_rota` (MDF 3 mm, 400 x 300 mm, ~19 min) e imprimir `moldura_display` (~1 h 38 min, ~42 g, estimativas). Montar painel + moldura com 4x M3x10 escareado + arruela + porca.
    4. Fotografar e salvar em `campo/prototipo/`: `laser.jpg`, `impressao_3d.jpg`, `montado.jpg` e, se der, `no_poste.jpg` (nomes em `campo/LEIA-ME.md`).
 
-   Juntas, as duas peças são o protótipo da unidade de leitura e cumprem a rubrica (1 laser + 1 impressa). O CAD completo tem 10 STL e 5 peças de laser, já contando as peças do kit e o teste de encaixe; as outras 8 STL e 3 peças de laser são opcionais (~128 h de impressão no total, estimativa).
+   Painel + moldura são o protótipo da tela da unidade de leitura e a placa de rota é a chapa frontal do sanduíche; cumprem a rubrica (laser + impressa). A chapa traseira não entra no kit. O CAD completo tem 7 STL e 8 peças de laser, já contando as peças do kit e o teste de encaixe; o restante é opcional (~24 h de impressão e ~602 g no total, estimativa).
 4. Escolher e baixar 1 peça do MakerWorld (candidatos em `pesquisa/makerworld_bonus.md`), verificar autor e licença, integrá-la ao módulo e fotografar. Vale +0,5 de bônus.
 5. Publicar no MakerWorld seguindo `textos/makerworld.md` (título de até 60 caracteres, descrição, fotos reais, arquivos com o kit mínimo primeiro, crédito).
 6. Colar o link público em `campo/makerworld_link.txt` (uma linha) e regerar o PDF.
@@ -56,6 +56,6 @@ Opcional: vídeo de até 2 minutos (bônus de +0,5; a nota máxima da disciplina
 
 - Display simulado (gravado a laser) no protótipo; a previsão real via Olho Vivo não foi implementada em firmware.
 - Balanço de energia e custos são estimativas de projeto, sem medição em bancada nem cotação (`textos/energia.md`, `textos/capex.md`).
-- Medidas da placa e do poste vêm de padrões do CAD até as medidas de campo.
+- Medidas do totem (`TOTEM_L/P/A`) vêm de foto (profundidade com lata de escala); largura e altura precisam de trena. Preços de barras M6, EVA e MDF são ESTIMATIVA.
 - Altura da tela (~1,50 m) é valor de projeto (ESTIMATIVA); a faixa da NBR 9050 não foi confirmada.
 - Energia: controlador CN3791 MPPT 6 V no lugar do TP4056 (que não aceita painel de 6 V); preço em R$ não encontrado (ESTIMATIVA em `textos/capex.md`).
