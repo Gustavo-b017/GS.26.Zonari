@@ -1,4 +1,4 @@
-"""Casos de uso da IA: aviso do hexágono (sob demanda, cache de 24 h por hexágono) e bot de dúvidas.
+"""Casos de uso da IA: aviso do hexágono (sob demanda, persistido no banco por 24 h por hexágono) e bot de dúvidas.
 Dados vêm de territorio.aplicacao.detalhe (BOs e pontos reais). Libera a conexão do banco antes de esperar o LLM."""
 from sqlalchemy.orm import Session
 
@@ -22,12 +22,12 @@ def _configuracao():
 def aviso_do_hexagono(db: Session, h3: str) -> dict:
     """{estado, aviso, gerado_em}. estado: publicado | indisponivel (não publicável ou modelo fora do ar) | sem_dados."""
     det = territorio_app.detalhe(db, h3, None)
-    db.close()  # a conexão não fica presa durante a chamada ao modelo
     pontos = det["pontos"]
     assinatura, agora_ = dominio.assinatura(pontos), agora()
-    guardado = infra.cache_obter(h3)
+    guardado, bind = infra.aviso_obter(db, h3), db.get_bind()
+    db.close()  # a conexão não fica presa durante a chamada ao modelo
     if guardado and dominio.cache_vale(guardado[0], guardado[1], assinatura, agora_):
-        return guardado[2]
+        return {"estado": "publicado", "aviso": guardado[2], "gerado_em": guardado[0]}
     relatos = dominio.relatos_para_ia(pontos)
     if dominio.sem_dados(relatos, det["bos_12m"]):
         return {"estado": "sem_dados", "aviso": None, "gerado_em": None}
@@ -39,8 +39,9 @@ def aviso_do_hexagono(db: Session, h3: str) -> dict:
         raise IAIndisponivel()
     publicavel = r["publicavel"]
     resposta = {"estado": "publicado" if publicavel else "indisponivel", "aviso": r["aviso"] if publicavel else None, "gerado_em": agora_}
-    if r["origem"] == "modelo":  # fallback (modelo fora do ar) não entra no cache: a próxima abertura tenta de novo
-        infra.cache_gravar(h3, agora_, assinatura, resposta)
+    if r["origem"] == "modelo" and publicavel:  # fallback/não publicável não persiste: a próxima abertura tenta de novo
+        with Session(bind, expire_on_commit=False) as sessao:  # sessão curta só para gravar
+            infra.aviso_gravar(sessao, h3, agora_, assinatura, r["aviso"], r["modelo"])
     return resposta
 
 

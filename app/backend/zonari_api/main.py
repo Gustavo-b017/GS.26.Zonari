@@ -17,6 +17,7 @@ from zonari_api.compartilhado.config import FRONTEND_DIST, PRODUCAO
 from zonari_api.compartilhado import observabilidade
 from zonari_api.compartilhado.db import Base, SessaoLocal, engine
 from zonari_api.ia import api as ia_api
+from zonari_api.ia import infra as _ia_infra  # noqa: F401
 from zonari_api.identidade import api as identidade_api
 from zonari_api.identidade import infra as _identidade_infra  # noqa: F401
 from zonari_api.localizacao import api as localizacao_api

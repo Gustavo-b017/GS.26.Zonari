@@ -1,4 +1,4 @@
-"""Adaptador do pacote zonari_ia (Entregaveis/IA.Generativa) e cache em memória dos avisos.
+"""Adaptador do pacote zonari_ia (Entregaveis/IA.Generativa) e tabela de avisos persistidos.
 
 Importações do zonari_ia são lazy: o app sobe mesmo sem o pacote ou sem chave. O caminho vem de `ZONARI_IA_PATH`
 (padrão `<repo>/Entregaveis/IA.Generativa`; no container, /app/ia) e entra no sys.path com `append`.
@@ -10,12 +10,17 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
+from sqlalchemy import JSON, DateTime, String
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Mapped, Session, mapped_column
+
+from zonari_api.compartilhado.db import Base
+
 _PADRAO = Path(__file__).resolve().parents[4] / "Entregaveis" / "IA.Generativa"
 # ponytail: a requisição web espera o LLM; 20 s por tentativa, 2 esperas (1 s, 2 s) e até 3 modelos => pior caso ~3 min,
 # abaixo do limite de 230 s do Azure. Se os modelos free ficarem lentos, mover para tarefa em segundo plano.
 _TIMEOUT_S = 20
 _BACKOFF = (1, 2)
-_TETO_CACHE = 5000
 
 
 class ChaveRecusada(Exception):
@@ -38,7 +43,7 @@ def configuracao():
 
 
 def gerar_aviso(h3: str, nome: str, bos: dict, relatos: list[dict], cfg) -> dict:
-    """Roda o pipeline do aviso. Devolve {publicavel, origem, aviso}; `aviso` só com os campos de exibição."""
+    """Roda o pipeline do aviso. Devolve {publicavel, origem, aviso, modelo}; `aviso` só com os campos de exibição."""
     _preparar()
     from zonari_ia.aviso import gerar_aviso as gerar
     from zonari_ia.llm import LLMAuthErro
@@ -51,7 +56,7 @@ def gerar_aviso(h3: str, nome: str, bos: dict, relatos: list[dict], cfg) -> dict
         raise ChaveRecusada() from erro
     a = r.aviso
     exibir = {"resumo": a.resumo, "nivel": a.nivel, "categorias": list(a.categorias), "recomendacoes": list(a.recomendacoes)}
-    return {"publicavel": r.publicavel, "origem": r.origem, "aviso": exibir}
+    return {"publicavel": r.publicavel, "origem": r.origem, "aviso": exibir, "modelo": r.meta.modelo or None}
 
 
 @lru_cache(maxsize=1)
@@ -74,22 +79,28 @@ def responder(pergunta: str, cfg) -> dict:
     return resposta.model_dump()
 
 
-# Cache de avisos: h3 -> (gerado_em, assinatura, resposta).
-# ponytail: memória do processo (como o limitador de login); o MVP roda em 1 instância (B1). Com várias, cada uma gera o seu
-# (custo multiplica, nada quebra) e reiniciar zera o cache. Teto de 5000 hexágonos (descarta o mais antigo inserido).
-# Persistir exigiria tabela nova e o app não tem migrations (só create_all).
-_CACHE: dict[str, tuple[datetime, tuple[int, ...], dict]] = {}
+class AvisoHexagono(Base):
+    """Aviso gerado pelo modelo, uma linha por hexágono (upsert). `assinatura` = ids dos pontos ativos na geração."""
+    __tablename__ = "aviso_hexagono"
+
+    h3: Mapped[str] = mapped_column(String(20), primary_key=True)
+    assinatura: Mapped[list] = mapped_column(JSON)
+    aviso: Mapped[dict] = mapped_column(JSON)
+    modelo: Mapped[str | None] = mapped_column(String(120))
+    gerado_em: Mapped[datetime] = mapped_column(DateTime)
 
 
-def cache_obter(h3: str):
-    return _CACHE.get(h3)
+def aviso_obter(db: Session, h3: str) -> tuple[datetime, tuple[int, ...], dict] | None:
+    linha = db.get(AvisoHexagono, h3)
+    return (linha.gerado_em, tuple(linha.assinatura), linha.aviso) if linha else None
 
 
-def cache_gravar(h3: str, gerado_em: datetime, assinatura: tuple[int, ...], resposta: dict) -> None:
-    if h3 not in _CACHE and len(_CACHE) >= _TETO_CACHE:
-        del _CACHE[next(iter(_CACHE))]
-    _CACHE[h3] = (gerado_em, assinatura, resposta)
-
-
-def cache_limpar() -> None:
-    _CACHE.clear()
+def aviso_gravar(db: Session, h3: str, gerado_em: datetime, assinatura: tuple[int, ...], aviso: dict, modelo: str | None) -> None:
+    """Upsert por h3. Corrida (dois pedidos geraram juntos): o perdedor do INSERT refaz como UPDATE; vale o último."""
+    for _ in range(2):
+        db.merge(AvisoHexagono(h3=h3, assinatura=list(assinatura), aviso=aviso, modelo=modelo, gerado_em=gerado_em))
+        try:
+            db.commit()
+            return
+        except IntegrityError:
+            db.rollback()
