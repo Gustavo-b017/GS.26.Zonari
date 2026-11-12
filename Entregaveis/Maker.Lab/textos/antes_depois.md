@@ -6,10 +6,11 @@
 | --- | --- | --- |
 | Informação | Nenhuma de chegada; só a identificação da parada | Próximos ônibus e minutos de espera no e-ink (API Olho Vivo); sem dado, mostra "sem dados" com a hora da última atualização |
 | Iluminação | Sem luz própria; depende de poste de rua | LED com sensor de presença, alimentado por painel solar |
-| Visibilidade de trás/esquina | Passageiro de costas para a calçada, sem ver quem chega | Espelho convexo Ø180 mm voltado para fora |
+| Visibilidade de trás/esquina | Passageiro de costas para a calçada, sem ver quem chega | Espelho convexo Ø180 mm voltado para fora (unidade superior) |
+| Altura de leitura | Não se aplica (sem tela) | Tela com centro a ~1,50 m em unidade própria, legível para baixa visão, idosos e cadeirantes (altura ESTIMATIVA de projeto) |
 | Tempo exposto (estimativa) | Espera inteira no ponto (média SP 24 min, zona leste 27 min) | Menos tempo no ponto: a pessoa chega perto da hora do ônibus (conta abaixo) |
-| Energia | Não usa | Autônomo: painel solar de ~3 W e bateria (`energia.md`) |
-| Obra necessária | Nenhuma | Nenhuma obra civil: abraçadeira no poste existente, instalação em horas |
+| Energia | Não usa | Autônomo: painel solar de ~3 W, controlador CN3791 e bateria na unidade superior (`energia.md`) |
+| Obra necessária | Nenhuma | Nenhuma obra civil: duas abraçadeiras no poste existente, ligadas por cabo em eletroduto; instalação em horas |
 | Exige celular/app/QR | Para saber a chegada, sim (app Olho Vivo) | Não: informação passiva |
 
 ## 2. A conta do tempo exposto (ESTIMATIVA, não é medição)

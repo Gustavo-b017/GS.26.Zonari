@@ -23,7 +23,6 @@ Visão e IA:
 
 Maker Lab:
 - **2026-11-11-maker-campo-fotos-medidas.md** — faltam 3 fotos de campo e as medidas da placa e do poste (`cad/parametros.py` usa PADRAO).
-- **2026-11-11-maker-fabricacao-prototipo.md** — peças não cortadas nem impressas (~62 h de 3D, estimativa); faltam fotos do protótipo.
+- **2026-11-11-maker-fabricacao-prototipo.md** — kit mínimo (`painel_frontal_tela` a laser + `moldura_display` 3D) não fabricado; faltam fotos do protótipo.
 - **2026-11-11-maker-makerworld-bonus.md** — publicação no MakerWorld não feita; peça bônus sem autor/licença verificados.
 - **2026-11-11-maker-display-funcional-esp32.md** — opcional: firmware ESP32 + Olho Vivo; energia só estimada.
-- **2026-11-11-maker-altura-do-display.md** — base a 2,2 m (antivandalismo) contra leitura confortável do display; dono decide.

@@ -4,7 +4,7 @@ Entrega da disciplina Project-Based Maker Lab (professor Caio Rodrigues de Sousa
 
 ## O que é
 
-O objeto é o ponto de ônibus de bairro que só tem a placa da SPTrans presa no poste: sem previsão de chegada, sem luz, sem ver quem se aproxima por trás. O redesign é um módulo preso ao poste existente, sem obra: painel solar inclinado a 23°, display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva (sem app, sem QR code). Decisão e alternativas descartadas: `docs/engineering/decisions/2026-11-11-maker-modulo-ponto-onibus.md`.
+O objeto é o ponto de ônibus de bairro que só tem a placa da SPTrans presa no poste: sem previsão de chegada, sem luz, sem ver quem se aproxima por trás. O redesign são duas unidades presas ao mesmo poste, sem obra, ligadas por cabo em eletroduto metálico. Unidade superior (a partir de 2,74 m; espelho no ponto mais baixo): painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. Unidade de leitura (centro da tela a ~1,50 m): só o display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), em caixa reforçada, para leitura confortável por baixa visão, idosos e cadeirantes. A solução é passiva (sem app, sem QR code). Decisão e alternativas descartadas: `docs/engineering/decisions/2026-11-11-maker-modulo-ponto-onibus.md`.
 
 ## Estrutura
 
@@ -38,7 +38,7 @@ Os números dos textos que dependem de campo estão marcados como pendentes.
 
 1. Ir ao ponto de dia e tirar as 3 fotos de campo (nomes em `campo/LEIA-ME.md`).
 2. Medir: placa (largura, altura, espessura), circunferência do poste e altura da base da placa. Trocar `PLACA_L`, `PLACA_A`, `PLACA_E`, `POSTE_CIRC` e `ALTURA_INSTALACAO` em `cad/parametros.py` e rodar `python gerar.py` em `cad/`. As linhas marcadas PADRAO são estimativas.
-3. Fabricar: cortar a laser os 3 arquivos de `fabricacao/laser/` (MDF ou acrílico 3 mm) e imprimir as 8 peças de `fabricacao/impressao_3d/` (o calço do poste em TPU, 2 unidades; cerca de 62 h no total, estimativa). Fotografar as peças e o módulo montado (nomes em `campo/LEIA-ME.md`).
+3. Fabricar o **kit mínimo** [DECIDIDO 2026-11-11]: cortar e gravar a laser `fabricacao/laser/painel_frontal_tela` (MDF ou acrílico 3 mm) e imprimir `fabricacao/impressao_3d/moldura_display` (~2 h 48 min, estimativa). Juntos são o protótipo da unidade de leitura e cumprem a rubrica (1 laser + 1 impressa). As demais peças do CAD (8 STL e 3 de laser) são opcionais; CAD completo ~129 h de impressão, estimativa. Fotografar `laser.jpg`, `impressao_3d.jpg`, `montado.jpg` e, se der, `no_poste.jpg` (nomes em `campo/LEIA-ME.md`).
 4. Escolher e baixar 1 peça do MakerWorld (candidatos em `pesquisa/makerworld_bonus.md`), verificar autor e licença, integrá-la ao módulo e fotografar. Vale +0,5 de bônus.
 5. Publicar no MakerWorld seguindo `textos/makerworld.md` (título, descrição, fotos reais, arquivos, crédito).
 6. Colar o link público em `campo/makerworld_link.txt` e regerar o PDF.
@@ -51,3 +51,5 @@ Opcional: vídeo de até 2 minutos (bônus de +0,5; a nota máxima da disciplina
 - Display simulado (gravado a laser) no protótipo; a previsão real via Olho Vivo não foi implementada em firmware.
 - Balanço de energia e custos são estimativas de projeto, sem medição em bancada nem cotação (`textos/energia.md`, `textos/capex.md`).
 - Medidas da placa e do poste vêm de padrões do CAD até as medidas de campo.
+- Altura da tela (~1,50 m) é valor de projeto (ESTIMATIVA); a faixa da NBR 9050 não foi confirmada.
+- Energia: controlador CN3791 MPPT 6 V no lugar do TP4056 (que não aceita painel de 6 V); preço em R$ não encontrado (ESTIMATIVA em `textos/capex.md`).

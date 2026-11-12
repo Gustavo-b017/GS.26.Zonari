@@ -14,12 +14,14 @@ Medidas a anotar na hora (trena; croqui em papel vale): largura e altura da plac
 
 ## Fotos do protótipo, em `prototipo/`
 
+Kit mínimo (decisão de 2026-11-11): só `painel_frontal_tela` e `moldura_display` são fabricados; as 3 primeiras fotos são obrigatórias, `no_poste.jpg` é opcional.
+
 | Arquivo | O que fotografar |
 | --- | --- |
-| `prototipo/laser.jpg` | Peças cortadas a laser (painel frontal com display gravado, placa redesenhada, disco do espelho) |
-| `prototipo/impressao_3d.jpg` | Peças impressas em 3D |
-| `prototipo/montado.jpg` | Módulo montado |
-| `prototipo/no_poste.jpg` | Módulo num poste (ou em bancada) ao lado do original |
+| `prototipo/laser.jpg` | Painel frontal cortado e gravado a laser (`painel_frontal_tela`, tela simulada) |
+| `prototipo/impressao_3d.jpg` | Moldura do display impressa em 3D (`moldura_display`) |
+| `prototipo/montado.jpg` | Unidade de leitura montada (painel frontal + moldura) |
+| `prototipo/no_poste.jpg` | Opcional: unidade de leitura num poste (ou em bancada) ao lado do original |
 
 ## Link do MakerWorld
 

@@ -12,7 +12,7 @@ Pontos de ônibus de bairro em São Paulo costumam ter só a placa presa no post
 
 Este módulo prende no poste existente, sem obra: painel solar inclinado a 23° (latitude de SP), display e-ink de 7,5" para a previsão do próximo ônibus (API Olho Vivo da SPTrans), LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva: sem app, sem QR code, sem campanha.
 
-O que tem aqui: abraçadeira bipartida e calço de poste (TPU), caixa do display, moldura, cunha solar a 23°, alojamento do LED/PIR e moldura do espelho (STL, impressão 3D) e painel frontal, placa redesenhada e disco do espelho (DXF/SVG, corte a laser em MDF ou acrílico de 3 mm). No protótipo o display é simulado, gravado a laser; a versão funcional usa ESP32 e e-ink.
+O redesign são duas unidades no mesmo poste: a superior (a partir de 2,74 m: painel solar, eletrônica, LED+PIR e espelho) e a de leitura (e-ink com centro a ~1,50 m, em caixa reforçada, para leitura confortável por baixa visão, idosos e cadeirantes). Kit mínimo de fabricação, que forma o protótipo da unidade de leitura: `painel_frontal_tela` (corte a laser e gravação) e `moldura_display` (impressão 3D). O CAD completo (abraçadeira bipartida e calço de poste em TPU, caixa do display, cunha solar a 23°, alojamento do LED/PIR, moldura do espelho, placa redesenhada e disco do espelho) está nos arquivos como material opcional. No protótipo o display é simulado, gravado a laser; a versão funcional usa ESP32 e e-ink.
 
 Medidas do poste e da placa: o modelo é paramétrico (Python); troque as medidas em `cad/parametros.py` e rode `gerar.py`. Código e documentação: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab
 
@@ -30,14 +30,18 @@ bus stop, ponto de ônibus, solar, e-ink, ESP32, urban, smart city, public space
 
 ## Arquivos a subir
 
+**Kit mínimo (protótipo da unidade de leitura):** `fabricacao/laser/painel_frontal_tela` (`.dxf` e `.svg`) e `fabricacao/impressao_3d/moldura_display.stl`. Capa e fotos reais do kit.
+
+**CAD completo (disponível, opcional)**, conforme o CAD vigente em `fabricacao/`; peças de referência:
+
 Impressão 3D (`fabricacao/impressao_3d/`):
-- `abracadeira_frente.stl`, `abracadeira_tras.stl`, `calco_poste.stl` (TPU 95A, imprimir 2x)
-- `caixa_display.stl`, `moldura_display.stl`
+- `abracadeira_frente.stl`, `abracadeira_tras.stl`, `calco_poste.stl` (TPU 95A, imprimir 4x)
+- `caixa_display.stl`, `caixa_eletronica.stl`, `moldura_display.stl`
 - `suporte_solar_inclinado.stl`
 - `alojamento_led_pir.stl`
 - `moldura_espelho.stl`
 
-Corte a laser (`fabricacao/laser/`): `painel_frontal_tela`, `placa_parada_redesenhada` e `espelho_disco`, cada um em `.dxf` e `.svg`.
+Corte a laser (`fabricacao/laser/`): `painel_frontal_tela`, `tampa_eletronica`, `placa_parada_redesenhada` e `espelho_disco`, cada um em `.dxf` e `.svg`.
 
 Guia de montagem: `fabricacao/LEIA-ME.txt` e `renders/explodida.png`. Capa e fotos: ver abaixo.
 
@@ -50,10 +54,10 @@ Opcional: um `.3mf` com todas as peças em um projeto do Bambu Studio (gerar a p
 
 ## Instruções de impressão e corte
 
-- **Impressão (FDM, Bambu Lab, cubo máximo 250 mm):** PETG (ou ASA, para uso externo), camada 0,2 mm, 3-4 paredes, 20-30% de preenchimento; calço do poste em TPU 95A (2 peças, uma por metade). Peças na orientação de impressão. Suporte na cunha solar (teto inclinado), na moldura do espelho (aro e braço) e sob a aba do alojamento LED/PIR. Folga de encaixe de 0,3 mm. Tempo total estimado: ~62 h (estimativa por volume, ±40%; ver `fabricacao/LEIA-ME.txt`).
+- **Impressão (FDM, Bambu Lab, cubo máximo 250 mm):** PETG (ou ASA, para uso externo), camada 0,2 mm, 3-4 paredes, 20-30% de preenchimento; calço do poste em TPU 95A (4 cópias de `calco_poste.stl`, uma meia-casca cada). Peças na orientação de impressão. Suporte na cunha solar (teto inclinado), na moldura do espelho (aro e braço) e sob a aba do alojamento LED/PIR. Folga de encaixe de 0,3 mm. Tempo do kit mínimo: ~2 h 48 min só da moldura do display (estimativa por volume, ±40%); CAD completo: ~129 h (mesma estimativa; ver `fabricacao/LEIA-ME.txt`).
 - **Corte a laser:** MDF ou acrílico de 3 mm, área útil 400 x 300 mm. Vermelho = corte, preto = gravação. Gravar primeiro, cortar depois. A placa redesenhada vem girada 90° para caber.
-- **Parafusos:** M3x20 (4 pinos da caixa), M3x12 (caixa-abraçadeira, cunha-caixa, alojamento LED, espelho), M5x30 + porca M5 (abraçadeira, 4x). Na produção, parafuso antifurto.
-- **Eletrônica (opcional):** ESP32, e-ink Waveshare 7,5", PIR HC-SR501, LED 1 W, carregador solar e 18650 (`textos/capex.md`, `textos/energia.md`). O token da API Olho Vivo fica fora do repositório (arquivo `secrets.h` ignorado no git).
+- **Parafusos:** M3x16 (4 pinos da caixa), M3x12 (caixa-abraçadeira, cunha-caixa, alojamento LED, espelho), M5x30 + porca M5 (abraçadeira, 4x). Na produção, parafuso antifurto.
+- **Eletrônica (opcional):** ESP32, e-ink Waveshare 7,5", PIR HC-SR501, LED 1 W, controlador solar CN3791 MPPT 6 V (o TP4056 não aceita painel de 6 V) e 18650 (`textos/capex.md`, `textos/energia.md`). O token da API Olho Vivo fica fora do repositório (arquivo `secrets.h` ignorado no git).
 
 ## Crédito da peça baixada (bônus)
 
