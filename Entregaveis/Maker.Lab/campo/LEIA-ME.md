@@ -14,7 +14,7 @@ Medidas a anotar na hora (trena; croqui em papel vale): largura e altura da plac
 
 ## Fotos do protótipo, em `prototipo/`
 
-Kit mínimo (decisão de 2026-11-11): só `painel_frontal_tela` e `moldura_display` são fabricados; as 3 primeiras fotos são obrigatórias, `no_poste.jpg` é opcional.
+Kit mínimo (decisão de 2026-11-11): só `painel_frontal_tela` e `moldura_display` são fabricados (arquivos em `../fabricacao/kit_minimo/`, folha para o laboratório em `../fabricacao/folha_fabricacao.pdf`). Ordem: 1) imprimir/cortar a peça de teste de encaixe, 2) medir e ajustar, 3) fabricar as peças reais, 4) fotografar. As 3 primeiras fotos são obrigatórias, `no_poste.jpg` é opcional. Fotos de teste de encaixe são bem-vindas, mas não têm nome fixo.
 
 | Arquivo | O que fotografar |
 | --- | --- |
@@ -25,6 +25,6 @@ Kit mínimo (decisão de 2026-11-11): só `painel_frontal_tela` e `moldura_displ
 
 ## Link do MakerWorld
 
-`makerworld_link.txt`: uma linha só, com a URL pública do modelo publicado (começa com `https://`). Sem o arquivo, o PDF mostra "LINK PENDENTE".
+`makerworld_link.txt`: uma linha só, com a URL pública do modelo publicado (começa com `https://`). Sem o arquivo, o PDF mostra "LINK PENDENTE". Passo a passo da publicação: `../textos/makerworld.md`.
 
 Depois de soltar tudo: `cd ../relatorio && python gerar.py`.

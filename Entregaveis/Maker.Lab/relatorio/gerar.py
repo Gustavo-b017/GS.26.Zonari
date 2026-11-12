@@ -2,7 +2,9 @@
 Uso, dentro de Entregaveis/Maker.Lab/relatorio:  python gerar.py
 Diretivas do modelo.md: `@incluir textos/x.md` (texto, sem o título), `@codigo caminho`, `@prancha laser|3d`,
 `@arquivos` (lista de fabricacao/ com link). Imagem ausente vira quadro "FOTO PENDENTE"."""
+import math
 import re
+import textwrap
 from pathlib import Path
 
 from fpdf import FPDF
@@ -31,7 +33,9 @@ ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "BI": ["arialbi.ttf", "DejaVuSans-BoldOblique.ttf", "LiberationSans-BoldItalic.ttf"],
        "M": ["cour.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf"]}
 URL = re.compile(r"https?://[^\s)\]|]+")
-TOKEN = re.compile(r"(\*\*.+?\*\*|`[^`]+`|https?://[^\s)\]|]+)")
+MDLINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+TOKEN = re.compile(r"(\*\*.+?\*\*|`[^`]+`|\[[^\]]+\]\(https?://[^)\s]+\)|https?://[^\s)\]|]+)")
+PAGINAS: dict = {}  # número da seção -> página (preenchido na 1ª passada; alimenta {{pgN}})
 H_MAX = 100  # altura máxima de imagem (mm)
 
 
@@ -51,14 +55,6 @@ def variaveis() -> dict:
                 makerworld_link=link if link.startswith("http") else "LINK PENDENTE")
 
 
-def _lista_arquivos() -> str:
-    linhas = []
-    for sub in ("impressao_3d", "laser"):
-        for f in sorted((RAIZ / "fabricacao" / sub).glob("*")):
-            linhas.append(f"- {sub}/{f.name} ({f.stat().st_size / 1024:.0f} KB): {REPO_PASTA}/fabricacao/{sub}/{f.name}")
-    return "\n".join(linhas)
-
-
 def expandir(md: str) -> str:
     """Resolve diretivas @... e variáveis {{...}}."""
     v = variaveis()
@@ -75,10 +71,13 @@ def expandir(md: str) -> str:
             ok = fn(png)
             saida.append(f"![Prancha de peças ({m.group(1)})]({png.name})" if ok else "![Prancha de peças]()")
         elif lin.strip() == "@arquivos":
-            saida.append(_lista_arquivos())
+            saida.append(prancha.lista_arquivos(REPO_PASTA))
+        elif lin.strip() == "@tabela_fab":
+            saida.append(prancha.tabela_fab())
         else:
             saida.append(lin)
-    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), "\n".join(saida))
+    txt = re.sub(r"\{\{pg(\d+)\}\}", lambda m: str(PAGINAS.get(m.group(1), "-")), "\n".join(saida))
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), txt)
 
 
 class Pdf(FPDF):
@@ -101,6 +100,10 @@ def rico(pdf, texto, h=5, tam=9.5):
             pdf.set_font("A", "B", tam); pdf.write(h, parte[2:-2])
         elif parte.startswith("`"):
             pdf.set_font("M", "", tam - 1); pdf.write(h, parte[1:-1])
+        elif MDLINK.fullmatch(parte):
+            m = MDLINK.fullmatch(parte)
+            pdf.set_font("A", "", tam); pdf.set_text_color(0, 0, 200)
+            pdf.write(h, m.group(1), link=m.group(2)); pdf.set_text_color(0, 0, 0)
         elif parte.startswith("http"):
             url = parte.rstrip(".,;")
             pdf.set_font("A", "", tam); pdf.set_text_color(0, 0, 200)
@@ -112,7 +115,7 @@ def rico(pdf, texto, h=5, tam=9.5):
 
 
 def pendente(pdf, descricao):
-    h = 60
+    h = 34
     if pdf.will_page_break(h + 6):
         pdf.add_page()
     y = pdf.get_y()
@@ -132,8 +135,12 @@ def imagem(pdf, legenda, caminho):
     w0, h0 = Image.open(arq).size
     w = min(pdf.epw, H_MAX * w0 / h0)
     h = w * h0 / w0
-    if pdf.will_page_break(h + 10):
-        pdf.add_page()
+    livre = pdf.h - pdf.b_margin - pdf.get_y() - 10
+    if h > livre:
+        if livre >= 0.65 * h:  # cabe reduzida: evita página quase vazia
+            w, h = w * livre / h, livre
+        else:
+            pdf.add_page()
     pdf.image(str(arq), x=pdf.l_margin + (pdf.epw - w) / 2, w=w)
     pdf.set_font("A", "I", 8)
     pdf.multi_cell(0, 4, legenda, new_x="LMARGIN", new_y="NEXT"); pdf.ln(2)
@@ -141,15 +148,31 @@ def imagem(pdf, legenda, caminho):
 
 def tabela(pdf, tab):
     n = len(tab[0])
-    pdf.set_font("A", "", 7.5 if n > 4 else 8.5)
-    pesos = [min(60, max(8, sum(len(l[k]) for l in tab) / len(tab))) for k in range(n)]
-    with pdf.table(first_row_as_headings=True, line_height=4.4, text_align="LEFT", col_widths=tuple(pesos)) as t:
+    tam = 7.5 if n > 4 else 8.5
+    pdf.set_font("A", "", tam)
+    limpa = [[MDLINK.sub(lambda m: m.group(1), c).replace("**", "").replace("`", "") for c in l] for l in tab]
+    medias = [min(70, max(6, sum(len(l[k]) for l in limpa) / len(limpa))) for k in range(n)]
+    minw = [min(30, max((pdf.get_string_width(w) for l in limpa for w in l[k].split()), default=8) + 3) for k in range(n)]
+    larg = [m * pdf.epw / sum(medias) for m in medias]
+    for _ in range(3):  # garante a maior palavra de cada coluna; o resto cede espaço
+        fixo = [k for k in range(n) if larg[k] < minw[k]]
+        for k in fixo:
+            larg[k] = minw[k]
+        livre = [k for k in range(n) if k not in fixo]
+        if livre:
+            f = (pdf.epw - sum(larg[k] for k in fixo)) / sum(larg[k] for k in livre)
+            for k in livre:
+                larg[k] *= f
+    alt = sum(max(math.ceil(pdf.get_string_width(c) / (larg[k] - 2)) for k, c in enumerate(l)) * 4.4 + 1 for l in limpa)
+    if alt < 110 and pdf.will_page_break(alt):  # tabela curta não se parte
+        pdf.add_page()
+    with pdf.table(first_row_as_headings=True, line_height=4.4, text_align="LEFT", col_widths=tuple(larg)) as t:
         for lin in tab:
             r = t.row()
             for c in lin:
-                c = c.replace("**", "").replace("`", "")
-                u = URL.search(c)
-                r.cell(c, link=u.group(0).rstrip(".,;") if u else None)
+                m, u = MDLINK.search(c), URL.search(c)
+                link = m.group(2) if m else (u.group(0).rstrip(".,;") if u else None)
+                r.cell(MDLINK.sub(lambda m: m.group(1), c).replace("**", "").replace("`", ""), link=link)
     pdf.ln(3)
 
 
@@ -181,6 +204,14 @@ def capa(pdf):
             pdf.set_text_color(160, 40, 40); pdf.multi_cell(0, 7, url, new_x="LMARGIN", new_y="NEXT"); pdf.set_text_color(0, 0, 0)
 
 
+def prox_visual(linhas, i):
+    """True se o próximo bloco depois do título é tabela ou imagem (precisa de mais espaço)."""
+    for x in linhas[i + 1:]:
+        if x.strip():
+            return x.startswith(("|", "!"))
+    return False
+
+
 def corpo(pdf, md):
     linhas, i = md.split("\n"), 0
     while i < len(linhas):
@@ -190,7 +221,11 @@ def corpo(pdf, md):
             while not linhas[i].startswith("```"):
                 bloco.append(linhas[i]); i += 1
             pdf.set_font("M", "", 7); pdf.set_fill_color(240, 242, 245)
-            pdf.multi_cell(0, 3.6, "\n".join(bloco), fill=True, new_x="LMARGIN", new_y="NEXT"); pdf.ln(2)
+            quebradas = []
+            for lb in bloco:  # quebra com recuo, sem cortar palavra
+                ind = " " * (len(lb) - len(lb.lstrip()) + 4)
+                quebradas += textwrap.wrap(lb, 105, subsequent_indent=ind, replace_whitespace=False, drop_whitespace=False) or [""]
+            pdf.multi_cell(0, 3.6, "\n".join(quebradas), fill=True, new_x="LMARGIN", new_y="NEXT"); pdf.ln(2)
         elif s.startswith("|"):
             tab = []
             while i < len(linhas) and linhas[i].startswith("|"):
@@ -208,10 +243,12 @@ def corpo(pdf, md):
                 i += 1
                 continue  # o título já está na capa
             if n == 2:
-                if not pdf.primeira_secao:
+                if not pdf.primeira_secao and pdf.will_page_break(80 if prox_visual(linhas, i) else 60):
                     pdf.add_page()
                 pdf.primeira_secao = False
                 pdf.start_section(titulo, level=0)
+            elif pdf.will_page_break(80 if prox_visual(linhas, i) else 40):  # sem título órfão no fim da página
+                pdf.add_page()
             pdf.set_font("A", "B", {1: 18, 2: 15, 3: 12, 4: 10.5}.get(n, 10.5))
             pdf.ln(3 if n > 2 else 0)
             pdf.multi_cell(0, 7, titulo, new_x="LMARGIN", new_y="NEXT"); pdf.ln(1)
@@ -226,9 +263,8 @@ def corpo(pdf, md):
         i += 1
 
 
-def main():
-    md = expandir((AQUI / "modelo.md").read_text(encoding="utf-8"))
-    (AQUI / "relatorio.md").write_text(md, encoding="utf-8")
+def montar(md_modelo):
+    md = expandir(md_modelo)
     pdf = Pdf(format="A4")
     pdf.set_margins(18, 16, 18)
     pdf.set_auto_page_break(True, 16)
@@ -240,6 +276,15 @@ def main():
     pdf.add_page()
     pdf.insert_toc_placeholder(toc, pages=1)
     corpo(pdf, md)
+    return md, pdf
+
+
+def main():
+    modelo = (AQUI / "modelo.md").read_text(encoding="utf-8")
+    _, pdf = montar(modelo)  # 1ª passada: descobre as páginas das seções
+    PAGINAS.update({s.name.split(".")[0]: s.page_number for s in pdf._outline})
+    md, pdf = montar(modelo)
+    (AQUI / "relatorio.md").write_text(md, encoding="utf-8")
     pdf.output(str(AQUI / "relatorio.pdf"))
     print(f"relatorio.md e relatorio.pdf gerados ({pdf.page_no()} páginas)")
 

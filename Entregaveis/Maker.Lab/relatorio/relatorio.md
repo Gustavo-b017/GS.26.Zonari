@@ -1,30 +1,39 @@
 # Módulo solar para ponto de ônibus de bairro
 
-## 1. Resumo e links
+## 1. Resumo e mapa da rubrica
 
-O objeto escolhido é o **ponto de ônibus de bairro de São Paulo que só tem a placa da SPTrans presa no poste**: sem previsão de chegada, sem luz e sem ver quem se aproxima por trás. O redesign são **duas unidades fixadas no poste existente, sem obra civil**, ligadas por cabo em eletroduto metálico. A **unidade superior** (a partir de 2,74 m, fora do alcance de vandalismo) leva o painel solar inclinado a 23°, a caixa de eletrônica e bateria, o LED com sensor de presença e o espelho convexo de Ø180 mm. A **unidade de leitura** (centro da tela a ~1,50 m) leva só o display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), em caixa reforçada, para leitura confortável por pessoas com baixa visão, idosos e cadeirantes. A solução é passiva: sem app, sem QR code, sem campanha.
+**Cidadão afetado e problema.** Quem espera ônibus em ponto de bairro de São Paulo que só tem a placa da SPTrans presa no poste: sem previsão de chegada, sem luz e sem ver quem se aproxima por trás. Idosos, pessoas com baixa visão, cadeirantes e mulheres que esperam à noite são os mais afetados (seção 2).
 
-O módulo é a parte física do Zonari, o app de mapa de risco por hexágono H3 para quem anda a pé em SP. Os hexágonos de maior atenção do Zonari cruzados com os pontos sem abrigo indicam onde instalar primeiro.
+**Solução.** Duas unidades fixadas ao poste existente, sem obra civil, ligadas por cabo em eletroduto metálico. A **unidade superior** (a partir de 2,74 m, fora do alcance de vandalismo) leva painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. A **unidade de leitura** (centro da tela a ~1,50 m) leva só o e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo, SPTrans). A solução é passiva: sem app, sem QR code.
+
+**Evidência.** CAD do original e do redesign (seções 3 e 4), kit mínimo de fabricação com 1 peça a laser e 1 impressa em 3D (seções 5 e 6), antes e depois com ODS (seção 7) e publicação no MakerWorld (seção 8). O módulo é a parte física do Zonari, app de mapa de risco por hexágono H3 para quem anda a pé em SP.
+
+**Mapa da rubrica para as seções deste PDF**
+
+| Etapa | Critério da rubrica (pontos) | O que o enunciado pede | Seção | Pág. |
+| --- | --- | --- | --- | --- |
+| 01 e 02 Escolher, observar e medir | Diagnóstico do original (2,0) | Fotos no local, medidas em croqui, quem é afetado | 2. Diagnóstico do original | 3 |
+| 03 Modelar o original | Modelo do original (2,0) | CAD simplificado ao que importa | 3. Modelo do original em CAD | 6 |
+| 04 Redesenhar | Modelo do redesign (3,0) | Versão melhorada em CAD, lado a lado com o original | 4. Modelo do redesign em CAD, lado a lado | 7 |
+| 05 Fabricar | Peças fabricadas (3,0) | 1 peça a laser e 1 em 3D, arquivos e fotos | 5. Peças fabricadas: arquivos; 6. Peças fabricadas: fotos | 10 e 12 |
+| 06 Comparar e publicar | Antes e depois e ODS (2,0) | O que falhava, o que mudou, ganho, ODS | 7. Antes e depois e ODS | 13 |
+| 06 Comparar e publicar | Publicação no MakerWorld (1,5) | Título, descrição, fotos, arquivos, crédito da peça baixada, link no PDF | 8. Publicação no MakerWorld | 14 |
+| Entrega | Organização do PDF (0,5) | Seções do enunciado e links clicáveis | Este mapa, sumário e seção 11 | 18 |
+| Bônus | Peça baixada integrada (+0,5) | Função real no projeto, creditada com link | 8. Publicação no MakerWorld (crédito) | 14 |
+
+Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, seção 10) e Apêndice C (especificação de fabricação).
+
+**Links**
 
 - Pasta com CAD, arquivos de fabricação, fotos e textos: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab
+- Kit mínimo de fabricação: [fabricacao/kit_minimo](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo)
+- MakerWorld: LINK PENDENTE
 - MVP do Zonari: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
-- Publicação no MakerWorld: LINK PENDENTE
 - Repositório: https://github.com/Gustavo-b017/GS.26.Zonari
 
-## 2. Etapas do enunciado e critérios
+## 2. Etapas 01 e 02: Diagnóstico do original
 
-| Etapa | O que o enunciado pede | Onde está neste PDF | Critério (pontos) |
-| --- | --- | --- | --- |
-| 01 Escolher e observar | Fotos no local, quem é afetado | Seção 3 | Diagnóstico (2,0) |
-| 02 Medir | Trena ou paquímetro, croqui simples | Seção 3 (medidas e croqui cotado) | Diagnóstico (2,0) |
-| 03 Modelar o original | CAD simplificado ao que importa | Seção 4 | Modelo do original (2,0) |
-| 04 Redesenhar | Versão melhorada em CAD, lado a lado | Seção 4 | Modelo do redesign (3,0) |
-| 05 Fabricar | 1 peça a laser e 1 em 3D, arquivos e fotos | Seções 5 e 6 | Peças fabricadas (3,0) |
-| 06 Comparar e publicar | Antes e depois, ODS, MakerWorld | Seções 7 a 10 | Antes e depois e ODS (2,0); MakerWorld (1,5); PDF (0,5) |
-
-Peça baixada integrada (bônus de até +0,5): ver seção 10.
-
-## 3. Diagnóstico do original
+Fotos no local, medidas em croqui e quem é afetado (rubrica Diagnóstico).
 
 ![Foto de campo 1: o ponto de ônibus de longe (de dia)](../campo/ponto_longe.jpg)
 
@@ -32,7 +41,7 @@ Peça baixada integrada (bônus de até +0,5): ver seção 10.
 
 ![Foto de campo 3: a fixação da placa no poste](../campo/fixacao_poste.jpg)
 
-![Croqui cotado do original (gerado do CAD)](../renders/cotas_original.png)
+![Croqui cotado do original (gerado do CAD; medidas em mm, valores PADRAO até a medição de campo)](../renders/cotas_original.png)
 
 
 ### 1. Objeto escolhido
@@ -62,11 +71,11 @@ Limite dos dados: não há índice de crime por ponto de ônibus publicado pela 
 
 ### 4. Contexto visual (Street View)
 
-O diagnóstico não envolve visita noturna nem entrevistas. A situação noturna é inferida dos dados públicos acima e do Street View de paradas de bairro (busca: https://www.google.com/maps/search/ponto+de+onibus+sao+paulo; referências adicionais em `pesquisa/referencias_visuais.md`). Cada print de Street View usado deve citar o endereço e a data da imagem. **Foto de campo de dia: pendente (ver seção 5).**
+O diagnóstico não envolve visita noturna nem entrevistas. A situação noturna é inferida dos dados públicos acima e do Street View de paradas de bairro (busca: https://www.google.com/maps/search/ponto+de+onibus+sao+paulo; referências adicionais em `pesquisa/referencias_visuais.md`). Cada print de Street View usado deve citar o endereço e a data da imagem. **Foto de campo de dia: pendente (ver 'Fotos de campo' abaixo).**
 
-### 5. Fotos de campo (dia) e medidas
+### 5. Fotos de campo (dia) e medidas (croqui)
 
-Fotos: ver `campo/LEIA-ME.md` para os nomes de arquivo. São três: ponto de longe, placa de perto, fixação no poste.
+As três fotos (ponto de longe, placa de perto, fixação no poste) e o croqui cotado estão no início desta seção do relatório; nomes de arquivo em `campo/LEIA-ME.md`.
 
 | Medida | Valor usado no CAD hoje | Situação |
 | --- | --- | --- |
@@ -75,21 +84,27 @@ Fotos: ver `campo/LEIA-ME.md` para os nomes de arquivo. São três: ponto de lon
 | Circunferência do poste (`POSTE_CIRC`) | valor padrão (diâmetro estimado 150-190 mm a 2 m; tabela NBR 8451 não extraída) | medida de campo pendente |
 | Espessura da chapa (`PLACA_E`) | valor padrão | medida de campo pendente |
 | Altura de instalação da placa (`ALTURA_INSTALACAO`) | valor padrão | medida de campo pendente |
-| Altura da base da unidade superior | 2.400 mm ou mais | requisito do projeto (decisão), não é norma |
+| Altura da unidade superior (espelho no ponto mais baixo) | 2.740 mm ou mais | requisito do projeto (decisão), não é norma |
 | Altura do centro da tela (unidade de leitura) | ~1.500 mm | valor de projeto (ESTIMATIVA; faixa da NBR 9050 não confirmada) |
 
 As medidas da placa SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). Por isso a medida em campo, com trena e croqui, faz parte do entregável. O croqui cotado do original é gerado em `renders/cotas_original.png`.
 
 
-## 4. CAD: original e redesign lado a lado
+## 3. Etapa 03: Modelo do original em CAD
 
-![Original e redesign lado a lado](../renders/lado_a_lado.png)
+O original foi simplificado ao que importa para o problema: um poste cilíndrico (D170 mm, estimativa; faixa suportada D150 a D190) e a chapa da placa (300 x 400 x 2 mm, estimativa) presa a ele na altura de 2.300 a 2.700 mm. O modelo é paramétrico (`cad/parametros.py`): ao medir o ponto, troca-se o valor e o CAD, os renders e os arquivos de fabricação se regeneram. As medidas ainda são as do padrão, até a visita de campo (seção 2).
 
 ![Modelo do original em CAD](../renders/original.png)
 
+## 4. Etapa 04: Modelo do redesign em CAD, lado a lado com o original
+
+A imagem abaixo põe o original (esquerda) e o redesign (direita) na mesma escala.
+
+![Original (esquerda) e redesign (direita) lado a lado](../renders/lado_a_lado.png)
+
 ![Modelo do redesign em CAD](../renders/redesign.png)
 
-![Croqui cotado do redesign](../renders/cotas_redesign.png)
+![Croqui cotado do redesign (alturas em mm)](../renders/cotas_redesign.png)
 
 ![Vista explodida do redesign](../renders/explodida.png)
 
@@ -112,22 +127,13 @@ As medidas da placa SPTrans não são públicas (o manual DV.02.001 é confidenc
 | Ambas | Abraçadeira bipartida + calço | Fixa no poste sem obra | PETG impresso em 3D; calço em TPU compensa a diferença de diâmetro do poste; parafuso antifurto na produção |
 | Entre as duas | Cabo em eletroduto metálico | Leva dados e energia ao e-ink | Eletroduto metálico contra corte e vandalismo |
 
-| Componente | Função | Spec |
-| --- | --- | --- |
-| Painel solar | Energia sem tomada | ~3 W / 6 V, inclinado 23° (latitude de SP), voltado ao norte |
-| Display e-ink | Previsão do próximo ônibus | 7,5" 800x480 (área visível 163 x 98 mm); dados da API Olho Vivo (SPTrans) |
-| LED + sensor PIR | Luz só quando há gente | LED ~1 W; PIR HC-SR501 |
-| Espelho convexo | Ver quem vem por trás/esquina | Ø180 mm, voltado para fora |
-| Controle e energia | ESP32, carregador solar, bateria Li-ion 18650 | ver `energia.md` |
-| Abraçadeira bipartida + calço | Fixa no poste sem obra | PETG impresso em 3D; calço em TPU compensa a diferença de diâmetro do poste; parafuso antifurto na produção |
-
 O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do original e do redesign.
 
 ### 2. Decisões de projeto
 
-- **Por que passivo (sem app, sem QR, sem campanha).** O dono descartou a placa de poste com QR code: é frágil, exige conscientização do usuário e o QR adesivo malicioso (quishing) é um vetor de golpe. A informação fica no poste, sem exigir celular.
+- **Por que passivo (sem app, sem QR, sem campanha).** Foi descartada a placa de poste com QR code: é frágil, exige conscientização do usuário e o QR adesivo malicioso (quishing) é um vetor de golpe. A informação fica no poste, sem exigir celular.
 - **Por que no poste existente.** O poste e a placa já estão em todo ponto. Prender o módulo nele evita obra civil, licença de calçada e prazo de licitação de abrigo.
-- **Por que duas unidades.** Painel, bateria, LED e espelho precisam estar altos (a partir de 2,74 m: valor de projeto, não de norma) para ficar fora do alcance de vandalismo e ver por cima de quem está na calçada. Já o display, para leitura confortável, fica com o centro a ~1,50 m (ESTIMATIVA de projeto; a faixa exata da NBR 9050:2020 não foi confirmada, então o texto não cita norma). Separar resolve as duas coisas: a unidade de leitura baixa não guarda bateria nem eletrônica, só a tela atrás de policarbonato de 6 mm (produção) com parafusos antifurto, e quem tem baixa visão, é idoso ou cadeirante lê sem olhar para cima. Antes (uma única caixa com a tela no alto) a leitura exigia olhar para cima. Decisão do dono; a pendência de altura foi resolvida.
+- **Por que duas unidades.** Painel, bateria, LED e espelho precisam estar altos (a partir de 2,74 m: valor de projeto, não de norma) para ficar fora do alcance de vandalismo e ver por cima de quem está na calçada. Já o display, para leitura confortável, fica com o centro a ~1,50 m (ESTIMATIVA de projeto; a faixa exata da NBR 9050:2020 não foi confirmada, então o texto não cita norma). Separar resolve as duas coisas: a unidade de leitura baixa não guarda bateria nem eletrônica, só a tela atrás de policarbonato de 6 mm (produção) com parafusos antifurto, e quem tem baixa visão, é idoso ou cadeirante lê sem olhar para cima. Com uma única caixa e a tela no alto, a leitura exigiria olhar para cima.
 - **Por que e-ink.** Consome só na atualização, é legível sob sol direto e não tem backlight que atraia vandalismo ou ofusque. É o tipo de display usado em pilotos solares de pontos de ônibus em outras cidades (Sydney, Filadélfia/SEPTA, Dubai; links em `pesquisa/referencias_visuais.md`; fontes de fornecedor e imprensa setorial).
 - **Por que 23°.** Latitude de SP (cerca de 23,5° S). Inclinação igual à latitude maximiza a geração anual de painel fixo voltado ao norte (CRESESB/SunData; slides de curso da USP citam 23° como ótimo para SP). Ajuda também a escorrer chuva e poeira.
 - **Por que PIR para a luz.** A luz fica apagada quase toda a noite (economia de energia) e acende quando alguém chega.
@@ -155,125 +161,63 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 | Painel comercial de previsão | Só 12 pontos piloto em SP; preço não encontrado |
 | App ou QR para a previsão | Reintroduz o problema do QR e exige celular |
 
-### 5. O que é fabricado agora (kit mínimo)
-
-[DECIDIDO 2026-11-11] Fabricar agora só duas peças, que juntas formam o protótipo da **unidade de leitura** e cumprem a rubrica (1 peça a laser + 1 impressa em 3D):
-
-- **Laser:** `painel_frontal_tela` (corte e gravação; simula a tela e-ink).
-- **Impressão 3D:** `moldura_display` (~1 h 37 min, ~41 g, ESTIMATIVA por volume, ±40%; `fabricacao/LEIA-ME.txt`).
-
-O CAD completo (9 STL e 4 peças de laser, ~128 h de impressão no total, ESTIMATIVA) fica nos arquivos de `fabricacao/` como material disponível e opcional, publicado no MakerWorld junto com o kit mínimo. Render do kit: `renders/kit_minimo.png`.
+O que é fabricado (kit mínimo: `painel_frontal_tela` e `moldura_display`) está na seção 5 do relatório.
 
 
-## 5. Fabricação: arquivos e peças
+## 5. Etapa 05: Peças fabricadas, arquivos de fabricação
 
-**Kit mínimo fabricado:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Juntas formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 impressa em 3D. O CAD completo (9 STL e 4 peças de laser, ~128 h de impressão no total, estimativa) está nos arquivos abaixo como material disponível e opcional.
+[DECIDIDO 2026-11-11] **Kit mínimo:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Montadas, formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 em 3D. O CAD completo (10 STL e 5 peças de laser, já contando as do kit e o teste de encaixe; ~128 h de impressão no total, estimativa) fica como material opcional. Pasta do kit no GitHub: [fabricacao/kit_minimo](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo).
 
 ![Render do kit mínimo (painel frontal a laser + moldura impressa)](../renders/kit_minimo.png)
 
-Todos os arquivos no repositório:
+### 5.1 Procedimento de fabricação
 
-- impressao_3d/abracadeira_frente.stl (72 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_frente.stl
-- impressao_3d/abracadeira_tras.stl (57 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_tras.stl
-- impressao_3d/alojamento_led_pir.stl (27 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/alojamento_led_pir.stl
-- impressao_3d/caixa_display.stl (102 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/caixa_display.stl
-- impressao_3d/caixa_eletronica.stl (111 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/caixa_eletronica.stl
-- impressao_3d/calco_poste.stl (13 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/calco_poste.stl
-- impressao_3d/moldura_display.stl (67 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_display.stl
-- impressao_3d/moldura_espelho.stl (50 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_espelho.stl
-- impressao_3d/suporte_solar_inclinado.stl (32 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/suporte_solar_inclinado.stl
-- laser/espelho_disco.dxf (18 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.dxf
-- laser/espelho_disco.svg (0 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.svg
-- laser/painel_frontal_tela.dxf (50 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.dxf
-- laser/painel_frontal_tela.svg (15 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.svg
-- laser/placa_parada_redesenhada.dxf (51 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.dxf
-- laser/placa_parada_redesenhada.svg (19 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.svg
-- laser/tampa_eletronica.dxf (19 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/tampa_eletronica.dxf
-- laser/tampa_eletronica.svg (1 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/tampa_eletronica.svg
+1. **Teste de encaixe primeiro.** Imprimir e cortar a peça de teste (`kit_minimo/teste_encaixe.stl` e `teste_encaixe.dxf/.svg`) antes das peças reais. Ela serve para validar o encaixe do painel na moldura sem gastar a peça real (detalhes em `kit_minimo/LEIA-ME.txt`).
+2. **Medir e ajustar.** Com paquímetro, conferir se o painel de 3 mm assenta no rebaixo com folga de 0,3 mm por lado. Se apertar ou folgar, ajustar a folga em `cad/parametros.py` e regenerar.
+3. **Peças reais.** Cortar `painel_frontal_tela` (gravar primeiro, cortar depois) e imprimir `moldura_display`. Parâmetros de laser e de impressão estão em `kit_minimo/LEIA-ME.txt`.
+4. **Montagem com 4x M3x10 escareado + arruela + porca** nos furos alinhados (Ø3,5) do painel e da moldura, escareado 90° (detalhes: `kit_minimo/LEIA-ME.txt`).
+5. **Fotos** do corte, da moldura impressa e do conjunto montado, salvas em `campo/prototipo/` (nomes em `campo/LEIA-ME.md`).
+
+Para levar ao laboratório: [fabricacao/folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf), 1 página com as duas peças, materiais e parâmetros.
+
+### 5.2 Arquivos (DXF/SVG e STL)
+
+| Pasta (link) | Arquivos |
+| --- | --- |
+| [kit_minimo/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo) (fabricar primeiro) | LEIA-ME.txt (5 KB); moldura_display.3mf (13 KB); moldura_display.stl (60 KB); painel_frontal_tela.dxf (50 KB); painel_frontal_tela.svg (15 KB); teste_encaixe.dxf (19 KB); teste_encaixe.stl (16 KB); teste_encaixe.svg (1 KB) |
+| [folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf) | 1 página para o laboratório |
+| [impressao_3d/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d) (CAD completo, STL) | abracadeira_frente.stl (72 KB); abracadeira_tras.stl (57 KB); alojamento_led_pir.stl (27 KB); caixa_display.stl (102 KB); caixa_eletronica.stl (111 KB); calco_poste.stl (13 KB); moldura_display.stl (60 KB); moldura_espelho.stl (50 KB); suporte_solar_inclinado.stl (32 KB); teste_encaixe.stl (16 KB) |
+| [laser/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser) (CAD completo, DXF e SVG) | espelho_disco.dxf (18 KB); espelho_disco.svg (1 KB); painel_frontal_tela.dxf (50 KB); painel_frontal_tela.svg (15 KB); placa_parada_redesenhada.dxf (52 KB); placa_parada_redesenhada.svg (19 KB); tampa_eletronica.dxf (19 KB); tampa_eletronica.svg (1 KB); teste_encaixe.dxf (19 KB); teste_encaixe.svg (1 KB) |
+
+### 5.3 Tempos e massas (estimativas do CAD)
+
+Fonte: `fabricacao/LEIA-ME.txt`, texto integral no Apêndice C. Tempo e massa são estimativa por volume, com erro de cerca de 40%. As peças do kit mínimo levam "(kit)".
+
+| Peça | Processo | Dimensões (mm) | Tempo e massa (estimativa) |
+| --- | --- | --- | --- |
+| painel_frontal_tela (kit) | laser | 200.0 x 140.0 | ~9 min |
+| teste_encaixe (kit) | laser | 61.0 x 20.0 | ~5 min |
+| moldura_display (kit) | impressão 3D | 152.6 x 212.6 x 6.3 | ~1 h 38 min, ~42 g |
+| teste_encaixe (kit) | impressão 3D | 26.8 x 42.8 x 6.3 | ~0 h 08 min, ~4 g |
+| tampa_eletronica | laser | 120.0 x 90.0 | ~6 min |
+| placa_parada_redesenhada | laser | 400.0 x 300.0 | ~31 min |
+| espelho_disco | laser | 180.0 x 180.0 | ~7 min |
+| caixa_display | impressão 3D | 140.0 x 200.0 x 40.0 | ~9 h 30 min, ~244 g |
+| caixa_eletronica | impressão 3D | 90.0 x 120.0 x 45.0 | ~4 h 02 min, ~103 g |
+| suporte_solar_inclinado | impressão 3D | 134.4 x 186.0 x 69.0 | ~4 h 51 min, ~114 g |
+| alojamento_led_pir | impressão 3D | 40.0 x 90.0 x 28.0 | ~0 h 58 min, ~23 g |
+| moldura_espelho | impressão 3D | 109.1 x 188.8 x 240.4 | ~3 h 15 min, ~76 g |
+| abracadeira_frente | impressão 3D | 109.0 x 243.0 x 100.0 | ~14 h 19 min, ~368 g |
+| abracadeira_tras | impressão 3D | 103.0 x 243.0 x 100.0 | ~11 h 55 min, ~306 g |
+| calco_poste | impressão 3D | 94.8 x 190.6 x 96.0 | ~12 h 47 min, ~313 g |
+
+### 5.4 Pranchas das peças
 
 ![Prancha de peças (laser)](_prancha_laser.png)
 
 ![Prancha de peças (3d)](_prancha_3d.png)
 
-Especificação de fabricação (gerada pelo CAD):
-
-```
-FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
-
-Poste: D170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada D150-190) | placa 300x400x2 mm
-Ordem vertical no poste (mm do chao): tela e-ink centro 1500 (altura dos olhos) < placa SPTrans 2300-2700 < unidade superior 2740-2949 (fora do alcance).
-Duas unidades, cada uma com a MESMA abracadeira + calco. Eletroduto metalico D20 liga as duas (so representado nos renders).
-
-==============================================================================
-KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.
-==============================================================================
-
-IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao.
-  moldura_display.stl: 152.6 x 212.6 x 6.3 mm | 38 cm3 | ~1 h 37 min, ~41 g (ESTIMATIVA +-40%)
-      material: PETG preto fosco | 3 paredes, 25% | sem suporte (piso frontal na mesa, aro para cima)
-  Dica: se faltar tempo, fatiar a 0,28 mm (~-30% de tempo) e 2 paredes.
-
-LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
-  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1625 mm2 | ~9 min 
-
-  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 37 min + laser ~9 min (ESTIMATIVAS).
-
-ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
-  Os 4 furos M3 do painel e da moldura estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x12 + porca M3 (cabeca rebaixada na frente) ou so encaixe; na caixa: 4x M3x16.
-  Fotografar: montado de frente (tela gravada na janela) e separado (moldura por tras + painel).
-
-==============================================================================
-CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.
-==============================================================================
-
-IMPRESSAO 3D (impressao_3d/*.stl). abracadeira_frente/tras e calco_poste valem para AS DUAS unidades (abracadeiras 2x cada; calco_poste.stl e UMA meia-casca: 4x no total).
-Folga de encaixe: 0.3 mm.
- UNIDADE DE LEITURA:
-  caixa_display.stl: 140.0 x 200.0 x 40.0 mm | 226 cm3 | ~9 h 30 min, ~244 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 25% (reforcada) | sem suporte (frente para cima); passagem do cabo flat em ponte curta
- UNIDADE SUPERIOR:
-  caixa_eletronica.stl: 90.0 x 120.0 x 45.0 mm | 96 cm3 | ~4 h 02 min, ~104 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima)
-  suporte_solar_inclinado.stl: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
-  alojamento_led_pir.stl: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
-  moldura_espelho.stl: 109.1 x 188.8 x 240.4 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
- COMUNS (abracadeira + calco, por unidade):
-  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 19 min, ~368 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
-  abracadeira_tras.stl: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~11 h 55 min, ~306 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
-  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 304 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
-      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; 1 STL = 1 meia-casca
-  Total CAD completo (kit + restante, com quantidades): ~128 h de impressao.
-
-Abracadeira: furo da luva dimensionado para D190; o calco de TPU compensa o poste menor (espessura 11.3 mm para D170; ~20 mm em D150; 0 em D190).
-Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
-
-LASER (CAD completo):
-  tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 18648 mm2 | ~38 min girada 90 graus para caber
-  espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
-Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
-           PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
-Unidades mm. Texto convertido em curvas (sem fonte).
-
-Parafusos e insertos (CAD completo; contar 2 abracadeiras):
-  M5x30 inox + porca M5 + arruela, 8x (2 abracadeiras x 4; producao: parafuso ANTIFURTO snake-eye/pino)
-  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x12, 4x (caixa -> bloco da abracadeira)
-  UNIDADE SUPERIOR: M3x12, 4x (caixa eletronica -> bloco) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR) | M3x12 + porca M3, 2x (braco do espelho)
-  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas e nos furos dos blocos.
-  Comprar: espelho convexo acrilico D180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5 pol Waveshare + driver | eletroduto metalico D20 mm.
-
-Unidade de leitura (producao): caixa reforcada (parede 3.2 mm), e-ink no rebaixo da placa-suporte, janela de policarbonato 6 mm no lugar do painel de laser, parafusos antifurto; sem bateria nem eletronica exposta. Cabo entra pelo prensa-cabo lateral +Y (D12).
-Unidade superior: caixa eletronica 120x90x45 mm (ESP32, controlador solar, 18650) fechada pela tampa a laser; cunha solar 23 graus (latitude de SP), face para o norte, painel ~3 W / 6 V colado no bolsao.
-Espelho: D180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.
-Producao: policarbonato anti-impacto, parafuso antifurto.
-```
-
-## 6. Protótipo fabricado: fotos
+## 6. Etapa 05: Peças fabricadas, fotos do protótipo
 
 ![Foto do protótipo 1: painel frontal cortado e gravado a laser (tela simulada)](../campo/prototipo/laser.jpg)
 
@@ -283,7 +227,7 @@ Producao: policarbonato anti-impacto, parafuso antifurto.
 
 ![Foto do protótipo 4 (opcional): unidade de leitura no poste ou em bancada, ao lado do original](../campo/prototipo/no_poste.jpg)
 
-## 7. Antes e depois e ODS
+## 7. Etapa 06: Antes e depois e ODS
 
 
 ### 1. Tabela antes x depois
@@ -328,7 +272,24 @@ Relação com o ODS já declarado do Zonari (ODS 11.7 e 9): o módulo estende 11
 - **Estado:** não implementada no app. É proposta de uso dos dados, não funcionalidade existente.
 
 
-## 8. Energia
+## 8. Etapa 06: Publicação no MakerWorld
+
+Link da publicação: LINK PENDENTE
+
+| Item da rubrica | Onde está | Estado |
+| --- | --- | --- |
+| Título (até 60 caracteres) | `textos/makerworld.md` | texto pronto para colar |
+| Descrição (PT e EN) | `textos/makerworld.md` | texto pronto para colar |
+| Fotos reais do protótipo | `campo/prototipo/` | depende da fabricação (seção 6) |
+| Arquivos (kit mínimo primeiro) | `fabricacao/kit_minimo/` e demais pastas (seção 5.2) | prontos no repositório |
+| Crédito da peça baixada | `textos/makerworld.md` | pendente: autor e licença a verificar no navegador |
+| Link no PDF | `campo/makerworld_link.txt` | pendente até a publicação |
+
+Rascunho completo (título, descrição, tags, arquivos, instruções de impressão e corte, crédito e passo a passo): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/textos/makerworld.md. Candidatos a peça baixada (bônus): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/pesquisa/makerworld_bonus.md.
+
+**Peça baixada (bônus):** nenhuma está integrada hoje. O crédito definitivo (nome da peça, autor, link, licença e função no módulo) entra na publicação e neste PDF.
+
+## 9. Apêndice A: Energia
 
 
 Todos os valores de consumo são ESTIMATIVA de projeto (corrente típica de datasheet/uso do ESP32 e do e-ink; nenhuma medição em bancada). A irradiação de SP é ESTIMATIVA (a consulta ao SunData/CRESESB não foi concluída; conferir em https://cresesb.cepel.br/sundata/ com lat -23,55 e lon -46,63, plano inclinado 23°).
@@ -393,7 +354,7 @@ Duas células 18650 em paralelo, capacidade real ~2.500 mAh cada (os anúncios d
 - Esses números devem ser medidos em bancada com um multímetro (corrente média em sono, em atualização e com LED) antes de dimensionar a produção.
 
 
-## 9. CAPEX e OPEX
+## 10. Apêndice B: CAPEX e OPEX
 
 
 Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoje redireciona para MakerHero (www.filipeflop.com responde 301 para www.makerhero.com). Páginas de busca da MakerHero e do Mercado Livre responderam 403 à leitura automática, e a Eletrogate e a Usinainfo só abriram por links de produto. Por isso vários itens ficam como ESTIMATIVA ou NÃO CONFIRMADO. Preço de loja muda; confirmar antes de comprar.
@@ -448,20 +409,96 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 | Manutenção | limpar painel, trocar bateria a cada 2-3 anos | ESTIMATIVA |
 
 
-## 10. Publicação no MakerWorld
+## 11. Links e Apêndice C
 
-Link da publicação: LINK PENDENTE
-
-A publicação reúne título, descrição em português e inglês, fotos reais do protótipo, o kit mínimo em destaque (`painel_frontal_tela` e `moldura_display`) mais o CAD completo como arquivos opcionais (STL e DXF/SVG) e o crédito da peça baixada. O rascunho completo (descrição, tags, instruções de impressão e de corte, crédito e passo a passo) está em https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/textos/makerworld.md.
-
-**Peça baixada (bônus):** os candidatos pesquisados estão em https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/pesquisa/makerworld_bonus.md, com autor e licença ainda por verificar (o MakerWorld bloqueou a leitura automática). O crédito definitivo (nome da peça, autor, link, licença e a função no módulo) é preenchido na publicação.
-
-## 11. Links
-
-- Pasta do projeto no repositório: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab
-- Arquivos de impressão 3D: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d
-- Arquivos de corte a laser: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser
+- Pasta do projeto: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab
+- Kit mínimo: [fabricacao/kit_minimo](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo)
+- Impressão 3D: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d
+- Corte a laser: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser
 - CAD paramétrico (Python): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/cad
 - MVP do Zonari: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
 - MakerWorld: LINK PENDENTE
 - API Olho Vivo (SPTrans): https://www.sptrans.com.br/desenvolvedores/
+
+### Apêndice C: Especificação de fabricação (gerada pelo CAD)
+
+```
+FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
+
+Poste: D170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada D150-190) | placa 300x400x2 mm
+Ordem vertical no poste (mm do chao): tela e-ink centro 1500 (altura dos olhos) < placa SPTrans 2300-2700 < unidade superior 2740-2949 (fora do alcance).
+Duas unidades, cada uma com a MESMA abracadeira + calco. Eletroduto metalico D20 liga as duas (so representado nos renders).
+
+==============================================================================
+KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.
+==============================================================================
+
+IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao.
+  moldura_display.stl: 152.6 x 212.6 x 6.3 mm | 39 cm3 | ~1 h 38 min, ~42 g (ESTIMATIVA +-40%)
+      material: PETG preto fosco | 3 paredes, 25% | sem suporte (piso frontal na mesa, aro para cima)
+  PECA DE TESTE (fabricar ANTES, ~minutos): canto da moldura com o rebaixo e o furo M3 reais
+  teste_encaixe.stl: 26.8 x 42.8 x 6.3 mm | 3 cm3 | ~0 h 08 min, ~4 g (ESTIMATIVA +-40%)
+      material: PETG preto fosco (o mesmo da moldura) | 3 paredes, 25% | sem suporte (piso frontal na mesa)
+  Dica: se faltar tempo, fatiar a 0,28 mm (~-30% de tempo) e 2 paredes.
+
+LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
+  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1625 mm2 | ~9 min 
+  PECA DE TESTE (cortar ANTES): canto do painel + 3 linhas de gravacao + quadrado de 20 mm para medir o kerf
+  teste_encaixe.dxf/.svg: 61.0 x 20.0 mm | corte 187 mm, gravacao 34 mm2 | ~5 min 
+
+  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 38 min + laser ~9 min (ESTIMATIVAS).
+
+ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
+  Os 4 furos M3 (passagem 3.5 no painel e na moldura) estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x10 ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16. Detalhes: kit_minimo/LEIA-ME.txt.
+  Fotografar: montado de frente (tela gravada na janela) e separado (moldura por tras + painel).
+
+==============================================================================
+CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.
+==============================================================================
+
+IMPRESSAO 3D (impressao_3d/*.stl). abracadeira_frente/tras e calco_poste valem para AS DUAS unidades (abracadeiras 2x cada; calco_poste.stl e UMA meia-casca: 4x no total).
+Folga de encaixe: 0.3 mm.
+ UNIDADE DE LEITURA:
+  caixa_display.stl: 140.0 x 200.0 x 40.0 mm | 226 cm3 | ~9 h 30 min, ~244 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 4 paredes, 25% (reforcada) | sem suporte (frente para cima); passagem do cabo flat em ponte curta
+ UNIDADE SUPERIOR:
+  caixa_eletronica.stl: 90.0 x 120.0 x 45.0 mm | 96 cm3 | ~4 h 02 min, ~103 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima)
+  suporte_solar_inclinado.stl: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
+  alojamento_led_pir.stl: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
+  moldura_espelho.stl: 109.1 x 188.8 x 240.4 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
+ COMUNS (abracadeira + calco, por unidade):
+  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 19 min, ~368 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
+  abracadeira_tras.stl: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~11 h 55 min, ~306 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
+  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 304 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
+      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; 1 STL = 1 meia-casca
+  Total CAD completo (kit + restante, com quantidades): ~128 h de impressao.
+
+Abracadeira: furo da luva dimensionado para D190; o calco de TPU compensa o poste menor (espessura 11.3 mm para D170; ~20 mm em D150; 0 em D190).
+Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
+
+LASER (CAD completo):
+  tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
+  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 14112 mm2 | ~31 min girada 90 graus para caber
+  espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
+Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
+           PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
+Unidades mm. Texto convertido em curvas (sem fonte).
+
+Parafusos e insertos (CAD completo; contar 2 abracadeiras):
+  M5x30 inox + porca M5 + arruela, 8x (2 abracadeiras x 4; producao: parafuso ANTIFURTO snake-eye/pino)
+  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x12, 4x (caixa -> bloco da abracadeira)
+  UNIDADE SUPERIOR: M3x12, 4x (caixa eletronica -> bloco) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR) | M3x12 + porca M3, 2x (braco do espelho)
+  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas e nos furos dos blocos.
+  Comprar: espelho convexo acrilico D180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5 pol Waveshare + driver | eletroduto metalico D20 mm.
+
+Unidade de leitura (producao): caixa reforcada (parede 3.2 mm), e-ink no rebaixo da placa-suporte, janela de policarbonato 6 mm no lugar do painel de laser, parafusos antifurto; sem bateria nem eletronica exposta. Cabo entra pelo prensa-cabo lateral +Y (D12).
+Unidade superior: caixa eletronica 120x90x45 mm (ESP32, controlador solar, 18650) fechada pela tampa a laser; cunha solar 23 graus (latitude de SP), face para o norte, painel ~3 W / 6 V colado no bolsao.
+Espelho: D180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.
+Producao: policarbonato anti-impacto, parafuso antifurto.
+```

@@ -27,11 +27,11 @@ Limite dos dados: não há índice de crime por ponto de ônibus publicado pela 
 
 ## 4. Contexto visual (Street View)
 
-O diagnóstico não envolve visita noturna nem entrevistas. A situação noturna é inferida dos dados públicos acima e do Street View de paradas de bairro (busca: https://www.google.com/maps/search/ponto+de+onibus+sao+paulo; referências adicionais em `pesquisa/referencias_visuais.md`). Cada print de Street View usado deve citar o endereço e a data da imagem. **Foto de campo de dia: pendente (ver seção 5).**
+O diagnóstico não envolve visita noturna nem entrevistas. A situação noturna é inferida dos dados públicos acima e do Street View de paradas de bairro (busca: https://www.google.com/maps/search/ponto+de+onibus+sao+paulo; referências adicionais em `pesquisa/referencias_visuais.md`). Cada print de Street View usado deve citar o endereço e a data da imagem. **Foto de campo de dia: pendente (ver 'Fotos de campo' abaixo).**
 
-## 5. Fotos de campo (dia) e medidas
+## 5. Fotos de campo (dia) e medidas (croqui)
 
-Fotos: ver `campo/LEIA-ME.md` para os nomes de arquivo. São três: ponto de longe, placa de perto, fixação no poste.
+As três fotos (ponto de longe, placa de perto, fixação no poste) e o croqui cotado estão no início desta seção do relatório; nomes de arquivo em `campo/LEIA-ME.md`.
 
 | Medida | Valor usado no CAD hoje | Situação |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Fotos: ver `campo/LEIA-ME.md` para os nomes de arquivo. São três: ponto de lon
 | Circunferência do poste (`POSTE_CIRC`) | valor padrão (diâmetro estimado 150-190 mm a 2 m; tabela NBR 8451 não extraída) | medida de campo pendente |
 | Espessura da chapa (`PLACA_E`) | valor padrão | medida de campo pendente |
 | Altura de instalação da placa (`ALTURA_INSTALACAO`) | valor padrão | medida de campo pendente |
-| Altura da base da unidade superior | 2.400 mm ou mais | requisito do projeto (decisão), não é norma |
+| Altura da unidade superior (espelho no ponto mais baixo) | 2.740 mm ou mais | requisito do projeto (decisão), não é norma |
 | Altura do centro da tela (unidade de leitura) | ~1.500 mm | valor de projeto (ESTIMATIVA; faixa da NBR 9050 não confirmada) |
 
 As medidas da placa SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). Por isso a medida em campo, com trena e croqui, faz parte do entregável. O croqui cotado do original é gerado em `renders/cotas_original.png`.
