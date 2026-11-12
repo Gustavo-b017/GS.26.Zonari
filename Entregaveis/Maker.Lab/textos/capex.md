@@ -26,13 +26,13 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 | Fiação, eletroduto metálico e conectores entre as duas unidades | cabo do e-ink até a caixa superior | ESTIMATIVA R$ 20-30 | n/d |
 | Policarbonato compacto 3 mm (produção) | anti-impacto | R$ 187-220 por m2 (anúncios do Mercado Livre sem URL exata; `pesquisa/capex.md`) | https://lista.mercadolivre.com.br/ |
 | Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm | ESTIMATIVA R$ 30 (usina de corte a laser cobra à parte) | n/d |
-| Filamento PETG + TPU | ~1,45 kg nas 9 STL (~129 h de impressão, estimativa do `fabricacao/LEIA-ME.txt`; calço em TPU ~0,31 kg) | ESTIMATIVA R$ 150-220 (PETG R$ 100-150/kg; TPU mais caro) | n/d |
+| Filamento PETG + TPU | ~3,23 kg com quantidades do `fabricacao/LEIA-ME.txt` (~129 h de impressão): PETG ~1,98 kg + TPU ~1,25 kg (calço 4x de ~313 g) | ESTIMATIVA R$ 323-485 (R$ 100-150/kg, mesmo preço do PETG aplicado ao TPU; TPU costuma ser mais caro, então pode estar subestimado) | n/d |
 | Parafusos M3/M5, porcas, abraçadeira inox, parafuso antifurto | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
 | Módulo LTE SIM7600 | Cat-4 | NÃO ENCONTRADO em R$. Referência fora do Brasil: EUR 84,90 (Botnroll). ESTIMATIVA R$ 400-500 | https://botnroll.com/pt/gsm/5313-m-dulo-comunica-es-cat4-sim7600g-h-4g-150mbps-50mbps-e-posicionamento-gnss-dfrobot-tel0162.html |
 
 ## 3. Total
 
-**Protótipo (1 unidade, Wi-Fi, sem LTE, sem frete): R$ 965 a R$ 1.430 (ESTIMATIVA; o kit mínimo de fabricação, só laser + moldura do display, usa uma fração do filamento e da chapa).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapa laser 30; filamento 150-220; parafusos 25. O e-paper responde por 47-52% do total e a impressão 3D por ~15%. Com LTE: +R$ 400-500 (ESTIMATIVA).
+**Protótipo (1 unidade, Wi-Fi, sem LTE, sem frete): R$ 1.138 a R$ 1.695 (ESTIMATIVA; o kit mínimo de fabricação, só laser + moldura do display, usa uma fração do filamento e da chapa).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapa laser 30; filamento 323-485; parafusos 25. O e-paper responde por 40-44% do total e a impressão 3D por ~28%. Com LTE: +R$ 400-500 (ESTIMATIVA).
 
 **Produção (lote de 100, sem LTE): R$ 450 a R$ 700 por unidade (ESTIMATIVA de baixa confiança, sem cotação).** Premissas: e-paper em atacado (R$ 250-400), policarbonato e parafuso antifurto (+R$ 100), restante como no protótipo com desconto de escala. Com LTE e painel de 5 W: +R$ 250-400.
 
