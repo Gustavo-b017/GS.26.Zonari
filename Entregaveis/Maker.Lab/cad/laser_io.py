@@ -1,6 +1,6 @@
 """Itens 2D de laser e exportacao DXF/SVG leves. Item = (camada, geometria shapely auxiliar, nativo).
 nativo: ("c", x, y, r) circulo | ("rr", x, y, w, h, r) retangulo de CORTE (r>0 = cantos em arco) | ("path", Path, tol) gravacao em curvas.
-CORTE (vermelho, DXF cor 1) = so CIRCLE e LWPOLYLINE com bulge. GRAVACAO (preto, cor 7) = CIRCLE + Paths (texto, icone, molduras):
+CORTE (vermelho, DXF cor 1) = CIRCLE e LWPOLYLINE (bulge ou linhas retas, ex.: linguetas). GRAVACAO (preto, cor 7) = CIRCLE + Paths (texto, icone, molduras):
 SVG com Bezier nativa (M/L/Q/C/Z), DXF com LWPOLYLINE fechada + bulge (Bezier -> arcos, laser_curvas.py); preenchimento par/impar
 (contorno externo + furos internos, sem sobreposicao). A shapely `g` serve so a limites, area e previa."""
 import math
@@ -79,6 +79,13 @@ def grav(*paths, tol=TOL):
     return (GRAV, _geom(path), ("path", path, tol))
 
 
+def corte_poly(pts):
+    """Contorno de CORTE em linhas retas (ex.: chapa com linguetas): LWPOLYLINE fechada sem bulge; SVG <path> sem preenchimento."""
+    pts = list(pts)
+    path = MPath(pts + [pts[0]], [MPath.MOVETO] + [MPath.LINETO] * (len(pts) - 1) + [MPath.CLOSEPOLY])
+    return (CORTE, Polygon(pts), ("path", path, TOL))
+
+
 def mover(itens, M):
     """Aplica a matriz afim [a,b,d,e,xo,yo] (so rotacao de 90 graus + escala uniforme + translacao) a geometria e nativos."""
     a, b, d, e, xo, yo = M
@@ -125,9 +132,8 @@ def _rr_pts(x, y, w, h, r):
 def salvar(nome, itens, pasta):
     """Grava pasta/nome.dxf e pasta/nome.svg. Retorna dict com tamanho (mm), escala e metricas."""
     itens, w, h, esc, girou = ajustar_chapa(itens)
-    assert all(n[0] != "path" for l, _, n in itens if l == CORTE), f"{nome}: corte so com circulo/retangulo nativo"
     corte_x_gravacao(nome, itens)
-    doc = ezdxf.new("R2010")
+    doc = ezdxf.new("R2000")
     doc.units = ezdxf.units.MM
     doc.layers.add(CORTE, color=1)
     doc.layers.add(GRAV, color=7)

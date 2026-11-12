@@ -21,7 +21,7 @@ def _aneis(g):
                 yield list(r.coords)
 
 
-KIT = {"moldura_display", "painel_frontal_tela"}   # kit minimo (fabricar agora)
+KIT = {"moldura_display", "painel_frontal_tela", "placa_rota"}   # kit minimo (fabricar agora)
 
 
 def _destaque(ax):
@@ -44,8 +44,9 @@ def prancha(impressao, laser_itens, pasta):
         desenhar(ax, {nome: (m, COR)}, CAM)
         e = m.extents
         _titulo(ax, f"{nome}\n{e[0]:.0f} x {e[1]:.0f} x {e[2]:.0f} mm  |  {m.volume / 1000:.0f} cm³", nome)
+    cw = 20 // len(laser_itens)
     for i, (nome, (itens, w, h)) in enumerate(laser_itens.items()):
-        ax = fig.add_subplot(gs[2, i * 5:i * 5 + 5])
+        ax = fig.add_subplot(gs[2, i * cw:i * cw + cw])
         for lay, g, _ in itens:
             if lay == "CORTE":
                 for a in _aneis(g):

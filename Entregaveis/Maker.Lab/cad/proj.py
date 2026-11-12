@@ -29,7 +29,7 @@ def triangulos(partes, cam, max_edge=22.0, bias=None):
     pol, cor, dep = [], [], []
     for nome, (m, c) in partes.items():
         nome = nome.split("/")[-1]          # chaves 'leit/caixa_display' -> 'caixa_display'
-        if max_edge and nome not in ("tela_gravacao", "pessoa") and m.extents.max() > max_edge:
+        if max_edge and nome not in ("tela_gravacao", "pessoa", "placa_gravacao") and m.extents.max() > max_edge:
             m = m.subdivide_to_size(max_edge=max_edge)
         n = m.face_normals
         f = (n @ cam.d) > 1e-4

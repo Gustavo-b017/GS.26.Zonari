@@ -12,6 +12,8 @@ import leiame
 import teste_encaixe
 import verificar_arquivos
 import verificar_encaixe
+import verificar_totem
+import parametros as p
 import montagem
 import render3d
 import render_expl
@@ -26,13 +28,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 STL, LASER, REND = RAIZ / "fabricacao" / "impressao_3d", RAIZ / "fabricacao" / "laser", RAIZ / "renders"
 
 
-def verificar(red):
-    """Alturas do redesign: unidade superior >= 2,4 m (incluindo o espelho), tela abaixo da placa."""
-    zmin = min(m.bounds[0][2] for k, (m, _) in red.items() if k.startswith("sup/") and "abracadeira" not in k)
-    assert zmin >= 2400.0, f"unidade superior chega a {zmin:.0f} mm"
-    ztela = max(m.bounds[1][2] for k, (m, _) in red.items() if k.startswith("leit/"))
-    assert ztela < red["placa"][0].bounds[0][2], "unidade de leitura colide com a placa"
-    print(f"alturas: tela topo {ztela:.0f} | placa {red['placa'][0].bounds[0][2]:.0f} | unidade superior desde {zmin:.0f} mm")
+def verificar(red, lz):
+    """Alturas do redesign (sem as chapas de fixacao); zonas, furos e mesas via verificar_totem."""
+    zmin = min(m.bounds[0][2] for k, (m, _) in red.items() if k.startswith("sup/") and "chapa_vertical" not in k and k != "sup/barras")
+    zl = [m.bounds[1][2] for k, (m, _) in red.items() if k.startswith("leit/")]
+    print(f"alturas: tela centro {p.Z_TELA_C:.0f} | topo da leitura {max(zl):.0f} | unidade superior desde {zmin:.0f} mm | totem {p.TOTEM_A:.0f}")
+    print(verificar_totem.verificar(red, lz))
 
 
 def main():
@@ -48,15 +49,16 @@ def main():
     print("laser ok:", len(lz) + 1)
     print(chr(10).join(verificar_encaixe.verificar(STL / "moldura_display.stl", LASER / "painel_frontal_tela.dxf")))
     leiame.leia_me(stl, lz, lt, RAIZ / "fabricacao")
-    kit = kit_minimo.montar(RAIZ, imp, stl, lz["painel_frontal_tela"], lt)
+    kit = kit_minimo.montar(RAIZ, imp, stl, lz["painel_frontal_tela"], lt, lz["placa_rota"])
     print("arquivos verificados:", verificar_arquivos.verificar([*STL.glob("*.stl"), *LASER.glob("*"), *kit.glob("*.*")]))
     orig, red = original_partes(), montagem.redesign_partes(locais)
-    verificar(red)
+    verificar(red, lz)
     render3d.renders(orig, red, REND)
     render_expl.explodida(locais, REND)
     render_kit.kit_minimo(REND)
     render_kit.miniaturas(REND)
     render_dxf.dxf_png(kit / "painel_frontal_tela.dxf", REND / "kit_painel_dxf.png")
+    render_dxf.dxf_png(kit / "placa_rota.dxf", REND / "kit_placa_dxf.png")
     render_dxf.dxf_png(kit / "teste_encaixe.dxf", REND / "kit_teste_dxf.png")
     s3 = {n: v for n, _, v in stl}
     folha.gerar(RAIZ / "fabricacao" / "folha_fabricacao.pdf", REND,

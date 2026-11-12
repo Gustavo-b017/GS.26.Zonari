@@ -40,17 +40,17 @@ def gerar(destino, rend, tempos):
     pdf.set_font("helvetica", "", 8.5)
     pdf.set_text_color(*CINZA)
     pdf.set_xy(10, 15)
-    pdf.multi_cell(190, 3.8, "1 peça a laser (painel_frontal_tela) + 1 impressa 3D (moldura_display). Parâmetros de máquina = PONTO DE PARTIDA: confirmar no teste. Detalhes: kit_minimo/LEIA-ME.txt", new_x="LMARGIN")
+    pdf.multi_cell(190, 3.8, "2 peças a laser (painel_frontal_tela, placa_rota) + 1 impressa 3D (moldura_display). Parâmetros de máquina = PONTO DE PARTIDA: confirmar no teste. Detalhes: kit_minimo/LEIA-ME.txt", new_x="LMARGIN")
     pdf.set_text_color(0)
     # miniaturas
-    imgs = (("painel_frontal_tela (laser)", "kit_painel_dxf.png"), ("moldura + painel montados", "kit_montado.png"),
-            ("TESTE: canto do painel + kerf (laser)", "kit_teste_dxf.png"), ("TESTE: canto da moldura (3D)", "kit_teste_3d.png"))
+    imgs = (("painel_frontal_tela (laser)", "kit_painel_dxf.png"), ("placa_rota (laser)", "kit_placa_dxf.png"), ("moldura + painel montados", "kit_montado.png"),
+            ("TESTE: painel + kerf (laser)", "kit_teste_dxf.png"), ("TESTE: moldura (3D)", "kit_teste_3d.png"))
     for i, (leg, f) in enumerate(imgs):
-        x = 10 + i * 48
-        pdf.image(str(rend / f), x=x, y=23, w=45, h=34, keep_aspect_ratio=True)
+        x = 10 + i * 38.5
+        pdf.image(str(rend / f), x=x, y=23, w=36, h=34, keep_aspect_ratio=True)
         pdf.set_font("helvetica", "I", 7)
         pdf.set_xy(x, 57.5)
-        pdf.cell(45, 3.5, leg, align="C")
+        pdf.cell(36, 3.5, leg, align="C")
     # coluna esquerda: cotas, ferragens
     y = _sec(pdf, 10, 64, 92, "Cotas principais (mm)")
     y = _linhas(pdf, 10, y, 92, [
@@ -64,6 +64,7 @@ def gerar(destino, rend, tempos):
     y = _sec(pdf, 10, y + 1, 92, "Fixação (só as 2 peças)")
     y = _linhas(pdf, 10, y, 92, [
         "Parafuso entra pela FRENTE (cabeça escareada no piso) > moldura > painel > arruela > porca por trás.",
+        f"Placa de rota ({p.PLACA_W:.0f} x {p.PLACA_H:.0f}, MDF 3): chapa frontal do sanduiche, 4 furos M6 fora da secao do totem; barras M6x{p.BARRA_L:.0f} + EVA 2 mm (comprar).",
         "Entrar com os 4 sem apertar; apertar em cruz só até firmar (MDF amassa, acrílico trinca)."])
     # coluna direita: parametros
     y2 = _sec(pdf, 108, 64, 92, "Laser CO2 40-60 W (ponto de partida)")
@@ -85,7 +86,7 @@ def gerar(destino, rend, tempos):
     y = _linhas(pdf, 10, y, 190, [
         f"1) Imprimir teste_encaixe.stl (~{tempos['teste'][0]}) e cortar teste_encaixe.dxf na MESMA chapa das peças reais.",
         "2) Medir o quadrado (kerf); encaixar o canto do painel no canto da moldura; passar um M3 pelos dois furos; ver se a cabeça fica rente.",
-        "3) Ajustar parâmetros se preciso; então cortar painel_frontal_tela.dxf/.svg e imprimir moldura_display.stl/.3mf.",
+        "3) Ajustar parâmetros se preciso; então cortar painel_frontal_tela e placa_rota (.dxf/.svg) e imprimir moldura_display.stl/.3mf.",
         "4) Montar com 4x M3x10 escareado + arruela + porca e fotografar."], tam=9.5, h=4.8)
     y = _sec(pdf, 10, y + 1, 190, "Checklist de fotos (salvar em campo/prototipo/)")
     pdf.set_font("helvetica", "", 9)

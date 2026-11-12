@@ -10,6 +10,7 @@ from matplotlib.patches import Arc
 import parametros as p
 import pecas_leitura as m1
 import pecas_solar_espelho as m2
+import pecas_superior as sup
 
 INK = "#1b1f24"
 # (eixo horizontal, eixo vertical, eixo de profundidade, sentido: +1 = maior valor fica mais perto do observador)
@@ -57,18 +58,15 @@ def cota(ax, a, b, txt, off, rot=None, fs=9):
 
 
 def _base(ax, nome):
-    r = p.POSTE_R
+    z0 = p.TOTEM_A * 0.0
     if nome == "frontal":
-        cota(ax, (p.PLACA_L / 2, p.Z_PLACA0), (p.PLACA_L / 2, p.Z_PLACA1), f"{p.PLACA_A:.0f}", (60, 0))
-        cota(ax, (-p.PLACA_L / 2, p.Z_PLACA0), (p.PLACA_L / 2, p.Z_PLACA0), f"placa {p.PLACA_L:.0f}", (0, -40))
-        cota(ax, (-r, p.POSTE_Z0 + 30), (r, p.POSTE_Z0 + 30), f"poste Ø{p.POSTE_D:.0f} (circ. {p.POSTE_CIRC:.0f})", (0, -22))
+        cota(ax, (-p.TOTEM_L / 2, z0 + 30), (p.TOTEM_L / 2, z0 + 30), f"totem {p.TOTEM_L:.0f}", (0, 22))
+        cota(ax, (p.TOTEM_L / 2, 0), (p.TOTEM_L / 2, p.TOTEM_A), f"totem {p.TOTEM_A:.0f}", (150, 0))
+        for z, t in ((p.FOLHA_Z0, f"folha de horários {p.FOLHA_Z0:.0f}-{p.FOLHA_Z1:.0f}"), (p.CAD_C, f"cadeirante (centro {p.CAD_C:.0f})"), (p.BUS_C, f"ônibus (centro {p.BUS_C:.0f})")):
+            ax.text(p.TOTEM_L / 2 + 15, z, t, fontsize=8, color="#555", va="center")
     else:
-        cota(ax, (-r, p.POSTE_Z0 + 30), (r, p.POSTE_Z0 + 30), f"Ø{p.POSTE_D:.0f}", (0, -22))
-        cota(ax, (r, p.Z_PLACA0 + 30), (p.PLACA_X0, p.Z_PLACA0 + 30), f"{p.PLACA_AFAST:.0f}", (0, -22))
-        ax.annotate(f"chapa {p.PLACA_E:.0f}", xy=(p.PLACA_X0 + 1, p.Z_PLACA0 + 150), xytext=(p.PLACA_X0 + 60, p.Z_PLACA0 + 150),
-                    arrowprops=dict(arrowstyle="-", color=INK), fontsize=9, va="center", color=INK)
-    ax.text(0, p.POSTE_Z0 - 38,
-            f"base da placa: {p.ALTURA_INSTALACAO:.0f} mm do chão (z=0 fora do corte)", fontsize=8, color="#555", ha="center")
+        cota(ax, (-p.TOTEM_P / 2, 30), (p.TOTEM_P / 2, 30), f"{p.TOTEM_P:.0f}", (0, 22))
+        ax.text(0, -38, f"totem retangular oco {p.TOTEM_L:.0f} x {p.TOTEM_P:.0f} x {p.TOTEM_A:.0f}, parede {p.TOTEM_PAREDE:.0f}", fontsize=8, color="#555", ha="center")
 
 
 def _nivel(ax, z, txt, x0, x1):
@@ -78,30 +76,31 @@ def _nivel(ax, z, txt, x0, x1):
 
 def _redesign(ax, nome):
     zl, zs = p.Z_TELA_C, p.Z_SUP_C
-    zt, zb = zs + p.EL_A / 2 + p.SOL_ZB, zs - p.EL_A / 2 - p.LED_A
+    zt = zs + p.EL_A / 2 + p.SOL_ZB
     xf = m1.XF
+    xs = sup.XF
     if nome == "frontal":
-        _nivel(ax, zl, f"centro da tela: {zl:.0f} mm", -340, 340)
+        _nivel(ax, zl, f"centro da tela (face traseira): {zl:.0f} mm", -340, 340)
         _nivel(ax, p.Z_SUP0, f"base da unid. superior: {p.Z_SUP0:.0f} mm", -340, 340)
+        _nivel(ax, p.TOTEM_A, f"topo do totem: {p.TOTEM_A:.0f} mm", -340, 340)
         cota(ax, (-p.CX_L / 2, zl + p.CX_A / 2), (p.CX_L / 2, zl + p.CX_A / 2), f"caixa {p.CX_L:.0f}", (0, 28), fs=8)
         cota(ax, (p.CX_L / 2, zl - p.CX_A / 2), (p.CX_L / 2, zl + p.CX_A / 2), f"{p.CX_A:.0f}", (30, 0), fs=8)
         cota(ax, (-p.EINK_VIS_L / 2, zl), (p.EINK_VIS_L / 2, zl), f"tela {p.EINK_VIS_L:.0f} x {p.EINK_VIS_A:.0f}", (0, 0), fs=8)
         cota(ax, (p.EL_L / 2, zs - p.EL_A / 2), (p.EL_L / 2, zs + p.EL_A / 2), f"caixa {p.EL_L:.0f} x {p.EL_A:.0f}", (50, 0), fs=8)
         yc = m2.CENTRO[1]
         cota(ax, (yc - p.ESPELHO_D / 2, zs + p.ESPELHO_D / 2 + 5), (yc + p.ESPELHO_D / 2, zs + p.ESPELHO_D / 2 + 5), f"espelho Ø{p.ESPELHO_D:.0f}", (0, 20), fs=8)
-        cota(ax, (p.PLACA_L / 2 + 20, p.Z_PLACA1), (p.PLACA_L / 2 + 20, p.Z_SUP0), f"{p.Z_SUP0 - p.Z_PLACA1:.0f}", (110, 0), fs=7)
-        cota(ax, (-p.PLACA_L / 2 - 20, zl + p.CX_A / 2), (-p.PLACA_L / 2 - 20, p.Z_PLACA0), f"{p.Z_PLACA0 - zl - p.CX_A / 2:.0f}", (-30, 0), fs=8)
+        cota(ax, (-p.PLACA_W / 2 - 20, p.PLACA_Z0), (-p.PLACA_W / 2 - 20, p.PLACA_Z1), f"placa/chapa {p.PLACA_W:.0f} x {p.PLACA_H:.0f}", (-40, 0), fs=8)
     else:
         xfr = xf + p.CX_P + p.LASER_E + p.FOLGA + p.MOLD_E
-        cota(ax, (xf, zl - p.CX_A / 2), (xfr, zl - p.CX_A / 2), f"leitura {xfr - xf:.0f}", (0, -25), fs=8)
-        cota(ax, (xf, zs - p.EL_A / 2 - p.LED_A), (xf + p.EL_P + p.EL_TAMPA_E, zs - p.EL_A / 2 - p.LED_A), f"eletrônica {p.EL_P + p.EL_TAMPA_E:.0f}", (0, -22), fs=8)
-        cota(ax, (xf, zt + 5), (xf + m2.X1, zt + 5), f"{m2.X1:.0f}", (0, 25), fs=8)
-        cota(ax, (xf + m2.X1 + 12, zs + p.EL_A / 2), (xf + m2.X1 + 12, zt), f"{m2.ZB:.0f}", (30, 0), fs=8)
-        fx, fz = xf + m2.X1, zs + p.EL_A / 2 + p.SOL_HF
+        cota(ax, (-xf, zl - p.CX_A / 2), (-xfr, zl - p.CX_A / 2), f"leitura {xfr - xf:.0f}", (0, -25), fs=8)
+        cota(ax, (xs, zs - p.EL_A / 2 - p.CAP_E - p.LED_A), (xs + p.EL_P + p.EL_TAMPA_E, zs - p.EL_A / 2 - p.CAP_E - p.LED_A), f"eletrônica {p.EL_P + p.EL_TAMPA_E:.0f}", (0, -22), fs=8)
+        cota(ax, (xs, zt + 5), (xs + m2.X1, zt + 5), f"{m2.X1:.0f}", (0, 25), fs=8)
+        cota(ax, (xs + m2.X1 + 12, zs + p.EL_A / 2), (xs + m2.X1 + 12, zt), f"{m2.ZB:.0f}", (30, 0), fs=8)
+        fx, fz = xs + m2.X1, zs + p.EL_A / 2 + p.SOL_HF
         ax.plot([fx, fx - 60], [fz, fz], "--", color=INK, lw=0.8)
         ax.add_patch(Arc((fx, fz), 90, 90, theta1=180 - p.SOL_ANG, theta2=180, color=INK, lw=1))
         ax.text(fx - 52, fz + 8, f"{p.SOL_ANG:.0f}°", fontsize=10, color=INK)
-        cota(ax, (xf, zs - p.EL_A / 2 - p.LED_A), (xf, zs - p.EL_A / 2), f"LED/PIR {p.LED_A:.0f}", (140, 0), fs=8)
+        cota(ax, (p.XL_LED, zs - p.EL_A / 2 - p.CAP_E - p.LED_A), (p.XL_LED, zs - p.EL_A / 2 - p.CAP_E), f"LED/PIR {p.LED_A:.0f}", (60, 0), fs=8)
 
 
 def gerar(partes, nome, extra, lim, pasta):
@@ -116,7 +115,7 @@ def gerar(partes, nome, extra, lim, pasta):
         h = VISTAS[v][0]
         ax.set_xlim(lim[0][h] - 90, lim[1][h] + 90)
         ax.set_ylim(lim[0][2] - 60, lim[1][2] + 40)
-        ax.set_title("Vista frontal (de +X)" if v == "frontal" else "Vista lateral (de -Y, lado do espelho)", fontsize=11, color=INK)
-    fig.suptitle(f"{nome.upper()} - cotas em mm | poste Ø{p.POSTE_D:.0f} mm", fontsize=14, color=INK)
+        ax.set_title("Vista frontal (de +X)" if v == "frontal" else "Vista lateral (de -Y; +X = face frontal)", fontsize=11, color=INK)
+    fig.suptitle(f"{nome.upper()} - cotas em mm | totem {p.TOTEM_L:.0f} x {p.TOTEM_P:.0f} mm", fontsize=14, color=INK)
     fig.savefig(pasta / f"cotas_{nome}.png", dpi=150, bbox_inches="tight")
     plt.close(fig)

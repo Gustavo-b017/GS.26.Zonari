@@ -1,8 +1,9 @@
 """Pecas 2D para corte/gravacao a laser -> DXF + SVG (exportacao leve: laser_io.py).
 Convencao: CORTE = vermelho (DXF cor 1, SVG stroke #ff0000); GRAVACAO = preto (DXF cor 7, SVG fill #000000).
-Tela/placa so com o essencial (ponto, 2 linhas com minutos, icone): menos vertices = laser mais rapido."""
+Tela so com o essencial (ponto, 2 linhas com minutos, icone): menos vertices = laser mais rapido."""
+import chapas
 import parametros as p
-from laser_io import CORTE, GRAV, ajustar_chapa, circ, grav, rr, rrpath, salvar, texto
+from laser_io import CORTE, GRAV, ajustar_chapa, circ, corte_poly, grav, rr, rrpath, salvar, texto
 
 LINHAS = (("875A-10", "4 min"), ("875P-10", "12 min"))
 
@@ -46,24 +47,57 @@ def painel_frontal():
     return it
 
 
-def placa_parada():
-    """Placa de parada redesenhada (hierarquia: ponto > linha > tempo)."""
-    W, H = p.PLACA_L, p.PLACA_A
-    T = 0.1   # texto grande (20-30 mm): tolerancia maior, mesmo aspecto liso
-    it = [rr(CORTE, 0, 0, W, H, 0.04 * W)]
-    for yy in (p.FITA_RECUO, H - p.FITA_RECUO):
-        it += [circ(CORTE, W / 2 + dx, yy, 5.5) for dx in (-p.CALCO_Y / 3, p.CALCO_Y / 3)]
-    m = 0.04 * W
-    it.append(_moldura(m, m, W - 2 * m, H - 2 * m, 1.2))
-    yf = H - p.FITA_RECUO + 5.5 + 8.0   # faixa do titulo acima dos furos de corte da fita (borda do furo + 8 mm)
-    it.append(grav(rrpath(0.08 * W, yf, 0.84 * W, 0.075 * H, 0.015 * W), texto("PARADA", W / 2, yf + 4.8, 0.07 * H, "c", True), tol=T))
-    it.append(grav(texto("PONTO 12345", 0.08 * W, 0.70 * H, 0.055 * H, negrito=True), tol=T))
-    it += onibus(0.69 * W, 0.62 * H, 0.23 * W)
-    it.append(grav(rrpath(0.08 * W, 0.595 * H, 0.84 * W, 0.004 * H)))
-    for i, (linha, tempo) in enumerate(LINHAS):
-        b = 0.50 * H - 0.18 * H * i
-        it.append(grav(texto(linha, 0.08 * W, b, 0.055 * H, negrito=True), tol=T))
-        it.append(grav(texto(tempo, 0.92 * W, b, 0.07 * H, "r", True), tol=T))
+def _furos_barra(zs):
+    """Furos M6 das barras: (x, z) no plano da chapa PLACA_W (x=PLACA_W/2 +- BARRA_Y)."""
+    return [circ(CORTE, p.PLACA_W / 2 + s * p.BARRA_Y, z, p.M6_FURO) for s in (-1, 1) for z in zs]
+
+
+def placa_rota():
+    """Placa de rota (MDF 3 mm, chapa FRONTAL do sanduiche): icone, nome do ponto e linhas (parametros.PONTO_NOME / LINHAS_PONTO).
+    Sem furar o totem: 4 furos M6 para as barras, FORA da secao maxima; fita/EVA 2 mm na face de dentro."""
+    W, H = p.PLACA_W, p.PLACA_H
+    it = [rr(CORTE, 0, 0, W, H, 6)] + _furos_barra([z - p.PLACA_Z0 for z in p.BARRA_Z_LEIT]) + [_moldura(24, 24, W - 48, H - 48, 1.2)]
+    it += onibus(40, H - 62, 46)
+    it.append(grav(texto("PARADA", 98, H - 48, 17, negrito=True)))
+    nome = p.PONTO_NOME.replace(", ", ",|").split("|")
+    for i, ln in enumerate(nome):
+        it.append(grav(texto(ln, 40, H - 86 - 17 * i, 12.5, negrito=True)))
+    it.append(grav(rrpath(40, H - 130, W - 80, 0.8)))
+    it.append(grav(texto("LINHA", 40, H - 146, 7), texto("DESTINO", 104, H - 146, 7)))
+    for i, (linha, destino) in enumerate(p.LINHAS_PONTO):
+        b = H - 182 - 36 * i
+        it.append(grav(texto(linha, 40, b, 14, negrito=True), texto(destino, 104, b, 10.5, negrito=True)))
+        it.append(grav(rrpath(40, b - 12, W - 80, 0.4)))
+    return it
+
+
+def chapa_traseira():
+    """Chapa TRASEIRA do sanduiche (mesmo contorno e furos das barras da placa_rota): carrega a caixa_display (4 M3, mesmo padrao dos pinos)."""
+    W, H = p.PLACA_W, p.PLACA_H
+    zc = p.Z_TELA_C - p.PLACA_Z0
+    return [rr(CORTE, 0, 0, W, H, 6)] + _furos_barra([z - p.PLACA_Z0 for z in p.BARRA_Z_LEIT]) + [circ(CORTE, W / 2 + y, zc + z, p.M3_FURO) for y, z in p.PAD_FUROS]
+
+
+def chapa_vertical_topo():
+    """Chapa vertical curta do topo (2x: frente e tras), z VERT_Z0..TOTEM_A, com 2 linguetas que entram nos rasgos do chapeu_topo e 4 furos M6."""
+    W, H, t = p.PLACA_W, p.VERT_H, p.CAP_E
+    pts, x = [(0, 0), (W, 0)], W
+    pts += [(W, H)]
+    for y in sorted(chapas.TAB_Y, reverse=True):
+        pts += [(W / 2 + y + chapas.TAB_W / 2, H), (W / 2 + y + chapas.TAB_W / 2, H + t), (W / 2 + y - chapas.TAB_W / 2, H + t), (W / 2 + y - chapas.TAB_W / 2, H)]
+    pts += [(0, H)]
+    return [corte_poly(pts)] + _furos_barra(chapas.BARRA_Z_VERT)
+
+
+def chapeu_topo():
+    """Chapeu horizontal (apoia no topo do totem): rasgos das linguetas, 4 M3 da caixa, 2 M3 do LED/PIR e furos de cabo. Plano: x = Y do totem, y = X do totem."""
+    W, H = p.CAP_Y, p.CAP_X1 - p.CAP_X0
+    it = [rr(CORTE, 0, 0, W, H, 3)]
+    for sx in (-1, 1):
+        for y in chapas.TAB_Y:
+            xa = (chapas.SLOT_X[0] if sx > 0 else -chapas.SLOT_X[1])
+            it.append(rr(CORTE, W / 2 + y - (chapas.TAB_W + 0.2) / 2, xa - p.CAP_X0, chapas.TAB_W + 0.2, chapas.SLOT_X[1] - chapas.SLOT_X[0]))
+    it += [circ(CORTE, W / 2 + y, x - p.CAP_X0, d) for x, y, d in chapas.CAP_FUROS]
     return it
 
 
@@ -77,8 +111,8 @@ def espelho_disco():
     return [circ(CORTE, 0, 0, p.ESP_D), circ(GRAV, 0, 0, p.ESP_D * 0.12)]
 
 
-PECAS = (("painel_frontal_tela", painel_frontal), ("tampa_eletronica", tampa_eletronica),
-         ("placa_parada_redesenhada", placa_parada), ("espelho_disco", espelho_disco))
+PECAS = (("painel_frontal_tela", painel_frontal), ("placa_rota", placa_rota), ("chapa_traseira", chapa_traseira), ("tampa_eletronica", tampa_eletronica),
+         ("chapeu_topo", chapeu_topo), ("chapa_vertical_topo", chapa_vertical_topo), ("espelho_disco", espelho_disco))
 
 
 def gerar_laser(pasta):

@@ -1,8 +1,11 @@
 FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
 
-Poste: D170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada D150-190) | placa 300x400x2 mm
-Ordem vertical no poste (mm do chao): tela e-ink centro 1500 (altura dos olhos) < placa SPTrans 2300-2700 < unidade superior 2740-2949 (fora do alcance).
-Duas unidades, cada uma com a MESMA abracadeira + calco. Eletroduto metalico D20 liga as duas (so representado nos renders).
+Totem retangular oco: 240 x 90 x 2400 mm, parede 2 (ESTIMATIVA de foto 2026-11-12 + lata 473 ml; largura: MEDIR COM TRENA; faixa suportada 220-260 x 80-100). Nao se fura o totem.
+Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem (300 mm), prensadas por 4 barras roscadas M6x130 por unidade, que passam pelos lados (a +-140 mm do eixo, fora da secao maxima 260); EVA 2 mm na face de dentro.
+Face frontal: icones intactos (cadeirante centro 1970, onibus centro 2200, topo 2290); zona proibida a pecas: 1350-2300 mm, exceto a placa de rota.
+Unidade de LEITURA: sanduiche z 1350-1750 (placa_rota na FRENTE, gravada, no lugar da folha; chapa_traseira na face TRASEIRA carrega a caixa); tela centro 1500 mm.
+Unidade SUPERIOR ("chapeu"): chapeu_topo (horizontal, sobre o topo 2400) + 2 chapa_vertical_topo (z 2310-2400, U invertido, linguetas nos rasgos do chapeu); pilha 2372-2562 (LED/PIR sob a aba, espelho a 2372 mm, painel solar a 23 graus como telhado).
+PRODUCAO: o chapeu + chapas verticais viram UMA chapa de aluminio dobrada em U (o laser/MDF e a versao de prototipo); chapas de leitura em aluminio ou policarbonato. Eletroduto metalico D20 pela face traseira liga as duas unidades (so representado nos renders).
 
 ==============================================================================
 KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.
@@ -18,10 +21,11 @@ IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), j
 
 LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
   painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1625 mm2 | ~9 min 
+  placa_rota.dxf/.svg: 400.0 x 300.0 mm | corte 1390 mm, gravacao 6737 mm2 | ~19 min girada 90 graus para caber
   PECA DE TESTE (cortar ANTES): canto do painel + 3 linhas de gravacao + quadrado de 20 mm para medir o kerf
   teste_encaixe.dxf/.svg: 61.0 x 20.0 mm | corte 187 mm, gravacao 34 mm2 | ~5 min 
 
-  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 38 min + laser ~9 min (ESTIMATIVAS).
+  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 38 min + laser ~27 min (ESTIMATIVAS).
 
 ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
   Os 4 furos M3 (passagem 3.5 no painel e na moldura) estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x10 ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16. Detalhes: kit_minimo/LEIA-ME.txt.
@@ -31,48 +35,44 @@ ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldu
 CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.
 ==============================================================================
 
-IMPRESSAO 3D (impressao_3d/*.stl). abracadeira_frente/tras e calco_poste valem para AS DUAS unidades (abracadeiras 2x cada; calco_poste.stl e UMA meia-casca: 4x no total).
+IMPRESSAO 3D (impressao_3d/*.stl): so as caixas e acessorios; a fixacao e toda a laser (sanduiche).
 Folga de encaixe: 0.3 mm.
  UNIDADE DE LEITURA:
-  caixa_display.stl: 140.0 x 200.0 x 40.0 mm | 226 cm3 | ~9 h 30 min, ~244 g (ESTIMATIVA +-40%)
+  caixa_display.stl: 140.0 x 200.0 x 40.0 mm | 226 cm3 | ~9 h 29 min, ~244 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 25% (reforcada) | sem suporte (frente para cima); passagem do cabo flat em ponte curta
  UNIDADE SUPERIOR:
-  caixa_eletronica.stl: 90.0 x 120.0 x 45.0 mm | 96 cm3 | ~4 h 02 min, ~103 g (ESTIMATIVA +-40%)
+  caixa_eletronica.stl: 90.0 x 120.0 x 45.0 mm | 96 cm3 | ~4 h 02 min, ~104 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima)
   suporte_solar_inclinado.stl: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
   alojamento_led_pir.stl: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
-  moldura_espelho.stl: 109.1 x 188.8 x 240.4 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
+  moldura_espelho.stl: 109.1 x 188.8 x 240.5 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
- COMUNS (abracadeira + calco, por unidade):
-  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 19 min, ~368 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
-  abracadeira_tras.stl: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~11 h 55 min, ~306 g (ESTIMATIVA +-40%)
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
-  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 304 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
-      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; 1 STL = 1 meia-casca
-  Total CAD completo (kit + restante, com quantidades): ~128 h de impressao.
+  Total CAD completo (kit + restante, com quantidades): ~24 h e ~602 g de filamento (ESTIMATIVA).
 
-Abracadeira: furo da luva dimensionado para D190; o calco de TPU compensa o poste menor (espessura 11.3 mm para D170; ~20 mm em D150; 0 em D190).
-Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
+Sanduiche: as chapas cobrem L 220-260 e as barras de 130 mm cobrem P 80-100 (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.
+Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.
 
 LASER (CAD completo):
+  chapa_traseira.dxf/.svg: 400.0 x 300.0 mm | corte 1390 mm, gravacao 0 mm2 | ~7 min girada 90 graus para caber
   tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 14112 mm2 | ~31 min girada 90 graus para caber
+  chapeu_topo.dxf/.svg: 270.0 x 172.0 mm | corte 879 mm, gravacao 0 mm2 | ~6 min 
+  chapa_vertical_topo.dxf/.svg: 300.0 x 93.0 mm | corte 792 mm, gravacao 0 mm2 | ~6 min  | CORTAR 2x (frente e tras)
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
+  Total de laser do CAD completo (kit + restante, com quantidades): ~66 min (ESTIMATIVA; cada chapa tem ~5 min de preparo).
 Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
            PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
 Unidades mm. Texto convertido em curvas (sem fonte).
 
-Parafusos e insertos (CAD completo; contar 2 abracadeiras):
-  M5x30 inox + porca M5 + arruela, 8x (2 abracadeiras x 4; producao: parafuso ANTIFURTO snake-eye/pino)
-  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x12, 4x (caixa -> bloco da abracadeira)
-  UNIDADE SUPERIOR: M3x12, 4x (caixa eletronica -> bloco) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR) | M3x12 + porca M3, 2x (braco do espelho)
-  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas e nos furos dos blocos.
+Parafusos e ferragens (CAD completo):
+  SANDUICHE (fixacao sem furar o totem): 8x barra roscada M6 de 130 mm (4 na leitura + 4 no topo; inox, producao: porca ANTIFURTO/trava) | 16x porca M6 | 16x arruela larga M6 (Ø18) | tira de EVA/borracha antiderrapante 2 mm (comprar; 2 tiras por chapa, face de dentro)
+  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x10 + porca M3 BAIXA (DIN 439, 1.8 mm), 4x (caixa -> chapa traseira; a porca cabe na folga de 2 mm de EVA)
+  UNIDADE SUPERIOR: M3x12 + porca M3, 4x (caixa eletronica -> chapeu_topo; montar na bancada, porca dentro da caixa) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR -> aba do chapeu, porca embaixo da aba) | M3x12 + porca M3, 2x (braco do espelho)
+  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas.
   Comprar: espelho convexo acrilico D180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5 pol Waveshare + driver | eletroduto metalico D20 mm.
 
 Unidade de leitura (producao): caixa reforcada (parede 3.2 mm), e-ink no rebaixo da placa-suporte, janela de policarbonato 6 mm no lugar do painel de laser, parafusos antifurto; sem bateria nem eletronica exposta. Cabo entra pelo prensa-cabo lateral +Y (D12).
 Unidade superior: caixa eletronica 120x90x45 mm (ESP32, controlador solar, 18650) fechada pela tampa a laser; cunha solar 23 graus (latitude de SP), face para o norte, painel ~3 W / 6 V colado no bolsao.
-Espelho: D180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.
+Espelho: D180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do totem: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.
 Producao: policarbonato anti-impacto, parafuso antifurto.

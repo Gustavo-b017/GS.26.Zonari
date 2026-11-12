@@ -1,30 +1,22 @@
-"""UNICO lugar com as medidas (mm). Troque so as linhas marcadas PADRAO e rode `python gerar.py`.
-Eixos: Z = eixo do poste (cima), +X = frente (lado do passageiro), Y = lateral."""
+"""UNICO lugar com as medidas (mm). Troque so as linhas marcadas PADRAO/ESTIMATIVA e rode `python gerar.py`.
+Eixos: Z = vertical (cima), +X = face frontal do totem (lado do passageiro, com folha e icones), Y = lateral (largura), origem no eixo do totem, z=0 no piso."""
 import math
 
-# ---------------- MEDIDAS DE CAMPO (trocar estas) ----------------
-PLACA_L = 300.0           # PADRAO: substituir pela medida de campo (largura da placa SPTrans)
-PLACA_A = 400.0           # PADRAO: substituir pela medida de campo (altura da placa)
-POSTE_CIRC = 534.0        # PADRAO: substituir pela medida de campo (circunferencia; 534 mm = Ø170, estimativa da pesquisa, faixa 150-190)
-PLACA_E = 2.0             # PADRAO: substituir pela medida de campo (espessura da chapa de aluminio)
-ALTURA_INSTALACAO = 2300.0  # PADRAO: substituir pela medida de campo (base da placa SPTrans ao chao)
+# ---------------- MEDIDAS DE CAMPO: TOTEM RETANGULAR OCO (trocar estas) ----------------
+TOTEM_L = 240.0           # ESTIMATIVA: largura da face frontal; foto 2026-11-12, confianca media-baixa (230-260): MEDIR COM TRENA
+TOTEM_P = 90.0            # ESTIMATIVA: profundidade; foto 2026-11-12 + lata 473 ml (O66) em 2 fotos (85-90 mm), confianca media-alta
+TOTEM_A = 2400.0          # ESTIMATIVA: altura; fotos 2,3-2,5 m, dono: "no maximo 2,5 m". Topo reto e aberto, chumbado no piso (sem flange)
+TOTEM_PAREDE = 2.0        # PADRAO: espessura da parede do perfil (desconhecida)
+TOTEM_L_MIN, TOTEM_L_MAX = 220.0, 260.0   # faixa de largura suportada pelo sanduiche de chapas
+TOTEM_P_MIN, TOTEM_P_MAX = 80.0, 100.0    # faixa de profundidade suportada
+# Face frontal (ESTIMATIVA, fotos 2026-11-12): folha de horarios (papel), icone cadeirante (quadrado azul), icone onibus (circulo laranja)
+FOLHA_Z0, FOLHA_Z1 = 1350.0, 1850.0       # folha de horarios, centro ~1,6 m (nem todo totem tem; aqui sempre preservada)
+FOLHA_L = 180.0                           # PADRAO: largura da folha
+CAD_C, CAD_LADO = 1970.0, 120.0           # icone cadeirante: centro z e lado do quadrado (base 1,91 m)
+BUS_C, BUS_D = 2200.0, 180.0              # icone onibus: centro z e diametro do circulo (topo 2,29 m)
+ZONA_FRONTAL = (FOLHA_Z0, BUS_C + BUS_D / 2 + 10.0)   # zona PROIBIDA a qualquer peca na face frontal (folha + icones): 1,35 a 2,30 m
+ICONE_E = 1.0             # relevo dos icones/folha na face (render)
 
-
-def circ_para_diam(circ):
-    """Circunferencia (fita metrica em volta do poste) -> diametro; poste assumido circular."""
-    return circ / math.pi
-
-
-POSTE_D = circ_para_diam(POSTE_CIRC)
-POSTE_R = POSTE_D / 2
-POSTE_D_MIN, POSTE_D_MAX = 150.0, 190.0   # faixa suportada pela mesma abracadeira (calco de TPU/EPDM compensa a diferenca)
-
-# ---------------- ORIGINAL: fixacao da placa ----------------
-PLACA_AFAST = 15.0        # PADRAO: poste -> face de tras da placa (calco da fixacao metalica)
-FITA_L = 20.0             # PADRAO: largura da fita de aco da fixacao original
-FITA_E = 1.5              # PADRAO: espessura da fita
-FITA_RECUO = 60.0         # PADRAO: borda da placa ate o centro de cada fita
-CALCO_Y = 30.0            # PADRAO: largura do calco entre poste e placa
 
 # ---------------- FABRICACAO / FOLGAS ----------------
 FOLGA = 0.3               # folga de encaixe para impressao 3D FDM (mm)
@@ -35,25 +27,18 @@ M3_FURO = 3.5             # furo passante M3
 M3_PILOTO = 2.8           # furo piloto M3 auto-atarraxante em PLA/PETG
 M3_ROSCA = 3.0            # diametro nominal do parafuso M3
 M3_PORCA_H, M3_ARRUELA_E = 2.4, 0.5   # porca M3 (DIN 934) e arruela M3 (DIN 125)
-M5_FURO = 5.5             # furo passante M5 (abracadeira)
-M5_PORCA_AF = 8.0         # porca M5 sextavada, chave (across flats)
 
-# ---------------- REDESIGN: abracadeira bipartida ----------------
-COLAR_E = 8.0             # parede radial
-COLAR_ALT = 100.0         # altura da luva
-COLAR_FOLGA = 0.5         # folga no furo para o poste (+ borracha EPDM no real)
-COLAR_GAP = 1.0           # vao entre metades (garante aperto)
-COLAR_FURO_R = POSTE_D_MAX / 2 + COLAR_FOLGA   # furo da luva dimensionado para o poste MAIOR (Ø190)
-CALCO_APERTO = 1.0        # interferencia radial do calco no poste (TPU comprime; da o aperto)
-CALCO_RE = COLAR_FURO_R - 0.2                  # raio externo do calco (folga de montagem)
-CALCO_E = CALCO_RE - (POSTE_R - CALCO_APERTO)  # espessura radial: 0 mm a Ø190 ... ~20 mm a Ø150
-CALCO_ALT = 96.0          # altura do calco (luva 100 mm)
-ORELHA_L = 18.0           # largura da orelha do parafuso (Y)
-ORELHA_E = 10.0           # espessura da orelha (X) por metade
-PAD_L = 70.0              # largura do bloco plano onde a caixa encosta
-PAD_E = 6.0               # bloco alem da luva
-X_FACE = COLAR_FURO_R + COLAR_E + PAD_E   # face plana frontal onde a caixa se fixa
-PAD_FUROS = ((25.0, 30.0), (-25.0, -30.0), (25.0, -30.0), (-25.0, 30.0))  # (Y,Z) pilotos M3 no bloco
+# ---------------- FIXACAO NO TOTEM [DECIDIDO 2026-11-12]: SANDUICHE DE CHAPAS a laser + barras roscadas M6 (nao fura o totem) ----------------
+# Duas chapas (frente/tras) um pouco mais largas que o totem; as barras passam pelos LADOS da secao e prensam o totem. Tira de EVA 2 mm na face interna.
+PLACA_W = 300.0           # largura das chapas (limite da mesa do laser 400 x 300: giram 90 graus)
+PLACA_H = 400.0           # altura das chapas da unidade de leitura
+EVA_E = 2.0               # tira de EVA/borracha antiderrapante (comprada) entre chapa e totem
+M6_FURO = 6.5             # furo passante da barra roscada M6
+BARRA_D, BARRA_L = 6.0, 130.0   # barra roscada M6 cortada a 130 mm (4 por unidade)
+BARRA_Y = TOTEM_L_MAX / 2 + 10.0   # barras a +-140 mm: FORA da secao maxima (+-130) com 7 mm de folga na borda da barra
+ARRUELA_E, PORCA_E = 1.6, 5.0       # arruela larga M6 (Ø18) e porca M6
+M3_PORCA_BAIXA = 1.8      # porca M3 baixa (DIN 439): cabe na folga de EVA_E entre chapa traseira e totem
+PAD_FUROS = ((25.0, 30.0), (-25.0, -30.0), (25.0, -30.0), (-25.0, 30.0))  # (Y,Z) M3 da caixa_display na chapa traseira, relativos ao centro da caixa
 
 # ---------------- REDESIGN: caixa do display ----------------
 CX_L, CX_A, CX_P = 200.0, 140.0, 40.0   # largura(Y), altura(Z), profundidade(X) externas
@@ -125,33 +110,52 @@ EL_L, EL_A, EL_P = 120.0, 90.0, 45.0     # PARAMETRICA: largura(Y), altura(Z), p
 EL_PINO_DY, EL_PINO_DZ = 45.0, 28.0      # 4 pinos M3 da tampa
 EL_TAMPA_E = LASER_E                     # tampa a laser (acrilico 3 mm; producao: policarbonato)
 
-# ---------------- Eletroduto metalico entre as unidades (so render/cota) ----------------
-CONDUITE_D = 20.0
-CONDUITE_Y = COLAR_FURO_R + COLAR_E + ORELHA_L + CONDUITE_D / 2 + 8.0   # ao lado das orelhas das abracadeiras (+Y)
+# ---------------- PLACA DE ROTA [DECIDIDO 2026-11-12]: MDF 3 mm gravado a laser (chapa frontal do sanduiche); substitui a folha de papel (descasca) ----------------
+PLACA_Z0 = FOLHA_Z0       # base da placa na face frontal (zona da antiga folha): 1350 a 1750
+PLACA_Z1 = PLACA_Z0 + PLACA_H
+BARRA_Z_LEIT = (PLACA_Z0 + 50.0, PLACA_Z1 - 50.0)   # 2 alturas das barras (mundo)
+PONTO_NOME = "R. CARDOSO DE ALMEIDA, N° 414"   # cabecalho da folha real (foto 2026-11-12)
+LINHAS_PONTO = (("175P/10", "ANA ROSA"), ("875A/10", "PERDIZES"), ("875P/10", "METRÔ ANA ROSA"), ("975A/10", "METRÔ ANA ROSA"))   # lidas da foto da folha (gerada em 14/05/2026)
 
-# ---------------- Layout vertical (mm do chao): ORDEM = tela (1,50 m) < placa SPTrans < unidade superior ----------------
-Z_TELA_C = 1500.0         # centro da tela e-ink = altura dos olhos (PADRAO: ajustar apos medir pessoa/cadeirante)
-Z_PLACA0 = ALTURA_INSTALACAO
-Z_PLACA1 = Z_PLACA0 + PLACA_A
-Z_FOLGA_PLACA_SUP = 40.0  # vao entre topo da placa e o ponto mais baixo da unidade superior (o espelho)
-Z_SUP0 = Z_PLACA1 + Z_FOLGA_PLACA_SUP     # ponto mais baixo da unidade superior
+# ---------------- Layout vertical (mm do chao) ----------------
+# LEITURA [DECIDIDO 2026-11-12]: sanduiche na FACE TRASEIRA/frontal em z PLACA_Z0..PLACA_Z1; a chapa_traseira carrega a caixa (centro da tela a Z_TELA_C).
+# SUPERIOR ("chapeu"): chapa horizontal (chapeu_topo) sobre o topo do totem + 2 chapas verticais curtas (frente/tras) ate VERT_Z0, em U invertido.
+Z_TELA_C = 1500.0         # centro da tela e-ink (~1,50 m). PADRAO: ajustar apos medir pessoa/cadeirante
+XF_LEIT = TOTEM_P / 2 + EVA_E + LASER_E     # face de tras da caixa de leitura (local: +X = para fora do totem)
+CAP_E = LASER_E           # chapeu_topo (laser) apoiado no topo do totem
+VERT_H = 90.0             # altura das chapas verticais do topo
+VERT_Z0 = TOTEM_A - VERT_H                  # 2310: acima do topo do circulo do onibus (2290)
+BARRA_Z_SUP = (VERT_Z0 + 25.0, VERT_Z0 + 65.0)
+CAP_X0, CAP_X1 = -62.0, 110.0               # chapeu: costas ate a frente (a frente avanca sobre o LED/PIR)
+CAP_Y = TOTEM_L_MAX + 10.0                  # cobre a largura maxima
+XF_SUP = -EL_P / 2        # face de tras da caixa de eletronica (caixa centrada sobre o topo do totem)
+XL_LED = 80.0             # centro em X do alojamento LED/PIR, pendurado sob a aba do chapeu (fora do totem)
+ESP_DZ = 20.0             # braco do espelho no alto da parede da caixa (espelho mais alto)
 ESP_RO = ESPELHO_D / 2 + FOLGA + ESP_ARO_PAREDE
-ESP_ZMENOS = ESP_RO * math.cos(math.radians(ESP_PITCH)) + ESP_ARO_PROF / 2 * math.sin(math.radians(ESP_PITCH)) + 1.0   # aro abaixo do centro da caixa
-Z_SUP_C = Z_SUP0 + max(ESP_ZMENOS, EL_A / 2 + LED_A)   # centro da caixa eletronica
+ESP_ZMENOS = ESP_RO * math.cos(math.radians(ESP_PITCH)) + ESP_ARO_PROF / 2 * math.sin(math.radians(ESP_PITCH)) + 1.0 - ESP_DZ   # aro abaixo do centro da caixa
+Z_SUP_C = TOTEM_A + CAP_E + EL_A / 2        # centro da caixa eletronica (sobre o chapeu)
+Z_SUP0 = Z_SUP_C - max(ESP_ZMENOS, EL_A / 2 + CAP_E + LED_A)   # ponto mais baixo da unidade superior
 Z_SUP_TOPO = Z_SUP_C + EL_A / 2 + SOL_ZB
-POSTE_Z0 = Z_TELA_C - 250.0               # poste desenhado como trecho (corte); z=0 fora do corte
-POSTE_Z1 = Z_SUP_TOPO + 100.0
-PLACA_X0 = POSTE_R + PLACA_AFAST     # face de tras da placa
+
+# ---------------- Eletroduto metalico entre as unidades (so render/cota): FACE TRASEIRA, ao lado da caixa de leitura ----------------
+CONDUITE_D = 20.0
+CONDUITE_Y = -(CX_L / 2 + CONDUITE_D / 2 + 6.0)                          # lado -Y (a caixa de leitura, girada, tem o prensa-cabo desse lado)
+CONDUITE_X = -(TOTEM_P / 2 + EVA_E + LASER_E + CX_P + 25.0)   # atras da chapa traseira + caixa de leitura
 
 # ---------------- Verificacoes (falham alto: nada de peca que nao encaixa) ----------------
 assert EINK_PCB_L + 2 * FOLGA < CX_L - 2 * CX_E and EINK_PCB_A + 2 * FOLGA < CX_A - 2 * CX_E, "e-ink nao cabe na caixa"
-assert POSTE_D_MIN <= POSTE_D <= POSTE_D_MAX, "poste fora da faixa 150-190: ajustar POSTE_D_MIN/MAX e a luva"
-assert 2 * (COLAR_FURO_R + COLAR_E + ORELHA_L) < IMPRESSORA_MAX, "abracadeira > 250 mm"
+assert TOTEM_L_MIN <= TOTEM_L <= TOTEM_L_MAX and TOTEM_P_MIN <= TOTEM_P <= TOTEM_P_MAX, "totem fora da faixa suportada: ajustar TOTEM_*_MIN/MAX"
+assert BARRA_Y - M6_FURO / 2 - 1.0 > TOTEM_L_MAX / 2, "barra dentro da secao maxima"
+assert BARRA_Y + M6_FURO / 2 + 5.0 <= PLACA_W / 2, "furo da barra a menos de 5 mm da borda da chapa"
+_L_MIN = TOTEM_P_MAX + 2 * EVA_E + 2 * LASER_E + 2 * (ARRUELA_E + PORCA_E)
+assert _L_MIN + 3.0 <= BARRA_L <= _L_MIN + 25.0, f"barra de {BARRA_L:.0f} mm incompativel com P ate {TOTEM_P_MAX:.0f} (precisa {_L_MIN:.0f} a {_L_MIN + 25:.0f})"
+assert PLACA_W <= CHAPA_MAX[1] and PLACA_H <= CHAPA_MAX[0] and CAP_Y <= CHAPA_MAX[1] and CAP_X1 - CAP_X0 <= CHAPA_MAX[0], "chapa fora da mesa do laser"
+assert PLACA_Z1 <= FOLHA_Z1 and PLACA_Z0 >= FOLHA_Z0, "placa de rota fora da zona da folha"
+assert Z_TELA_C - CX_A / 2 >= PLACA_Z0 and Z_TELA_C + CX_A / 2 <= PLACA_Z1, "caixa de leitura fora da chapa traseira"
+assert VERT_Z0 >= ZONA_FRONTAL[1], "chapa vertical do topo invade a zona dos icones"
+assert Z_SUP0 >= ZONA_FRONTAL[1] + 40.0, "unidade superior perto demais dos icones"
 assert 2 * (ESPELHO_D / 2 + FOLGA + ESP_ARO_PAREDE) < IMPRESSORA_MAX, "moldura do espelho > 250 mm"
 assert EINK_JANELA[0] < EINK_PCB_L and EINK_JANELA[1] < EINK_PCB_A, "janela do e-ink maior que o modulo"
 assert SOL_C + 2 * SOL_MARG <= IMPRESSORA_MAX and SOL_L + 2 * SOL_MARG <= IMPRESSORA_MAX
 assert SOL_BOSS_Y <= EL_L / 2 - 12, "parafusos da cunha fora da caixa eletronica"
-assert EL_L >= PAD_L + 2 * 12 and EL_A >= 2 * 30 + 20, "caixa eletronica menor que o bloco da abracadeira"
-assert Z_SUP0 >= 2400.0, "unidade superior abaixo de 2,4 m (alcance de vandalismo)"
-assert Z_TELA_C + CX_A / 2 + 300.0 <= Z_PLACA0, "tela colide/encosta na placa SPTrans: ajustar Z_TELA_C ou ALTURA_INSTALACAO"
 assert MOLD_BORDA >= 5.0 and 2 * (CX_L / 2 + FOLGA + MOLD_BORDA) < IMPRESSORA_MAX

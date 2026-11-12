@@ -3,11 +3,11 @@ import shutil
 
 import kit_leiame
 
-LASER_KIT = ("painel_frontal_tela", "teste_encaixe")
+LASER_KIT = ("painel_frontal_tela", "placa_rota", "teste_encaixe")
 
 
-def montar(raiz, impressao, stl, lz, lt):
-    """impressao: nome -> mesh orientado; stl: lista (nome, extents, cm3) de exportar_stl; lz/lt: metricas do painel e do teste."""
+def montar(raiz, impressao, stl, lz, lt, lp):
+    """impressao: nome -> mesh orientado; stl: lista (nome, extents, cm3) de exportar_stl; lz/lp/lt: metricas do painel, da placa de rota e do teste."""
     pasta = raiz / "fabricacao" / "kit_minimo"
     shutil.rmtree(pasta, ignore_errors=True)
     pasta.mkdir(parents=True)
@@ -18,5 +18,5 @@ def montar(raiz, impressao, stl, lz, lt):
             shutil.copy(raiz / "fabricacao" / "laser" / f"{n}.{ext}", pasta)
     impressao["moldura_display"].export(pasta / "moldura_display.3mf")
     s3 = {n: (e, v) for n, e, v in stl}
-    (pasta / "LEIA-ME.txt").write_text(kit_leiame.texto(s3, lz, lt), encoding="utf-8")
+    (pasta / "LEIA-ME.txt").write_text(kit_leiame.texto(s3, lz, lt, lp), encoding="utf-8")
     return pasta

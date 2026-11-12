@@ -14,18 +14,19 @@ PETG = "PETG: bico 0,4 | camada 0,2 | 3 paredes | 15% gyroid | 240 C bico / 70 C
 PLA = "PLA (alternativo): 210 C / 60 C, mesmo fatiamento"
 
 
-def texto(s3, lz, lt):
-    """s3: nome -> (extents, volume cm3) dos STL; lz: metricas do painel; lt: metricas do teste a laser; retorna o texto."""
+def texto(s3, lz, lt, lp):
+    """s3: nome -> (extents, volume cm3) dos STL; lz/lp: metricas do painel e da placa de rota; lt: metricas do teste a laser; retorna o texto."""
     em, vm = s3["moldura_display"]
     et, vt = s3["teste_encaixe"]
-    t = ["KIT MINIMO - Zonari (Maker Lab): 1 peca a laser + 1 peca impressa. Gerado por cad/gerar.py; NAO editar a mao.",
+    t = ["KIT MINIMO - Zonari (Maker Lab): 2 pecas a laser (painel + placa de rota) + 1 peca impressa. Gerado por cad/gerar.py; NAO editar a mao.",
          "Parametros de maquina abaixo sao PONTO DE PARTIDA (cada maquina/material varia): confirmar no teste antes das pecas reais.", "",
          "ORDEM", "  1) Imprimir teste_encaixe.stl (~%s) e cortar teste_encaixe.dxf/.svg (~%.0f min) NA MESMA chapa que vai usar." % (fmt_tempo(horas(vt, "teste_encaixe")), laser_min(lt)),
          "  2) Medir o quadrado de 20 mm (kerf) e conferir o canto do painel no canto da moldura de teste (secao ENCAIXE).",
-         "  3) Ajustar se preciso (secao AJUSTES), so entao fabricar painel_frontal_tela e moldura_display.",
+         "  3) Ajustar se preciso (secao AJUSTES), so entao fabricar painel_frontal_tela, placa_rota e moldura_display.",
          "  4) Montar e fotografar (secao FOTOS).", "",
          "ARQUIVOS",
          "  painel_frontal_tela.dxf/.svg   chapa 3 mm, 200 x 140 mm: corte + gravacao da tela simulada",
+         f"  placa_rota.dxf/.svg            chapa 3 mm (MDF), {lp['w']:.0f} x {lp['h']:.0f} mm: corte + gravacao (icone, nome do ponto, linhas). Substitui a folha de papel da face frontal do totem",
          f"  moldura_display.stl/.3mf       {em[0]:.1f} x {em[1]:.1f} x {em[2]:.1f} mm, {vm:.0f} cm3 (STL e 3MF identicos; 3MF abre direto no Bambu Studio)",
          f"  teste_encaixe.stl              canto da moldura {et[0]:.0f} x {et[1]:.0f} x {et[2]:.1f} mm",
          "  teste_encaixe.dxf/.svg         canto do painel + 3 linhas de gravacao + quadrado de 20 mm (kerf)",
@@ -35,12 +36,16 @@ def texto(s3, lz, lt):
          *[f"  {n}   gravacao raster: {gv}, {gp} | corte: {cv}, {cp}, {ps}" for n, gv, gp, cv, cp, ps in LASER],
          "  (acrilico: cast, com a pelicula de protecao mantida)",
          "  Gravacao raster 254-318 dpi (0,08-0,1 mm), bidirecional; air assist ligado; foco na face da chapa; testar a gravacao e o corte primeiro no teste_encaixe.",
-         f"  Painel: corte {lz['corte_mm']:.0f} mm, gravacao {lz['grav_mm2']:.0f} mm2, ~{laser_min(lz):.0f} min (ESTIMATIVA).", "",
+         f"  Painel: corte {lz['corte_mm']:.0f} mm, gravacao {lz['grav_mm2']:.0f} mm2, ~{laser_min(lz):.0f} min (ESTIMATIVA).",
+         f"  Placa de rota: {lp['w']:.0f} x {lp['h']:.0f} mm (girada 90 graus para caber na mesa: {'sim' if lp['girou'] else 'nao'}), corte {lp['corte_mm']:.0f} mm, gravacao {lp['grav_mm2']:.0f} mm2, ~{laser_min(lp):.0f} min (ESTIMATIVA).", "",
          f"IMPRESSAO 3D (PONTO DE PARTIDA) - {PETG}",
          f"  {PLA}. Orientacao: PISO FRONTAL NA MESA (aro para cima), sem suporte, sem brim; ja vem orientada no STL/3MF.",
          f"  moldura_display: ~{fmt_tempo(horas(vm, 'moldura_display'))}, ~{gramas(vm, 'moldura_display'):.0f} g (ESTIMATIVA +-40%). teste_encaixe: ~{fmt_tempo(horas(vt, 'teste_encaixe'))}, ~{gramas(vt, 'teste_encaixe'):.0f} g.",
          "  Se faltar tempo: camada 0,28 mm e 2 paredes (~-30%). Confirmar que a primeira camada ficou lisa (o escareado dos furos fica contra a mesa).", "",
          "FERRAGENS (so as 2 pecas, sem caixa) - lista exata"] + ["  " + f for f in FERRAGENS] + ["",
+         "PLACA DE ROTA (fora do prototipo da tela; e a chapa FRONTAL do sanduiche, fixacao no totem SEM furar)",
+         f"  {p.PLACA_W:.0f} x {p.PLACA_H:.0f} mm, 4 furos M6 a +-{p.BARRA_Y:.0f} mm do eixo (FORA da secao maxima do totem, {p.TOTEM_L_MAX:.0f} mm). Barras roscadas M6x{p.BARRA_L:.0f} (comprar) passam pelos lados do totem e prensam a placa contra a chapa traseira (nao incluida no kit).",
+         f"  Face de dentro: 2 tiras de EVA/borracha antiderrapante {p.EVA_E:.0f} mm (comprar). Posicao: z {p.PLACA_Z0:.0f} a {p.PLACA_Z1:.0f} mm na face frontal (zona da antiga folha); icones acima ficam livres.", "",
          "FIXACAO (estrategia unica)",
          f"  O painel assenta no rebaixo ({p.CX_L + 2 * p.FOLGA:.1f} x {p.CX_A + 2 * p.FOLGA:.1f} mm, profundidade {p.LASER_E + p.FOLGA + p.MOLD_LABIO:.1f} mm) atras do piso da moldura. Parafuso entra PELA FRENTE:",
          f"  cabeca escareada (escareado Ø{p.M3_ESC_D} mm a 90 graus no piso de {p.MOLD_E:.0f} mm, cabeca fica rente) -> furo Ø{p.M3_FURO} da moldura -> furo Ø{p.M3_FURO} do painel -> arruela -> porca M3 por tras.",
@@ -60,5 +65,5 @@ def texto(s3, lz, lt):
          "  laser.jpg           painel cortado/gravado ainda na chapa ou na bancada, com o laser ou o quadrado de kerf ao lado",
          "  impressao_3d.jpg    moldura impressa (de preferencia ainda na mesa ou com a regua) por tras e pela frente",
          "  montado.jpg         painel + moldura montados, de frente, tela gravada visivel pela janela",
-         "  (opcional) no_poste.jpg  prototipo junto ao poste/ponto real", ""]
+         "  (opcional) no_poste.jpg  prototipo junto ao totem/ponto real (nome de arquivo mantido)", ""]
     return "\n".join(t) + "\n"

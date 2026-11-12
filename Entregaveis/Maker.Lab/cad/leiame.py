@@ -3,14 +3,14 @@ import parametros as p
 from exportar import INFO, horas, gramas, fmt_tempo, laser_min
 
 KIT_3D = ("moldura_display",)
-KIT_LASER = ("painel_frontal_tela",)
-MULT = {"abracadeira_frente": 2, "abracadeira_tras": 2, "calco_poste": 4}   # quantidade total (2 unidades)
+KIT_LASER = ("painel_frontal_tela", "placa_rota")
+MULT = {}   # quantidade total por STL (todas as pecas impressas existem 1x)
 
-PARAFUSOS = f"""Parafusos e insertos (CAD completo; contar 2 abracadeiras):
-  M5x30 inox + porca M5 + arruela, 8x (2 abracadeiras x 4; producao: parafuso ANTIFURTO snake-eye/pino)
-  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x12, 4x (caixa -> bloco da abracadeira)
-  UNIDADE SUPERIOR: M3x12, 4x (caixa eletronica -> bloco) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR) | M3x12 + porca M3, 2x (braco do espelho)
-  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas e nos furos dos blocos.
+PARAFUSOS = f"""Parafusos e ferragens (CAD completo):
+  SANDUICHE (fixacao sem furar o totem): 8x barra roscada M6 de {p.BARRA_L:.0f} mm (4 na leitura + 4 no topo; inox, producao: porca ANTIFURTO/trava) | 16x porca M6 | 16x arruela larga M6 (Ø18) | tira de EVA/borracha antiderrapante 2 mm (comprar; 2 tiras por chapa, face de dentro)
+  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x10 + porca M3 BAIXA (DIN 439, {p.M3_PORCA_BAIXA} mm), 4x (caixa -> chapa traseira; a porca cabe na folga de {p.EVA_E:.0f} mm de EVA)
+  UNIDADE SUPERIOR: M3x12 + porca M3, 4x (caixa eletronica -> chapeu_topo; montar na bancada, porca dentro da caixa) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR -> aba do chapeu, porca embaixo da aba) | M3x12 + porca M3, 2x (braco do espelho)
+  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas.
   Comprar: espelho convexo acrilico D{p.ESPELHO_D:.0f} mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA {p.SOL_L:.0f}x{p.SOL_C:.0f}x{p.SOL_E:.0f} mm: confirmar) | e-ink 7,5 pol Waveshare + driver | eletroduto metalico D{p.CONDUITE_D:.0f} mm."""
 
 
@@ -32,9 +32,12 @@ def _linha_laser(n, d):
 def leia_me(stl, laser, lt, pasta):
     s3 = {n: (e, v) for n, e, v in stl}
     t = ["FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.", ""]
-    t += [f"Poste: D{p.POSTE_D:.0f} mm (circunferencia {p.POSTE_CIRC:.0f} mm; PADRAO = estimativa, faixa suportada D{p.POSTE_D_MIN:.0f}-{p.POSTE_D_MAX:.0f}) | placa {p.PLACA_L:.0f}x{p.PLACA_A:.0f}x{p.PLACA_E:.0f} mm",
-          f"Ordem vertical no poste (mm do chao): tela e-ink centro {p.Z_TELA_C:.0f} (altura dos olhos) < placa SPTrans {p.Z_PLACA0:.0f}-{p.Z_PLACA1:.0f} < unidade superior {p.Z_SUP0:.0f}-{p.Z_SUP_TOPO:.0f} (fora do alcance).",
-          "Duas unidades, cada uma com a MESMA abracadeira + calco. Eletroduto metalico D20 liga as duas (so representado nos renders).", ""]
+    t += [f"Totem retangular oco: {p.TOTEM_L:.0f} x {p.TOTEM_P:.0f} x {p.TOTEM_A:.0f} mm, parede {p.TOTEM_PAREDE:.0f} (ESTIMATIVA de foto 2026-11-12 + lata 473 ml; largura: MEDIR COM TRENA; faixa suportada {p.TOTEM_L_MIN:.0f}-{p.TOTEM_L_MAX:.0f} x {p.TOTEM_P_MIN:.0f}-{p.TOTEM_P_MAX:.0f}). Nao se fura o totem.",
+          f"Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem ({p.PLACA_W:.0f} mm), prensadas por 4 barras roscadas M6x{p.BARRA_L:.0f} por unidade, que passam pelos lados (a +-{p.BARRA_Y:.0f} mm do eixo, fora da secao maxima {p.TOTEM_L_MAX:.0f}); EVA 2 mm na face de dentro.",
+          f"Face frontal: icones intactos (cadeirante centro {p.CAD_C:.0f}, onibus centro {p.BUS_C:.0f}, topo {p.BUS_C + p.BUS_D / 2:.0f}); zona proibida a pecas: {p.ZONA_FRONTAL[0]:.0f}-{p.ZONA_FRONTAL[1]:.0f} mm, exceto a placa de rota.",
+          f"Unidade de LEITURA: sanduiche z {p.PLACA_Z0:.0f}-{p.PLACA_Z1:.0f} (placa_rota na FRENTE, gravada, no lugar da folha; chapa_traseira na face TRASEIRA carrega a caixa); tela centro {p.Z_TELA_C:.0f} mm.",
+          f"Unidade SUPERIOR (\"chapeu\"): chapeu_topo (horizontal, sobre o topo {p.TOTEM_A:.0f}) + 2 chapa_vertical_topo (z {p.VERT_Z0:.0f}-{p.TOTEM_A:.0f}, U invertido, linguetas nos rasgos do chapeu); pilha {p.Z_SUP0:.0f}-{p.Z_SUP_TOPO:.0f} (LED/PIR sob a aba, espelho a {p.Z_SUP0:.0f} mm, painel solar a {p.SOL_ANG:.0f} graus como telhado).",
+          "PRODUCAO: o chapeu + chapas verticais viram UMA chapa de aluminio dobrada em U (o laser/MDF e a versao de prototipo); chapas de leitura em aluminio ou policarbonato. Eletroduto metalico D20 pela face traseira liga as duas unidades (so representado nos renders).", ""]
     t += ["=" * 78, "KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.", "=" * 78, "",
           "IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao."]
     h = 0.0
@@ -55,28 +58,32 @@ def leia_me(stl, laser, lt, pasta):
           f"  Os 4 furos M3 (passagem {p.M3_FURO} no painel e na moldura) estao alinhados (mesmos pinos: +-{p.PINO_DY:.0f} x +-{p.PINO_DZ:.0f} mm). Prototipo isolado: 4x M3x{p.PARAFUSO_L:.0f} ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16. Detalhes: kit_minimo/LEIA-ME.txt.",
           "  Fotografar: montado de frente (tela gravada na janela) e separado (moldura por tras + painel).", ""]
     t += ["=" * 78, "CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.", "=" * 78, "",
-          "IMPRESSAO 3D (impressao_3d/*.stl). abracadeira_frente/tras e calco_poste valem para AS DUAS unidades (abracadeiras 2x cada; calco_poste.stl e UMA meia-casca: 4x no total).",
+          "IMPRESSAO 3D (impressao_3d/*.stl): so as caixas e acessorios; a fixacao e toda a laser (sanduiche).",
           f"Folga de encaixe: {p.FOLGA} mm."]
-    tot = h
+    tot, totg = h, gramas(s3['moldura_display'][1], 'moldura_display')
     grupos = (("UNIDADE DE LEITURA", ("caixa_display",)),
               ("UNIDADE SUPERIOR", ("caixa_eletronica", "suporte_solar_inclinado", "alojamento_led_pir", "moldura_espelho")),
-              ("COMUNS (abracadeira + calco, por unidade)", ("abracadeira_frente", "abracadeira_tras", "calco_poste")))
+              )
     for tit, ns in grupos:
         t.append(f" {tit}:")
         for n in ns:
             t += _linha_3d(n, *s3[n])
             tot += horas(s3[n][1], n) * MULT.get(n, 1)
-    t += [f"  Total CAD completo (kit + restante, com quantidades): ~{tot:.0f} h de impressao.", "",
-          f"Abracadeira: furo da luva dimensionado para D{p.POSTE_D_MAX:.0f}; o calco de TPU compensa o poste menor (espessura {p.CALCO_E:.1f} mm para D{p.POSTE_D:.0f}; ~20 mm em D{p.POSTE_D_MIN:.0f}; 0 em D{p.POSTE_D_MAX:.0f}).",
-          "Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).", "", "LASER (CAD completo):"]
+            totg += gramas(s3[n][1], n) * MULT.get(n, 1)
+    t += [f"  Total CAD completo (kit + restante, com quantidades): ~{tot:.0f} h e ~{totg:.0f} g de filamento (ESTIMATIVA).", "",
+          f"Sanduiche: as chapas cobrem L {p.TOTEM_L_MIN:.0f}-{p.TOTEM_L_MAX:.0f} e as barras de {p.BARRA_L:.0f} mm cobrem P {p.TOTEM_P_MIN:.0f}-{p.TOTEM_P_MAX:.0f} (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.",
+          "Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.", "", "LASER (CAD completo):"]
+    tl = sum(laser_min(laser[n]) for n in KIT_LASER)
     for n, d in laser.items():
         if n not in KIT_LASER:
-            t.append(_linha_laser(n, d))
+            t.append(_linha_laser(n, d) + (" | CORTAR 2x (frente e tras)" if n == "chapa_vertical_topo" else ""))
+            tl += laser_min(d) * (2 if n == "chapa_vertical_topo" else 1)
+    t.append(f"  Total de laser do CAD completo (kit + restante, com quantidades): ~{tl:.0f} min (ESTIMATIVA; cada chapa tem ~5 min de preparo).")
     t += ["Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)",
           "           PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.",
           "Unidades mm. Texto convertido em curvas (sem fonte).", "", PARAFUSOS, "",
           f"Unidade de leitura (producao): caixa reforcada (parede {p.CX_E} mm), e-ink no rebaixo da placa-suporte, janela de policarbonato 6 mm no lugar do painel de laser, parafusos antifurto; sem bateria nem eletronica exposta. Cabo entra pelo prensa-cabo lateral +Y (D{p.PRENSA_D:.0f}).",
           f"Unidade superior: caixa eletronica {p.EL_L:.0f}x{p.EL_A:.0f}x{p.EL_P:.0f} mm (ESP32, controlador solar, 18650) fechada pela tampa a laser; cunha solar {p.SOL_ANG:.0f} graus (latitude de SP), face para o norte, painel ~3 W / 6 V colado no bolsao.",
-          f"Espelho: D{p.ESPELHO_D:.0f} mm, aro inclinado {p.ESP_PITCH:.0f} graus PARA BAIXO e girado {p.ESP_YAW:.0f} graus para fora do poste: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.",
+          f"Espelho: D{p.ESPELHO_D:.0f} mm, aro inclinado {p.ESP_PITCH:.0f} graus PARA BAIXO e girado {p.ESP_YAW:.0f} graus para fora do totem: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.",
           "Producao: policarbonato anti-impacto, parafuso antifurto."]
     (pasta / "LEIA-ME.txt").write_text(chr(10).join(t) + chr(10), encoding="utf-8")

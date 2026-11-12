@@ -5,7 +5,7 @@ import math
 import numpy as np
 from matplotlib.path import Path
 
-TOL = 0.05       # mm, desvio maximo padrao arco x Bezier (< metade da largura do traco do laser)
+TOL = 0.1        # mm, desvio maximo padrao arco x Bezier (< metade da largura do traco do laser)
 MIN_SEG = 0.05   # mm, menor segmento admitido
 ANG_MAX = math.radians(8)   # descontinuidade de tangente aceita ao fundir curvas num arco
 MAXRUN = 10      # curvas consecutivas candidatas a um arco so

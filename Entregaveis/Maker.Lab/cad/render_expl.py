@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 import montagem
 from proj import Cam, INK, desenhar
 
-BIAS = {"tela_gravacao": 3.0}
-TITULOS = {"sup": "UNIDADE SUPERIOR (base ≥ 2,4 m)", "leit": "UNIDADE DE LEITURA (tela a 1,50 m)"}
+BIAS = {"tela_gravacao": 3.0, "placa_gravacao": 3.0}
+TITULOS = {"sup": "UNIDADE SUPERIOR (acima do topo do totem)", "leit": "UNIDADE DE LEITURA (face traseira, tela a ~1,50 m)"}
 
 
 def _um(ax, partes, titulo):
@@ -15,7 +15,7 @@ def _um(ax, partes, titulo):
     lim = desenhar(ax, partes, cam, bias=BIAS)
     ax.set_xlim(lim[0][0] - 30, lim[1][0] + 30)
     ax.set_ylim(lim[0][1] - 20, lim[1][1] + 40)
-    ordem = [k for k in partes if k not in ("poste", "tela_gravacao")]
+    ordem = [k for k in partes if k not in ("totem", "tela_gravacao")]
     for i, k in enumerate(ordem, 1):
         v = cam.xy(partes[k][0].vertices)
         pt = v[v[:, 1].argmax()] + (0, 14)     # logo acima do ponto mais alto da peca na tela
@@ -32,6 +32,6 @@ def explodida(locais, pasta):
     fig, axs = plt.subplots(1, 2, figsize=(17, 9.8), facecolor="white", gridspec_kw={"width_ratios": [1.15, 1]})
     for ax, u in zip(axs, ("sup", "leit")):
         _um(ax, montagem.unidade_explodida(locais, u), TITULOS[u])
-    fig.suptitle("REDESIGN: vista explodida das duas unidades (abraçadeira + calço = mesma peça nas duas)", fontsize=14, color=INK)
+    fig.suptitle("REDESIGN: vista explodida das duas unidades (sanduíche de chapas + barras M6, sem furar o totem)", fontsize=14, color=INK)
     fig.savefig(pasta / "explodida.png", dpi=140, bbox_inches="tight")
     plt.close(fig)

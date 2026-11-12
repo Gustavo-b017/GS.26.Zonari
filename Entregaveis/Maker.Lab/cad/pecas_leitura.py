@@ -1,11 +1,11 @@
 """UNIDADE DE LEITURA (centro da tela a Z_TELA_C): caixa do display e-ink reforcada, painel frontal (laser) e moldura.
-Fixada ao poste pela sua propria abracadeira (abracadeira.py). Coordenadas locais: z=0 no meio da caixa."""
+Presa na chapa_traseira do sanduiche (chapas.py), face TRASEIRA do totem (montagem gira 180 graus). Coordenadas locais: z=0 no meio da caixa."""
 import numpy as np
 import trimesh
 import parametros as p
-from abracadeira import XF
 from geom import U, D, box, cyl, furo_escareado
 
+XF = p.XF_LEIT                      # face de tras da caixa = face de fora da chapa traseira
 XC = XF + p.CX_P / 2                # centro da caixa em X
 XP = XF + p.CX_P                    # face frontal da caixa (rebordo)
 PINOS = [(sy * p.PINO_DY, sz * p.PINO_DZ) for sy in (-1, 1) for sz in (-1, 1)]
@@ -17,17 +17,17 @@ def caixa_display():
     ext = box((p.CX_P, p.CX_L, p.CX_A), c=(XC, 0, 0))
     interior = box((p.CX_P, p.CX_L - 2 * p.CX_E, p.CX_A - 2 * p.CX_E), c=(XC + p.CX_E, 0, 0))
     casca = D(ext, interior)
-    pinos = U(*[cyl(p.PINO_R, p.CX_P - p.CX_E, c=(XC + p.CX_E / 2, y, z), axis="x", n=32) for y, z in PINOS])
+    pinos = U(*[cyl(p.PINO_R, p.CX_P - p.CX_E, c=(XC + p.CX_E / 2, y, z), axis="x", n=24) for y, z in PINOS])
     xq1 = XP - p.EINK_RECUO                      # face da placa-suporte do e-ink
     placa = box((p.EINK_PLACA_E, p.CX_L - 2 * p.CX_E + 1, p.CX_A - 2 * p.CX_E + 1), c=(xq1 - p.EINK_PLACA_E / 2, 0, 0))
     m = U(casca, pinos, placa)
-    cortes = [cyl(p.M3_PILOTO / 2, 14, c=(XP - 7, y, z), axis="x", n=24) for y, z in PINOS]
-    cortes += [cyl(p.M3_FURO / 2, 2 * p.CX_E + 2, c=(XF + p.CX_E / 2, y, z), axis="x", n=24) for y, z in p.PAD_FUROS]
+    cortes = [cyl(p.M3_PILOTO / 2, 14, c=(XP - 7, y, z), axis="x", n=16) for y, z in PINOS]
+    cortes += [cyl(p.M3_FURO / 2, 2 * p.CX_E + 2, c=(XF + p.CX_E / 2, y, z), axis="x", n=16) for y, z in p.PAD_FUROS]
     xm = xq1 - p.EINK_PLACA_E / 2
     cortes.append(box((p.EINK_REB + 1, p.EINK_PCB_L + 2 * p.FOLGA, p.EINK_PCB_A + 2 * p.FOLGA), c=(xq1 - p.EINK_REB / 2 + 0.5, 0, 0)))  # rebaixo do e-ink
     cortes.append(box((p.EINK_PLACA_E + 2, p.EINK_JANELA[0], p.EINK_JANELA[1]), c=(xm, 0, 0)))                                       # janela passante
     cortes.append(box((p.EINK_PLACA_E + 2, p.CABO_FLAT[0], p.CABO_FLAT[1]), c=(xm, 0, -(p.EINK_PCB_A / 2 + p.FOLGA + 1 - p.CABO_FLAT[1] / 2))))  # cabo flat
-    cortes.append(cyl(p.PRENSA_D / 2, p.CX_E + 2, c=(XF + 22, p.CX_L / 2 - p.CX_E / 2, 30), axis="y", n=32))   # entrada do cabo do eletroduto
+    cortes.append(cyl(p.PRENSA_D / 2, p.CX_E + 2, c=(XF + 22, p.CX_L / 2 - p.CX_E / 2, 30), axis="y", n=24))   # entrada do cabo do eletroduto
     return D(m, *cortes)
 
 

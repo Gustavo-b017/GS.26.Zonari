@@ -29,6 +29,16 @@ def tela_gravacao(rel=0.4):
     return m
 
 
+def placa_gravacao(rel=0.4):
+    """Gravacao de placa_rota() em relevo raso sobre a face frontal da placa (mundo: placa no totem, face +X)."""
+    g = unary_union([g for lay, g, _ in laser.placa_rota() if lay == laser.GRAV]).buffer(0)
+    m = _extrude(g, rel)
+    m.apply_translation((-p.PLACA_W / 2, p.PLACA_Z0, 0))
+    m.apply_transform(_PERM)
+    m.apply_translation((p.TOTEM_P / 2 + p.EVA_E + p.LASER_E, 0, 0))
+    return m
+
+
 def pessoa(x, y, h=1700.0, esp=30.0):
     """Silhueta simples (extrusao 2D de poligonos) de pessoa em pe, pes em z=0, olhando para +X."""
     k = h / 1700.0

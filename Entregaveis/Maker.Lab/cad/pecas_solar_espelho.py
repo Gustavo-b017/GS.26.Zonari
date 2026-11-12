@@ -5,7 +5,8 @@ import trimesh
 from trimesh import transformations as tf
 import parametros as p
 from geom import U, D, I, box, cyl, prisma_xz, transformar
-from abracadeira import XF
+
+XF = p.XF_SUP
 from pecas_superior import Z_EL as Z_CX
 
 A = np.radians(p.SOL_ANG)
@@ -32,12 +33,12 @@ def cunha_solar():
     ext = prisma_xz([(0, 0), (X1, 0), (X1, p.SOL_HF), (0, ZB)], -W / 2, W / 2)
     ri = lambda x: _roof(x) - p.SOL_TETO / np.cos(A)
     inner = prisma_xz([(t, -1), (X1 - t, -1), (X1 - t, ri(X1 - t)), (t, ri(t))], -W / 2 + t, W / 2 - t)
-    pinos = [I(cyl(4, 100, c=(p.SOL_BOSS_X, sy * p.SOL_BOSS_Y, 50), n=32), ext) for sy in (-1, 1)]
+    pinos = [I(cyl(4, 100, c=(p.SOL_BOSS_X, sy * p.SOL_BOSS_Y, 50), n=24), ext) for sy in (-1, 1)]
     m = U(D(ext, inner), *pinos)
     s = LS / 2
     bolsao = _na_rampa(box((p.SOL_C + 2 * p.FOLGA, p.SOL_L + 2 * p.FOLGA, 2 * (p.SOL_E + 0.3))), s)
     janela = _na_rampa(box((p.SOL_C - 10, p.SOL_L - 10, 40)), s)
-    pilotos = [cyl(p.M3_PILOTO / 2, 15, c=(p.SOL_BOSS_X, sy * p.SOL_BOSS_Y, 7), n=24) for sy in (-1, 1)]
+    pilotos = [cyl(p.M3_PILOTO / 2, 15, c=(p.SOL_BOSS_X, sy * p.SOL_BOSS_Y, 7), n=16) for sy in (-1, 1)]
     return D(m, bolsao, janela, *pilotos)
 
 
@@ -52,7 +53,7 @@ YAW = np.radians(p.ESP_YAW)
 RO = p.ESP_D / 2 + p.FOLGA + p.ESP_ARO_PAREDE
 RI = p.ESP_D / 2 + p.FOLGA
 U_DIR = np.array([np.sin(YAW), -S * np.cos(YAW), 0.0])      # do centro do aro para a parede
-TIP = np.array([XF + 20.0, S * (p.EL_L / 2 + p.ESP_BASE_E + p.ESP_BRACO_L), 0.0])
+TIP = np.array([XF + 20.0, S * (p.EL_L / 2 + p.ESP_BASE_E + p.ESP_BRACO_L), p.ESP_DZ])
 CENTRO = TIP - (RO - p.ESP_ARO_PAREDE / 2) * U_DIR
 # eixo do aro: +X girado S*YAW em Z (para fora) e PITCH para baixo (rotacao em Y no referencial local, antes do yaw)
 T_ARO = (tf.translation_matrix(CENTRO) @ tf.rotation_matrix(S * YAW, [0, 0, 1])
@@ -63,14 +64,14 @@ PROF = p.ESP_ARO_PROF
 def espelho_moldura():
     """Aro (assento por tras + labio frontal) + braco + placa de base com 2 furos M3 na parede da caixa."""
     z0 = -PROF / 2
-    aro = D(cyl(RO, PROF, n=64), cyl(RI, p.ESP_SEDE + 1, c=(0, 0, z0 - 1 + (p.ESP_SEDE + 1) / 2), n=64),
-            cyl(p.ESP_D / 2 - 4, PROF + 2, n=64))
+    aro = D(cyl(RO, PROF, n=48), cyl(RI, p.ESP_SEDE + 1, c=(0, 0, z0 - 1 + (p.ESP_SEDE + 1) / 2), n=48),
+            cyl(p.ESP_D / 2 - 4, PROF + 2, n=48))
     aro = transformar(aro, T_ARO)
     yb = S * (p.EL_L / 2 + p.ESP_BASE_E / 2)
-    base = box((30, p.ESP_BASE_E, 50), c=(XF + 20, yb, 0))
+    base = box((30, p.ESP_BASE_E, 50), c=(XF + 20, yb, p.ESP_DZ))
     y0, y1 = S * (p.EL_L / 2 + p.ESP_BASE_E - 1), TIP[1]
-    braco = box((p.ESP_BRACO_S, abs(y1 - y0), p.ESP_BRACO_S), c=(TIP[0], (y0 + y1) / 2, 0))
-    furos = [cyl(p.M3_FURO / 2, p.ESP_BASE_E + 2, c=(XF + dx, yb, dz), axis="y", n=24) for dx, dz in p.ESP_FUROS]
+    braco = box((p.ESP_BRACO_S, abs(y1 - y0), p.ESP_BRACO_S), c=(TIP[0], (y0 + y1) / 2, p.ESP_DZ))
+    furos = [cyl(p.M3_FURO / 2, p.ESP_BASE_E + 2, c=(XF + dx, yb, dz + p.ESP_DZ), axis="y", n=16) for dx, dz in p.ESP_FUROS]
     return D(U(aro, base, braco), *furos)
 
 

@@ -1,14 +1,15 @@
-KIT MINIMO - Zonari (Maker Lab): 1 peca a laser + 1 peca impressa. Gerado por cad/gerar.py; NAO editar a mao.
+KIT MINIMO - Zonari (Maker Lab): 2 pecas a laser (painel + placa de rota) + 1 peca impressa. Gerado por cad/gerar.py; NAO editar a mao.
 Parametros de maquina abaixo sao PONTO DE PARTIDA (cada maquina/material varia): confirmar no teste antes das pecas reais.
 
 ORDEM
   1) Imprimir teste_encaixe.stl (~0 h 08 min) e cortar teste_encaixe.dxf/.svg (~5 min) NA MESMA chapa que vai usar.
   2) Medir o quadrado de 20 mm (kerf) e conferir o canto do painel no canto da moldura de teste (secao ENCAIXE).
-  3) Ajustar se preciso (secao AJUSTES), so entao fabricar painel_frontal_tela e moldura_display.
+  3) Ajustar se preciso (secao AJUSTES), so entao fabricar painel_frontal_tela, placa_rota e moldura_display.
   4) Montar e fotografar (secao FOTOS).
 
 ARQUIVOS
   painel_frontal_tela.dxf/.svg   chapa 3 mm, 200 x 140 mm: corte + gravacao da tela simulada
+  placa_rota.dxf/.svg            chapa 3 mm (MDF), 400 x 300 mm: corte + gravacao (icone, nome do ponto, linhas). Substitui a folha de papel da face frontal do totem
   moldura_display.stl/.3mf       152.6 x 212.6 x 6.3 mm, 39 cm3 (STL e 3MF identicos; 3MF abre direto no Bambu Studio)
   teste_encaixe.stl              canto da moldura 27 x 43 x 6.3 mm
   teste_encaixe.dxf/.svg         canto do painel + 3 linhas de gravacao + quadrado de 20 mm (kerf)
@@ -21,6 +22,7 @@ LASER CO2 40-60 W, chapa 3 mm (PONTO DE PARTIDA; area util 400 x 300 mm; gravar 
   (acrilico: cast, com a pelicula de protecao mantida)
   Gravacao raster 254-318 dpi (0,08-0,1 mm), bidirecional; air assist ligado; foco na face da chapa; testar a gravacao e o corte primeiro no teste_encaixe.
   Painel: corte 675 mm, gravacao 1625 mm2, ~9 min (ESTIMATIVA).
+  Placa de rota: 400 x 300 mm (girada 90 graus para caber na mesa: sim), corte 1390 mm, gravacao 6737 mm2, ~19 min (ESTIMATIVA).
 
 IMPRESSAO 3D (PONTO DE PARTIDA) - PETG: bico 0,4 | camada 0,2 | 3 paredes | 15% gyroid | 240 C bico / 70 C mesa
   PLA (alternativo): 210 C / 60 C, mesmo fatiamento. Orientacao: PISO FRONTAL NA MESA (aro para cima), sem suporte, sem brim; ja vem orientada no STL/3MF.
@@ -32,6 +34,10 @@ FERRAGENS (so as 2 pecas, sem caixa) - lista exata
   4x porca M3 sextavada (DIN 934)
   4x arruela M3 (DIN 125, Ø7 mm, 0,5 mm)
   Reserva: +2 de cada. Ferramentas: chave Phillips/Allen M3 e alicate de bico (segurar a porca).
+
+PLACA DE ROTA (fora do prototipo da tela; e a chapa FRONTAL do sanduiche, fixacao no totem SEM furar)
+  300 x 400 mm, 4 furos M6 a +-140 mm do eixo (FORA da secao maxima do totem, 260 mm). Barras roscadas M6x130 (comprar) passam pelos lados do totem e prensam a placa contra a chapa traseira (nao incluida no kit).
+  Face de dentro: 2 tiras de EVA/borracha antiderrapante 2 mm (comprar). Posicao: z 1350 a 1750 mm na face frontal (zona da antiga folha); icones acima ficam livres.
 
 FIXACAO (estrategia unica)
   O painel assenta no rebaixo (200.6 x 140.6 mm, profundidade 4.3 mm) atras do piso da moldura. Parafuso entra PELA FRENTE:
@@ -55,5 +61,5 @@ FOTOS (salvar em campo/prototipo/ com estes nomes exatos)
   laser.jpg           painel cortado/gravado ainda na chapa ou na bancada, com o laser ou o quadrado de kerf ao lado
   impressao_3d.jpg    moldura impressa (de preferencia ainda na mesa ou com a regua) por tras e pela frente
   montado.jpg         painel + moldura montados, de frente, tela gravada visivel pela janela
-  (opcional) no_poste.jpg  prototipo junto ao poste/ponto real
+  (opcional) no_poste.jpg  prototipo junto ao totem/ponto real (nome de arquivo mantido)
 
