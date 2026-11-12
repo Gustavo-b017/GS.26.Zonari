@@ -1,4 +1,4 @@
-"""Gera prints (PNG) reais da CLI: roda cada comando, captura a saida exata e fotografa um terminal PowerShell.
+"""Gera prints (PNG) reais da CLI: roda cada comando, captura a saida exata e fotografa um terminal PowerShell em viewport mobile (390px, full page).
 
 Exige playwright instalado no venv (`pip install playwright`); nao e dependencia do projeto.
 Rodar de dentro da pasta IA.Generativa: `.venv/Scripts/python -m evidencias.prints`.
@@ -63,11 +63,11 @@ def pagina(cmd, saida, quando):
     return f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <style>
-body{{margin:0;padding:20px;background:#fff;display:inline-block}}
-#janela{{width:1100px;background:#0c0c0c;border-radius:6px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.35)}}
-#barra{{background:#1e1e1e;color:#cccccc;font:13px "Segoe UI",Arial,sans-serif;padding:8px 14px}}
-pre{{margin:0;padding:14px 16px 6px;color:#cccccc;background:#0c0c0c;font:14px/1.3 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word}}
-#rodape{{color:#6b6b6b;font:12px Consolas,monospace;padding:0 16px 12px;background:#0c0c0c}}
+body{{margin:0;background:#fff}}
+#janela{{width:390px;box-sizing:border-box;background:#0c0c0c;overflow:hidden}}
+#barra{{background:#1e1e1e;color:#cccccc;font:12px "Segoe UI",Arial,sans-serif;padding:8px 12px}}
+pre{{margin:0;padding:10px 12px 6px;color:#cccccc;background:#0c0c0c;font:11px/1.35 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}}
+#rodape{{color:#6b6b6b;font:10px Consolas,monospace;padding:0 12px 10px;background:#0c0c0c}}
 </style></head><body>
 <div id="janela"><div id="barra">Windows PowerShell</div>
 <pre>{html.escape(PROMPT)} {html.escape(cmd)}
@@ -84,7 +84,7 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="zonari_prints_"))  # HTML intermediario fora do repo
     with sync_playwright() as p:
         navegador = p.chromium.launch(headless=True)
-        page = navegador.new_page(viewport={"width": 1200, "height": 900}, device_scale_factor=2)
+        page = navegador.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
         for i, (nome, args, cmd, stdin, env_extra, corte) in enumerate(cenarios):
             if i:
                 time.sleep(4)
@@ -104,7 +104,7 @@ def main():
             arq = tmp / f"{nome}.html"
             arq.write_text(pagina(cmd, saida, quando), encoding="utf-8")
             page.goto(arq.as_uri())
-            page.locator("#janela").screenshot(path=str(SAIDA / f"{nome}.png"))
+            page.locator("#janela").screenshot(path=str(SAIDA / f"{nome}.png"))  # 390px de largura, altura do conteudo
         navegador.close()
     print(f"html intermediario: {tmp}")
 
