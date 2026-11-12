@@ -54,6 +54,7 @@ export function App() {
   if (emCasa) {
     return (
       <div className="shell">
+        <div className="palco">
         <div className="conteudo">
           <CadastroCasaScreen
             atualizando={usuario.tem_casa}
@@ -63,8 +64,9 @@ export function App() {
             aoVoltar={() => irPara('perfil')}
           />
         </div>
-        <EnvioPosicao />
         <ChatBot />
+        </div>
+        <EnvioPosicao />
       </div>
     );
   }
@@ -73,11 +75,13 @@ export function App() {
   const Tela = atual.Tela;
   return (
     <div className="shell">
-      <div className="conteudo">
-        <Tela />
+      <div className="palco">
+        <div className="conteudo">
+          <Tela />
+        </div>
+        <ChatBot />
       </div>
       <EnvioPosicao />
-      <ChatBot />
       <TabBar
         atual={aba}
         itens={ABAS.map((a) => ({ id: a.id, rotulo: a.rotulo, icone: a.icone, href: `#${a.id}` }))}

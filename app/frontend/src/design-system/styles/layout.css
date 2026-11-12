@@ -6,6 +6,15 @@
   flex-direction: column;
 }
 
+/* Área acima da faixa e da TabBar: referência de posição dos FABs (Relatar e Dúvidas). */
+.palco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .conteudo {
   flex: 1;
   min-height: 0;

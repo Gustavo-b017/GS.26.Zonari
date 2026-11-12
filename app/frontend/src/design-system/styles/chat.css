@@ -1,16 +1,10 @@
 /* Chat de dúvidas (botão flutuante global e conversa) */
 
-/* Botão global: fixo no canto inferior esquerdo, acima da TabBar (o Fab do mapa fica à direita). */
+/* Botão global: canto inferior esquerdo do .palco (o Fab do mapa fica à direita). Mesmo palco e mesmo
+   bottom (.fab) do Relatar, então alinha com ele e fica acima da faixa EnvioPosicao e da TabBar. */
 .fab--global {
-  position: fixed;
   right: auto;
   left: var(--espaco-2);
-  bottom: calc(4.5rem + env(safe-area-inset-bottom));
-}
-
-/* Com o indicador de compartilhamento visível (acima da TabBar), o botão sobe para não cobri-lo. */
-body:has(.envio-posicao) .fab--global {
-  bottom: calc(10rem + env(safe-area-inset-bottom));
 }
 
 .chat {
