@@ -47,7 +47,8 @@
 }
 
 .secao__titulo {
-  font-size: 1rem;
+  margin: 0;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 

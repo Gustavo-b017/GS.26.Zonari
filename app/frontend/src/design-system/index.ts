@@ -31,3 +31,5 @@ export { Estatistica } from './components/Estatistica';
 export { PerfilCabecalho } from './components/PerfilCabecalho';
 export { Interruptor } from './components/Interruptor';
 export { Balao } from './components/Balao';
+export { NivelDestaque } from './components/NivelDestaque';
+export { ListaPassos } from './components/ListaPassos';

@@ -1,4 +1,4 @@
-/* Chat de dúvidas (botão flutuante global e conversa) e aviso de IA do hexágono */
+/* Chat de dúvidas (botão flutuante global e conversa) */
 
 /* Botão global: fixo no canto inferior esquerdo, acima da TabBar (o Fab do mapa fica à direita). */
 .fab--global {
@@ -6,6 +6,11 @@
   right: auto;
   left: var(--espaco-2);
   bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+/* Com o indicador de compartilhamento visível (acima da TabBar), o botão sobe para não cobri-lo. */
+body:has(.envio-posicao) .fab--global {
+  bottom: calc(10rem + env(safe-area-inset-bottom));
 }
 
 .chat {
@@ -54,19 +59,4 @@
   margin-top: var(--espaco-1);
   color: var(--texto-suave);
   font-size: 0.8125rem;
-}
-
-.aviso-ia {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-2);
-}
-
-.aviso-ia p,
-.aviso-ia ul {
-  margin: 0;
-}
-
-.aviso-ia ul {
-  padding-left: var(--espaco-4);
 }

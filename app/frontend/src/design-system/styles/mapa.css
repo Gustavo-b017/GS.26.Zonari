@@ -86,17 +86,6 @@
   outline-offset: 2px;
 }
 
-.detalhe {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-4);
-}
-
-.detalhe h3 {
-  margin: 0 0 var(--espaco-2);
-  font-size: 1rem;
-}
-
 /* Upload de foto, mapa com pin fixo, prévia de imagem */
 
 .upload__rotulo {

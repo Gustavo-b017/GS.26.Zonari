@@ -1,0 +1,150 @@
+/* Detalhe do hexágono (conteúdo do BottomSheet): nível, números, resumo por IA, pontos. */
+
+.detalhe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);
+  padding-bottom: var(--espaco-4);
+}
+
+/* Cabeçalho de nível */
+
+.nivel {
+  --cor: var(--texto-suave);
+  display: grid;
+  gap: var(--espaco-1);
+  padding: var(--espaco-4);
+  border-radius: var(--raio);
+  background: color-mix(in srgb, var(--cor) 16%, var(--superficie));
+}
+
+.nivel--baixo {
+  --cor: var(--atencao-baixo);
+}
+
+.nivel--moderado {
+  --cor: var(--atencao-moderado);
+}
+
+.nivel--elevado {
+  --cor: var(--atencao-elevado);
+}
+
+.nivel__local {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.nivel__titulo {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.nivel__medidor {
+  display: flex;
+  gap: var(--espaco-1);
+  margin-top: var(--espaco-2);
+}
+
+.nivel__seg {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--raio-pill);
+  background: color-mix(in srgb, var(--texto) 12%, transparent);
+}
+
+.nivel__seg--on {
+  background: var(--cor);
+}
+
+.nivel__apoio {
+  margin: var(--espaco-2) 0 0;
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+
+/* Números */
+
+.estatisticas--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.estatistica--largo {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4);
+}
+
+.estatistica--largo .estatistica__valor {
+  font-size: 2.5rem;
+}
+
+.estatistica--largo .estatistica__rotulo {
+  font-size: 1rem;
+}
+
+.detalhe .estatistica {
+  box-shadow: none;
+  border: 1px solid var(--borda);
+}
+
+/* Resumo por IA */
+
+.aviso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.aviso__resumo {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.aviso__sub {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.aviso__estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+  padding: var(--espaco-4);
+  border-radius: var(--raio);
+  background: var(--superficie-suave);
+}
+
+.passos {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passos li {
+  display: flex;
+  gap: var(--espaco-3);
+  align-items: flex-start;
+  padding: var(--espaco-3);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+}
+
+.passos .icone {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--cor-marca);
+}

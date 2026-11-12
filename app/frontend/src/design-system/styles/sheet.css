@@ -75,3 +75,11 @@
   padding-top: var(--espaco-3);
 }
 
+
+/* Telas largas: painel centralizado em coluna de leitura, não esticado de ponta a ponta. */
+@media (min-width: 640px) {
+  .sheet {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
