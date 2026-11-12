@@ -1,0 +1,411 @@
+# Módulo solar para ponto de ônibus de bairro
+
+## 1. Resumo e links
+
+O objeto escolhido é o **ponto de ônibus de bairro de São Paulo que só tem a placa da SPTrans presa no poste**: sem previsão de chegada, sem luz e sem ver quem se aproxima por trás. O redesign é um **módulo compacto fixado no poste existente, sem obra civil**: painel solar inclinado a 23°, display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva: sem app, sem QR code, sem campanha.
+
+O módulo é a parte física do Zonari, o app de mapa de risco por hexágono H3 para quem anda a pé em SP. Os hexágonos de maior atenção do Zonari cruzados com os pontos sem abrigo indicam onde instalar primeiro.
+
+- Pasta com CAD, arquivos de fabricação, fotos e textos: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab
+- MVP do Zonari: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
+- Publicação no MakerWorld: LINK PENDENTE
+- Repositório: https://github.com/Gustavo-b017/GS.26.Zonari
+
+## 2. Etapas do enunciado e critérios
+
+| Etapa | O que o enunciado pede | Onde está neste PDF | Critério (pontos) |
+| --- | --- | --- | --- |
+| 01 Escolher e observar | Fotos no local, quem é afetado | Seção 3 | Diagnóstico (2,0) |
+| 02 Medir | Trena ou paquímetro, croqui simples | Seção 3 (medidas e croqui cotado) | Diagnóstico (2,0) |
+| 03 Modelar o original | CAD simplificado ao que importa | Seção 4 | Modelo do original (2,0) |
+| 04 Redesenhar | Versão melhorada em CAD, lado a lado | Seção 4 | Modelo do redesign (3,0) |
+| 05 Fabricar | 1 peça a laser e 1 em 3D, arquivos e fotos | Seções 5 e 6 | Peças fabricadas (3,0) |
+| 06 Comparar e publicar | Antes e depois, ODS, MakerWorld | Seções 7 a 10 | Antes e depois e ODS (2,0); MakerWorld (1,5); PDF (0,5) |
+
+Peça baixada integrada (bônus de até +0,5): ver seção 10.
+
+## 3. Diagnóstico do original
+
+![Foto de campo 1: o ponto de ônibus de longe (de dia)](../campo/ponto_longe.jpg)
+
+![Foto de campo 2: a placa de perto, com régua ou trena à vista](../campo/placa_perto.jpg)
+
+![Foto de campo 3: a fixação da placa no poste](../campo/fixacao_poste.jpg)
+
+![Croqui cotado do original (gerado do CAD)](../renders/cotas_original.png)
+
+
+### 1. Objeto escolhido
+
+O objeto é o **ponto de ônibus de bairro da SPTrans que só tem a placa/totem de identificação presa no poste**: sem abrigo, sem luz própria e sem informação de quando o ônibus chega. O conjunto real é uma chapa metálica fixada com fitas ou abraçadeiras em um poste (concreto, metálico ou madeira, conforme a concessionária de energia). O GeoSampa descreve a parada como espaço demarcado por totem ou cobertura (fonte: base GeoSampa "Pontos de ônibus", https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/api/records/6f855861-ad76-4905-b3e4-93203ed05b2c).
+
+### 2. Qual é a falha
+
+1. **Sem informação de chegada.** A informação existe online (app/site Olho Vivo, http://olhovivo.sptrans.com.br/), mas não no poste. Quem não tem celular, plano de dados ou bateria não tem como saber.
+2. **Sem luz própria e sem visibilidade.** A pessoa espera no escuro, sem ver quem se aproxima por trás ou pela esquina.
+3. **Sem abrigo.** Sol e chuva. O programa municipal de 2 mil novos abrigos (maio/2026) é a resposta oficial, mas não cita previsão de chegada (fonte: https://diariodotransporte.com.br/2026/05/22/cidade-de-sao-paulo-tera-dois-mil-abrigos-de-onibus-onde-nao-havia-cobertura/).
+4. **Painel de previsão é piloto.** O "Itinerário Digital" tem painéis com previsão em tempo real em 12 pontos (2025; dados Cittamobi/SPTrans, GPS a cada 30 s). Não foi encontrada expansão planejada (fontes: https://prefeitura.sp.gov.br/web/obras/w/itiner%C3%A1rio-digital-leva-inova%C3%A7%C3%A3o-e-acessibilidade-%C3%A0s-paradas-de-%C3%B4nibus-de-s%C3%A3o-paulo e https://diariodotransporte.com.br/2025/11/20/sptrans-mostra-na-arena-antp-como-a-virada-digital-deve-reorganizar-o-transporte-por-onibus-em-sao-paulo/).
+5. **Não há dado público de quantos pontos têm só placa, nem de iluminação por ponto.** Não foi encontrado número oficial atualizado (a licitação de 2020 previa 4,8 mil abrigos e 500 totens para mais de 4 mil endereços de parada; https://diariodotransporte.com.br/2020/07/28/sptrans-abre-licitacao-para-instalacao-e-reforma-de-pontos-e-abrigos-de-onibus/).
+
+### 3. Quem é afetado
+
+| Perfil | O que sofre | Dado (fonte) |
+| --- | --- | --- |
+| Quem espera ônibus em SP | Espera longa e sem previsão | Espera média de 24 min em 2024, 3 min a mais que em 2023; 27 min na zona leste (Rede Nossa São Paulo, Viver em SP 2024; relatório: https://nossasaopaulo.org.br/wp-content/uploads/2019/01/Viver-em-SP-2024_Mobilidade_resumida.pdf; número lido em notícia, confirmar no PDF) |
+| Mulheres | Assédio e violência no deslocamento | 97% já sofreram assédio em transporte (2019, 1.081 mulheres; amostra não probabilística, patrocinada por empresa de aplicativo; https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2019-06/pesquisa-mostra-que-97-das-mulheres-sofreram-assedio-em-transporte). Pesquisa de 2024 (mais de 4 mil mulheres): 71% relatam violência ao se deslocar; entre as vítimas, 45% dizem que foi no ônibus (resumo em https://pt.org.br/transporte-ameaca-de-assalto-estupro-sequestro-e-importunacao-assustam-brasileiras/; confirmar no relatório original) |
+| Trabalhadores de turno | Esperam à noite/madrugada sem previsão | ESTIMATIVA: principal público do painel |
+| Idosos e pessoas com deficiência | Sem abrigo nem informação legível | Abrigos novos são a resposta oficial (fonte acima) |
+| Quem não tem smartphone ou dados | Dependem da informação física | Percentual em SP: não encontrado |
+| Moradores de periferia | Espera maior, menos cobertura | 27 min na zona leste (fonte acima); cobertura de abrigo/painel por bairro: não encontrada |
+
+Limite dos dados: não há índice de crime por ponto de ônibus publicado pela SSP. Esse cruzamento é o que o Zonari faz (BOs + relatos por hexágono H3).
+
+### 4. Contexto visual (Street View)
+
+O diagnóstico não envolve visita noturna nem entrevistas. A situação noturna é inferida dos dados públicos acima e do Street View de paradas de bairro (busca: https://www.google.com/maps/search/ponto+de+onibus+sao+paulo; referências adicionais em `pesquisa/referencias_visuais.md`). Cada print de Street View usado deve citar o endereço e a data da imagem. **Foto de campo de dia: pendente (ver seção 5).**
+
+### 5. Fotos de campo (dia) e medidas
+
+Fotos: ver `campo/LEIA-ME.md` para os nomes de arquivo. São três: ponto de longe, placa de perto, fixação no poste.
+
+| Medida | Valor usado no CAD hoje | Situação |
+| --- | --- | --- |
+| Largura da placa (`PLACA_L`) | valor padrão em `cad/parametros.py` | medida de campo pendente |
+| Altura da placa (`PLACA_A`) | valor padrão | medida de campo pendente |
+| Circunferência do poste (`POSTE_CIRC`) | valor padrão (diâmetro estimado 150-190 mm a 2 m; tabela NBR 8451 não extraída) | medida de campo pendente |
+| Espessura da chapa (`PLACA_E`) | valor padrão | medida de campo pendente |
+| Altura de instalação da placa (`ALTURA_INSTALACAO`) | valor padrão | medida de campo pendente |
+| Altura mínima da base do módulo | 2.200 mm | requisito do projeto (decisão), não é norma |
+
+As medidas da placa SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). Por isso a medida em campo, com trena e croqui, faz parte do entregável. O croqui cotado do original é gerado em `renders/cotas_original.png`.
+
+
+## 4. CAD: original e redesign lado a lado
+
+![Original e redesign lado a lado](../renders/lado_a_lado.png)
+
+![Modelo do original em CAD](../renders/original.png)
+
+![Modelo do redesign em CAD](../renders/redesign.png)
+
+![Croqui cotado do redesign](../renders/cotas_redesign.png)
+
+![Vista explodida do redesign](../renders/explodida.png)
+
+
+### 1. Componentes
+
+| Componente | Função | Spec |
+| --- | --- | --- |
+| Painel solar | Energia sem tomada | ~3 W / 6 V, inclinado 23° (latitude de SP), voltado ao norte |
+| Display e-ink | Previsão do próximo ônibus | 7,5" 800x480 (área visível 163 x 98 mm); dados da API Olho Vivo (SPTrans) |
+| LED + sensor PIR | Luz só quando há gente | LED ~1 W; PIR HC-SR501 |
+| Espelho convexo | Ver quem vem por trás/esquina | Ø180 mm, voltado para fora |
+| Controle e energia | ESP32, carregador solar, bateria Li-ion 18650 | ver `energia.md` |
+| Abraçadeira bipartida + calço | Fixa no poste sem obra | PETG impresso em 3D; calço em TPU compensa a diferença de diâmetro do poste; parafuso antifurto na produção |
+
+O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do original e do redesign.
+
+### 2. Decisões de projeto
+
+- **Por que passivo (sem app, sem QR, sem campanha).** O dono descartou a placa de poste com QR code: é frágil, exige conscientização do usuário e o QR adesivo malicioso (quishing) é um vetor de golpe. A informação fica no poste, sem exigir celular.
+- **Por que no poste existente.** O poste e a placa já estão em todo ponto. Prender o módulo nele evita obra civil, licença de calçada e prazo de licitação de abrigo.
+- **Por que acima de 2,2 m.** Requisito antivandalismo do projeto (valor de projeto, não de norma): fora do alcance de quem está em pé. Tensão conhecida: o centro do display, para leitura confortável, ficaria em 1,20-1,50 m (ESTIMATIVA de projeto; o valor da NBR 9050 não foi confirmado). Com a base do módulo em 2,2 m, a leitura exige olhar para cima. Decisão em aberto, registrada em `docs/engineering/pending/`. Mitigação: fonte grande no e-ink, leitura por quem espera a poucos metros.
+- **Por que e-ink.** Consome só na atualização, é legível sob sol direto e não tem backlight que atraia vandalismo ou ofusque. É o tipo de display usado em pilotos solares de pontos de ônibus em outras cidades (Sydney, Filadélfia/SEPTA, Dubai; links em `pesquisa/referencias_visuais.md`; fontes de fornecedor e imprensa setorial).
+- **Por que 23°.** Latitude de SP (cerca de 23,5° S). Inclinação igual à latitude maximiza a geração anual de painel fixo voltado ao norte (CRESESB/SunData; slides de curso da USP citam 23° como ótimo para SP). Ajuda também a escorrer chuva e poeira.
+- **Por que PIR para a luz.** A luz fica apagada quase toda a noite (economia de energia) e acende quando alguém chega.
+- **Por que espelho.** O passageiro fica de frente para a rua e de costas para a calçada. O espelho convexo dá campo de visão amplo de quem se aproxima.
+- **Como a segurança melhora (lógica).** Quem sabe que o ônibus chega em 12 min espera em local seguro e sai na hora: o tempo exposto cai. A conta está em `antes_depois.md`. Não há medição de campo do efeito: é argumento, não resultado.
+
+### 3. Antivandalismo e materiais: produção x protótipo
+
+| Item | Produção | Protótipo |
+| --- | --- | --- |
+| Carcaça e frente | Policarbonato compacto anti-impacto 3 mm | PETG impresso em 3D (calço em TPU) |
+| Painel frontal do display | Policarbonato | MDF ou acrílico 3 mm (corte a laser) |
+| Display | e-ink real com ESP32 | Simulado, gravado a laser no painel frontal (funcional é upgrade opcional) |
+| Espelho | Espelho de segurança convexo Ø180 mm | Disco de acrílico espelhado |
+| Parafusos | Antifurto (snake-eye/pino) | M3 e M5 comuns |
+| Altura | Acima de 2,2 m | Modelo/protótipo em bancada; não instalado em via pública |
+
+### 4. Alternativas descartadas
+
+| Alternativa | Por que foi descartada |
+| --- | --- |
+| Placa de poste com QR code | Frágil; exige conscientização; QR adesivo malicioso (quishing); depende de celular e dados |
+| Luminária de pedestre | CAPEX alto, exige obra e rede elétrica |
+| Abrigo novo completo | A prefeitura já executa 2 mil abrigos (2026); obra civil, licitação, concessionária; não cabe em protótipo |
+| Painel comercial de previsão | Só 12 pontos piloto em SP; preço não encontrado |
+| App ou QR para a previsão | Reintroduz o problema do QR e exige celular |
+
+
+## 5. Fabricação: arquivos e peças
+
+Peças do protótipo: 8 peças para impressão 3D (STL) e 3 peças para corte a laser (DXF e SVG). Arquivos no repositório:
+
+- impressao_3d/abracadeira_frente.stl (77 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_frente.stl
+- impressao_3d/abracadeira_tras.stl (64 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_tras.stl
+- impressao_3d/alojamento_led_pir.stl (27 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/alojamento_led_pir.stl
+- impressao_3d/caixa_display.stl (134 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/caixa_display.stl
+- impressao_3d/calco_poste.stl (19 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/calco_poste.stl
+- impressao_3d/moldura_display.stl (21 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_display.stl
+- impressao_3d/moldura_espelho.stl (69 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_espelho.stl
+- impressao_3d/suporte_solar_inclinado.stl (29 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/suporte_solar_inclinado.stl
+- laser/espelho_disco.dxf (30 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.dxf
+- laser/espelho_disco.svg (4 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.svg
+- laser/painel_frontal_tela.dxf (230 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.dxf
+- laser/painel_frontal_tela.svg (68 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.svg
+- laser/placa_parada_redesenhada.dxf (204 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.dxf
+- laser/placa_parada_redesenhada.svg (68 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.svg
+
+![Prancha de peças (laser)](_prancha_laser.png)
+
+![Prancha de peças (3d)](_prancha_3d.png)
+
+Especificação de fabricação (gerada pelo CAD):
+
+```
+FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
+
+Poste: Ø170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada Ø150-190) | placa 300x400x2 mm
+
+IMPRESSAO 3D (impressao_3d/*.stl) - FDM Bambu Lab (cubo max 250 mm), 0,2 mm. Todas estanques (watertight), ja na orientacao de impressao.
+Folga de encaixe: 0.3 mm. Tempo = ESTIMATIVA por volume (+-40%); peso idem.
+
+  abracadeira_frente: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~15 h 40 min, ~368 g
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
+  abracadeira_tras: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~13 h 04 min, ~306 g
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
+  calco_poste: 94.8 x 190.6 x 96.0 mm | 305 cm3 | ~14 h 00 min, ~313 g
+      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; IMPRIMIR 2x (uma por metade)
+  suporte_solar_inclinado: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
+  caixa_display: 140.0 x 200.0 x 40.0 mm | 188 cm3 | ~8 h 39 min, ~203 g
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima); passagem do cabo flat em ponte curta
+  moldura_display: 140.0 x 200.0 x 4.0 mm | 48 cm3 | ~2 h 12 min, ~52 g
+      material: PETG preto fosco | 3 paredes, 25% | sem suporte
+  alojamento_led_pir: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
+  moldura_espelho: 109.1 x 188.8 x 210.5 mm | 66 cm3 | ~3 h 03 min, ~72 g
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
+  Total aproximado: 62.5 h de impressao.
+
+Abracadeira: furo da luva dimensionado para Ø190; o calco de TPU compensa o poste menor (espessura 11.3 mm para Ø170; ~20 mm em Ø150; 0 em Ø190).
+Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
+
+LASER (laser/*.dxf e *.svg) - chapa MDF ou acrilico 3.0 mm, area util 400x300 mm.
+Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
+           PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
+Unidades mm. Ordem: gravar primeiro, cortar depois. Texto convertido em curvas (sem fonte).
+espelho_disco: disco de acrilico espelhado Ø180 mm (corte) + marca central (gravacao).
+
+  painel_frontal_tela           200.0 x  140.0 mm  
+  placa_parada_redesenhada      400.0 x  300.0 mm  girada 90 graus para caber
+  espelho_disco                 180.0 x  180.0 mm  
+
+Parafusos e insertos (por modulo):
+  M5x30 inox + porca M5 + arruela, 4x  (abraçadeira; na produção: parafuso ANTIFURTO snake-eye/pino)
+  M3x20, 4x   (moldura + painel frontal + caixa, nos 4 pinos dos cantos)
+  M3x12, 4x   (caixa -> bloco da abraçadeira)  | M3x12, 2x (cunha solar -> caixa) | M3x12 + porca M3, 2x (alojamento LED/PIR)
+  M3x12 + porca M3, 2x (braço do espelho -> parede da caixa)
+  Insertos de latão M3 (rosca a quente, 4,0 x 5 mm), 8x OPCIONAL: nos 4 pinos da caixa e nos 4 furos do bloco (evita desgaste do PETG).
+  Comprar: espelho convexo acrílico Ø180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5" Waveshare + driver.
+
+Montagem: pilha da frente: caixa (placa-suporte com rebaixo do e-ink + janela + passagem do cabo flat) > painel_frontal_tela (laser, 3 mm; simula a tela) > moldura_display; 4 pinos M3 prendem tudo.
+E-ink: rebaixo 170.8 x 111.8 mm x 1.6 mm de fundo na placa-suporte; janela passante 150x90; slot do cabo flat 26x6 mm na borda de baixo. Na versao final o e-ink entra no rebaixo no lugar do painel de laser.
+Sol: cunha inclinada 23 graus (latitude de SP), face para o norte; painel ~3 W / 6 V (130x170x3 mm, ESTIMATIVA: confirmar com o painel comprado) colado no bolsao.
+Espelho: Ø180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob o modulo (olhos ~1,6 m) enxerga a calcada atras/esquina.
+Producao: policarbonato anti-impacto, instalar acima de 2,2 m, parafuso antifurto.
+```
+
+## 6. Protótipo fabricado: fotos
+
+![Foto do protótipo 1: peças cortadas a laser (painel frontal com display gravado, placa redesenhada, disco do espelho)](../campo/prototipo/laser.jpg)
+
+![Foto do protótipo 2: peças impressas em 3D](../campo/prototipo/impressao_3d.jpg)
+
+![Foto do protótipo 3: módulo montado](../campo/prototipo/montado.jpg)
+
+![Foto do protótipo 4: módulo no poste ou em bancada, ao lado do original](../campo/prototipo/no_poste.jpg)
+
+## 7. Antes e depois e ODS
+
+
+### 1. Tabela antes x depois
+
+| Critério | Antes (placa no poste) | Depois (módulo no poste) |
+| --- | --- | --- |
+| Informação | Nenhuma de chegada; só a identificação da parada | Próximos ônibus e minutos de espera no e-ink (API Olho Vivo); sem dado, mostra "sem dados" com a hora da última atualização |
+| Iluminação | Sem luz própria; depende de poste de rua | LED com sensor de presença, alimentado por painel solar |
+| Visibilidade de trás/esquina | Passageiro de costas para a calçada, sem ver quem chega | Espelho convexo Ø180 mm voltado para fora |
+| Tempo exposto (estimativa) | Espera inteira no ponto (média SP 24 min, zona leste 27 min) | Menos tempo no ponto: a pessoa chega perto da hora do ônibus (conta abaixo) |
+| Energia | Não usa | Autônomo: painel solar de ~3 W e bateria (`energia.md`) |
+| Obra necessária | Nenhuma | Nenhuma obra civil: abraçadeira no poste existente, instalação em horas |
+| Exige celular/app/QR | Para saber a chegada, sim (app Olho Vivo) | Não: informação passiva |
+
+### 2. A conta do tempo exposto (ESTIMATIVA, não é medição)
+
+- Antes: sem previsão, a pessoa chega ao ponto e espera o tempo médio de 24 min (Rede Nossa São Paulo, 2024; zona leste 27 min).
+- Depois, cenário favorável: a pessoa vê a previsão ao chegar, espera em um lugar mais seguro por perto (loja aberta, esquina movimentada) e fica no ponto só os últimos 3 min (suposição). Redução: 24 - 3 = 21 min (-88%). Vale só para quem tem um lugar melhor onde esperar.
+- Depois, cenário conservador: a previsão aparece só depois que a pessoa já está no ponto e ela não tem onde esperar. Redução de tempo: 0 min. O ganho é de informação, não de tempo.
+- O efeito real exige medição de campo, que este trabalho não fez. A faixa para a banca é de 0 a ~21 min por viagem.
+- A exposição ao risco não cai a zero: a luz com PIR e o espelho atuam durante o tempo que a pessoa ainda fica no ponto.
+
+### 3. ODS e metas
+
+| ODS | Meta | Como o projeto contribui |
+| --- | --- | --- |
+| 11 Cidades e comunidades sustentáveis | 11.2 (acesso a transporte seguro, acessível e sustentável, com atenção a mulheres, idosos e pessoas com deficiência) | Informação de chegada e luz em ponto sem abrigo; atende quem não tem celular |
+| 11 | 11.7 (espaços públicos seguros e inclusivos, em particular para mulheres, crianças, idosos e pessoas com deficiência) | Luz sob demanda e visibilidade de quem se aproxima no espaço de espera |
+| 7 Energia limpa e acessível | 7.2 (aumentar a participação de energias renováveis) | Funciona só com energia solar, sem ligação à rede |
+| 16 Paz, justiça e instituições eficazes | 16.1 (reduzir significativamente todas as formas de violência) | Menos tempo exposto e mais visibilidade do entorno reduzem a oportunidade de violência no ponto (argumento; sem medição) |
+| 5 Igualdade de gênero | 5.2 (eliminar a violência contra mulheres e meninas nas esferas pública e privada) | O público mais exposto ao assédio e à violência no deslocamento é feminino (dados em `diagnostico.md`) |
+
+Relação com o ODS já declarado do Zonari (ODS 11.7 e 9): o módulo estende 11.7 do digital (mapa de atenção) para o físico (objeto no espaço público).
+
+### 4. Ligação com o Zonari
+
+- **Tipo:** [PROPOSTO] ligação opcional, por dado (sem evento em tempo real). Origem: hexágonos H3 de maior nível de atenção no Zonari (BOs da SSP-SP + relatos de moradores). Destino: lista de pontos de ônibus sem abrigo (base GeoSampa de pontos).
+- **Uso:** priorizar **onde instalar primeiro**. Cruzar os hexágonos de maior atenção com os pontos sem abrigo dá a lista de instalação para prefeitura/SPTrans, com argumento baseado em dado.
+- **Sem a ligação:** o módulo funciona sozinho em qualquer ponto (informação, luz, espelho). Sem o Zonari, a prioridade é decidida por outro critério.
+- **Dependências:** base de pontos (GeoSampa; ver `pesquisa/referencias_visuais.md`) e o código da parada (`cp`) para a API Olho Vivo (`pesquisa/olho_vivo.md`).
+- **Estado:** não implementada no app. É proposta de uso dos dados, não funcionalidade existente.
+
+
+## 8. Energia
+
+
+Todos os valores de consumo são ESTIMATIVA de projeto (corrente típica de datasheet/uso do ESP32 e do e-ink; nenhuma medição em bancada). A irradiação de SP é ESTIMATIVA (a consulta ao SunData/CRESESB não foi concluída; conferir em https://cresesb.cepel.br/sundata/ com lat -23,55 e lon -46,63, plano inclinado 23°).
+
+### 1. Premissas
+
+| Premissa | Valor | Origem |
+| --- | --- | --- |
+| Ciclo de atualização | acorda a cada 60 s | `pesquisa/olho_vivo.md` (intervalo mínimo sugerido 30 s) |
+| Conexão | Wi-Fi (cenário A) ou LTE (cenário B) | ver `capex.md` |
+| Tensão média da bateria | 3,7 V | Li-ion 18650 |
+| ESP32 + Wi-Fi + HTTPS por ciclo | ~3 s a ~150 mA | ESTIMATIVA |
+| Atualização parcial do e-ink | ~1,5 s a ~35 mA | ESTIMATIVA (Waveshare 7,5") |
+| Sono profundo (ESP32 + PIR + e-ink parado) | ~0,1 mA | ESTIMATIVA |
+| LTE (SIM7600) por ciclo | ~5 s a ~250 mA + ~15 mA no resto do minuto | ESTIMATIVA |
+| LED 1 W + driver | ~1,2 W | ESTIMATIVA (eficiência ~85%) |
+| Horas de LED aceso por noite | 2 h (cenário base); 4 h (pessimista) | ESTIMATIVA: PIR acende ~30 s por chegada |
+| Refresh completo do e-ink (anti-ghosting) | 1 por hora, ~4 s | ESTIMATIVA; desprezível (~1 mAh/dia) |
+| Perdas do painel (temperatura, sujeira, carga) | 30% | ESTIMATIVA |
+
+### 2. Consumo por dia
+
+**Cenário A (Wi-Fi).** Por ciclo: 3 s x 150 mA = 450 mA·s; e-ink 1,5 s x 35 mA = 52 mA·s; sono 55,5 s x 0,1 mA = 6 mA·s. Total 508 mA·s = 0,141 mAh. Por dia: 1.440 ciclos x 0,141 = 203 mAh, ou 0,75 Wh a 3,7 V.
+
+**Cenário B (LTE).** Por ciclo: 5 s x 250 mA = 1.250 mA·s; 55 s x 15 mA = 825 mA·s; e-ink e ESP32 ~60 mA·s. Total ~2.135 mA·s = 0,59 mAh. Por dia: ~855 mAh, ou ~3,2 Wh.
+
+**LED:** 1,2 W x 2 h = 2,4 Wh (cenário base) ou 4,8 Wh (4 h).
+
+| Cenário | Comunicação | LED | Total/dia |
+| --- | --- | --- | --- |
+| A, base | 0,75 Wh | 2,4 Wh | 3,2 Wh |
+| B, base | 3,2 Wh | 2,4 Wh | 5,6 Wh |
+| B, pessimista | 3,2 Wh | 4,8 Wh | 8,0 Wh |
+
+### 3. Geração por dia (painel 3 W)
+
+Energia = 3 W x HSP x 0,70 (perdas de 30%).
+
+| Condição | HSP (h/dia) | Origem | Geração |
+| --- | --- | --- | --- |
+| Média anual | 4,3 | ESTIMATIVA, ordem de grandeza para SP a 23°; conferir no SunData | 9,0 Wh |
+| Inverno (jun-jul) | 3,5 | ESTIMATIVA | 7,4 Wh |
+| Dia nublado/chuvoso | 1,2 | ESTIMATIVA | 2,5 Wh |
+
+### 4. Bateria e autonomia
+
+Duas células 18650 em paralelo, capacidade real ~2.500 mAh cada (os anúncios dizem 3.000-3.800 mAh; a loja Usinainfo mediu 1.400 mAh em um modelo de 3.800 mAh, ver `capex.md`) = 5.000 mAh x 3,7 V = 18,5 Wh. Uso de 80% da capacidade = 14,8 Wh.
+
+| Cenário | Sem sol nenhum | Sequência de dias nublados (déficit líquido/dia) |
+| --- | --- | --- |
+| A, base (3,2 Wh) | 4,6 dias | 3,2 - 2,5 = 0,7 Wh/dia: mais de 20 dias |
+| B, base (5,6 Wh) | 2,6 dias | 5,6 - 2,5 = 3,1 Wh/dia: ~4,8 dias |
+| B, pessimista (8,0 Wh) | 1,9 dia | 8,0 - 2,5 = 5,5 Wh/dia: ~2,7 dias |
+
+### 5. Conclusão
+
+- **Média e inverno:** 3 W basta nos cenários A e B base (geração 7,4-9,0 Wh contra 3,2-5,6 Wh). A margem no inverno do cenário B base é 1,3x, apertada.
+- **Cenário A (Wi-Fi):** 3 W sobra, inclusive em dias nublados.
+- **Cenário B (LTE) com LED por 4 h:** 3 W não basta (8,0 Wh contra 7,4 Wh no inverno). Recomendação para a produção com LTE: **painel de 5 W / 6 V (geração média 15 Wh, inverno 12 Wh, nublado 4,2 Wh) e 2 células 18650**, ou reduzir o LED (menos horas, 0,5 W) e atualizar a cada 120 s fora do horário de pico.
+- O painel de 5 W (referência: 270 x 170 mm no Usinainfo, `capex.md`) é maior que a caixa do protótipo (200 mm de largura). Na produção a cunha solar precisa de beiral maior. O protótipo mantém ~3 W.
+- Cuidado de eletrônica: o TP4056 aceita entrada de 4,5-5,5 V; um painel de 6 V em circuito aberto passa disso. Usar módulo carregador solar com regulação (ex.: CN3791/MPPT) ou regulador abaixador antes do TP4056.
+- Esses números devem ser medidos em bancada com um multímetro (corrente média em sono, em atualização e com LED) antes de dimensionar a produção.
+
+
+## 9. CAPEX e OPEX
+
+
+Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoje redireciona para MakerHero (www.filipeflop.com responde 301 para www.makerhero.com). Páginas de busca da MakerHero e do Mercado Livre responderam 403 à leitura automática, e a Eletrogate e a Usinainfo só abriram por links de produto. Por isso vários itens ficam como ESTIMATIVA ou NÃO CONFIRMADO. Preço de loja muda; confirmar antes de comprar.
+
+### 1. Itens com preço confirmado em loja brasileira
+
+| Item | Spec | Preço | Link | Data |
+| --- | --- | --- | --- | --- |
+| ESP32 DevKit V1 | 30 pinos, USB-C, CP2102, WROOM-32D | R$ 68,17 (Pix) / R$ 71,76 (cartão) | https://www.usinainfo.com.br/esp32/esp32-wifi-e-bluetooth-com-usb-c-30-pinos-e-cp2102-9114.html | 2026-11-11 |
+| Sensor PIR HC-SR501 | 3-7 m, 100° | R$ 12,48 (Pix) / R$ 13,14 (cartão) | https://www.usinainfo.com.br/sensor-de-movimento/sensor-pir-de-movimento-hc-sr501-100-3-a-7m-2634.html | 2026-11-11 |
+| Carregador TP4056 USB-C | para 18650, com proteção | R$ 4,45 (Pix) | https://www.usinainfo.com.br/carregador-de-bateria/carregador-bms-de-bateria-litio-tp4056-v2-usb-c-com-pinos-de-saida-18650-8116.html | 2026-11-11 |
+| Bateria 18650 Li-ion | 3,7 V, anúncio 3.800 mAh (a própria loja mediu 1.400 mAh em um modelo; capacidade real incerta) | R$ 14,87 (Pix, flat-top) | https://www.usinainfo.com.br/baterias/bateria-18650-li-ion-recarregavel-37v-flat-top-azul-kit-com-2-unidades-8403.html | 2026-11-11 |
+| Mini painel solar 6 V | 1,2 W / 210 mA, 73 x 133 mm (referência de preço; é menor que 3 W) | R$ 29,90 | https://www.eletrogate.com/mini-painel-solar-6v12w-200ma | 2026-11-11 |
+| Mini painel solar 6 V | 1 W / 160 mA, 110 x 60 mm | R$ 31,90 | https://www.eletrogate.com/mini-painel-solar-fotovoltaico-6v-1w-160ma | 2026-11-11 |
+| Espelho convexo 30 cm (referência de preço) | borracha, garagem | R$ 165,52 (Magalu) | https://www.magazineluiza.com.br/busca/convexo | 2026-11-11 |
+| Espelho convexo 45 cm (referência de preço) | garagem/portaria | R$ 215,00 (MadeiraMadeira) | https://www.madeiramadeira.com.br/ferragens/sinalizacao/espelhos-de-seguranca/30 | 2026-11-11 |
+
+### 2. Itens sem preço confirmado
+
+| Item | Spec | Situação | Link de referência |
+| --- | --- | --- | --- |
+| Painel solar 3 W / 6 V | ~138 x 160 mm | NÃO CONFIRMADO em loja BR. ESTIMATIVA R$ 60-90 (faixa entre o 1,2 W de R$ 29,90 e painéis maiores). Opção de 5 W / 6 V, 270 x 170 mm no Usinainfo (linha "outlet", preço não exibido na página lida) | https://www.usinainfo.com.br/mini-painel-solar/mini-painel-solar-fotovoltaico-7v-1a-7w-6138.html |
+| E-paper Waveshare 7,5" | 800x480, SPI, P&B | NÃO CONFIRMADO uma listagem única; anúncios do Mercado Livre variam de R$ 450 a R$ 750 conforme vendedor e cor (a versão vermelho/preto ~R$ 555). ESTIMATIVA R$ 450-750 | https://lista.mercadolivre.com.br/waveshare-eink |
+| Espelho convexo Ø180 mm | segurança, convexo | NÃO ENCONTRADO anúncio de 18 cm. ESTIMATIVA R$ 100-120 por interpolação dos de 30 e 45 cm | https://lista.mercadolivre.com.br/espelho-de-p |
+| LED de potência 1 W + driver | branco, 3,3 V | NÃO ENCONTRADO em Eletrogate/Usinainfo/MakerHero. ESTIMATIVA R$ 10 | n/d |
+| Regulador/step-up e fiação | MT3608 ou módulo carregador solar | NÃO CONFIRMADO. ESTIMATIVA R$ 15-25 | n/d |
+| Policarbonato compacto 3 mm (produção) | anti-impacto | R$ 187-220 por m2 (anúncios do Mercado Livre sem URL exata; `pesquisa/capex.md`) | https://lista.mercadolivre.com.br/ |
+| Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm | ESTIMATIVA R$ 30 (usina de corte a laser cobra à parte) | n/d |
+| Filamento PETG + TPU | ~1,45 kg nas 8 peças (~62 h de impressão, estimativa do `fabricacao/LEIA-ME.txt`; calço em TPU ~0,31 kg) | ESTIMATIVA R$ 150-220 (PETG R$ 100-150/kg; TPU mais caro) | n/d |
+| Parafusos M3/M5, porcas, abraçadeira inox, parafuso antifurto | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
+| Módulo LTE SIM7600 | Cat-4 | NÃO ENCONTRADO em R$. Referência fora do Brasil: EUR 84,90 (Botnroll). ESTIMATIVA R$ 400-500 | https://botnroll.com/pt/gsm/5313-m-dulo-comunica-es-cat4-sim7600g-h-4g-150mbps-50mbps-e-posicionamento-gnss-dfrobot-tel0162.html |
+
+### 3. Total
+
+**Protótipo (1 unidade, Wi-Fi, sem LTE, sem frete): R$ 930 a R$ 1.390 (ESTIMATIVA).** Soma: painel 60-90; ESP32 68; e-paper 450-750; TP4056 4; bateria 15-30; regulador 10-25; PIR 12; LED 10; espelho 100-120; chapa laser 30; filamento 150-220; parafusos 25. O e-paper responde por 48-54% do total e a impressão 3D por ~15%. Com LTE: +R$ 400-500 (ESTIMATIVA).
+
+**Produção (lote de 100, sem LTE): R$ 450 a R$ 700 por unidade (ESTIMATIVA de baixa confiança, sem cotação).** Premissas: e-paper em atacado (R$ 250-400), policarbonato e parafuso antifurto (+R$ 100), restante como no protótipo com desconto de escala. Com LTE e painel de 5 W: +R$ 250-400.
+
+### 4. Comparação com abrigo novo (qualitativa)
+
+- **Abrigo de ônibus novo:** exige obra civil, licença de calçada, estrutura de cobertura, ligação elétrica para iluminação e fica sujeito a licitação. O preço unitário não foi encontrado (a licitação de 2020 previa 4,8 mil abrigos e 500 totens, sem preço nas partes lidas: https://diariodotransporte.com.br/2020/07/28/sptrans-abre-licitacao-para-instalacao-e-reforma-de-pontos-e-abrigos-de-onibus/). Em 2026 a prefeitura anunciou 2 mil abrigos executados pela concessionária sem custo ao município (https://diariodotransporte.com.br/2026/05/22/cidade-de-sao-paulo-tera-dois-mil-abrigos-de-onibus-onde-nao-havia-cobertura/).
+- **Painel comercial de previsão:** preço por unidade em SP não encontrado; São José dos Campos licitou 162 painéis em 2026 (valor não lido: https://diariodotransporte.com.br/2026/04/11/sao-jose-dos-campos-sp-licita-162-paineis-com-informacao-em-tempo-real-no-transporte-publico/).
+- **O módulo:** não cobre, e não pretende cobrir, o abrigo (sol e chuva). Entrega informação, luz e visão de quem se aproxima, sem obra, em horas de instalação. Os dois se somam. Pedir o valor do edital de São José dos Campos e a planilha da SP Obras (Lei de Acesso à Informação) fecha a comparação numérica.
+
+### 5. OPEX
+
+| Item | Valor | Situação |
+| --- | --- | --- |
+| Conectividade Wi-Fi | R$ 0 | só se houver ponto de acesso próximo; ponto de ônibus de bairro em geral não tem (ESTIMATIVA) |
+| Chip IoT (LTE) | NÃO CONFIRMADO. ESTIMATIVA R$ 10-25/mês | cada requisição tem ~1-2 KB; 1.440 consultas/dia = ~2-3 MB/dia, ~60-90 MB/mês (ESTIMATIVA) |
+| Token API Olho Vivo | R$ 0 | cadastro no DevPlace da SPTrans, `pesquisa/olho_vivo.md`; termos de uso e limites não encontrados |
+| Manutenção | limpar painel, trocar bateria a cada 2-3 anos | ESTIMATIVA |
+
+
+## 10. Publicação no MakerWorld
+
+Link da publicação: LINK PENDENTE
+
+A publicação reúne título, descrição em português e inglês, fotos reais do protótipo, os arquivos STL e DXF/SVG e o crédito da peça baixada. O rascunho completo (descrição, tags, instruções de impressão e de corte, crédito e passo a passo) está em https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/textos/makerworld.md.
+
+**Peça baixada (bônus):** os candidatos pesquisados estão em https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/pesquisa/makerworld_bonus.md, com autor e licença ainda por verificar (o MakerWorld bloqueou a leitura automática). O crédito definitivo (nome da peça, autor, link, licença e a função no módulo) é preenchido na publicação.
+
+## 11. Links
+
+- Pasta do projeto no repositório: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab
+- Arquivos de impressão 3D: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d
+- Arquivos de corte a laser: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser
+- CAD paramétrico (Python): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/cad
+- MVP do Zonari: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
+- MakerWorld: LINK PENDENTE
+- API Olho Vivo (SPTrans): https://www.sptrans.com.br/desenvolvedores/
