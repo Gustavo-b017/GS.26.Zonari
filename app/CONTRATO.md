@@ -28,7 +28,7 @@ zonari_api/
   moradia/                   # Casa do morador, comprovante (adaptador da Visão), pin manual
   circulo/                   # Convite, MembroCirculo, nível da casa dos membros
   localizacao/               # Posição ao vivo, allowlist de compartilhamento (última posição, TTL 120 s)
-  ia/                        # Aviso por hexágono e chat de dúvidas (adaptador do pacote zonari_ia, cache de avisos)
+  ia/                        # Aviso por hexágono e chat de dúvidas (adaptador do pacote zonari_ia, avisos persistidos)
   <contexto>/
     dominio.py               # entidades/objetos de valor/regras PURAS (sem FastAPI, sem SQLAlchemy); testadas sem banco
     aplicacao.py             # casos de uso: orquestram domínio + repositório; recebem Session/portas por parâmetro
