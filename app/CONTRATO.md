@@ -9,6 +9,7 @@ Ao concluir, o que estiver implementado migra para os `CLAUDE.md` de cada pasta 
 - Front: React + Vite + TypeScript, mobile-first (alvo 360x640, funciona em 320 px), MapLibre GL + h3-js, mapa base CARTO Positron (sem chave).
 - Banco: Postgres (Supabase, só como banco) via `DATABASE_URL`; testes e dev local usam SQLite (`sqlite:///./zonari.db`) pela mesma URL.
 - Auth própria: JWT (HS256, `JWT_SECRET` por env), senha com bcrypt. Papéis: `morador` (padrão) e `operador` (modera pontos).
+- IA Generativa: o backend importa `zonari_ia` de `Entregaveis/IA.Generativa` (via `ZONARI_IA_PATH`), sem copiar código; contexto `ia/`.
 - Visão: o backend importa `pipeline` e `geo` de `Entregaveis/Visão.Computacional` (via `PYTHONPATH`), sem copiar código.
 - Dados: semente `app/backend/seed/hexagonos.csv` exportada da gold do pipeline (`Entregaveis/Dados`).
 - H3 resolução 9, São Paulo. Vocabulário: "atenção", nunca "perigo".
@@ -27,6 +28,7 @@ zonari_api/
   moradia/                   # Casa do morador, comprovante (adaptador da Visão), pin manual
   circulo/                   # Convite, MembroCirculo, nível da casa dos membros
   localizacao/               # Posição ao vivo, allowlist de compartilhamento (última posição, TTL 120 s)
+  ia/                        # Aviso por hexágono e chat de dúvidas (adaptador do pacote zonari_ia, cache de avisos)
   <contexto>/
     dominio.py               # entidades/objetos de valor/regras PURAS (sem FastAPI, sem SQLAlchemy); testadas sem banco
     aplicacao.py             # casos de uso: orquestram domínio + repositório; recebem Session/portas por parâmetro
@@ -67,7 +69,7 @@ Regras: tela nunca cria botão/input/dialog/estilo inline; precisou de peça vis
 ## Deploy (requisitos já conhecidos)
 
 - O container sobe com `uvicorn zonari_api.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips=*`: atrás do front-end do Azure, sem isso `request.client.host` é o IP do proxy e o limitador de tentativas bloqueia todos os usuários juntos.
-- Env obrigatórias em produção: `DATABASE_URL`, `JWT_SECRET` (>= 32), `ZONARI_AMBIENTE=producao` (ausente já vale produção). Imagem precisa do Tesseract com `por.traineddata` (Visão) e `VISAO_PATH` apontando para a cópia de `Entregaveis/Visão.Computacional` dentro da imagem.
+- Env opcional `OPENROUTER_API_KEY` (App Setting do Azure; sem ela as rotas `/api/ia` respondem 503 e o app segue) e `ZONARI_IA_PATH` (a imagem já define `/app/ia`). Env obrigatórias em produção: `DATABASE_URL`, `JWT_SECRET` (>= 32), `ZONARI_AMBIENTE=producao` (ausente já vale produção). Imagem precisa do Tesseract com `por.traineddata` (Visão) e `VISAO_PATH` apontando para a cópia de `Entregaveis/Visão.Computacional` dentro da imagem.
 
 ## Regra de cor e score [DECIDIDO 2026-11-11]
 
@@ -142,12 +144,15 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 | `PUT /api/localizacao/compartilhamento` | `{membro_ids}` (<= 50; substitui o conjunto) | `{membro_ids}` (422 se algum id não é membro do círculo) |
 | `PUT /api/localizacao/posicao` | `{lat, lng}` | 204 (409 sem compartilhamento ativo; 429 acima de 20/min) |
 | `GET /api/localizacao/membros` | - | `[posicao_ao_vivo]` |
+| `GET /api/ia/avisos/{h3}` | - | `{estado, aviso, gerado_em}`: `estado` = `publicado` (com `aviso`), `indisponivel` (aviso não publicável ou modelo fora do ar) ou `sem_dados` (sem relato nem BO; não chama o modelo). 422 h3 malformado, 404 célula inválida, 503 IA sem chave/chave recusada, 429 acima de 60/h por usuário |
+| `POST /api/ia/chat` | `{pergunta}` (1 a 500 caracteres) | `{resposta, fontes[], confianca, fora_do_escopo}` (422 pergunta vazia/longa, 503 IA indisponível, 429 acima de 20/15 min por usuário) |
 
 Tipos:
 - `usuario` = `{id, nome, email, papel, tem_casa}`
 - `ponto` = `{id, tipo, descricao, lat, lng, h3, confirmacoes, confirmado, gravidade, criado_em, expira_em, meu, ja_confirmei}` (+ `agrupado` só na resposta do POST). `GET /api/pontos` aceita token opcional para preencher `meu`/`ja_confirmei` (sem token = false).
 - `casa` = `{lat, lng, h3, nivel, score, origem}`
 - `membro` = `{usuario_id, nome, nivel_casa, tem_casa}` (`nivel_casa` null se o membro não cadastrou a casa)
+- `aviso` = `{resumo, nivel, categorias[], recomendacoes[]}` (só quando `publicavel`; `gerado_em` com fuso)
 - `posicao_ao_vivo` = `{usuario_id, nome, lat, lng, atualizada_em}` (só quem autorizou o morador; `atualizada_em` com fuso)
 
 Erros: `{"detail": "<mensagem em PT-BR>"}`; 401 sem token/token inválido.

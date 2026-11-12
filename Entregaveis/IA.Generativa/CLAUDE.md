@@ -19,10 +19,10 @@ Bot: `recuperacao` (seções `##` de `base_conhecimento/*.md`, id `arquivo.md#Se
 - Limiares de nível (`regras.py`): elevado >=10 volume e >=3 relatos; moderado >=4; baixo <=19. Mudar exige ajustar prompt, README e testes.
 - Os testes patcham `requests.post` e `llm.ARQUIVO_LOG`; `Config.backoff=(0,0,0)` evita sleep. Não chamar rede em teste.
 - Bot sem trecho relevante NÃO chama o modelo (`recuperar` devolve `[]`; cobertura mínima 0,4). Fontes devem estar entre os ids enviados.
-- Base de conhecimento: só fato do repo; o que não existe fica marcado `[PLANEJADO]`. O app final (React + Supabase) NÃO existe; não afirmar o contrário.
+- Base de conhecimento: só fato do repo; o que não existe fica marcado `[PLANEJADO]`. O app real é React + FastAPI (Supabase só como Postgres) e já usa esta IA; não afirmar recurso do app que o código não tem.
 - `response_format` é opcional (recusa 4xx => repete sem e `llm.SEM_RESPONSE_FORMAT` lembra o modelo no processo; testes limpam o set no conftest); a garantia é Pydantic. Modelos padrão existem no catálogo (10/11/2026) e foram exercitados com chave; os free dão 429/`SSLError` com frequência.
 - Chave só por env/`.env` (ignorado). Nunca imprimir/gravar. Limite de 300 linhas por arquivo (teto 500).
 
 ## Pendências reais
 
-Evidência real (parcial por 429/SSL/vazio): bot e avisos em `evidencias/execucao_2026-11-10.md` (1 de 4 avisos por modelo); avisos em `evidencias/execucao_2026-11-11_avisos_1.md` e `_2.md` (3 de 4 por rodada; somadas, os 4 hexágonos têm resposta real; hex 3 com dado pessoal+injeção só em `_2`, não publicável). Ver README seção 7. Sem integração com o app/pipeline de Dados (BOs fictícios).
+Evidência real (parcial por 429/SSL/vazio): bot e avisos em `evidencias/execucao_2026-11-10.md` (1 de 4 avisos por modelo); avisos em `evidencias/execucao_2026-11-11_avisos_1.md` e `_2.md` (3 de 4 por rodada; somadas, os 4 hexágonos têm resposta real; hex 3 com dado pessoal+injeção só em `_2`, não publicável). Ver README seção 7. Integrada ao app em `app/backend/zonari_api/ia` (aviso do hexágono e chat; BOs e relatos reais da semente do app). A pasta `dados/` segue fictícia e o pipeline de Dados não chama a IA. A imagem do app copia só `zonari_ia/` e `base_conhecimento/`: arquivo novo fora dessas pastas não chega ao container. Mudar assinatura de `gerar_aviso`/`Bot` ou `schemas` quebra `ia/infra.py` do app.

@@ -1,6 +1,6 @@
 # Visão geral do Zonari
 
-Status: o que existe hoje são o protótipo clicável (PoC com dados fictícios) e, separado dele, o componente de OCR de cadastro e a IA de avisos/ajuda desta entrega. O app final em produção ainda não existe: tudo marcado [PLANEJADO] é intenção do produto, não funcionalidade pronta.
+Status: o que existe hoje são o protótipo clicável (PoC com dados fictícios) e, separado dele, o componente de OCR de cadastro e a IA de avisos/ajuda desta entrega, que também está ligada ao app (resumo no detalhe do hexágono e botão de dúvidas para quem está logado). O app final em produção ainda não existe: tudo marcado [PLANEJADO] é intenção do produto, não funcionalidade pronta.
 
 ## O que é o Zonari
 O Zonari é um app de segurança comunitária por bairro. A cidade é dividida em hexágonos (grade H3) e o morador vê o nível de atenção do espaço onde mora e circula (um hexágono e seus pontos de atenção), não do bairro inteiro. O slogan é "Zonari: cuidar de quem é seu". A comunicação usa a palavra "atenção", nunca "perigo" ou "zona de risco", para não estigmatizar bairros.

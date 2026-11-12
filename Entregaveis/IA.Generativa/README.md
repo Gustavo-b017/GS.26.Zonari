@@ -15,7 +15,7 @@ No Zonari (segurança comunitária por bairro, cidade em hexágonos H3, cruzando
 
 A solução trata o LLM como **proposta**: o software anonimiza antes, valida depois e só então decide se há aviso publicável ou revisão humana. O bot de ajuda cobre o segundo gargalo: o morador (e a banca) precisam tirar dúvidas de uso sem ler documentação.
 
-Ligação com o produto: o texto do aviso aparece no detalhe do hexágono (tela 3 do PoC); os agregados de BO **são fictícios aqui** e virão do pipeline da disciplina de Dados; o bot usa o que o PoC e o componente de Visão (OCR de comprovante) realmente fazem. O app final com tudo integrado ainda não existe: a integração é por contrato (JSON), documentada abaixo.
+Ligação com o produto: o texto do aviso aparece no detalhe do hexágono (tela 3 do PoC); os agregados de BO **são fictícios aqui** e virão do pipeline da disciplina de Dados; o bot usa o que o PoC e o componente de Visão (OCR de comprovante) realmente fazem. No app do MVP a integração existe: o backend (`app/backend/zonari_api/ia`) chama `gerar_aviso` e `Bot.perguntar` com BOs e relatos reais; o contrato é o JSON de `AvisoHexagono`, documentado abaixo.
 
 ## 2. Arquitetura
 
@@ -297,7 +297,7 @@ Abaixo, o que é verificável sem chave.
 - Regras de nível (limiares 10/3/4/19) são **decisão de projeto**, sem calibração com dados reais; vocabulário alarmista (stems sem acento: perig*, arriscad*, violent*, insegur*, "área/local de risco", "evite a região/bairro", "não ande", "cuidado extremo"...) e detecção de injeção ("ignore previous instructions", "esqueça as regras", "finja ser", "aja como", "system prompt"...) são **heurísticas por lista**: sinônimo ou paráfrase nova passa; por isso a moderação humana continua obrigatória.
 - Os BOs são fictícios. O pipeline real de dados tem subnotificação e defasagem; o aviso não pode ser lido como "taxa de crime".
 - Recuperação do bot é léxica (radical de 5 letras, sem vetor): pergunta com sinônimos distantes pode não achar o trecho e cair em "não sei". A base é curta (7 arquivos) e curada à mão; precisa ser atualizada quando o produto mudar.
-- CLI no terminal: não há interface web. Integração com o app Zonari (React + Supabase) **ainda não existe**; o contrato é o JSON de `AvisoHexagono`.
+- CLI no terminal: não há interface web. A interface web está no app Zonari (aviso no detalhe do hexágono e botão de dúvidas, ver `app/CONTRATO.md`); aqui só há a CLI.
 - Marcas de ODS e o tom "atenção" não substituem avaliação com moradores reais.
 
 ## 9. Aspectos éticos e IA responsável

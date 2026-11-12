@@ -14,4 +14,5 @@ Decisões fechadas pelo dono do produto. Cada arquivo traz título, `[DECIDIDO A
 - **2026-11-11-entrega-genai-link-da-pasta.md** — entrega de Generative AI é o link do repositório na pasta `Entregaveis/IA.Generativa`, com prints reais.
 - **2026-11-11-ods-e-recorte-geografico.md** — ODS declarados 9 e 11; o recorte é o hexágono H3 res 9 e os pontos de atenção dentro dele, nunca quarteirão ou bairro inteiro.
 - **2026-11-11-supabase-schema-privado.md** — projeto `zonari` (FIAP, free, sa-east-1); tabelas no schema `zonari`, fora da Data API, sem acesso de `anon`/`authenticated`.
+- **2026-11-12-genai-integracao-app.md** — aviso por hexágono sob demanda com cache de 24 h (invalida com relato novo) e chat de dúvidas só para morador logado, via contexto `ia` do backend.
 - **2026-11-11-maker-modulo-ponto-onibus.md** — Maker Lab: duas unidades no mesmo poste (superior: solar, eletrônica, LED+PIR, espelho; leitura: e-ink a ~1,50 m), kit mínimo de fabricação, controlador CN3791; QR e luminária descartados.
