@@ -124,3 +124,18 @@ export interface Convite {
   codigo: string;
   expira_em: string;
 }
+
+/** GET /api/ia/avisos/{h3}. `indisponivel`: não publicável ou modelo fora do ar; `sem_dados`: nada a resumir. */
+export interface AvisoIA {
+  estado: 'publicado' | 'indisponivel' | 'sem_dados';
+  aviso: { resumo: string; nivel: Nivel; categorias: string[]; recomendacoes: string[] } | null;
+  gerado_em: string | null;
+}
+
+/** POST /api/ia/chat. */
+export interface RespostaChat {
+  resposta: string;
+  fontes: string[];
+  confianca: 'alta' | 'media' | 'baixa';
+  fora_do_escopo: boolean;
+}

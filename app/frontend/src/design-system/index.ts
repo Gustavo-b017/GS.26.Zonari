@@ -30,3 +30,4 @@ export { OpcaoCartao } from './components/OpcaoCartao';
 export { Estatistica } from './components/Estatistica';
 export { PerfilCabecalho } from './components/PerfilCabecalho';
 export { Interruptor } from './components/Interruptor';
+export { Balao } from './components/Balao';

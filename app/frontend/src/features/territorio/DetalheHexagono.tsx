@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Alert, Badge, Button, EmptyState, Spinner, Texto } from '../../design-system';
+import { AvisoHexagono } from '../ia/AvisoHexagono';
 import { ListaPontos } from '../atencao/ListaPontos';
 import { rotuloNivel } from './cor';
 import { useDetalhe } from './useHexagonos';
@@ -66,6 +67,7 @@ export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => v
           </>
         )}
       </dl>
+      <AvisoHexagono h3={h3} />
       <section aria-label="Pontos de atenção">
         <h3>Pontos de atenção</h3>
         {d.pontos.length === 0 ? (

@@ -6,6 +6,7 @@ import { PerfilScreen } from './features/identidade/PerfilScreen';
 import { MapaScreen } from './features/territorio/MapaScreen';
 import { CirculoScreen } from './features/circulo/CirculoScreen';
 import { CadastroCasaScreen } from './features/moradia/CadastroCasaScreen';
+import { ChatBot } from './features/ia/ChatBot';
 import { EnvioPosicao } from './features/localizacao/EnvioPosicao';
 
 type Aba = 'mapa' | 'circulo' | 'perfil';
@@ -63,6 +64,7 @@ export function App() {
           />
         </div>
         <EnvioPosicao />
+        <ChatBot />
       </div>
     );
   }
@@ -75,6 +77,7 @@ export function App() {
         <Tela />
       </div>
       <EnvioPosicao />
+      <ChatBot />
       <TabBar
         atual={aba}
         itens={ABAS.map((a) => ({ id: a.id, rotulo: a.rotulo, icone: a.icone, href: `#${a.id}` }))}
