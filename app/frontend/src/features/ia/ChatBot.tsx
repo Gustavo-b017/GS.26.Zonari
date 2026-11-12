@@ -70,7 +70,17 @@ export function ChatBot() {
           {erro && <Alert tom="erro">{erro}</Alert>}
           <form className="chat__form" onSubmit={enviar}>
             <Field id="chat-pergunta" label="Sua pergunta" ajuda="Respostas geradas por IA; podem conter imprecisões.">
-              <Textarea rows={2} maxLength={MAX} value={texto} onChange={(e) => setTexto(e.target.value)} />
+              <Textarea
+                rows={2}
+                maxLength={MAX}
+                value={texto}
+                onChange={(e) => setTexto(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return;
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }}
+              />
             </Field>
             <Button type="submit" disabled={enviando || !texto.trim()}>
               {enviando ? 'Enviando…' : 'Enviar'}
