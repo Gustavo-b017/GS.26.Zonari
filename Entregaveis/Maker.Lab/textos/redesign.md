@@ -66,6 +66,6 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 [DECIDIDO 2026-11-11] Fabricar agora só duas peças, que juntas formam o protótipo da **unidade de leitura** e cumprem a rubrica (1 peça a laser + 1 impressa em 3D):
 
 - **Laser:** `painel_frontal_tela` (corte e gravação; simula a tela e-ink).
-- **Impressão 3D:** `moldura_display` (~2 h 48 min, ~72 g, ESTIMATIVA por volume, ±40%; `fabricacao/LEIA-ME.txt`).
+- **Impressão 3D:** `moldura_display` (~1 h 37 min, ~41 g, ESTIMATIVA por volume, ±40%; `fabricacao/LEIA-ME.txt`).
 
-O CAD completo (9 STL e 4 peças de laser, ~129 h de impressão no total, ESTIMATIVA) fica nos arquivos de `fabricacao/` como material disponível e opcional, publicado no MakerWorld junto com o kit mínimo. Render do kit: `renders/kit_minimo.png`.
+O CAD completo (9 STL e 4 peças de laser, ~128 h de impressão no total, ESTIMATIVA) fica nos arquivos de `fabricacao/` como material disponível e opcional, publicado no MakerWorld junto com o kit mínimo. Render do kit: `renders/kit_minimo.png`.

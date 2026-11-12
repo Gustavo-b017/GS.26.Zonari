@@ -160,36 +160,36 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 [DECIDIDO 2026-11-11] Fabricar agora só duas peças, que juntas formam o protótipo da **unidade de leitura** e cumprem a rubrica (1 peça a laser + 1 impressa em 3D):
 
 - **Laser:** `painel_frontal_tela` (corte e gravação; simula a tela e-ink).
-- **Impressão 3D:** `moldura_display` (~2 h 48 min, ~72 g, ESTIMATIVA por volume, ±40%; `fabricacao/LEIA-ME.txt`).
+- **Impressão 3D:** `moldura_display` (~1 h 37 min, ~41 g, ESTIMATIVA por volume, ±40%; `fabricacao/LEIA-ME.txt`).
 
-O CAD completo (9 STL e 4 peças de laser, ~129 h de impressão no total, ESTIMATIVA) fica nos arquivos de `fabricacao/` como material disponível e opcional, publicado no MakerWorld junto com o kit mínimo. Render do kit: `renders/kit_minimo.png`.
+O CAD completo (9 STL e 4 peças de laser, ~128 h de impressão no total, ESTIMATIVA) fica nos arquivos de `fabricacao/` como material disponível e opcional, publicado no MakerWorld junto com o kit mínimo. Render do kit: `renders/kit_minimo.png`.
 
 
 ## 5. Fabricação: arquivos e peças
 
-**Kit mínimo fabricado:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Juntas formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 impressa em 3D. O CAD completo (9 STL e 4 peças de laser, ~129 h de impressão no total, estimativa) está nos arquivos abaixo como material disponível e opcional.
+**Kit mínimo fabricado:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Juntas formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 impressa em 3D. O CAD completo (9 STL e 4 peças de laser, ~128 h de impressão no total, estimativa) está nos arquivos abaixo como material disponível e opcional.
 
 ![Render do kit mínimo (painel frontal a laser + moldura impressa)](../renders/kit_minimo.png)
 
 Todos os arquivos no repositório:
 
-- impressao_3d/abracadeira_frente.stl (77 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_frente.stl
-- impressao_3d/abracadeira_tras.stl (64 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_tras.stl
+- impressao_3d/abracadeira_frente.stl (72 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_frente.stl
+- impressao_3d/abracadeira_tras.stl (57 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/abracadeira_tras.stl
 - impressao_3d/alojamento_led_pir.stl (27 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/alojamento_led_pir.stl
 - impressao_3d/caixa_display.stl (102 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/caixa_display.stl
 - impressao_3d/caixa_eletronica.stl (111 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/caixa_eletronica.stl
-- impressao_3d/calco_poste.stl (19 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/calco_poste.stl
-- impressao_3d/moldura_display.stl (47 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_display.stl
-- impressao_3d/moldura_espelho.stl (69 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_espelho.stl
+- impressao_3d/calco_poste.stl (13 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/calco_poste.stl
+- impressao_3d/moldura_display.stl (67 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_display.stl
+- impressao_3d/moldura_espelho.stl (50 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/moldura_espelho.stl
 - impressao_3d/suporte_solar_inclinado.stl (32 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d/suporte_solar_inclinado.stl
-- laser/espelho_disco.dxf (30 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.dxf
-- laser/espelho_disco.svg (4 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.svg
-- laser/painel_frontal_tela.dxf (230 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.dxf
-- laser/painel_frontal_tela.svg (68 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.svg
-- laser/placa_parada_redesenhada.dxf (204 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.dxf
-- laser/placa_parada_redesenhada.svg (68 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.svg
-- laser/tampa_eletronica.dxf (47 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/tampa_eletronica.dxf
-- laser/tampa_eletronica.svg (10 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/tampa_eletronica.svg
+- laser/espelho_disco.dxf (18 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.dxf
+- laser/espelho_disco.svg (0 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/espelho_disco.svg
+- laser/painel_frontal_tela.dxf (57 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.dxf
+- laser/painel_frontal_tela.svg (12 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/painel_frontal_tela.svg
+- laser/placa_parada_redesenhada.dxf (56 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.dxf
+- laser/placa_parada_redesenhada.svg (14 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/placa_parada_redesenhada.svg
+- laser/tampa_eletronica.dxf (19 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/tampa_eletronica.dxf
+- laser/tampa_eletronica.svg (1 KB): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser/tampa_eletronica.svg
 
 ![Prancha de peças (laser)](_prancha_laser.png)
 
@@ -209,14 +209,14 @@ KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montada
 ==============================================================================
 
 IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao.
-  moldura_display.stl: 152.6 x 212.6 x 7.3 mm | 67 cm3 | ~2 h 48 min, ~72 g (ESTIMATIVA +-40%)
+  moldura_display.stl: 152.6 x 212.6 x 6.3 mm | 38 cm3 | ~1 h 37 min, ~41 g (ESTIMATIVA +-40%)
       material: PETG preto fosco | 3 paredes, 25% | sem suporte (piso frontal na mesa, aro para cima)
   Dica: se faltar tempo, fatiar a 0,28 mm (~-30% de tempo) e 2 paredes.
 
 LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
-  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1855 mm2 | ~9 min 
+  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1635 mm2 | ~9 min 
 
-  TEMPO TOTAL DO KIT MINIMO: impressao ~2 h 48 min + laser ~9 min (ESTIMATIVAS).
+  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 37 min + laser ~9 min (ESTIMATIVAS).
 
 ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
   Os 4 furos M3 do painel e da moldura estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x12 + porca M3 (cabeca rebaixada na frente) ou so encaixe; na caixa: 4x M3x16.
@@ -238,23 +238,23 @@ Folga de encaixe: 0.3 mm.
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
   alojamento_led_pir.stl: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
-  moldura_espelho.stl: 109.1 x 188.8 x 240.5 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
+  moldura_espelho.stl: 109.1 x 188.8 x 240.4 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
  COMUNS (abracadeira + calco, por unidade):
-  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 18 min, ~368 g (ESTIMATIVA +-40%)
+  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 19 min, ~368 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
   abracadeira_tras.stl: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~11 h 55 min, ~306 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
-  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 305 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
+  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 304 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
       material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; 1 STL = 1 meia-casca
-  Total CAD completo (kit + restante, com quantidades): ~129 h de impressao.
+  Total CAD completo (kit + restante, com quantidades): ~128 h de impressao.
 
 Abracadeira: furo da luva dimensionado para D190; o calco de TPU compensa o poste menor (espessura 11.3 mm para D170; ~20 mm em D150; 0 em D190).
 Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
 
 LASER (CAD completo):
   tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 20679 mm2 | ~42 min girada 90 graus para caber
+  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 20063 mm2 | ~41 min girada 90 graus para caber
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
 Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
            PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
@@ -422,13 +422,13 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 | Fiação, eletroduto metálico e conectores entre as duas unidades | cabo do e-ink até a caixa superior | ESTIMATIVA R$ 20-30 | n/d |
 | Policarbonato compacto 3 mm (produção) | anti-impacto | R$ 187-220 por m2 (anúncios do Mercado Livre sem URL exata; `pesquisa/capex.md`) | https://lista.mercadolivre.com.br/ |
 | Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm | ESTIMATIVA R$ 30 (usina de corte a laser cobra à parte) | n/d |
-| Filamento PETG + TPU | ~3,23 kg com quantidades do `fabricacao/LEIA-ME.txt` (~129 h de impressão): PETG ~1,98 kg + TPU ~1,25 kg (calço 4x de ~313 g) | ESTIMATIVA R$ 323-485 (R$ 100-150/kg, mesmo preço do PETG aplicado ao TPU; TPU costuma ser mais caro, então pode estar subestimado) | n/d |
+| Filamento PETG + TPU | ~3,20 kg com quantidades do `fabricacao/LEIA-ME.txt` (~128 h de impressão): PETG ~1,95 kg + TPU ~1,25 kg (calço 4x de ~313 g) | ESTIMATIVA R$ 320-480 (R$ 100-150/kg, mesmo preço do PETG aplicado ao TPU; TPU costuma ser mais caro, então pode estar subestimado) | n/d |
 | Parafusos M3/M5, porcas, abraçadeira inox, parafuso antifurto | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
 | Módulo LTE SIM7600 | Cat-4 | NÃO ENCONTRADO em R$. Referência fora do Brasil: EUR 84,90 (Botnroll). ESTIMATIVA R$ 400-500 | https://botnroll.com/pt/gsm/5313-m-dulo-comunica-es-cat4-sim7600g-h-4g-150mbps-50mbps-e-posicionamento-gnss-dfrobot-tel0162.html |
 
 ### 3. Total
 
-**Protótipo (1 unidade, Wi-Fi, sem LTE, sem frete): R$ 1.138 a R$ 1.695 (ESTIMATIVA; o kit mínimo de fabricação, só laser + moldura do display, usa uma fração do filamento e da chapa).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapa laser 30; filamento 323-485; parafusos 25. O e-paper responde por 40-44% do total e a impressão 3D por ~28%. Com LTE: +R$ 400-500 (ESTIMATIVA).
+**Protótipo (1 unidade, Wi-Fi, sem LTE, sem frete): R$ 1.135 a R$ 1.690 (ESTIMATIVA; o kit mínimo de fabricação, só laser + moldura do display, usa uma fração do filamento e da chapa).** Soma: painel 60-90; ESP32 68; e-paper 450-750; controlador CN3791 25-45; bateria 15-30; fiação e eletroduto 20-30; PIR 12; LED 10; espelho 100-120; chapa laser 30; filamento 320-480; parafusos 25. O e-paper responde por 40-44% do total e a impressão 3D por ~28%. Com LTE: +R$ 400-500 (ESTIMATIVA).
 
 **Produção (lote de 100, sem LTE): R$ 450 a R$ 700 por unidade (ESTIMATIVA de baixa confiança, sem cotação).** Premissas: e-paper em atacado (R$ 250-400), policarbonato e parafuso antifurto (+R$ 100), restante como no protótipo com desconto de escala. Com LTE e painel de 5 W: +R$ 250-400.
 

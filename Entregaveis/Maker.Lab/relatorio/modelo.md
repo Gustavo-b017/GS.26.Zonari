@@ -52,7 +52,7 @@ Peça baixada integrada (bônus de até +0,5): ver seção 10.
 
 ## 5. Fabricação: arquivos e peças
 
-**Kit mínimo fabricado:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Juntas formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 impressa em 3D. O CAD completo (9 STL e 4 peças de laser, ~129 h de impressão no total, estimativa) está nos arquivos abaixo como material disponível e opcional.
+**Kit mínimo fabricado:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Juntas formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 impressa em 3D. O CAD completo (9 STL e 4 peças de laser, ~128 h de impressão no total, estimativa) está nos arquivos abaixo como material disponível e opcional.
 
 ![Render do kit mínimo (painel frontal a laser + moldura impressa)](../renders/kit_minimo.png)
 

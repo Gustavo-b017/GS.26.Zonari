@@ -4,7 +4,7 @@ Entrega da disciplina Project-Based Maker Lab: objeto real da cidade, CAD do ori
 
 ## Mapa
 
-- `cad/`: CAD paramétrico em Python (trimesh, ezdxf, matplotlib). `parametros.py` é a ÚNICA fonte de medidas; `gerar.py` orquestra. Não editar `fabricacao/` nem `renders/` à mão.
+- `cad/`: CAD paramétrico em Python (trimesh, ezdxf, matplotlib). `parametros.py` é a ÚNICA fonte de medidas; `gerar.py` orquestra. Laser leve: `laser.py` (peças) + `laser_io.py` (DXF/SVG): furos e discos = CIRCLE/`<circle>`, cantos = LWPOLYLINE com bulge, texto/ícone simplificado (tol. 0,1 mm), gravação unida sem sobreposição. Não editar `fabricacao/` nem `renders/` à mão.
 - `fabricacao/`: saída do CAD. `impressao_3d/*.stl`, `laser/*.dxf|svg`, `LEIA-ME.txt` (tempos, materiais, parafusos). Só o kit mínimo é fabricado (`laser/painel_frontal_tela` + `impressao_3d/moldura_display`); o restante do CAD é opcional.
 - `renders/`: PNGs do CAD (original, redesign, lado a lado, cotas, explodida, peças, `kit_minimo.png`; o PDF lê o kit como imagem opcional).
 - `pesquisa/`: pesquisa bruta com fontes e "NÃO ENCONTRADO" explícito. Insumo dos textos, não entrega.
