@@ -12,3 +12,4 @@ opencv-python-headless==5.0.0.93
 numpy==2.4.6
 pytesseract==0.3.13
 azure-monitor-opentelemetry==1.8.11
+requests==2.32.3

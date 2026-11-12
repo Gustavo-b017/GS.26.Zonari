@@ -16,6 +16,7 @@ from zonari_api.circulo import infra as _circulo_infra  # noqa: F401
 from zonari_api.compartilhado.config import FRONTEND_DIST, PRODUCAO
 from zonari_api.compartilhado import observabilidade
 from zonari_api.compartilhado.db import Base, SessaoLocal, engine
+from zonari_api.ia import api as ia_api
 from zonari_api.identidade import api as identidade_api
 from zonari_api.identidade import infra as _identidade_infra  # noqa: F401
 from zonari_api.localizacao import api as localizacao_api
@@ -41,7 +42,7 @@ observabilidade.ativar()
 _docs = {"docs_url": None, "redoc_url": None, "openapi_url": None} if PRODUCAO else {}
 app = FastAPI(title="Zonari API", version="0.1.0", lifespan=lifespan, **_docs)
 
-for _api in (identidade_api, territorio_api, atencao_api, moradia_api, circulo_api, localizacao_api):
+for _api in (identidade_api, territorio_api, atencao_api, moradia_api, circulo_api, localizacao_api, ia_api):
     app.include_router(_api.router)
 
 LIMITE_CORPO = 11 * 1024 * 1024
