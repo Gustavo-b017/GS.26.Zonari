@@ -14,7 +14,7 @@ IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), j
   Dica: se faltar tempo, fatiar a 0,28 mm (~-30% de tempo) e 2 paredes.
 
 LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
-  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1635 mm2 | ~9 min 
+  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1625 mm2 | ~9 min 
 
   TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 37 min + laser ~9 min (ESTIMATIVAS).
 
@@ -54,7 +54,7 @@ Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o cal
 
 LASER (CAD completo):
   tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 20063 mm2 | ~41 min girada 90 graus para caber
+  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 18648 mm2 | ~38 min girada 90 graus para caber
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
 Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
            PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
