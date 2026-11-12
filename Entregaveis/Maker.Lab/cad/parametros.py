@@ -31,8 +31,10 @@ FOLGA = 0.3               # folga de encaixe para impressao 3D FDM (mm)
 LASER_E = 3.0             # espessura da chapa MDF/acrilico do prototipo
 CHAPA_MAX = (400.0, 300.0)  # area util do laser (mm)
 IMPRESSORA_MAX = 250.0    # Bambu Lab: cubo maximo por peca (mm)
-M3_FURO = 3.4             # furo passante M3
+M3_FURO = 3.5             # furo passante M3
 M3_PILOTO = 2.8           # furo piloto M3 auto-atarraxante em PLA/PETG
+M3_ROSCA = 3.0            # diametro nominal do parafuso M3
+M3_PORCA_H, M3_ARRUELA_E = 2.4, 0.5   # porca M3 (DIN 934) e arruela M3 (DIN 125)
 M5_FURO = 5.5             # furo passante M5 (abracadeira)
 M5_PORCA_AF = 8.0         # porca M5 sextavada, chave (across flats)
 
@@ -65,6 +67,16 @@ MOLD_BORDA = 6.0          # PADRAO: parede lateral da moldura em volta do rebaix
 MOLD_LABIO = 1.0          # quanto o aro da moldura passa por tras do painel (cobre a emenda com a caixa)
 MOLD_ALIVIO = (4.0, 6.0, 6.0)   # recortes de alivio no piso: margem da borda do rebaixo, moldura em volta da janela, raio em volta de cada furo M3
 MOLD_CH = 1.5             # chanfro da borda frontal
+M3_ESC_D = 6.6            # escareado 90 graus na face da moldura (cabeca M3 ISO 10642: dk 6,0 a 6,72); fundo = (M3_ESC_D - M3_FURO) / 2
+M3_ESC_PROF = (M3_ESC_D - M3_FURO) / 2
+PARAFUSO_L = 10.0         # kit minimo: M3x10 escareado + arruela + porca (piso + painel + arruela + porca = 7,9 mm)
+KERF_LASER = 0.15         # PADRAO: kerf tipico CO2 40-60 W em 3 mm; REDUZ o painel e alarga os furos. Medir com o quadrado de 20 mm do teste
+KERF_FAIXA = (0.10, 0.20) # faixa de kerf tolerada pela verificacao de encaixe
+FOLGA_LADO = (0.2, 0.4)   # folga aceitavel painel-rebaixo por lado (mm)
+TOL_COAXIAL = 0.05        # tolerancia de alinhamento furo do painel x furo da moldura (mm)
+FURO_FDM_ENC = 0.1        # encolhimento tipico do diametro de furo impresso (mm)
+LASER_DIST_MIN = 1.0      # distancia minima entre linha de corte (furo/contorno) e gravacao
+TESTE_CANTO = (36.0, 20.0)   # peca de teste: canto (+Y,+Z) do painel com este tamanho (Y x Z), com o furo M3 real
 EINK_PLACA_E = 5.0        # placa-suporte do e-ink dentro da caixa
 EINK_RECUO = 2.0          # face da placa-suporte recuada em relacao ao rebordo da caixa
 EINK_REB = 1.6            # profundidade do rebaixo (vidro do e-ink ~1,2 mm + folga)

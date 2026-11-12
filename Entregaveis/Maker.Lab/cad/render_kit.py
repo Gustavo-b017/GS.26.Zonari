@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 
 import parametros as p
 import pecas_leitura as lei
+import teste_encaixe
 from extras3d import tela_gravacao
 from geom import mover
 from proj import Cam, INK, cota, desenhar, janela
@@ -59,4 +60,17 @@ def kit_minimo(pasta):
     ax.set_title(f"D) lateral (painel afastado 40 mm): folga {p.FOLGA} mm por lado, lábio {p.MOLD_LABIO:.0f} mm", fontsize=12, color=INK)
     fig.suptitle("KIT MÍNIMO a fabricar: laser/painel_frontal_tela + impressao_3d/moldura_display (cotas em mm)", fontsize=14, color=INK)
     fig.savefig(pasta / "kit_minimo.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+
+def miniaturas(pasta):
+    """kit_montado.png (moldura + painel, 3/4) e kit_teste_3d.png (canto de teste da moldura): imagens pequenas da folha de fabricacao."""
+    ca = Cam(-28, 14)
+    fig, ax = plt.subplots(figsize=(5, 3.8), facecolor="white")
+    desenhar(ax, _par(), ca, _centro(ca, 330, 250), bias=BIAS, max_edge=ME)
+    fig.savefig(pasta / "kit_montado.png", dpi=150, bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(5, 3.8), facecolor="white")
+    desenhar(ax, {"teste": (teste_encaixe.moldura_teste(lei.moldura()), "#1b1f24")}, Cam(-30, 35), None, max_edge=ME)
+    fig.savefig(pasta / "kit_teste_3d.png", dpi=150, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)

@@ -23,6 +23,27 @@ def cyl(r, h, c=(0, 0, 0), axis="z", n=48):
     return m
 
 
+def furo_escareado(r, R, c, n=24, fundo=2.5, sobra=0.1):
+    """Cortador de furo passante (raio r) + escareado 90 graus (raio R na face), eixo X, frente = +X.
+    c = (x da face, y, z). Corpo unico feito de aneis (sem booleana cone x cilindro: nao gera triangulos degenerados no STL)."""
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    anel = lambda rad, u: np.c_[np.full(n, u), rad * np.cos(a), rad * np.sin(a)]
+    v = np.vstack([anel(r, -fundo), anel(r, -(R - r)), anel(R + sobra, sobra), [[-fundo, 0, 0], [sobra, 0, 0]]])
+    f = []
+    for k in range(2):
+        for i in range(n):
+            p0, p1 = k * n + i, k * n + (i + 1) % n
+            f += [[p0, p0 + n, p1 + n], [p0, p1 + n, p1]]
+    for i in range(n):
+        j = (i + 1) % n
+        f += [[3 * n, i, j], [3 * n + 1, 2 * n + j, 2 * n + i]]
+    m = trimesh.Trimesh(v, f, process=False)
+    if m.volume < 0:
+        m.invert()
+    m.apply_translation(c)
+    return m
+
+
 def U(*a):
     return trimesh.boolean.union(list(a), engine=ENG)
 

@@ -9,6 +9,7 @@ import pecas_superior as sup
 import pecas_solar_espelho as se
 from geom import cyl, mover, para_mesa, U
 from extras3d import tela_gravacao
+from teste_encaixe import TESTE_NOME, moldura_teste
 from pecas_original import original_partes
 
 COR = {"abracadeira_frente": "#4f6d8f", "abracadeira_tras": "#6f8bab", "calco_poste": "#d98a2b",
@@ -74,6 +75,7 @@ def impressao(locais):
         "calco_poste": para_mesa(ab.calco(+1)),
         "caixa_display": para_mesa(L["caixa_display"], ry),
         "moldura_display": para_mesa(L["moldura"], tf.rotation_matrix(np.pi / 2, [0, 1, 0])),   # piso frontal na mesa
+        TESTE_NOME: moldura_teste(L["moldura"]),
         "caixa_eletronica": para_mesa(S["caixa_eletronica"], ry),
         "suporte_solar_inclinado": para_mesa(S["cunha_solar"]),
         "alojamento_led_pir": para_mesa(S["alojamento_led_pir"]),

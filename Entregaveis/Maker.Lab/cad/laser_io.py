@@ -17,6 +17,7 @@ from shapely.ops import unary_union
 
 import parametros as p
 from laser_curvas import TOL, lwpolylines, poligonos, svg_path
+from verificar_laser import corte_x_gravacao
 
 CORTE, GRAV = "CORTE", "GRAVACAO"
 BULGE = math.tan(math.pi / 8)   # arco de 90 graus
@@ -125,6 +126,7 @@ def salvar(nome, itens, pasta):
     """Grava pasta/nome.dxf e pasta/nome.svg. Retorna dict com tamanho (mm), escala e metricas."""
     itens, w, h, esc, girou = ajustar_chapa(itens)
     assert all(n[0] != "path" for l, _, n in itens if l == CORTE), f"{nome}: corte so com circulo/retangulo nativo"
+    corte_x_gravacao(nome, itens)
     doc = ezdxf.new("R2010")
     doc.units = ezdxf.units.MM
     doc.layers.add(CORTE, color=1)

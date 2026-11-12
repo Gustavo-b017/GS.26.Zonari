@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120.00mm" height="90.00mm" viewBox="0 0 120.000 90.000">
 <title>tampa_eletronica</title><desc>Unidades mm. Vermelho=CORTE, preto=GRAVACAO. Chapa 3.0 mm.</desc>
-<g id="CORTE" fill="none" stroke="#ff0000" stroke-width="0.1"><rect x="0.000" y="0.000" width="120.000" height="90.000" rx="3.000"/><circle cx="15.000" cy="73.000" r="1.700"/><circle cx="15.000" cy="17.000" r="1.700"/><circle cx="105.000" cy="73.000" r="1.700"/><circle cx="105.000" cy="17.000" r="1.700"/></g>
+<g id="CORTE" fill="none" stroke="#ff0000" stroke-width="0.1"><rect x="0.000" y="0.000" width="120.000" height="90.000" rx="3.000"/><circle cx="15.000" cy="73.000" r="1.750"/><circle cx="15.000" cy="17.000" r="1.750"/><circle cx="105.000" cy="73.000" r="1.750"/><circle cx="105.000" cy="17.000" r="1.750"/></g>
 <g id="GRAVACAO" fill="#000000" fill-rule="evenodd" stroke="none"></g>
 </svg>

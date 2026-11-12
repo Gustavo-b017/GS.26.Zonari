@@ -29,7 +29,7 @@ def _linha_laser(n, d):
     return f"  {n}.dxf/.svg: {d['w']:.1f} x {d['h']:.1f} mm | corte {d['corte_mm']:.0f} mm, gravacao {d['grav_mm2']:.0f} mm2 | ~{laser_min(d):.0f} min {'; '.join(ob)}"
 
 
-def leia_me(stl, laser, pasta):
+def leia_me(stl, laser, lt, pasta):
     s3 = {n: (e, v) for n, e, v in stl}
     t = ["FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.", ""]
     t += [f"Poste: D{p.POSTE_D:.0f} mm (circunferencia {p.POSTE_CIRC:.0f} mm; PADRAO = estimativa, faixa suportada D{p.POSTE_D_MIN:.0f}-{p.POSTE_D_MAX:.0f}) | placa {p.PLACA_L:.0f}x{p.PLACA_A:.0f}x{p.PLACA_E:.0f} mm",
@@ -41,15 +41,18 @@ def leia_me(stl, laser, pasta):
     for n in KIT_3D:
         t += _linha_3d(n, *s3[n])
         h += horas(s3[n][1], n)
+    t += ["  PECA DE TESTE (fabricar ANTES, ~minutos): canto da moldura com o rebaixo e o furo M3 reais"]
+    t += _linha_3d("teste_encaixe", *s3["teste_encaixe"])
     t += ["  Dica: se faltar tempo, fatiar a 0,28 mm (~-30% de tempo) e 2 paredes.", "",
           f"LASER - MDF ou acrilico {p.LASER_E} mm, area util {p.CHAPA_MAX[0]:.0f}x{p.CHAPA_MAX[1]:.0f} mm; gravar primeiro, cortar depois."]
     m = 0.0
     for n in KIT_LASER:
         t.append(_linha_laser(n, laser[n]))
         m += laser_min(laser[n])
+    t += ["  PECA DE TESTE (cortar ANTES): canto do painel + 3 linhas de gravacao + quadrado de 20 mm para medir o kerf", _linha_laser("teste_encaixe", lt)]
     t += ["", f"  TEMPO TOTAL DO KIT MINIMO: impressao ~{fmt_tempo(h)} + laser ~{m:.0f} min (ESTIMATIVAS).", "",
           f"ENCAIXE (so as 2 pecas, sem caixa): o painel de {p.LASER_E:.0f} mm assenta no rebaixo da moldura ({p.CX_L + 2 * p.FOLGA:.1f} x {p.CX_A + 2 * p.FOLGA:.1f} mm = painel + folga {p.FOLGA} mm por lado; profundidade {p.LASER_E + p.FOLGA + p.MOLD_LABIO:.1f} mm). A tela gravada aparece pela janela {p.EINK_VIS_L:.1f} x {p.EINK_VIS_A:.2f} mm.",
-          f"  Os 4 furos M3 do painel e da moldura estao alinhados (mesmos pinos: +-{p.PINO_DY:.0f} x +-{p.PINO_DZ:.0f} mm). Prototipo isolado: 4x M3x12 + porca M3 (cabeca rebaixada na frente) ou so encaixe; na caixa: 4x M3x16.",
+          f"  Os 4 furos M3 (passagem {p.M3_FURO} no painel e na moldura) estao alinhados (mesmos pinos: +-{p.PINO_DY:.0f} x +-{p.PINO_DZ:.0f} mm). Prototipo isolado: 4x M3x{p.PARAFUSO_L:.0f} ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16. Detalhes: kit_minimo/LEIA-ME.txt.",
           "  Fotografar: montado de frente (tela gravada na janela) e separado (moldura por tras + painel).", ""]
     t += ["=" * 78, "CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.", "=" * 78, "",
           "IMPRESSAO 3D (impressao_3d/*.stl). abracadeira_frente/tras e calco_poste valem para AS DUAS unidades (abracadeiras 2x cada; calco_poste.stl e UMA meia-casca: 4x no total).",

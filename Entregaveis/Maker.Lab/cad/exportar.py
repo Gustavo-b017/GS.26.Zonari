@@ -8,6 +8,7 @@ INFO = {
     "calco_poste": ("TPU 95A (ou borracha EPDM cortada a gabarito)", "3 paredes, 15% gyroid", "sem suporte; 1 STL = 1 meia-casca", False),
     "caixa_display": ("PETG (ou ASA, externa)", "4 paredes, 25% (reforcada)", "sem suporte (frente para cima); passagem do cabo flat em ponte curta", False),
     "moldura_display": ("PETG preto fosco", "3 paredes, 25%", "sem suporte (piso frontal na mesa, aro para cima)", False),
+    "teste_encaixe": ("PETG preto fosco (o mesmo da moldura)", "3 paredes, 25%", "sem suporte (piso frontal na mesa)", False),
     "caixa_eletronica": ("PETG (ou ASA, externa)", "3 paredes, 20%", "sem suporte (frente para cima)", False),
     "suporte_solar_inclinado": ("PETG (ou ASA, externa)", "3 paredes, 20%", "SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)", True),
     "alojamento_led_pir": ("PETG (ou ASA, externa)", "3 paredes, 20%", "SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)", True),

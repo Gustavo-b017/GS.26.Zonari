@@ -20,11 +20,16 @@ def _moldura(x, y, w, h, e):
     return grav(rrpath(x, y, w, h), rrpath(x + e, y + e, w - 2 * e, h - 2 * e))
 
 
+def furos_painel():
+    """Centros (x, y) dos 4 furos M3 no painel (origem = canto inferior esquerdo); mesmos pinos da moldura."""
+    return [(p.CX_L / 2 + sy * p.PINO_DY, p.CX_A / 2 + sz * p.PINO_DZ) for sy in (-1, 1) for sz in (-1, 1)]
+
+
 def painel_frontal():
     """Chapa 3 mm que simula o e-ink: tela gravada na area visivel."""
     W, H = p.CX_L, p.CX_A
     it = [rr(CORTE, 0, 0, W, H, 3)]
-    it += [circ(CORTE, W / 2 + sy * p.PINO_DY, H / 2 + sz * p.PINO_DZ, p.M3_FURO) for sy in (-1, 1) for sz in (-1, 1)]
+    it += [circ(CORTE, x, y, p.M3_FURO) for x, y in furos_painel()]
     sw, sh = p.EINK_VIS_L, p.EINK_VIS_A
     sx, sy = (W - sw) / 2, (H - sh) / 2
     top = sy + sh
@@ -50,7 +55,8 @@ def placa_parada():
         it += [circ(CORTE, W / 2 + dx, yy, 5.5) for dx in (-p.CALCO_Y / 3, p.CALCO_Y / 3)]
     m = 0.04 * W
     it.append(_moldura(m, m, W - 2 * m, H - 2 * m, 1.2))
-    it.append(grav(rrpath(0.08 * W, 0.80 * H, 0.84 * W, 0.12 * H, 0.015 * W), texto("PARADA", W / 2, 0.835 * H, 0.07 * H, "c", True), tol=T))
+    yf = H - p.FITA_RECUO + 5.5 + 8.0   # faixa do titulo acima dos furos de corte da fita (borda do furo + 8 mm)
+    it.append(grav(rrpath(0.08 * W, yf, 0.84 * W, 0.075 * H, 0.015 * W), texto("PARADA", W / 2, yf + 4.8, 0.07 * H, "c", True), tol=T))
     it.append(grav(texto("PONTO 12345", 0.08 * W, 0.70 * H, 0.055 * H, negrito=True), tol=T))
     it += onibus(0.69 * W, 0.62 * H, 0.23 * W)
     it.append(grav(rrpath(0.08 * W, 0.595 * H, 0.84 * W, 0.004 * H)))

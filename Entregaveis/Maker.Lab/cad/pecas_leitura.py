@@ -4,7 +4,7 @@ import numpy as np
 import trimesh
 import parametros as p
 from abracadeira import XF
-from geom import U, D, box, cyl
+from geom import U, D, box, cyl, furo_escareado
 
 XC = XF + p.CX_P / 2                # centro da caixa em X
 XP = XF + p.CX_P                    # face frontal da caixa (rebordo)
@@ -45,7 +45,7 @@ def _hull(x0, x1, w, h, x2, w2, h2):
 
 def moldura():
     """Bandeja da tela: piso frontal com janela (area visivel do e-ink) + aro por tras que segura o painel de 3 mm
-    (rebaixo = painel + folga em volta, profundidade painel + folga + labio sobre a caixa). Furos nos pinos, com rebaixo da cabeca. Piso aliviado (recortes fora da janela) para imprimir rapido."""
+    (rebaixo = painel + folga em volta, profundidade painel + folga + labio sobre a caixa). Furos nos pinos com escareado 90 graus (cabeca M3 escareada rente). Piso aliviado (recortes fora da janela) para imprimir rapido."""
     rw, rh = p.CX_L + 2 * p.FOLGA, p.CX_A + 2 * p.FOLGA            # rebaixo
     wo, ho = rw + 2 * p.MOLD_BORDA, rh + 2 * p.MOLD_BORDA
     xb = XP - p.MOLD_LABIO                                          # tras do aro
@@ -55,11 +55,14 @@ def moldura():
     cortes = [box((xf - xb + 1, rw, rh), c=((xb + xf) / 2 - 0.5, 0, 0)),
               box((p.MOLD_E + 2, p.EINK_VIS_L, p.EINK_VIS_A), c=((xf + xt) / 2, 0, 0))]
     mb, mj, rp = p.MOLD_ALIVIO                                       # alivio do piso: so fica aro, moldura da janela e ilhas dos furos
-    alivio = D(box((p.MOLD_E + 2, rw - 2 * mb, rh - 2 * mb), c=((xf + xt) / 2, 0, 0)),
-               box((p.MOLD_E + 4, p.EINK_VIS_L + 2 * mj, p.EINK_VIS_A + 2 * mj), c=((xf + xt) / 2, 0, 0)),
-               *[cyl(rp, p.MOLD_E + 4, c=((xf + xt) / 2, y, z), axis="x", n=32) for y, z in PINOS])
+    xm = (xf + xt) / 2
+    fy, fz = p.EINK_VIS_L / 2 + mj, p.EINK_VIS_A / 2 + mj           # meio-lado do bloco em volta da janela
+    pontes = [box((p.MOLD_E + 4, 9.0, p.PINO_DZ - fz + 1), c=(xm, sy * (fy - 1.5), sz * (p.PINO_DZ + fz - 1) / 2))
+              for sy in (-1, 1) for sz in (-1, 1)]                  # pontes bloco da janela -> ilha do furo -> aro (sem elas o bloco sai solto)
+    alivio = D(box((p.MOLD_E + 2, rw - 2 * mb, rh - 2 * mb), c=(xm, 0, 0)),
+               box((p.MOLD_E + 4, 2 * fy, 2 * fz), c=(xm, 0, 0)),
+               *[cyl(rp, p.MOLD_E + 4, c=(xm, y, z), axis="x", n=32) for y, z in PINOS], *pontes)
     cortes.append(alivio)
     for y, z in PINOS:
-        cortes.append(cyl(p.M3_FURO / 2, p.MOLD_E + 2, c=((xf + xt) / 2, y, z), axis="x", n=24))
-        cortes.append(cyl(3.2, 1.2, c=(xt - 0.6 + 0.1, y, z), axis="x", n=32))   # rebaixo da cabeca M3 (Ø6,4; cabeca baixa sobra ~0,5 mm)
+        cortes.append(furo_escareado(p.M3_FURO / 2, p.M3_ESC_D / 2, (xt, y, z)))   # furo M3 + escareado 90 graus: cabeca M3 rente com a frente
     return D(m, *cortes)
