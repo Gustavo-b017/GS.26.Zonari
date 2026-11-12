@@ -11,7 +11,7 @@ def abracadeira(lado):
     ro, ri, h, g = p.COLAR_FURO_R + p.COLAR_E, p.COLAR_FURO_R, p.COLAR_ALT, p.COLAR_GAP / 2
     ext = ro + p.ORELHA_E + 60
     metade = box((ext, 2 * (ro + p.ORELHA_L) + 60, h + 10), c=(lado * (g + ext / 2), 0, 0))
-    luva = I(cyl(ro, h, n=96), metade)
+    luva = I(cyl(ro, h, n=64), metade)
     parts = [luva]
     ye = ro - 3 + (p.ORELHA_L + 3) / 2
     for s in (-1, 1):
@@ -19,7 +19,7 @@ def abracadeira(lado):
     if lado > 0:
         parts.append(box((XF - g, p.PAD_L, h), c=((XF + g) / 2, 0, 0)))
     m = U(*parts)
-    cortes = [cyl(ri, h + 4, n=96)]
+    cortes = [cyl(ri, h + 4, n=64)]
     for s in (-1, 1):
         for z in (-30, 30):
             cortes.append(cyl(p.M5_FURO / 2, p.ORELHA_E + 2, c=(lado * (g + p.ORELHA_E / 2), s * ye, z), axis="x"))
@@ -34,5 +34,5 @@ def abracadeira(lado):
 def calco(lado):
     """Meia-casca de TPU/EPDM entre poste e luva: preenche a diferenca (0 a ~20 mm) e da o aperto."""
     ri = p.POSTE_R - p.CALCO_APERTO
-    anel = D(cyl(p.CALCO_RE, p.CALCO_ALT, n=96), cyl(ri, p.CALCO_ALT + 2, n=96))
+    anel = D(cyl(p.CALCO_RE, p.CALCO_ALT, n=64), cyl(ri, p.CALCO_ALT + 2, n=64))
     return I(anel, box((p.CALCO_RE + 1, 2 * p.CALCO_RE + 2, p.CALCO_ALT + 2), c=(lado * (p.COLAR_GAP / 2 + (p.CALCO_RE + 1) / 2), 0, 0)))

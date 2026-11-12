@@ -45,7 +45,7 @@ def _hull(x0, x1, w, h, x2, w2, h2):
 
 def moldura():
     """Bandeja da tela: piso frontal com janela (area visivel do e-ink) + aro por tras que segura o painel de 3 mm
-    (rebaixo = painel + folga em volta, profundidade painel + folga + labio sobre a caixa). Furos nos pinos, com rebaixo da cabeca."""
+    (rebaixo = painel + folga em volta, profundidade painel + folga + labio sobre a caixa). Furos nos pinos, com rebaixo da cabeca. Piso aliviado (recortes fora da janela) para imprimir rapido."""
     rw, rh = p.CX_L + 2 * p.FOLGA, p.CX_A + 2 * p.FOLGA            # rebaixo
     wo, ho = rw + 2 * p.MOLD_BORDA, rh + 2 * p.MOLD_BORDA
     xb = XP - p.MOLD_LABIO                                          # tras do aro
@@ -54,7 +54,12 @@ def moldura():
     m = _hull(xb, xt - p.MOLD_CH, wo, ho, xt, wo - 2 * p.MOLD_CH, ho - 2 * p.MOLD_CH)
     cortes = [box((xf - xb + 1, rw, rh), c=((xb + xf) / 2 - 0.5, 0, 0)),
               box((p.MOLD_E + 2, p.EINK_VIS_L, p.EINK_VIS_A), c=((xf + xt) / 2, 0, 0))]
+    mb, mj, rp = p.MOLD_ALIVIO                                       # alivio do piso: so fica aro, moldura da janela e ilhas dos furos
+    alivio = D(box((p.MOLD_E + 2, rw - 2 * mb, rh - 2 * mb), c=((xf + xt) / 2, 0, 0)),
+               box((p.MOLD_E + 4, p.EINK_VIS_L + 2 * mj, p.EINK_VIS_A + 2 * mj), c=((xf + xt) / 2, 0, 0)),
+               *[cyl(rp, p.MOLD_E + 4, c=((xf + xt) / 2, y, z), axis="x", n=32) for y, z in PINOS])
+    cortes.append(alivio)
     for y, z in PINOS:
         cortes.append(cyl(p.M3_FURO / 2, p.MOLD_E + 2, c=((xf + xt) / 2, y, z), axis="x", n=24))
-        cortes.append(cyl(3.2, 1.8, c=(xt - 0.8 + 0.1, y, z), axis="x", n=32))   # rebaixo da cabeca M3 (Ø6,4 x 1,7)
+        cortes.append(cyl(3.2, 1.2, c=(xt - 0.6 + 0.1, y, z), axis="x", n=32))   # rebaixo da cabeca M3 (Ø6,4; cabeca baixa sobra ~0,5 mm)
     return D(m, *cortes)

@@ -60,9 +60,10 @@ PINO_R = 4.0              # raio do pino de parafuso dos cantos
 PINO_DY, PINO_DZ = 92.0, 62.0           # posicao dos 4 pinos (+-Y, +-Z)
 EINK_VIS_L, EINK_VIS_A = 163.2, 97.92   # area visivel e-ink 7,5" (Waveshare)
 EINK_PCB_L, EINK_PCB_A = 170.2, 111.2   # modulo e-ink externo
-MOLD_E = 3.0              # espessura do piso da moldura (frente)
+MOLD_E = 2.0              # espessura do piso da moldura (frente); fina = impressao rapida
 MOLD_BORDA = 6.0          # PADRAO: parede lateral da moldura em volta do rebaixo do painel (visivel)
 MOLD_LABIO = 1.0          # quanto o aro da moldura passa por tras do painel (cobre a emenda com a caixa)
+MOLD_ALIVIO = (4.0, 6.0, 6.0)   # recortes de alivio no piso: margem da borda do rebaixo, moldura em volta da janela, raio em volta de cada furo M3
 MOLD_CH = 1.5             # chanfro da borda frontal
 EINK_PLACA_E = 5.0        # placa-suporte do e-ink dentro da caixa
 EINK_RECUO = 2.0          # face da placa-suporte recuada em relacao ao rebordo da caixa

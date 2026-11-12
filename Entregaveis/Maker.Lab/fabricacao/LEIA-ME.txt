@@ -9,14 +9,14 @@ KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montada
 ==============================================================================
 
 IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao.
-  moldura_display.stl: 152.6 x 212.6 x 7.3 mm | 67 cm3 | ~2 h 48 min, ~72 g (ESTIMATIVA +-40%)
+  moldura_display.stl: 152.6 x 212.6 x 6.3 mm | 38 cm3 | ~1 h 37 min, ~41 g (ESTIMATIVA +-40%)
       material: PETG preto fosco | 3 paredes, 25% | sem suporte (piso frontal na mesa, aro para cima)
   Dica: se faltar tempo, fatiar a 0,28 mm (~-30% de tempo) e 2 paredes.
 
 LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
-  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1855 mm2 | ~9 min 
+  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1635 mm2 | ~9 min 
 
-  TEMPO TOTAL DO KIT MINIMO: impressao ~2 h 48 min + laser ~9 min (ESTIMATIVAS).
+  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 37 min + laser ~9 min (ESTIMATIVAS).
 
 ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
   Os 4 furos M3 do painel e da moldura estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x12 + porca M3 (cabeca rebaixada na frente) ou so encaixe; na caixa: 4x M3x16.
@@ -38,23 +38,23 @@ Folga de encaixe: 0.3 mm.
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
   alojamento_led_pir.stl: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
-  moldura_espelho.stl: 109.1 x 188.8 x 240.5 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
+  moldura_espelho.stl: 109.1 x 188.8 x 240.4 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
  COMUNS (abracadeira + calco, por unidade):
-  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 18 min, ~368 g (ESTIMATIVA +-40%)
+  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 19 min, ~368 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
   abracadeira_tras.stl: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~11 h 55 min, ~306 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
-  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 305 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
+  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 304 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
       material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; 1 STL = 1 meia-casca
-  Total CAD completo (kit + restante, com quantidades): ~129 h de impressao.
+  Total CAD completo (kit + restante, com quantidades): ~128 h de impressao.
 
 Abracadeira: furo da luva dimensionado para D190; o calco de TPU compensa o poste menor (espessura 11.3 mm para D170; ~20 mm em D150; 0 em D190).
 Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
 
 LASER (CAD completo):
   tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 20679 mm2 | ~42 min girada 90 graus para caber
+  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 20063 mm2 | ~41 min girada 90 graus para caber
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
 Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
            PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.

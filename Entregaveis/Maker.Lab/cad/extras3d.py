@@ -21,7 +21,7 @@ def _extrude(geom, h):
 
 def tela_gravacao(rel=0.4):
     """Camada GRAV de painel_frontal() em relevo de 0,4 mm sobre a face frontal do painel (coords locais do modulo)."""
-    g = unary_union([g for lay, g in laser.painel_frontal() if lay == laser.GRAV]).buffer(0)
+    g = unary_union([g for lay, g, _ in laser.painel_frontal() if lay == laser.GRAV]).buffer(0)
     m = _extrude(g, rel)
     m.apply_translation((-p.CX_L / 2, -p.CX_A / 2, 0))        # centra
     m.apply_transform(_PERM)

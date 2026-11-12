@@ -63,8 +63,8 @@ PROF = p.ESP_ARO_PROF
 def espelho_moldura():
     """Aro (assento por tras + labio frontal) + braco + placa de base com 2 furos M3 na parede da caixa."""
     z0 = -PROF / 2
-    aro = D(cyl(RO, PROF, n=96), cyl(RI, p.ESP_SEDE + 1, c=(0, 0, z0 - 1 + (p.ESP_SEDE + 1) / 2), n=96),
-            cyl(p.ESP_D / 2 - 4, PROF + 2, n=96))
+    aro = D(cyl(RO, PROF, n=64), cyl(RI, p.ESP_SEDE + 1, c=(0, 0, z0 - 1 + (p.ESP_SEDE + 1) / 2), n=64),
+            cyl(p.ESP_D / 2 - 4, PROF + 2, n=64))
     aro = transformar(aro, T_ARO)
     yb = S * (p.EL_L / 2 + p.ESP_BASE_E / 2)
     base = box((30, p.ESP_BASE_E, 50), c=(XF + 20, yb, 0))

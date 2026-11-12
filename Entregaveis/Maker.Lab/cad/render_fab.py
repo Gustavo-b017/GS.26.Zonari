@@ -46,7 +46,7 @@ def prancha(impressao, laser_itens, pasta):
         _titulo(ax, f"{nome}\n{e[0]:.0f} x {e[1]:.0f} x {e[2]:.0f} mm  |  {m.volume / 1000:.0f} cm³", nome)
     for i, (nome, (itens, w, h)) in enumerate(laser_itens.items()):
         ax = fig.add_subplot(gs[2, i * 5:i * 5 + 5])
-        for lay, g in itens:
+        for lay, g, _ in itens:
             if lay == "CORTE":
                 for a in _aneis(g):
                     ax.plot(*zip(*a), color="#e00000", lw=1.2)
