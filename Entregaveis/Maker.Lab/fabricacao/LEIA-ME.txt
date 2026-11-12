@@ -1,0 +1,51 @@
+FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
+
+Poste: Ø170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada Ø150-190) | placa 300x400x2 mm
+
+IMPRESSAO 3D (impressao_3d/*.stl) - FDM Bambu Lab (cubo max 250 mm), 0,2 mm. Todas estanques (watertight), ja na orientacao de impressao.
+Folga de encaixe: 0.3 mm. Tempo = ESTIMATIVA por volume (+-40%); peso idem.
+
+  abracadeira_frente: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~15 h 40 min, ~368 g
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
+  abracadeira_tras: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~13 h 04 min, ~306 g
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
+  calco_poste: 94.8 x 190.6 x 96.0 mm | 305 cm3 | ~14 h 00 min, ~313 g
+      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; IMPRIMIR 2x (uma por metade)
+  suporte_solar_inclinado: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
+  caixa_display: 140.0 x 200.0 x 40.0 mm | 188 cm3 | ~8 h 39 min, ~203 g
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima); passagem do cabo flat em ponte curta
+  moldura_display: 140.0 x 200.0 x 4.0 mm | 48 cm3 | ~2 h 12 min, ~52 g
+      material: PETG preto fosco | 3 paredes, 25% | sem suporte
+  alojamento_led_pir: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
+  moldura_espelho: 109.1 x 188.8 x 210.5 mm | 66 cm3 | ~3 h 03 min, ~72 g
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
+  Total aproximado: 62.5 h de impressao.
+
+Abracadeira: furo da luva dimensionado para Ø190; o calco de TPU compensa o poste menor (espessura 11.3 mm para Ø170; ~20 mm em Ø150; 0 em Ø190).
+Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
+
+LASER (laser/*.dxf e *.svg) - chapa MDF ou acrilico 3.0 mm, area util 400x300 mm.
+Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
+           PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
+Unidades mm. Ordem: gravar primeiro, cortar depois. Texto convertido em curvas (sem fonte).
+espelho_disco: disco de acrilico espelhado Ø180 mm (corte) + marca central (gravacao).
+
+  painel_frontal_tela           200.0 x  140.0 mm  
+  placa_parada_redesenhada      400.0 x  300.0 mm  girada 90 graus para caber
+  espelho_disco                 180.0 x  180.0 mm  
+
+Parafusos e insertos (por modulo):
+  M5x30 inox + porca M5 + arruela, 4x  (abraçadeira; na produção: parafuso ANTIFURTO snake-eye/pino)
+  M3x20, 4x   (moldura + painel frontal + caixa, nos 4 pinos dos cantos)
+  M3x12, 4x   (caixa -> bloco da abraçadeira)  | M3x12, 2x (cunha solar -> caixa) | M3x12 + porca M3, 2x (alojamento LED/PIR)
+  M3x12 + porca M3, 2x (braço do espelho -> parede da caixa)
+  Insertos de latão M3 (rosca a quente, 4,0 x 5 mm), 8x OPCIONAL: nos 4 pinos da caixa e nos 4 furos do bloco (evita desgaste do PETG).
+  Comprar: espelho convexo acrílico Ø180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5" Waveshare + driver.
+
+Montagem: pilha da frente: caixa (placa-suporte com rebaixo do e-ink + janela + passagem do cabo flat) > painel_frontal_tela (laser, 3 mm; simula a tela) > moldura_display; 4 pinos M3 prendem tudo.
+E-ink: rebaixo 170.8 x 111.8 mm x 1.6 mm de fundo na placa-suporte; janela passante 150x90; slot do cabo flat 26x6 mm na borda de baixo. Na versao final o e-ink entra no rebaixo no lugar do painel de laser.
+Sol: cunha inclinada 23 graus (latitude de SP), face para o norte; painel ~3 W / 6 V (130x170x3 mm, ESTIMATIVA: confirmar com o painel comprado) colado no bolsao.
+Espelho: Ø180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob o modulo (olhos ~1,6 m) enxerga a calcada atras/esquina.
+Producao: policarbonato anti-impacto, instalar acima de 2,2 m, parafuso antifurto.
