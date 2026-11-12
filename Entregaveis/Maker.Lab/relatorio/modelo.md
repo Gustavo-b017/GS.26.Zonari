@@ -2,7 +2,7 @@
 
 ## 1. Resumo e links
 
-O objeto escolhido é o **ponto de ônibus de bairro de São Paulo que só tem a placa da SPTrans presa no poste**: sem previsão de chegada, sem luz e sem ver quem se aproxima por trás. O redesign é um **módulo compacto fixado no poste existente, sem obra civil**: painel solar inclinado a 23°, display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva: sem app, sem QR code, sem campanha.
+O objeto escolhido é o **ponto de ônibus de bairro de São Paulo que só tem a placa da SPTrans presa no poste**: sem previsão de chegada, sem luz e sem ver quem se aproxima por trás. O redesign são **duas unidades fixadas no poste existente, sem obra civil**, ligadas por cabo em eletroduto metálico. A **unidade superior** (a partir de 2,74 m, fora do alcance de vandalismo) leva o painel solar inclinado a 23°, a caixa de eletrônica e bateria, o LED com sensor de presença e o espelho convexo de Ø180 mm. A **unidade de leitura** (centro da tela a ~1,50 m) leva só o display e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo da SPTrans), em caixa reforçada, para leitura confortável por pessoas com baixa visão, idosos e cadeirantes. A solução é passiva: sem app, sem QR code, sem campanha.
 
 O módulo é a parte física do Zonari, o app de mapa de risco por hexágono H3 para quem anda a pé em SP. Os hexágonos de maior atenção do Zonari cruzados com os pontos sem abrigo indicam onde instalar primeiro.
 
@@ -52,7 +52,11 @@ Peça baixada integrada (bônus de até +0,5): ver seção 10.
 
 ## 5. Fabricação: arquivos e peças
 
-Peças do protótipo: 8 peças para impressão 3D (STL) e 3 peças para corte a laser (DXF e SVG). Arquivos no repositório:
+**Kit mínimo fabricado:** `painel_frontal_tela` (corte e gravação a laser) e `moldura_display` (impressão 3D). Juntas formam o protótipo da unidade de leitura e cumprem a exigência de 1 peça a laser e 1 impressa em 3D. O CAD completo (9 STL e 4 peças de laser, ~129 h de impressão no total, estimativa) está nos arquivos abaixo como material disponível e opcional.
+
+![Render do kit mínimo (painel frontal a laser + moldura impressa)](../renders/kit_minimo.png)
+
+Todos os arquivos no repositório:
 
 @arquivos
 
@@ -66,13 +70,13 @@ Especificação de fabricação (gerada pelo CAD):
 
 ## 6. Protótipo fabricado: fotos
 
-![Foto do protótipo 1: peças cortadas a laser (painel frontal com display gravado, placa redesenhada, disco do espelho)](../campo/prototipo/laser.jpg)
+![Foto do protótipo 1: painel frontal cortado e gravado a laser (tela simulada)](../campo/prototipo/laser.jpg)
 
-![Foto do protótipo 2: peças impressas em 3D](../campo/prototipo/impressao_3d.jpg)
+![Foto do protótipo 2: moldura do display impressa em 3D](../campo/prototipo/impressao_3d.jpg)
 
-![Foto do protótipo 3: módulo montado](../campo/prototipo/montado.jpg)
+![Foto do protótipo 3: unidade de leitura montada (painel frontal + moldura)](../campo/prototipo/montado.jpg)
 
-![Foto do protótipo 4: módulo no poste ou em bancada, ao lado do original](../campo/prototipo/no_poste.jpg)
+![Foto do protótipo 4 (opcional): unidade de leitura no poste ou em bancada, ao lado do original](../campo/prototipo/no_poste.jpg)
 
 ## 7. Antes e depois e ODS
 
@@ -90,7 +94,7 @@ Especificação de fabricação (gerada pelo CAD):
 
 Link da publicação: {{makerworld_link}}
 
-A publicação reúne título, descrição em português e inglês, fotos reais do protótipo, os arquivos STL e DXF/SVG e o crédito da peça baixada. O rascunho completo (descrição, tags, instruções de impressão e de corte, crédito e passo a passo) está em {{repo_pasta}}/textos/makerworld.md.
+A publicação reúne título, descrição em português e inglês, fotos reais do protótipo, o kit mínimo em destaque (`painel_frontal_tela` e `moldura_display`) mais o CAD completo como arquivos opcionais (STL e DXF/SVG) e o crédito da peça baixada. O rascunho completo (descrição, tags, instruções de impressão e de corte, crédito e passo a passo) está em {{repo_pasta}}/textos/makerworld.md.
 
 **Peça baixada (bônus):** os candidatos pesquisados estão em {{repo_pasta}}/pesquisa/makerworld_bonus.md, com autor e licença ainda por verificar (o MakerWorld bloqueou a leitura automática). O crédito definitivo (nome da peça, autor, link, licença e a função no módulo) é preenchido na publicação.
 
