@@ -1,5 +1,4 @@
-import { Fragment } from 'react';
-import { Alert, Badge, Button, EmptyState, Spinner, Texto } from '../../design-system';
+import { Alert, Button, EmptyState, Estatistica, NivelDestaque, Secao, Spinner, Texto } from '../../design-system';
 import { AvisoHexagono } from '../ia/AvisoHexagono';
 import { ListaPontos } from '../atencao/ListaPontos';
 import { rotuloNivel } from './cor';
@@ -12,7 +11,7 @@ const CATEGORIA = [
   ['outros', 'Outros'],
 ] as const;
 
-/** Conteúdo do BottomSheet: o que sabemos de um hexágono (res 9) tocado no mapa. */
+/** Conteúdo do BottomSheet: nível, aviso da IA, números e pontos de um hexágono (res 9) tocado no mapa. */
 export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => void }) {
   const [carga, recarregar] = useDetalhe(h3);
 
@@ -41,41 +40,27 @@ export function DetalheHexagono({ h3, onMudou }: { h3: string; onMudou?: () => v
 
   return (
     <div className="detalhe">
-      <Badge tom={d.nivel}>{rotuloNivel(d.nivel)}</Badge>
-      {d.estimado && (
-        <Texto icone="info">
-          Estimado pelas áreas vizinhas: não há registros neste ponto, mas há em pelo menos 3 hexágonos ao redor.
-        </Texto>
-      )}
-      <dl className="dados">
-        {d.bairro && (
-          <>
-            <dt>Bairro</dt>
-            <dd>{d.bairro}</dd>
-          </>
-        )}
-        {!d.estimado && (
-          <>
-            <dt>BOs no último ano</dt>
-            <dd>{d.bos_12m}</dd>
-            {CATEGORIA.map(([chave, rotulo]) => (
-              <Fragment key={chave}>
-                <dt>{rotulo}</dt>
-                <dd>{d.bos_por_categoria[chave]}</dd>
-              </Fragment>
-            ))}
-          </>
-        )}
-      </dl>
+      <NivelDestaque tom={d.nivel} rotulo={rotuloNivel(d.nivel)} local={d.bairro}>
+        {d.estimado && 'Estimado pelas áreas vizinhas: não há registros neste ponto, mas há em pelo menos 3 hexágonos ao redor.'}
+      </NivelDestaque>
       <AvisoHexagono h3={h3} />
-      <section aria-label="Pontos de atenção">
-        <h3>Pontos de atenção</h3>
+      {!d.estimado && (
+        <Secao titulo="Registros no último ano" nivel={3}>
+          <div className="estatisticas estatisticas--2">
+            <Estatistica largo valor={d.bos_12m} rotulo="boletins de ocorrência" />
+            {CATEGORIA.map(([chave, rotulo]) => (
+              <Estatistica key={chave} valor={d.bos_por_categoria[chave]} rotulo={rotulo} />
+            ))}
+          </div>
+        </Secao>
+      )}
+      <Secao titulo="Pontos de atenção" contagem={d.pontos.length} nivel={3}>
         {d.pontos.length === 0 ? (
-          <p>Nenhum ponto de atenção relatado aqui.</p>
+          <Texto icone="info">Nenhum ponto de atenção relatado aqui.</Texto>
         ) : (
           <ListaPontos pontos={d.pontos} onMudou={onMudou} />
         )}
-      </section>
+      </Secao>
     </div>
   );
 }
