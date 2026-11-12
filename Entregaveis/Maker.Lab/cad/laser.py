@@ -98,6 +98,12 @@ def placa_parada():
     return it
 
 
+def tampa_eletronica():
+    """Tampa da caixa de eletronica (unidade superior): 4 furos M3 nos pinos. Producao: policarbonato."""
+    W, H = p.EL_L, p.EL_A
+    return [(CORTE, retang(0, 0, W, H, 3))] + [(CORTE, furo(W / 2 + sy * p.EL_PINO_DY, H / 2 + sz * p.EL_PINO_DZ, p.M3_FURO)) for sy in (-1, 1) for sz in (-1, 1)]
+
+
 def espelho_disco():
     return [(CORTE, furo(0, 0, p.ESP_D)), (GRAV, furo(0, 0, p.ESP_D * 0.12))]
 
@@ -155,18 +161,24 @@ def salvar(nome, itens, pasta):
            f'<g id="CORTE" fill="none" stroke="#ff0000" stroke-width="0.1"><path d="{d(cortes)}"/></g>\n'
            f'<g id="GRAVACAO" fill="#000000" fill-rule="evenodd" stroke="none"><path d="{d(grav)}"/></g>\n</svg>\n')
     (Path(pasta) / f"{nome}.svg").write_text(svg, encoding="utf-8")
-    return {"w": w, "h": h, "escala": esc, "girou": girou}
+    cm = unary_union(cortes)
+    gr = unary_union(grav).buffer(0) if grav else None
+    return {"w": w, "h": h, "escala": esc, "girou": girou, "corte_mm": cm.boundary.length if not cm.is_empty else 0.0,
+            "grav_mm2": gr.area if gr is not None else 0.0}
+
+
+PECAS = (("painel_frontal_tela", painel_frontal), ("tampa_eletronica", tampa_eletronica),
+         ("placa_parada_redesenhada", placa_parada), ("espelho_disco", espelho_disco))
 
 
 def gerar_laser(pasta):
-    return {n: salvar(n, f(), pasta) for n, f in
-            (("painel_frontal_tela", painel_frontal), ("placa_parada_redesenhada", placa_parada), ("espelho_disco", espelho_disco))}
+    return {n: salvar(n, f(), pasta) for n, f in PECAS}
 
 
 def pecas_itens():
     """Itens ja ajustados a chapa (origem em 0,0): nome -> (itens, w, h). Usado na prancha de fabricacao."""
     out = {}
-    for n, f in (("painel_frontal_tela", painel_frontal), ("placa_parada_redesenhada", placa_parada), ("espelho_disco", espelho_disco)):
+    for n, f in PECAS:
         it, w, h, _, _ = ajustar_chapa(f())
         out[n] = (it, w, h)
     return out

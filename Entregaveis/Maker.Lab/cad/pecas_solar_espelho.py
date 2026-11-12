@@ -1,17 +1,18 @@
 """REDESIGN (2/2): cunha do painel solar (23 graus), painel solar, aro/braco do espelho convexo, espelho.
-Mesmas coordenadas locais de pecas_modulo.py."""
+Unidade superior; mesmas coordenadas locais de pecas_superior.py."""
 import numpy as np
 import trimesh
 from trimesh import transformations as tf
 import parametros as p
 from geom import U, D, I, box, cyl, prisma_xz, transformar
-from pecas_modulo import XF, Z_CX
+from abracadeira import XF
+from pecas_superior import Z_EL as Z_CX
 
 A = np.radians(p.SOL_ANG)
 LS = p.SOL_C + 2 * p.SOL_MARG                  # comprimento total da rampa
-X1 = LS * np.cos(A)                            # profundidade da cunha em X
+X1 = p.SOL_X1                                 # profundidade da cunha em X
 W = p.SOL_L + 2 * p.SOL_MARG                   # largura da cunha em Y
-ZB = p.SOL_HF + X1 * np.tan(A)                 # altura da borda de tras
+ZB = p.SOL_ZB                                 # altura da borda de tras
 
 
 def _roof(x):
@@ -51,7 +52,7 @@ YAW = np.radians(p.ESP_YAW)
 RO = p.ESP_D / 2 + p.FOLGA + p.ESP_ARO_PAREDE
 RI = p.ESP_D / 2 + p.FOLGA
 U_DIR = np.array([np.sin(YAW), -S * np.cos(YAW), 0.0])      # do centro do aro para a parede
-TIP = np.array([XF + 20.0, S * (p.CX_L / 2 + p.ESP_BASE_E + p.ESP_BRACO_L), 0.0])
+TIP = np.array([XF + 20.0, S * (p.EL_L / 2 + p.ESP_BASE_E + p.ESP_BRACO_L), 0.0])
 CENTRO = TIP - (RO - p.ESP_ARO_PAREDE / 2) * U_DIR
 # eixo do aro: +X girado S*YAW em Z (para fora) e PITCH para baixo (rotacao em Y no referencial local, antes do yaw)
 T_ARO = (tf.translation_matrix(CENTRO) @ tf.rotation_matrix(S * YAW, [0, 0, 1])
@@ -65,9 +66,9 @@ def espelho_moldura():
     aro = D(cyl(RO, PROF, n=96), cyl(RI, p.ESP_SEDE + 1, c=(0, 0, z0 - 1 + (p.ESP_SEDE + 1) / 2), n=96),
             cyl(p.ESP_D / 2 - 4, PROF + 2, n=96))
     aro = transformar(aro, T_ARO)
-    yb = S * (p.CX_L / 2 + p.ESP_BASE_E / 2)
+    yb = S * (p.EL_L / 2 + p.ESP_BASE_E / 2)
     base = box((30, p.ESP_BASE_E, 50), c=(XF + 20, yb, 0))
-    y0, y1 = S * (p.CX_L / 2 + p.ESP_BASE_E - 1), TIP[1]
+    y0, y1 = S * (p.EL_L / 2 + p.ESP_BASE_E - 1), TIP[1]
     braco = box((p.ESP_BRACO_S, abs(y1 - y0), p.ESP_BRACO_S), c=(TIP[0], (y0 + y1) / 2, 0))
     furos = [cyl(p.M3_FURO / 2, p.ESP_BASE_E + 2, c=(XF + dx, yb, dz), axis="y", n=24) for dx, dz in p.ESP_FUROS]
     return D(U(aro, base, braco), *furos)

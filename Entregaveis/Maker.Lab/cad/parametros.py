@@ -7,7 +7,7 @@ PLACA_L = 300.0           # PADRAO: substituir pela medida de campo (largura da 
 PLACA_A = 400.0           # PADRAO: substituir pela medida de campo (altura da placa)
 POSTE_CIRC = 534.0        # PADRAO: substituir pela medida de campo (circunferencia; 534 mm = Ø170, estimativa da pesquisa, faixa 150-190)
 PLACA_E = 2.0             # PADRAO: substituir pela medida de campo (espessura da chapa de aluminio)
-ALTURA_INSTALACAO = 2300.0  # PADRAO: substituir pela medida de campo (base da placa ao chao; modulo fica acima de 2200)
+ALTURA_INSTALACAO = 2300.0  # PADRAO: substituir pela medida de campo (base da placa SPTrans ao chao)
 
 
 def circ_para_diam(circ):
@@ -55,17 +55,21 @@ PAD_FUROS = ((25.0, 30.0), (-25.0, -30.0), (25.0, -30.0), (-25.0, 30.0))  # (Y,Z
 
 # ---------------- REDESIGN: caixa do display ----------------
 CX_L, CX_A, CX_P = 200.0, 140.0, 40.0   # largura(Y), altura(Z), profundidade(X) externas
-CX_E = 2.4                # parede
+CX_E = 3.2                # parede (reforcada: unidade de leitura fica ao alcance das maos)
 PINO_R = 4.0              # raio do pino de parafuso dos cantos
 PINO_DY, PINO_DZ = 92.0, 62.0           # posicao dos 4 pinos (+-Y, +-Z)
 EINK_VIS_L, EINK_VIS_A = 163.2, 97.92   # area visivel e-ink 7,5" (Waveshare)
 EINK_PCB_L, EINK_PCB_A = 170.2, 111.2   # modulo e-ink externo
-MOLD_E = 4.0              # espessura da moldura do display
+MOLD_E = 3.0              # espessura do piso da moldura (frente)
+MOLD_BORDA = 6.0          # PADRAO: parede lateral da moldura em volta do rebaixo do painel (visivel)
+MOLD_LABIO = 1.0          # quanto o aro da moldura passa por tras do painel (cobre a emenda com a caixa)
+MOLD_CH = 1.5             # chanfro da borda frontal
 EINK_PLACA_E = 5.0        # placa-suporte do e-ink dentro da caixa
 EINK_RECUO = 2.0          # face da placa-suporte recuada em relacao ao rebordo da caixa
 EINK_REB = 1.6            # profundidade do rebaixo (vidro do e-ink ~1,2 mm + folga)
 EINK_JANELA = (150.0, 90.0)   # abertura passante atras do rebaixo (alivio / ventilacao)
 CABO_FLAT = (26.0, 6.0)   # passagem do cabo flat FPC (Y, Z), na borda de baixo do rebaixo
+PRENSA_D = 12.0           # prensa-cabo (furo) na parede lateral +Y: entrada do cabo vindo do eletroduto
 
 # ---------------- REDESIGN: painel solar ----------------
 SOL_ANG = 23.0            # graus; ~ latitude de Sao Paulo (23,5 S), voltado ao norte
@@ -74,7 +78,9 @@ SOL_MARG = 8.0            # moldura da cunha em volta do painel
 SOL_HF = 12.0             # altura da cunha na borda frontal
 SOL_TETO = 6.0            # espessura do teto da cunha
 SOL_PAREDE = 3.0
-SOL_BOSS_X, SOL_BOSS_Y = 20.0, 70.0   # parafusos cunha<->caixa (X a partir da face de tras, +-Y)
+SOL_BOSS_X, SOL_BOSS_Y = 20.0, 45.0   # parafusos cunha<->caixa eletronica (X a partir da face de tras, +-Y)
+SOL_X1 = (SOL_C + 2 * SOL_MARG) * math.cos(math.radians(SOL_ANG))              # profundidade da cunha (X)
+SOL_ZB = SOL_HF + SOL_X1 * math.tan(math.radians(SOL_ANG))                       # altura da borda de tras da cunha
 
 # ---------------- REDESIGN: LED + PIR ----------------
 LED_L, LED_P, LED_A = 70.0, 40.0, 28.0   # alojamento (Y,X,Z)
@@ -95,20 +101,33 @@ ESP_DISCO_E = 2.0
 ESP_ARO_PAREDE = 7.0      # parede radial do aro
 ESP_ARO_PROF = 12.0       # profundidade do aro
 ESP_SEDE = 9.0            # profundidade do assento (a partir de tras)
-ESP_BRACO_L, ESP_BRACO_S = 30.0, 12.0   # comprimento e secao do braco
+ESP_BRACO_L, ESP_BRACO_S = 60.0, 12.0   # comprimento e secao do braco (longo: aro Ø180 nao encosta na abracadeira)
 ESP_BASE_E = 4.0          # placa de base encostada na parede da caixa
 ESP_YAW = 25.0            # graus, aponta para fora (ver quem vem da esquina)
 ESP_PITCH = 18.0          # graus, inclinado para BAIXO: quem espera sob o modulo (~1,7 m) ve a calcada atras/esquina
 ESP_FUROS = ((20.0, 15.0), (20.0, -15.0))   # (X a partir da face de tras, Z) parafusos do braco
 
-# ---------------- Layout vertical (mm do chao) ----------------
+# ---------------- REDESIGN: caixa de eletronica (unidade superior) ----------------
+EL_L, EL_A, EL_P = 120.0, 90.0, 45.0     # PARAMETRICA: largura(Y), altura(Z), profundidade(X) externas (ESP32 + controlador solar + 18650)
+EL_PINO_DY, EL_PINO_DZ = 45.0, 28.0      # 4 pinos M3 da tampa
+EL_TAMPA_E = LASER_E                     # tampa a laser (acrilico 3 mm; producao: policarbonato)
+
+# ---------------- Eletroduto metalico entre as unidades (so render/cota) ----------------
+CONDUITE_D = 20.0
+CONDUITE_Y = COLAR_FURO_R + COLAR_E + ORELHA_L + CONDUITE_D / 2 + 8.0   # ao lado das orelhas das abracadeiras (+Y)
+
+# ---------------- Layout vertical (mm do chao): ORDEM = tela (1,50 m) < placa SPTrans < unidade superior ----------------
+Z_TELA_C = 1500.0         # centro da tela e-ink = altura dos olhos (PADRAO: ajustar apos medir pessoa/cadeirante)
 Z_PLACA0 = ALTURA_INSTALACAO
 Z_PLACA1 = Z_PLACA0 + PLACA_A
-Z_FOLGA_PLACA_MOD = 40.0  # vao entre topo da placa e a base do modulo
-Z_MOD0 = Z_PLACA1 + Z_FOLGA_PLACA_MOD
-Z_CX_C = Z_MOD0 + LED_A + CX_A / 2   # centro da caixa (origem local do modulo)
-POSTE_Z0 = Z_PLACA0 - 120.0
-POSTE_Z1 = Z_CX_C + CX_A / 2 + 100.0
+Z_FOLGA_PLACA_SUP = 40.0  # vao entre topo da placa e o ponto mais baixo da unidade superior (o espelho)
+Z_SUP0 = Z_PLACA1 + Z_FOLGA_PLACA_SUP     # ponto mais baixo da unidade superior
+ESP_RO = ESPELHO_D / 2 + FOLGA + ESP_ARO_PAREDE
+ESP_ZMENOS = ESP_RO * math.cos(math.radians(ESP_PITCH)) + ESP_ARO_PROF / 2 * math.sin(math.radians(ESP_PITCH)) + 1.0   # aro abaixo do centro da caixa
+Z_SUP_C = Z_SUP0 + max(ESP_ZMENOS, EL_A / 2 + LED_A)   # centro da caixa eletronica
+Z_SUP_TOPO = Z_SUP_C + EL_A / 2 + SOL_ZB
+POSTE_Z0 = Z_TELA_C - 250.0               # poste desenhado como trecho (corte); z=0 fora do corte
+POSTE_Z1 = Z_SUP_TOPO + 100.0
 PLACA_X0 = POSTE_R + PLACA_AFAST     # face de tras da placa
 
 # ---------------- Verificacoes (falham alto: nada de peca que nao encaixa) ----------------
@@ -118,4 +137,8 @@ assert 2 * (COLAR_FURO_R + COLAR_E + ORELHA_L) < IMPRESSORA_MAX, "abracadeira > 
 assert 2 * (ESPELHO_D / 2 + FOLGA + ESP_ARO_PAREDE) < IMPRESSORA_MAX, "moldura do espelho > 250 mm"
 assert EINK_JANELA[0] < EINK_PCB_L and EINK_JANELA[1] < EINK_PCB_A, "janela do e-ink maior que o modulo"
 assert SOL_C + 2 * SOL_MARG <= IMPRESSORA_MAX and SOL_L + 2 * SOL_MARG <= IMPRESSORA_MAX
-assert SOL_L + 2 * SOL_MARG <= CX_L
+assert SOL_BOSS_Y <= EL_L / 2 - 12, "parafusos da cunha fora da caixa eletronica"
+assert EL_L >= PAD_L + 2 * 12 and EL_A >= 2 * 30 + 20, "caixa eletronica menor que o bloco da abracadeira"
+assert Z_SUP0 >= 2400.0, "unidade superior abaixo de 2,4 m (alcance de vandalismo)"
+assert Z_TELA_C + CX_A / 2 + 300.0 <= Z_PLACA0, "tela colide/encosta na placa SPTrans: ajustar Z_TELA_C ou ALTURA_INSTALACAO"
+assert MOLD_BORDA >= 5.0 and 2 * (CX_L / 2 + FOLGA + MOLD_BORDA) < IMPRESSORA_MAX

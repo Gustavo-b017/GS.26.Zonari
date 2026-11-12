@@ -8,8 +8,8 @@ from matplotlib.colors import to_rgb
 from matplotlib.patches import Arc
 
 import parametros as p
-import pecas_modulo as m1
-import pecas_modulo2 as m2
+import pecas_leitura as m1
+import pecas_solar_espelho as m2
 
 INK = "#1b1f24"
 # (eixo horizontal, eixo vertical, eixo de profundidade, sentido: +1 = maior valor fica mais perto do observador)
@@ -71,32 +71,43 @@ def _base(ax, nome):
             f"base da placa: {p.ALTURA_INSTALACAO:.0f} mm do chão (z=0 fora do corte)", fontsize=8, color="#555", ha="center")
 
 
+def _nivel(ax, z, txt, x0, x1):
+    ax.plot([x0, x1], [z, z], color="#b3261e", lw=0.8, ls="--")
+    ax.text(x0 + 5, z - 6, txt, ha="left", va="top", fontsize=8.5, color="#b3261e")
+
+
 def _redesign(ax, nome):
-    zc, zt, zb = p.Z_CX_C, p.Z_CX_C + p.CX_A / 2 + m2.ZB, p.Z_CX_C - p.CX_A / 2 - p.LED_A
+    zl, zs = p.Z_TELA_C, p.Z_SUP_C
+    zt, zb = zs + p.EL_A / 2 + p.SOL_ZB, zs - p.EL_A / 2 - p.LED_A
+    xf = m1.XF
     if nome == "frontal":
-        cota(ax, (-p.CX_L / 2, zc + p.CX_A / 2), (p.CX_L / 2, zc + p.CX_A / 2), f"caixa {p.CX_L:.0f}", (0, 110))
-        cota(ax, (p.CX_L / 2, zb), (p.CX_L / 2, zt), f"módulo {zt - zb:.0f}", (50, 0))
-        cota(ax, (-p.EINK_VIS_L / 2, zc), (p.EINK_VIS_L / 2, zc), f"tela {p.EINK_VIS_L:.0f} x {p.EINK_VIS_A:.0f}", (0, 0), fs=8)
-        ys = p.ESP_LADO * (p.CX_L / 2 + p.ESP_BASE_E + p.ESP_BRACO_L)
+        _nivel(ax, zl, f"centro da tela: {zl:.0f} mm", -340, 340)
+        _nivel(ax, p.Z_SUP0, f"base da unid. superior: {p.Z_SUP0:.0f} mm", -340, 340)
+        cota(ax, (-p.CX_L / 2, zl + p.CX_A / 2), (p.CX_L / 2, zl + p.CX_A / 2), f"caixa {p.CX_L:.0f}", (0, 28), fs=8)
+        cota(ax, (p.CX_L / 2, zl - p.CX_A / 2), (p.CX_L / 2, zl + p.CX_A / 2), f"{p.CX_A:.0f}", (30, 0), fs=8)
+        cota(ax, (-p.EINK_VIS_L / 2, zl), (p.EINK_VIS_L / 2, zl), f"tela {p.EINK_VIS_L:.0f} x {p.EINK_VIS_A:.0f}", (0, 0), fs=8)
+        cota(ax, (p.EL_L / 2, zs - p.EL_A / 2), (p.EL_L / 2, zs + p.EL_A / 2), f"caixa {p.EL_L:.0f} x {p.EL_A:.0f}", (50, 0), fs=8)
         yc = m2.CENTRO[1]
-        cota(ax, (yc - p.ESP_D / 2, zc + p.ESP_D / 2 + 5), (yc + p.ESP_D / 2, zc + p.ESP_D / 2 + 5), f"espelho Ø{p.ESP_D:.0f}", (0, 20), fs=8)
-        cota(ax, (-p.PLACA_L / 2, p.Z_PLACA1), (-p.PLACA_L / 2, zb), f"vão {zb - p.Z_PLACA1:.0f}", (-60, 0), fs=8)
+        cota(ax, (yc - p.ESPELHO_D / 2, zs + p.ESPELHO_D / 2 + 5), (yc + p.ESPELHO_D / 2, zs + p.ESPELHO_D / 2 + 5), f"espelho Ø{p.ESPELHO_D:.0f}", (0, 20), fs=8)
+        cota(ax, (p.PLACA_L / 2 + 20, p.Z_PLACA1), (p.PLACA_L / 2 + 20, p.Z_SUP0), f"{p.Z_SUP0 - p.Z_PLACA1:.0f}", (110, 0), fs=7)
+        cota(ax, (-p.PLACA_L / 2 - 20, zl + p.CX_A / 2), (-p.PLACA_L / 2 - 20, p.Z_PLACA0), f"{p.Z_PLACA0 - zl - p.CX_A / 2:.0f}", (-30, 0), fs=8)
     else:
-        xf = m1.XF
-        x_front = xf + p.CX_P + p.LASER_E + p.MOLD_E
-        cota(ax, (xf, zb - 5), (x_front, zb - 5), f"caixa+tela {x_front - xf:.0f}", (60, -22))
-        cota(ax, (xf, zt + 5), (xf + m2.X1, zt + 5), f"{m2.X1:.0f}", (0, 25))
-        cota(ax, (-p.POSTE_R - p.COLAR_E, zc), (xf, zc), f"{xf + p.POSTE_R + p.COLAR_E:.0f}", (0, -p.CX_A / 2 - 10), fs=8)
-        cota(ax, (xf + m2.X1 + 12, zc + p.CX_A / 2), (xf + m2.X1 + 12, zt), f"{m2.ZB:.0f}", (30, 0), fs=8)
-        fx, fz = xf + m2.X1, zc + p.CX_A / 2 + p.SOL_HF
+        xfr = xf + p.CX_P + p.LASER_E + p.FOLGA + p.MOLD_E
+        cota(ax, (xf, zl - p.CX_A / 2), (xfr, zl - p.CX_A / 2), f"leitura {xfr - xf:.0f}", (0, -25), fs=8)
+        cota(ax, (xf, zs - p.EL_A / 2 - p.LED_A), (xf + p.EL_P + p.EL_TAMPA_E, zs - p.EL_A / 2 - p.LED_A), f"eletrônica {p.EL_P + p.EL_TAMPA_E:.0f}", (0, -22), fs=8)
+        cota(ax, (xf, zt + 5), (xf + m2.X1, zt + 5), f"{m2.X1:.0f}", (0, 25), fs=8)
+        cota(ax, (xf + m2.X1 + 12, zs + p.EL_A / 2), (xf + m2.X1 + 12, zt), f"{m2.ZB:.0f}", (30, 0), fs=8)
+        fx, fz = xf + m2.X1, zs + p.EL_A / 2 + p.SOL_HF
         ax.plot([fx, fx - 60], [fz, fz], "--", color=INK, lw=0.8)
         ax.add_patch(Arc((fx, fz), 90, 90, theta1=180 - p.SOL_ANG, theta2=180, color=INK, lw=1))
         ax.text(fx - 52, fz + 8, f"{p.SOL_ANG:.0f}°", fontsize=10, color=INK)
-        cota(ax, (xf, zc - p.CX_A / 2 - p.LED_A), (xf, zc - p.CX_A / 2), f"LED/PIR {p.LED_A:.0f}", (150, 0), fs=8)
+        cota(ax, (xf, zs - p.EL_A / 2 - p.LED_A), (xf, zs - p.EL_A / 2), f"LED/PIR {p.LED_A:.0f}", (140, 0), fs=8)
 
 
 def gerar(partes, nome, extra, lim, pasta):
-    fig, axs = plt.subplots(1, 2, figsize=(15, 9.5), facecolor="white", gridspec_kw={"width_ratios": [1.15, 1]})
+    wr = [lim[1][1] - lim[0][1] + 180, lim[1][0] - lim[0][0] + 180]
+    fig, axs = plt.subplots(1, 2, figsize=(14, 13 * (lim[1][2] - lim[0][2] + 100) / sum(wr) + 1.2), facecolor="white", gridspec_kw={"width_ratios": wr})
+    fig.subplots_adjust(left=0.01, right=0.99, wspace=0.04, top=0.93, bottom=0.04)
     for ax, v in zip(axs, ("frontal", "lateral")):
         vista(ax, partes, v)
         _base(ax, v)

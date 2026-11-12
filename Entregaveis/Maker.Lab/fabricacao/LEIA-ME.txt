@@ -1,51 +1,73 @@
 FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
 
-Poste: Ø170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada Ø150-190) | placa 300x400x2 mm
+Poste: D170 mm (circunferencia 534 mm; PADRAO = estimativa, faixa suportada D150-190) | placa 300x400x2 mm
+Ordem vertical no poste (mm do chao): tela e-ink centro 1500 (altura dos olhos) < placa SPTrans 2300-2700 < unidade superior 2740-2949 (fora do alcance).
+Duas unidades, cada uma com a MESMA abracadeira + calco. Eletroduto metalico D20 liga as duas (so representado nos renders).
 
-IMPRESSAO 3D (impressao_3d/*.stl) - FDM Bambu Lab (cubo max 250 mm), 0,2 mm. Todas estanques (watertight), ja na orientacao de impressao.
-Folga de encaixe: 0.3 mm. Tempo = ESTIMATIVA por volume (+-40%); peso idem.
+==============================================================================
+KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.
+==============================================================================
 
-  abracadeira_frente: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~15 h 40 min, ~368 g
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
-  abracadeira_tras: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~13 h 04 min, ~306 g
-      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
-  calco_poste: 94.8 x 190.6 x 96.0 mm | 305 cm3 | ~14 h 00 min, ~313 g
-      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; IMPRIMIR 2x (uma por metade)
-  suporte_solar_inclinado: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g
+IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao.
+  moldura_display.stl: 152.6 x 212.6 x 7.3 mm | 67 cm3 | ~2 h 48 min, ~72 g (ESTIMATIVA +-40%)
+      material: PETG preto fosco | 3 paredes, 25% | sem suporte (piso frontal na mesa, aro para cima)
+  Dica: se faltar tempo, fatiar a 0,28 mm (~-30% de tempo) e 2 paredes.
+
+LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar depois.
+  painel_frontal_tela.dxf/.svg: 200.0 x 140.0 mm | corte 675 mm, gravacao 1855 mm2 | ~9 min 
+
+  TEMPO TOTAL DO KIT MINIMO: impressao ~2 h 48 min + laser ~9 min (ESTIMATIVAS).
+
+ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
+  Os 4 furos M3 do painel e da moldura estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x12 + porca M3 (cabeca rebaixada na frente) ou so encaixe; na caixa: 4x M3x16.
+  Fotografar: montado de frente (tela gravada na janela) e separado (moldura por tras + painel).
+
+==============================================================================
+CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.
+==============================================================================
+
+IMPRESSAO 3D (impressao_3d/*.stl). abracadeira_frente/tras e calco_poste valem para AS DUAS unidades (abracadeiras 2x cada; calco_poste.stl e UMA meia-casca: 4x no total).
+Folga de encaixe: 0.3 mm.
+ UNIDADE DE LEITURA:
+  caixa_display.stl: 140.0 x 200.0 x 40.0 mm | 226 cm3 | ~9 h 30 min, ~244 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 4 paredes, 25% (reforcada) | sem suporte (frente para cima); passagem do cabo flat em ponte curta
+ UNIDADE SUPERIOR:
+  caixa_eletronica.stl: 90.0 x 120.0 x 45.0 mm | 96 cm3 | ~4 h 02 min, ~104 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima)
+  suporte_solar_inclinado.stl: 134.4 x 186.0 x 69.0 mm | 105 cm3 | ~4 h 51 min, ~114 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob o teto inclinado de 23 graus (arvore, so toca a peca)
-  caixa_display: 140.0 x 200.0 x 40.0 mm | 188 cm3 | ~8 h 39 min, ~203 g
-      material: PETG (ou ASA, externa) | 3 paredes, 20% | sem suporte (frente para cima); passagem do cabo flat em ponte curta
-  moldura_display: 140.0 x 200.0 x 4.0 mm | 48 cm3 | ~2 h 12 min, ~52 g
-      material: PETG preto fosco | 3 paredes, 25% | sem suporte
-  alojamento_led_pir: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g
+  alojamento_led_pir.stl: 40.0 x 90.0 x 28.0 mm | 21 cm3 | ~0 h 58 min, ~23 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
-  moldura_espelho: 109.1 x 188.8 x 210.5 mm | 66 cm3 | ~3 h 03 min, ~72 g
+  moldura_espelho.stl: 109.1 x 188.8 x 240.5 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
-  Total aproximado: 62.5 h de impressao.
+ COMUNS (abracadeira + calco, por unidade):
+  abracadeira_frente.stl: 109.0 x 243.0 x 100.0 mm | 341 cm3 | ~14 h 18 min, ~368 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte (orelhas apoiadas na mesa)
+  abracadeira_tras.stl: 103.0 x 243.0 x 100.0 mm | 284 cm3 | ~11 h 55 min, ~306 g (ESTIMATIVA +-40%)
+      material: PETG (ou ASA, externa) | 4 paredes, 30% | sem suporte; bolsos sextavados de porca em ponte curta
+  calco_poste.stl: 94.8 x 190.6 x 96.0 mm | 305 cm3 | ~12 h 47 min, ~313 g (ESTIMATIVA +-40%)
+      material: TPU 95A (ou borracha EPDM cortada a gabarito) | 3 paredes, 15% gyroid | sem suporte; 1 STL = 1 meia-casca
+  Total CAD completo (kit + restante, com quantidades): ~129 h de impressao.
 
-Abracadeira: furo da luva dimensionado para Ø190; o calco de TPU compensa o poste menor (espessura 11.3 mm para Ø170; ~20 mm em Ø150; 0 em Ø190).
+Abracadeira: furo da luva dimensionado para D190; o calco de TPU compensa o poste menor (espessura 11.3 mm para D170; ~20 mm em D150; 0 em D190).
 Medido o poste real: ajustar POSTE_CIRC em parametros.py e rodar gerar.py (o calco se recalcula).
 
-LASER (laser/*.dxf e *.svg) - chapa MDF ou acrilico 3.0 mm, area util 400x300 mm.
+LASER (CAD completo):
+  tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
+  placa_parada_redesenhada.dxf/.svg: 400.0 x 300.0 mm | corte 1379 mm, gravacao 20679 mm2 | ~42 min girada 90 graus para caber
+  espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
 Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
            PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
-Unidades mm. Ordem: gravar primeiro, cortar depois. Texto convertido em curvas (sem fonte).
-espelho_disco: disco de acrilico espelhado Ø180 mm (corte) + marca central (gravacao).
+Unidades mm. Texto convertido em curvas (sem fonte).
 
-  painel_frontal_tela           200.0 x  140.0 mm  
-  placa_parada_redesenhada      400.0 x  300.0 mm  girada 90 graus para caber
-  espelho_disco                 180.0 x  180.0 mm  
+Parafusos e insertos (CAD completo; contar 2 abracadeiras):
+  M5x30 inox + porca M5 + arruela, 8x (2 abracadeiras x 4; producao: parafuso ANTIFURTO snake-eye/pino)
+  UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x12, 4x (caixa -> bloco da abracadeira)
+  UNIDADE SUPERIOR: M3x12, 4x (caixa eletronica -> bloco) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR) | M3x12 + porca M3, 2x (braco do espelho)
+  Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas e nos furos dos blocos.
+  Comprar: espelho convexo acrilico D180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5 pol Waveshare + driver | eletroduto metalico D20 mm.
 
-Parafusos e insertos (por modulo):
-  M5x30 inox + porca M5 + arruela, 4x  (abraçadeira; na produção: parafuso ANTIFURTO snake-eye/pino)
-  M3x20, 4x   (moldura + painel frontal + caixa, nos 4 pinos dos cantos)
-  M3x12, 4x   (caixa -> bloco da abraçadeira)  | M3x12, 2x (cunha solar -> caixa) | M3x12 + porca M3, 2x (alojamento LED/PIR)
-  M3x12 + porca M3, 2x (braço do espelho -> parede da caixa)
-  Insertos de latão M3 (rosca a quente, 4,0 x 5 mm), 8x OPCIONAL: nos 4 pinos da caixa e nos 4 furos do bloco (evita desgaste do PETG).
-  Comprar: espelho convexo acrílico Ø180 mm (flecha ~10 mm) | painel solar ~3 W / 6 V (ESTIMATIVA 170x130x3 mm: confirmar) | e-ink 7,5" Waveshare + driver.
-
-Montagem: pilha da frente: caixa (placa-suporte com rebaixo do e-ink + janela + passagem do cabo flat) > painel_frontal_tela (laser, 3 mm; simula a tela) > moldura_display; 4 pinos M3 prendem tudo.
-E-ink: rebaixo 170.8 x 111.8 mm x 1.6 mm de fundo na placa-suporte; janela passante 150x90; slot do cabo flat 26x6 mm na borda de baixo. Na versao final o e-ink entra no rebaixo no lugar do painel de laser.
-Sol: cunha inclinada 23 graus (latitude de SP), face para o norte; painel ~3 W / 6 V (130x170x3 mm, ESTIMATIVA: confirmar com o painel comprado) colado no bolsao.
-Espelho: Ø180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob o modulo (olhos ~1,6 m) enxerga a calcada atras/esquina.
-Producao: policarbonato anti-impacto, instalar acima de 2,2 m, parafuso antifurto.
+Unidade de leitura (producao): caixa reforcada (parede 3.2 mm), e-ink no rebaixo da placa-suporte, janela de policarbonato 6 mm no lugar do painel de laser, parafusos antifurto; sem bateria nem eletronica exposta. Cabo entra pelo prensa-cabo lateral +Y (D12).
+Unidade superior: caixa eletronica 120x90x45 mm (ESP32, controlador solar, 18650) fechada pela tampa a laser; cunha solar 23 graus (latitude de SP), face para o norte, painel ~3 W / 6 V colado no bolsao.
+Espelho: D180 mm, aro inclinado 18 graus PARA BAIXO e girado 25 graus para fora do poste: quem espera sob a unidade (olhos ~1,6 m) enxerga a calcada atras/esquina.
+Producao: policarbonato anti-impacto, parafuso antifurto.

@@ -7,13 +7,25 @@ sys.path.insert(0, str(Path(__file__).parent))
 import cotas2d
 import exportar
 import laser
+import leiame
 import montagem
 import render3d
+import render_expl
 import render_fab
+import render_kit
 from pecas_original import original_partes
 
 RAIZ = Path(__file__).resolve().parent.parent
 STL, LASER, REND = RAIZ / "fabricacao" / "impressao_3d", RAIZ / "fabricacao" / "laser", RAIZ / "renders"
+
+
+def verificar(red):
+    """Alturas do redesign: unidade superior >= 2,4 m (incluindo o espelho), tela abaixo da placa."""
+    zmin = min(m.bounds[0][2] for k, (m, _) in red.items() if k.startswith("sup/") and "abracadeira" not in k)
+    assert zmin >= 2400.0, f"unidade superior chega a {zmin:.0f} mm"
+    ztela = max(m.bounds[1][2] for k, (m, _) in red.items() if k.startswith("leit/"))
+    assert ztela < red["placa"][0].bounds[0][2], "unidade de leitura colide com a placa"
+    print(f"alturas: tela topo {ztela:.0f} | placa {red['placa'][0].bounds[0][2]:.0f} | unidade superior desde {zmin:.0f} mm")
 
 
 def main():
@@ -24,11 +36,13 @@ def main():
     stl = exportar.exportar_stl(montagem.impressao(locais), STL)
     print("STL ok:", len(stl))
     lz = laser.gerar_laser(LASER)
-    exportar.leia_me(stl, lz, RAIZ / "fabricacao")
+    leiame.leia_me(stl, lz, RAIZ / "fabricacao")
     print("laser ok:", len(lz))
     orig, red = original_partes(), montagem.redesign_partes(locais)
+    verificar(red)
     render3d.renders(orig, red, REND)
-    render3d.explodida(montagem.explodida(red), REND)
+    render_expl.explodida(locais, REND)
+    render_kit.kit_minimo(REND)
     lim = cotas2d.lims([orig, red])
     cotas2d.gerar(orig, "original", False, lim, REND)
     cotas2d.gerar(red, "redesign", True, lim, REND)

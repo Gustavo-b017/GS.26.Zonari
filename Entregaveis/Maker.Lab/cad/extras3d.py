@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 
 import parametros as p
 import laser
-import pecas_modulo as m1
+import pecas_leitura as m1
 
 # plano local (lx, ly, profundidade) -> mundo (X = prof, Y = lx, Z = ly): permutacao ciclica, det +1
 _PERM = np.eye(4)

@@ -28,6 +28,7 @@ def triangulos(partes, cam, max_edge=22.0, bias=None):
     bias = bias or {}
     pol, cor, dep = [], [], []
     for nome, (m, c) in partes.items():
+        nome = nome.split("/")[-1]          # chaves 'leit/caixa_display' -> 'caixa_display'
         if max_edge and nome not in ("tela_gravacao", "pessoa") and m.extents.max() > max_edge:
             m = m.subdivide_to_size(max_edge=max_edge)
         n = m.face_normals
@@ -78,3 +79,13 @@ def rotulo(ax, cam, alvo, txt, xy, ha="left", fs=8.5):
     ax.annotate(txt, xy=cam.xy(alvo), xytext=xy, ha=ha, va="center", fontsize=fs, color=INK, zorder=12,
                 bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#bbb", lw=0.5),
                 arrowprops=dict(arrowstyle="-|>", color="#555", lw=0.8, shrinkA=0, shrinkB=1))
+
+
+def cota_z(ax, cam, xs, a, b, txt, fs=8.5, cor=INK):
+    """Cota VERTICAL entre os pontos 3D a e b, desenhada na coluna de tela xs (mm), com linhas-guia horizontais ate os pontos."""
+    a2, b2 = cam.xy(a), cam.xy(b)
+    for q in (a2, b2):
+        ax.plot([q[0], xs], [q[1], q[1]], color="#999", lw=0.5, ls=(0, (3, 3)), zorder=9)
+    ax.annotate("", xy=(xs, a2[1]), xytext=(xs, b2[1]), zorder=10, arrowprops=dict(arrowstyle="<|-|>", color=cor, lw=1, mutation_scale=8))
+    ax.text(xs, (a2[1] + b2[1]) / 2, txt, ha="center", va="center", rotation=90, fontsize=fs, color=cor, zorder=11,
+            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.95))
