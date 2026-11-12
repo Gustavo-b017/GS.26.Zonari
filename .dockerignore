@@ -13,10 +13,14 @@ app/backend/tests
 docs
 data
 
-# Entregaveis: só a Visão entra, e só pipeline/, geo/ e tessdata/ (ordem importa: última regra vence)
+# Entregaveis: só a Visão (pipeline/, geo/, tessdata/) e a IA (zonari_ia/, base_conhecimento/) entram (ordem importa: última regra vence)
 Entregaveis/*
 !Entregaveis/Visão.Computacional
 Entregaveis/Visão.Computacional/*
 !Entregaveis/Visão.Computacional/pipeline
 !Entregaveis/Visão.Computacional/geo
 !Entregaveis/Visão.Computacional/tessdata
+!Entregaveis/IA.Generativa
+Entregaveis/IA.Generativa/*
+!Entregaveis/IA.Generativa/zonari_ia
+!Entregaveis/IA.Generativa/base_conhecimento

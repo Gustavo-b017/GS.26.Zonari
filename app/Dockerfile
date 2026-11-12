@@ -8,7 +8,7 @@ RUN npm ci
 COPY app/frontend/ ./
 RUN npm run build
 
-# --- Estágio 2: runtime (FastAPI + Tesseract + Visão) ---
+# --- Estágio 2: runtime (FastAPI + Tesseract + Visão + IA) ---
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -16,7 +16,8 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     FRONTEND_DIST=/app/frontend/dist \
     VISAO_PATH=/app/visao \
-    TESSDATA_PREFIX=/app/visao/tessdata
+    TESSDATA_PREFIX=/app/visao/tessdata \
+    ZONARI_IA_PATH=/app/ia
 
 # Tesseract só com o idioma inglês/OSD do pacote; o português vem de tessdata/por.traineddata (Visão).
 # hadolint ignore=DL3008
@@ -34,6 +35,9 @@ COPY app/backend/ ./
 COPY Entregaveis/Visão.Computacional/pipeline /app/visao/pipeline
 COPY Entregaveis/Visão.Computacional/geo /app/visao/geo
 COPY Entregaveis/Visão.Computacional/tessdata /app/visao/tessdata
+# IA Generativa: só o pacote e a base de conhecimento (prompts vão dentro do pacote); sem tests, dados nem evidências.
+COPY Entregaveis/IA.Generativa/zonari_ia /app/ia/zonari_ia
+COPY Entregaveis/IA.Generativa/base_conhecimento /app/ia/base_conhecimento
 COPY --from=frontend /build/dist /app/frontend/dist
 
 USER 10001:10001

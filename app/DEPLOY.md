@@ -46,6 +46,7 @@ Região: o Web App, o App Service plan e o Application Insights ficam em **East 
    | `ZONARI_AMBIENTE` | `producao` |
    | `WEBSITES_PORT` | `8000` (porta em que o container escuta) |
    | `APPLICATIONINSIGHTS_CONNECTION_STRING` | connection string do Application Insights (página Visão geral do recurso) |
+| `OPENROUTER_API_KEY` | chave do OpenRouter (https://openrouter.ai/keys), para o resumo por IA e o chat. Opcional: sem ela as rotas `/api/ia` respondem 503 e a tela mostra "indisponível"; o resto do app funciona. Só aqui, nunca em arquivo do repositório |
 
    Gerar o `JWT_SECRET` (no seu computador):
 
@@ -53,7 +54,7 @@ Região: o Web App, o App Service plan e o Application Insights ficam em **East 
    python -c "import secrets;print(secrets.token_urlsafe(48))"
    ```
 
-   Trocar o `JWT_SECRET` depois invalida todos os logins. Não é preciso configurar a Visão: o `Dockerfile` já define `VISAO_PATH` e `TESSDATA_PREFIX`.
+   Trocar o `JWT_SECRET` depois invalida todos os logins. Não é preciso configurar a IA além da chave: o `Dockerfile` já copia `zonari_ia` e define `ZONARI_IA_PATH`. Não é preciso configurar a Visão: o `Dockerfile` já define `VISAO_PATH` e `TESSDATA_PREFIX`.
 6. **Configuração > Configurações gerais**: **HTTPS Only** = Ligado e **Always On** = Ligado.
 7. **Monitoramento > Verificação de integridade**: habilitar, com o caminho `/api/health`.
 8. **Alertas** (ainda não criados, ver `docs/engineering/pending/2026-11-11-monitoramento-alertas-portal.md`):
