@@ -42,7 +42,6 @@ def isolar(monkeypatch, tmp_path):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr(llm, "ARQUIVO_LOG", tmp_path / "llm.jsonl")
     monkeypatch.setattr("time.sleep", lambda s: None)
-    infra.cache_limpar()
     chamadas, fila = [], []
 
     def post(url, json=None, **kw):
@@ -55,7 +54,6 @@ def isolar(monkeypatch, tmp_path):
     monkeypatch.setattr(requests, "post", post)
     llm.SEM_RESPONSE_FORMAT.clear()
     yield fila, chamadas
-    infra.cache_limpar()
 
 
 @pytest.fixture
@@ -150,16 +148,53 @@ def test_aviso_expira_em_24h(client, com_chave, hexagono, llm, monkeypatch):
     assert len(chamadas) == 2
 
 
-def test_aviso_nao_publicavel_vira_indisponivel(client, com_chave, hexagono, llm):
+def test_aviso_persiste_no_banco_e_sobrevive_reinicio(client, com_chave, hexagono, llm, banco):
+    fila, chamadas = llm
+    cab = cadastrar(client)
+    relatar(client, cab)
+    fila.append(Resp(texto=aviso_json()))
+    a = pegar_aviso(client, cab).json()
+    with banco() as db:
+        linha = db.get(infra.AvisoHexagono, H3)
+        assert linha.aviso["nivel"] == "baixo" and linha.assinatura and linha.modelo
+    assert infra.AvisoHexagono.__table__.c.h3.primary_key  # uma linha por hexágono
+    # "reinício": nada de estado de processo; o único lugar onde o aviso vive é o banco
+    assert not hasattr(infra, "_CACHE")
+    assert pegar_aviso(client, cab).json() == a and len(chamadas) == 1
+
+
+def test_aviso_regenerado_sobrescreve_a_linha(client, com_chave, hexagono, llm, banco):
+    fila, _ = llm
+    cab = cadastrar(client)
+    relatar(client, cab)
+    fila += [Resp(texto=aviso_json()), Resp(texto=aviso_json(resumo="Resumo novo sobre iluminação e ruas desertas no trecho."))]
+    pegar_aviso(client, cab)
+    relatar(client, cab, tipo="rua_deserta", descricao=None)
+    assert pegar_aviso(client, cab).json()["aviso"]["resumo"].startswith("Resumo novo")
+    with banco() as db:
+        assert db.query(infra.AvisoHexagono).count() == 1
+
+
+def test_gravar_duas_vezes_nao_estoura(banco):
+    t = agora()
+    with banco() as a, banco() as b:
+        infra.aviso_gravar(a, H3, t, (1,), {"x": 1}, "m")
+        infra.aviso_gravar(b, H3, t, (1, 2), {"x": 2}, "m")  # outra sessão: upsert, sem IntegrityError
+        assert infra.aviso_obter(b, H3)[2] == {"x": 2}
+
+
+def test_aviso_nao_publicavel_vira_indisponivel(client, com_chave, hexagono, llm, banco):
     fila, _ = llm
     cab = cadastrar(client)
     relatar(client, cab)
     fila.append(Resp(texto=aviso_json(precisa_moderacao=True, motivo_moderacao="relato dúbio")))
     r = pegar_aviso(client, cab).json()
     assert r["estado"] == "indisponivel" and r["aviso"] is None
+    with banco() as db:
+        assert db.get(infra.AvisoHexagono, H3) is None
 
 
-def test_aviso_fallback_nao_vai_para_cache(client, com_chave, hexagono, llm):
+def test_aviso_fallback_nao_vai_para_cache(client, com_chave, hexagono, llm, banco):
     fila, chamadas = llm
     cab = cadastrar(client)
     relatar(client, cab)
@@ -168,6 +203,8 @@ def test_aviso_fallback_nao_vai_para_cache(client, com_chave, hexagono, llm):
     n = len(chamadas)
     pegar_aviso(client, cab)
     assert len(chamadas) > n  # tentou de novo
+    with banco() as db:
+        assert db.get(infra.AvisoHexagono, H3) is None
 
 
 def test_aviso_chave_recusada_503(client, com_chave, hexagono, llm):
