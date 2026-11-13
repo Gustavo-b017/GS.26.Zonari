@@ -11,6 +11,7 @@ from matplotlib.collections import PolyCollection
 
 RAIZ = Path(__file__).resolve().parent.parent
 FAB = RAIZ / "fabricacao"
+MAQ = FAB / "maquete"   # o que é fabricado agora (maquete 1:10); impressao_3d/ e laser/ são produção em tamanho real
 
 
 def _grade(n, colunas):
@@ -23,13 +24,13 @@ def _grade(n, colunas):
 
 
 def laser(destino: Path):
-    """Uma prancha com todos os DXF de fabricacao/laser (corte em vermelho, gravação em preto)."""
+    """Uma prancha com todos os DXF da maquete (fabricacao/maquete; corte em vermelho, gravação em preto)."""
     import ezdxf
     from ezdxf.addons.drawing import Frontend, RenderContext
     from ezdxf.addons.drawing.config import BackgroundPolicy, Configuration
     from ezdxf.addons.drawing.matplotlib import MatplotlibBackend
 
-    arqs = sorted((FAB / "laser").glob("*.dxf"))
+    arqs = sorted(MAQ.glob("*.dxf"))
     if not arqs:
         return None
     fig, eixos = _grade(len(arqs), min(3, len(arqs)))
@@ -47,10 +48,10 @@ def laser(destino: Path):
 
 
 def impressao(destino: Path):
-    """Prancha com a vista de topo (XY) de cada STL de fabricacao/impressao_3d, com as dimensões."""
+    """Prancha com a vista de topo (XY) de cada STL da maquete (fabricacao/maquete), com as dimensões."""
     import trimesh
 
-    arqs = sorted((FAB / "impressao_3d").glob("*.stl"))
+    arqs = sorted(MAQ.glob("*.stl"))
     if not arqs:
         return None
     fig, eixos = _grade(len(arqs), 4)
@@ -75,34 +76,36 @@ def _kb(f: Path) -> str:
 
 
 def lista_arquivos(repo_pasta: str) -> str:
-    """Tabela de pastas de fabricacao/ com link por pasta; kit_minimo ausente vira linha pendente."""
+    """Tabela de pastas de fabricacao/: maquete (fabricada agora) primeiro, produção em tamanho real depois; maquete ou folha ausentes viram linha pendente."""
     fab = FAB
     linhas = ["| Pasta (link) | Arquivos |", "| --- | --- |"]
-    kit = fab / "kit_minimo"
-    arqs = sorted(kit.glob("*")) if kit.is_dir() else []
-    linhas.append(f"| [kit_minimo/]({repo_pasta}/fabricacao/kit_minimo) (fabricar primeiro) | "
+    arqs = sorted(MAQ.glob("*")) if MAQ.is_dir() else []
+    linhas.append(f"| [maquete/]({repo_pasta}/fabricacao/maquete) (maquete 1:10, fabricar primeiro) | "
                   + ("; ".join(_kb(f) for f in arqs) if arqs else "PENDENTE: pasta ainda não gerada pelo CAD") + " |")
     if (fab / "folha_fabricacao.pdf").is_file():
-        linhas.append(f"| [folha_fabricacao.pdf]({repo_pasta}/fabricacao/folha_fabricacao.pdf) | 1 página para o laboratório |")
+        linhas.append(f"| [folha_fabricacao.pdf]({repo_pasta}/fabricacao/folha_fabricacao.pdf) | 1 página para o laboratório (maquete) |")
     else:
         linhas.append("| folha_fabricacao.pdf | PENDENTE: 1 página para o laboratório ainda não gerada |")
-    for sub, rot in (("impressao_3d", "CAD completo, STL"), ("laser", "CAD completo, DXF e SVG")):
+    for sub, rot in (("impressao_3d", "produção em tamanho real, STL, não fabricada agora"), ("laser", "produção em tamanho real, DXF e SVG, não fabricada agora")):
         fs = sorted((fab / sub).glob("*"))
         linhas.append(f"| [{sub}/]({repo_pasta}/fabricacao/{sub}) ({rot}) | " + "; ".join(_kb(f) for f in fs) + " |")
     return "\n".join(linhas)
 
 
 def tabela_fab() -> str:
-    """Resume tempos e massas lendo fabricacao/LEIA-ME.txt (fonte única); kit mínimo marcado."""
-    txt = (FAB / "LEIA-ME.txt").read_text(encoding="utf-8")
-    corte = txt.find("CAD COMPLETO")
+    """Tempos e massas: maquete (fabricacao/maquete/LEIA-ME.txt) marcada (maq); produção em tamanho real lida de fabricacao/LEIA-ME.txt. Fonte única, nada digitado."""
     linhas = ["| Peça | Processo | Dimensões (mm) | Tempo e massa (estimativa) |", "| --- | --- | --- | --- |"]
-    achados = []
-    for m in re.finditer(r"^\s+(\w+)\.stl: ([\d.]+ x [\d.]+ x [\d.]+) mm \| [\d.]+ cm3 \| (~[^,|]+), (~[\d.]+ g)", txt, re.M):
-        achados.append((m.start(), m.group(1), "impressão 3D", m.group(2), f"{m.group(3)}, {m.group(4)}"))
-    for m in re.finditer(r"^\s+(\w+)\.dxf/\.svg: ([\d.]+ x [\d.]+) mm \| corte \d+ mm, gravacao \d+ mm2 \| (~\d+ min)", txt, re.M):
-        achados.append((m.start(), m.group(1), "laser", m.group(2), m.group(3)))
-    for pos, nome, proc, dim, tm in sorted(achados, key=lambda a: (a[0] > corte, a[2] != "laser", a[0])):
-        n = f"{nome} (kit)" if corte < 0 or pos < corte else nome
-        linhas.append(f"| {n} | {proc} | {dim} | {tm} |")
-    return "\n".join(linhas) if achados else "(tabela indisponível: ver especificação no Apêndice C)"
+    n_ok = 0
+    for arq, sufixo in ((MAQ / "LEIA-ME.txt", ""), (FAB / "LEIA-ME.txt", " (produção, tamanho real)")):
+        if not arq.is_file():
+            continue
+        txt = arq.read_text(encoding="utf-8")
+        achados = []
+        for m in re.finditer(r"^\s+(\w+)\.stl: ([\d.]+ x [\d.]+ x [\d.]+) mm \| [\d.]+ cm3 \| (~[^,|]+), (~[\d.]+ g)", txt, re.M):
+            achados.append((m.start(), m.group(1), "impressão 3D", m.group(2), f"{m.group(3)}, {m.group(4)}"))
+        for m in re.finditer(r"^\s+(\w+)\.dxf/\.svg: ([\d.]+ x [\d.]+) mm \| corte [\d.]+ mm, gravacao [\d.]+ mm2 \| (~\d+ min)", txt, re.M):
+            achados.append((m.start(), m.group(1), "laser", m.group(2), m.group(3)))
+        for _, nome, proc, dim, tm in sorted(achados, key=lambda a: (a[2] != "laser", a[0])):
+            linhas.append(f"| {nome}{sufixo} | {proc} | {dim} | {tm} |")
+            n_ok += 1
+    return "\n".join(linhas) if n_ok else "(tabela indisponível: ver especificação no Apêndice C)"

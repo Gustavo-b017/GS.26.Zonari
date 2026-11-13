@@ -21,7 +21,7 @@ Duas unidades presas ao totem do ponto de ônibus, sem furar: placa de rota dur�
 - Unidade superior ("chapéu" no topo do totem, a partir de ~2,37 m): painel solar inclinado a 23° (latitude de SP), caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm.
 A solução é passiva: sem app e sem QR code.
 
-**O que está neste modelo.** O kit mínimo, que forma o protótipo da unidade de leitura: `painel_frontal_tela` e `placa_rota` (corte e gravação a laser), `moldura_display` (impressão 3D), mais uma peça de teste de encaixe. O CAD completo (chapa traseira, chapéu e chapas verticais do topo, caixas, cunha solar, alojamento do LED, moldura do espelho, tampa e disco do espelho) vai como arquivos opcionais. No protótipo o display é simulado, gravado a laser; a versão funcional usa ESP32 e e-ink.
+**O que está neste modelo.** Uma **maquete 1:10** do redesign: o totem é encurtado (trecho de 0,10 a 1,30 m removido, marcado por um friso), base de 60 x 40 x 3 mm, ~138 mm de altura; do sanduíche para cima tudo em escala. Duas saídas: o monobloco `maquete_completa.stl` (~3 h 15 min, ~46 g) e o kit de montagem (5 STL, ~2 h 36 min, ~40 g, mais chapas a laser de 1,5 mm e 8 pinos de arame Ø1 mm). Fora de escala, só por limite de máquina: chapas de 32 mm, texto da placa de rota >= 1,5 mm e pinos de 15 mm. Os arquivos **em tamanho real** (painel e moldura do display, placa de rota 300 x 400 mm, chapa traseira, chapéu, caixas, cunha solar, alojamento do LED, moldura e disco do espelho) vão como **arquivos de produção, não fabricados agora**. O display é simulado; a versão funcional usa ESP32 e e-ink.
 
 **Medidas.** O modelo é paramétrico (Python): troque a largura, a profundidade e a altura do totem (`TOTEM_L/P/A`) em `cad/parametros.py` e rode `gerar.py`. Os valores atuais são estimativas por foto (a largura precisa de trena). Tempos e massas de impressão são estimativas por volume (erro de ~40%).
 
@@ -31,33 +31,33 @@ ODS 11 (metas 11.2 e 11.7), 7 (7.2), 16 (16.1) e 5 (5.2). Créditos: seção "Cr
 
 ## Description (EN)
 
-Module for the standalone metal totem of São Paulo bus stops, clamped on without drilling (laser-cut plate sandwich held by M6 threaded rods). Reading unit: a durable engraved route plate replaces the peeling paper sheet; a 7.5" e-ink display on the back (screen center at ~1.5 m) shows next-bus predictions (SPTrans Olho Vivo API). Upper unit on top of the totem: 23-degree solar panel, electronics box, PIR-activated LED and a convex mirror (180 mm). No civil works, no app, no QR code. Parametric CAD (Python) generates STL for FDM printing and DXF/SVG for laser cutting. The minimum kit (laser-cut front panel + engraved route plate + printed display bezel + a fit-test piece) is the prototype of the reading unit; the display is a laser-engraved mock-up. Part of the Zonari project (FIAP Global Solution 2026).
+Module for the standalone metal totem of São Paulo bus stops, clamped on without drilling (laser-cut plate sandwich held by M6 threaded rods). Reading unit: a durable engraved route plate replaces the peeling paper sheet; a 7.5" e-ink display on the back (screen center at ~1.5 m) shows next-bus predictions (SPTrans Olho Vivo API). Upper unit on top of the totem: 23-degree solar panel, electronics box, PIR-activated LED and a convex mirror (180 mm). No civil works, no app, no QR code. Parametric CAD (Python) generates STL for FDM printing and DXF/SVG for laser cutting. What is built is a 1:10 scale model with a shortened totem: a one-piece 3D print plus an assembly kit (5 printed parts, 1.5 mm laser-cut plates, wire pins) and a fit-test piece. Full-size STL/DXF files are included as production files, not built now. The display is a mock-up. Part of the Zonari project (FIAP Global Solution 2026).
 
 ## Tags
 
 bus stop, ponto de ônibus, totem, solar, e-ink, ESP32, urban, smart city, public space, laser cut, citizen tech, São Paulo, accessibility
 
-## Arquivos a subir (kit mínimo primeiro)
+## Arquivos a subir (maquete primeiro)
 
-Pasta no GitHub: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/kit_minimo
+Pasta no GitHub: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete
 
-1. **Kit mínimo** (`fabricacao/kit_minimo/`): `moldura_display.stl` e `moldura_display.3mf` (impressão 3D); `painel_frontal_tela.dxf` e `.svg` e `placa_rota.dxf` e `.svg` (laser); `teste_encaixe.stl`, `teste_encaixe.dxf` e `.svg` (peça de teste); `LEIA-ME.txt` (parâmetros de laser e impressão); `../folha_fabricacao.pdf` (1 página para o laboratório). PENDENTE: confirmar que os arquivos existem na pasta antes de subir.
-2. **CAD completo (opcional)** em `fabricacao/impressao_3d/` (7 STL, inclui `teste_encaixe`: `caixa_display`, `caixa_eletronica`, `suporte_solar_inclinado`, `alojamento_led_pir`, `moldura_espelho`, `moldura_display`) e `fabricacao/laser/` (8 peças em DXF e SVG, inclui `teste_encaixe`, `painel_frontal_tela` e `placa_rota`: `chapa_traseira`, `tampa_eletronica`, `chapeu_topo`, `chapa_vertical_topo` (cortar 2x), `espelho_disco`).
-3. Guia de montagem: `fabricacao/LEIA-ME.txt` e `renders/explodida.png`.
+1. **Maquete 1:10** (`fabricacao/maquete/`): `maquete_completa.stl` (monobloco); kit com `totem_maq.stl`, `display_maq.stl`, `eletronica_maq.stl`, `led_pir_maq.stl`, `espelho_maq.stl`; chapas a laser em DXF e SVG (`placa_rota_maq`, `chapa_traseira_maq`, `chapeu_topo_maq`, `chapa_vertical_topo_maq` (cortar 2x), `teste_encaixe_maq`); `LEIA-ME.txt`; `../folha_fabricacao.pdf` (1 página para o laboratório). PENDENTE: confirmar que os arquivos existem na pasta antes de subir.
+2. **Produção em tamanho real (arquivos opcionais, não fabricados agora)** em `fabricacao/impressao_3d/` (7 STL: `caixa_display`, `caixa_eletronica`, `suporte_solar_inclinado`, `alojamento_led_pir`, `moldura_espelho`, `moldura_display`, `teste_encaixe`) e `fabricacao/laser/` (8 peças em DXF e SVG: `painel_frontal_tela`, `placa_rota`, `teste_encaixe`, `chapa_traseira`, `tampa_eletronica`, `chapeu_topo`, `chapa_vertical_topo` (cortar 2x), `espelho_disco`).
+3. Guia de montagem: `fabricacao/maquete/LEIA-ME.txt`, `renders/maquete_explodida.png` e `renders/explodida.png` (tamanho real).
 
 ## Fotos
 
-- Capa: foto real do protótipo montado, de `campo/prototipo/montado.jpg` (não usar print do slicer nem render; o MakerWorld exige foto real para licença CC0 e recomenda para todas).
-- Em seguida: `laser.jpg`, `impressao_3d.jpg` e, se existir, `no_poste.jpg`.
-- Imagens secundárias: `renders/lado_a_lado.png` (original e redesign), `renders/redesign_traseira.png` e `renders/kit_minimo.png`.
+- Capa: foto real da maquete montada, de `campo/prototipo/montado.jpg` (não usar print do slicer nem render; o MakerWorld exige foto real para licença CC0 e recomenda para todas).
+- Em seguida: `laser.jpg`, `impressao_3d.jpg`, `maquete_completa.jpg` e, se existir, `no_totem.jpg`.
+- Imagens secundárias: `renders/lado_a_lado.png` (original e redesign), `renders/redesign_traseira.png`, `renders/maquete_montada.png` e `renders/maquete_kit.png`.
 
 ## Instruções de impressão e corte
 
-- **Impressão (FDM, Bambu Lab, cubo máximo 250 mm):** `moldura_display` em PETG preto fosco, 0,2 mm, 3 paredes, 25% de preenchimento, sem suporte (piso frontal na mesa, aro para cima). Tempo ~1 h 38 min e ~42 g (estimativa por volume, ±40%). Se faltar tempo: 0,28 mm e 2 paredes (~30% menos tempo). Folga de encaixe de 0,3 mm. Parâmetros finais: `kit_minimo/LEIA-ME.txt`.
-- **Corte a laser:** MDF ou acrílico de 3 mm, área útil 400 x 300 mm. Vermelho = corte, preto = gravação. Gravar primeiro, cortar depois. `painel_frontal_tela` leva ~9 min e `placa_rota` (400 x 300 mm, girada 90° na mesa) ~19 min (estimativas).
-- **Teste primeiro:** imprimir e cortar `teste_encaixe`, medir, ajustar a folga se preciso e só então fabricar as peças reais.
-- **Montagem do kit:** painel de 3 mm no rebaixo da moldura, preso por 4x M3x10 escareado (furos Ø3,5, escareado 90°) + arruela + porca, nos furos alinhados (detalhes no `LEIA-ME.txt` do kit).
-- **CAD completo (opcional):** ~24 h de impressão e ~602 g de filamento (estimativa) e ~66 min de laser; suporte na cunha solar, na moldura do espelho e sob a aba do alojamento LED/PIR. Fixação no totem: 8 barras roscadas M6x130, 16 porcas e 16 arruelas M6 e EVA de 2 mm; na produção, porca antifurto. Cobre totens de 220 a 260 mm de largura e 80 a 100 mm de profundidade.
+- **Impressão (FDM, Bambu Lab):** kit em PETG ou PLA, 0,12 mm, bico 0,4, 2 perímetros, detalhe mínimo 0,8 mm; `display_maq` com a janela para cima (sem suporte), `eletronica_maq` e `espelho_maq` com suporte, `led_pir_maq` com a cúpula para cima. Kit ~2 h 36 min e ~40 g; monobloco `maquete_completa` (com suporte) ~3 h 15 min e ~46 g (estimativas por volume, ±40%). Parâmetros finais: `maquete/LEIA-ME.txt`.
+- **Corte a laser:** chapa de 1,5 mm, "o mais fino disponível" (acrílico, MDF ou papelão de ~1-1,5 mm), área útil 400 x 300 mm. Vermelho = corte, preto = gravação. Gravar primeiro, cortar depois. ~26 min no total (estimativa, 5 min de preparo por arquivo).
+- **Teste primeiro:** cortar `teste_encaixe_maq` (rasgo, lingueta, furo de pino) e, se precisar, ajustar `CHAPA_MAQUETE_E` antes das chapas reais.
+- **Montagem:** colar display, LED/PIR, eletrônica e espelho; encaixar as chapas verticais no chapéu; vestir no topo do `totem_maq`; passar 8 pinos de arame Ø1 mm x 15 mm (furos Ø1,2 mm) e dobrar as pontas.
+- **Produção em tamanho real (opcional, não fabricada agora):** ~24 h de impressão e ~602 g de filamento (estimativa) e ~66 min de laser; suporte na cunha solar, na moldura do espelho e sob a aba do alojamento LED/PIR. Fixação no totem: 8 barras roscadas M6x130, 16 porcas e 16 arruelas M6 e EVA de 2 mm; na produção, porca antifurto. Cobre totens de 220 a 260 mm de largura e 80 a 100 mm de profundidade.
 - **Eletrônica (opcional):** ESP32, e-ink Waveshare 7,5", PIR HC-SR501, LED 1 W, controlador solar CN3791 MPPT 6 V (o TP4056 não aceita painel de 6 V) e bateria 18650. O token da API Olho Vivo fica fora do repositório.
 
 ## Crédito e remix (peça baixada, bônus +0,5)
@@ -75,9 +75,9 @@ Texto de crédito (preencher e colar na descrição): "Peça `<nome>` de `<autor
 
 ## Passo a passo de publicação
 
-1. Fabricar o kit mínimo e tirar as fotos reais (`campo/prototipo/`).
+1. Fabricar a maquete e tirar as fotos reais (`campo/prototipo/`).
 2. Entrar em https://makerworld.com com conta Bambu Lab.
-3. Escolher "Upload"; subir `moldura_display.stl` (e o `.3mf`) e depois os demais STL; DXF, SVG e PDF vão como anexos.
+3. Escolher "Upload"; subir `maquete_completa.stl` e `totem_maq.stl` e depois os demais STL da maquete e os de produção; DXF, SVG e PDF vão como anexos.
 4. Colar título, descrição (PT e EN) e tags; escolher a categoria (por exemplo "Home/Outdoor").
 5. Subir as fotos (capa primeiro) e escolher a licença explicitamente.
 6. Se usou peça de terceiros, marcar "Remix" e colar o crédito com o link.

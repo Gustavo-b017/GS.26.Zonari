@@ -16,16 +16,17 @@ Origem: `Poste/WhatsApp Unknown 2026-11-12 at 19.34.23/` (15 JPEG; a pasta `Post
 
 Nomes antigos `placa_perto.jpg` e `fixacao_poste.jpg` não existem mais (o objeto é um totem). Medidas em `../cad/parametros.py` (`TOTEM_L`, `TOTEM_P`, `TOTEM_A`) são ESTIMATIVA por foto: a profundidade (90 mm) usou a lata como escala; a largura (240 mm) e a altura (2.400 mm) são menos firmes. **Pendente: medir com trena, prioridade na largura**, trocar os valores e rodar `python gerar.py` em `../cad/`.
 
-## Fotos do protótipo, em `prototipo/`
+## Fotos da maquete 1:10, em `prototipo/`
 
-Kit mínimo (decisão de 2026-11-11, revisado em 2026-11-12): `painel_frontal_tela`, `placa_rota` (laser) e `moldura_display` (3D), mais o teste de encaixe (arquivos em `../fabricacao/kit_minimo/`, folha para o laboratório em `../fabricacao/folha_fabricacao.pdf`). Ordem: 1) imprimir/cortar a peça de teste de encaixe, 2) medir e ajustar, 3) fabricar as peças reais, 4) fotografar. As 3 primeiras fotos são obrigatórias, `no_poste.jpg` é opcional (nome mantido). Fotos de teste de encaixe são bem-vindas, mas não têm nome fixo.
+[DECIDIDO 2026-11-12] O fabricado é a maquete 1:10 (arquivos em `../fabricacao/maquete/`, parâmetros em `../fabricacao/maquete/LEIA-ME.txt`, folha para o laboratório em `../fabricacao/folha_fabricacao.pdf`). Ordem: 1) cortar o `teste_encaixe_maq`, 2) imprimir o kit e cortar as chapas (1,5 mm), 3) montar, 4) fotografar. As 4 primeiras fotos são obrigatórias, `no_totem.jpg` é opcional. Fotos de teste de encaixe são bem-vindas, mas não têm nome fixo.
 
 | Arquivo | O que fotografar |
 | --- | --- |
-| `prototipo/laser.jpg` | Painel frontal e placa de rota cortados e gravados a laser (tela simulada; placa com nome do ponto e linhas) |
-| `prototipo/impressao_3d.jpg` | Moldura do display impressa em 3D (`moldura_display`) |
-| `prototipo/montado.jpg` | Unidade de leitura montada (painel frontal + moldura) |
-| `prototipo/no_poste.jpg` | Opcional: unidade de leitura num totem (ou em bancada) ao lado do original |
+| `prototipo/laser.jpg` | Chapas cortadas e gravadas a laser (placa de rota gravada, chapa traseira, chapéu, chapas verticais) |
+| `prototipo/impressao_3d.jpg` | Kit impresso em 3D (totem, display, eletrônica, LED/PIR, espelho) |
+| `prototipo/montado.jpg` | Maquete montada com pinos, de frente e de trás |
+| `prototipo/maquete_completa.jpg` | Monobloco `maquete_completa.stl` impresso |
+| `prototipo/no_totem.jpg` | Opcional: maquete ao lado da foto do totem real |
 
 ## Link do MakerWorld
 

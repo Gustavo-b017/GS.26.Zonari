@@ -62,4 +62,4 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 | Painel comercial de previsão | Só 12 pontos piloto em SP; preço não encontrado |
 | App ou QR para a previsão | Reintroduz o problema do QR e exige celular |
 
-O que é fabricado (kit mínimo: `painel_frontal_tela`, `placa_rota`, `moldura_display` e o teste de encaixe) está na seção 5 do relatório. A chapa traseira não entra no kit.
+O que é fabricado agora é uma maquete 1:10 do redesign, com o totem encurtado e chapas de 1,5 mm (seção 5 do relatório). Os arquivos em tamanho real (incluindo a chapa traseira de 3 mm e a moldura do display) são de produção e não são fabricados agora.

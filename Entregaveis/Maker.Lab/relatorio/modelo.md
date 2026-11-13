@@ -6,7 +6,7 @@
 
 **Solução.** Duas unidades presas ao totem existente **sem furar** (o totem é patrimônio da SPTrans), por sanduíches de chapas a laser prensados com barras roscadas M6, ligadas por cabo em eletroduto metálico. A **unidade de leitura** tem na frente uma **placa de rota** durável (MDF gravado a laser, no lugar da folha de papel que descasca) e, atrás, o e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo, SPTrans), centro da tela a ~1,50 m. A **unidade superior** é um "chapéu" no topo do totem (acima de 2,37 m, fora do alcance de vandalismo) com painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva: sem app, sem QR code.
 
-**Evidência.** CAD do original e do redesign (seções 3 e 4), kit mínimo de fabricação com peças a laser (painel e placa de rota) e 1 impressa em 3D (seções 5 e 6), antes e depois com ODS (seção 7) e publicação no MakerWorld (seção 8). O módulo é a parte física do Zonari, app de mapa de risco por hexágono H3 para quem anda a pé em SP.
+**Evidência.** CAD do original e do redesign (seções 3 e 4), maquete 1:10 do redesign com peças a laser (chapas de 1,5 mm) e peças impressas em 3D (seções 5 e 6), antes e depois com ODS (seção 7) e publicação no MakerWorld (seção 8). O módulo é a parte física do Zonari, app de mapa de risco por hexágono H3 para quem anda a pé em SP.
 
 **Mapa da rubrica para as seções deste PDF**
 
@@ -26,7 +26,7 @@ Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, 
 **Links**
 
 - Pasta com CAD, arquivos de fabricação, fotos e textos: {{repo_pasta}}
-- Kit mínimo de fabricação: [fabricacao/kit_minimo]({{repo_pasta}}/fabricacao/kit_minimo)
+- Maquete 1:10 (fabricada): [fabricacao/maquete]({{repo_pasta}}/fabricacao/maquete)
 - MakerWorld: {{makerworld_link}}
 - MVP do Zonari: {{mvp_url}}
 - Repositório: {{repo_url}}
@@ -73,21 +73,30 @@ A imagem abaixo põe o original (esquerda) e o redesign (direita) na mesma escal
 
 ## 5. Etapa 05: Peças fabricadas, arquivos de fabricação
 
-[DECIDIDO 2026-11-11, revisado em 2026-11-12] **Kit mínimo:** `painel_frontal_tela` e `placa_rota` (corte e gravação a laser) e `moldura_display` (impressão 3D), mais o teste de encaixe. Painel e moldura montados formam o protótipo da tela da unidade de leitura; a placa de rota (MDF 300 x 400 mm) é a chapa frontal do sanduíche e substitui a folha de papel. Cumprem a exigência de 1 peça a laser e 1 em 3D. A chapa traseira não entra no kit. O CAD completo (7 STL e 8 peças de laser, já contando as do kit e o teste de encaixe; ~24 h de impressão e ~602 g de filamento, ~66 min de laser; estimativas) fica como material opcional. Pasta do kit no GitHub: [fabricacao/kit_minimo]({{repo_pasta}}/fabricacao/kit_minimo).
+[DECIDIDO 2026-11-12] **O que é fabricado é uma maquete 1:10 do redesign**, que substitui o kit em tamanho real. Medidas e espaçamentos reais x 0,1. O totem é **encurtado**: o trecho de 0,10 a 1,30 m é removido e marcado por um friso de "altura encurtada"; sobra um toco sobre uma base de 60 x 40 x 3 mm, com 138 mm de altura final. Do sanduíche para cima tudo está em escala e com as distâncias reais (centro da tela a 30 mm da base da maquete).
 
-![Render do kit mínimo (painel frontal a laser + moldura impressa)](../renders/kit_minimo.png)
+Há duas saídas, e **a peça a laser e a peça 3D da rubrica são as da maquete**:
 
-![Placa de rota em DXF (corte vermelho, gravação preta)](../renders/kit_placa_dxf.png)
+- **Monobloco** `maquete_completa.stl`: o totem finalizado em uma peça 3D (com suporte), ~3 h 15 min e ~46 g.
+- **Kit de montagem** para validar a montagem: 5 STL (`totem_maq`, `display_maq`, `eletronica_maq`, `led_pir_maq`, `espelho_maq`; ~2 h 36 min, ~40 g) e chapas a laser de 1,5 mm, "o mais fino disponível" (`placa_rota_maq` gravada, `chapa_traseira_maq`, `chapeu_topo_maq`, `chapa_vertical_topo_maq` 2x e `teste_encaixe_maq`; ~26 min de laser). Em vez das barras M6, 8 pinos de arame Ø1 mm x 15 mm.
+
+**Ajustes fora de escala** (para o laser e a impressora darem conta): chapas de 32 mm de largura (real 30 mm), para o pino ficar a >= 1 mm da borda; texto da placa de rota com altura >= 1,5 mm (o real escalado ficaria em ~1,05-1,4 mm), com número e destino empilhados; pinos de 15 mm. Os arquivos em tamanho real (STL e DXF/SVG, 7 e 8 peças; ~24 h e ~602 g; estimativas) são **arquivos de produção, não fabricados agora**. Pasta da maquete no GitHub: [fabricacao/maquete]({{repo_pasta}}/fabricacao/maquete).
+
+![Maquete 1:10 montada](../renders/maquete_montada.png)
+
+![Maquete 1:10: vista explodida](../renders/maquete_explodida.png)
+
+![Kit de montagem da maquete (peças 3D e chapas)](../renders/maquete_kit.png)
 
 ### 5.1 Procedimento de fabricação
 
-1. **Teste de encaixe primeiro.** Imprimir e cortar a peça de teste (`kit_minimo/teste_encaixe.stl` e `teste_encaixe.dxf/.svg`) antes das peças reais. Ela serve para validar o encaixe do painel na moldura sem gastar a peça real (detalhes em `kit_minimo/LEIA-ME.txt`).
-2. **Medir e ajustar.** Com paquímetro, conferir se o painel de 3 mm assenta no rebaixo com folga de 0,3 mm por lado. Se apertar ou folgar, ajustar a folga em `cad/parametros.py` e regenerar.
-3. **Peças reais.** Cortar `painel_frontal_tela` e `placa_rota` (gravar primeiro, cortar depois; a placa de rota é 400 x 300 mm, girada 90° na mesa) e imprimir `moldura_display`. Parâmetros de laser e de impressão estão em `kit_minimo/LEIA-ME.txt`.
-4. **Montagem com 4x M3x10 escareado + arruela + porca** nos furos alinhados (Ø3,5) do painel e da moldura, escareado 90° (detalhes: `kit_minimo/LEIA-ME.txt`).
-5. **Fotos** do corte, da moldura impressa e do conjunto montado, salvas em `campo/prototipo/` (nomes em `campo/LEIA-ME.md`).
+1. **Teste de encaixe primeiro.** Cortar `teste_encaixe_maq` (rasgo, lingueta e furo de pino): a lingueta entra no rasgo sem forçar e o arame passa no furo. Se precisar, ajustar `CHAPA_MAQUETE_E` em `cad/parametros.py` (espessura real da chapa) e regenerar.
+2. **Peças.** Imprimir o kit e cortar as chapas (gravar primeiro, cortar depois). O monobloco `maquete_completa.stl` é impresso à parte, com suporte.
+3. **Colar** o `display_maq` no centro da `chapa_traseira_maq` (guia gravada); o `led_pir_maq` sob a aba do `chapeu_topo_maq`; a `eletronica_maq` e o `espelho_maq` sobre o chapéu.
+4. **Montar.** Encaixar as chapas verticais no chapéu, vestir o conjunto no topo do `totem_maq`, passar os pinos (placa de rota -> chapa traseira, e entre as verticais) e dobrar as pontas.
+5. **Conferir** ícones livres, placa de rota na zona da folha e conjunto superior acima dos ícones; **fotografar** em `campo/prototipo/` (nomes em `campo/LEIA-ME.md`).
 
-Para levar ao laboratório: [fabricacao/folha_fabricacao.pdf]({{repo_pasta}}/fabricacao/folha_fabricacao.pdf), 1 página com as peças do kit, materiais e parâmetros.
+Parâmetros de laser e de impressão: `fabricacao/maquete/LEIA-ME.txt`. Para levar ao laboratório: [fabricacao/folha_fabricacao.pdf]({{repo_pasta}}/fabricacao/folha_fabricacao.pdf), 1 página sobre a maquete.
 
 ### 5.2 Arquivos (DXF/SVG e STL)
 
@@ -95,11 +104,11 @@ Para levar ao laboratório: [fabricacao/folha_fabricacao.pdf]({{repo_pasta}}/fab
 
 ### 5.3 Tempos e massas (estimativas do CAD)
 
-Fonte: `fabricacao/LEIA-ME.txt`, texto integral no Apêndice C. Tempo e massa são estimativa por volume, com erro de cerca de 40%. As peças do kit mínimo levam "(kit)".
+Fonte: `fabricacao/maquete/LEIA-ME.txt` (maquete, fabricada agora) e `fabricacao/LEIA-ME.txt` (produção em tamanho real, marcada), texto integral no Apêndice C. Tempo e massa são estimativa por volume, com erro de cerca de 40%.
 
 @tabela_fab
 
-### 5.4 Pranchas das peças
+### 5.4 Pranchas das peças da maquete
 
 @prancha laser
 
@@ -107,13 +116,15 @@ Fonte: `fabricacao/LEIA-ME.txt`, texto integral no Apêndice C. Tempo e massa s�
 
 ## 6. Etapa 05: Peças fabricadas, fotos do protótipo
 
-![Foto do protótipo 1: painel frontal e placa de rota cortados e gravados a laser (tela simulada)](../campo/prototipo/laser.jpg)
+![Foto da maquete 1: chapas cortadas e gravadas a laser (placa de rota, chapa traseira, chapéu, chapas verticais)](../campo/prototipo/laser.jpg)
 
-![Foto do protótipo 2: moldura do display impressa em 3D](../campo/prototipo/impressao_3d.jpg)
+![Foto da maquete 2: kit impresso em 3D (totem, display, eletrônica, LED/PIR, espelho)](../campo/prototipo/impressao_3d.jpg)
 
-![Foto do protótipo 3: unidade de leitura montada (painel frontal + moldura)](../campo/prototipo/montado.jpg)
+![Foto da maquete 3: maquete montada, de frente e de trás](../campo/prototipo/montado.jpg)
 
-![Foto do protótipo 4 (opcional): unidade de leitura no totem ou em bancada, ao lado do original](../campo/prototipo/no_poste.jpg)
+![Foto da maquete 4: monobloco `maquete_completa` impresso em 3D](../campo/prototipo/maquete_completa.jpg)
+
+![Foto da maquete 5 (opcional): maquete ao lado da foto do totem](../campo/prototipo/no_totem.jpg)
 
 ## 7. Etapa 06: Antes e depois e ODS
 
@@ -127,8 +138,8 @@ Link da publicação: {{makerworld_link}}
 | --- | --- | --- |
 | Título (até 60 caracteres) | `textos/makerworld.md` | texto pronto para colar |
 | Descrição (PT e EN) | `textos/makerworld.md` | texto pronto para colar |
-| Fotos reais do protótipo (inclui a placa de rota gravada) | `campo/prototipo/` | depende da fabricação (seção 6) |
-| Arquivos (kit mínimo primeiro) | `fabricacao/kit_minimo/` e demais pastas (seção 5.2) | prontos no repositório |
+| Fotos reais da maquete | `campo/prototipo/` | depende da fabricação (seção 6) |
+| Arquivos (maquete primeiro, produção depois) | `fabricacao/maquete/` e demais pastas (seção 5.2) | prontos no repositório |
 | Crédito da peça baixada | `textos/makerworld.md` | pendente: autor e licença a verificar no navegador |
 | Link no PDF | `campo/makerworld_link.txt` | pendente até a publicação |
 
@@ -147,14 +158,18 @@ Rascunho completo (título, descrição, tags, arquivos, instruções de impress
 ## 11. Links e Apêndice C
 
 - Pasta do projeto: {{repo_pasta}}
-- Kit mínimo: [fabricacao/kit_minimo]({{repo_pasta}}/fabricacao/kit_minimo)
-- Impressão 3D: {{repo_pasta}}/fabricacao/impressao_3d
-- Corte a laser: {{repo_pasta}}/fabricacao/laser
+- Maquete 1:10: [fabricacao/maquete]({{repo_pasta}}/fabricacao/maquete)
+- Impressão 3D (produção, tamanho real): {{repo_pasta}}/fabricacao/impressao_3d
+- Corte a laser (produção, tamanho real): {{repo_pasta}}/fabricacao/laser
 - CAD paramétrico (Python): {{repo_pasta}}/cad
 - MVP do Zonari: {{mvp_url}}
 - MakerWorld: {{makerworld_link}}
 - API Olho Vivo (SPTrans): https://www.sptrans.com.br/desenvolvedores/
 
 ### Apêndice C: Especificação de fabricação (gerada pelo CAD)
+
+@codigo fabricacao/maquete/LEIA-ME.txt
+
+### Apêndice C.2: Produção em tamanho real (não fabricada agora)
 
 @codigo fabricacao/LEIA-ME.txt
