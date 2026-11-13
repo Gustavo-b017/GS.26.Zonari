@@ -7,7 +7,6 @@ Dados:
 - **2026-11-11-dados-numpy-pin.md** — `numpy==2.5.4` no `requirements.txt` do pipeline não instala no venv Python 3.11 local.
 
 Infra e produto:
-- **2026-11-11-monitoramento-alertas-portal.md** — teste de disponibilidade em `/api/health` e regra de alerta 5xx ainda não criados no portal Azure.
 - **2026-11-11-lgpd-exclusao-de-conta.md** — não há rota para o morador excluir conta e casa.
 
 Qualidade e segurança:

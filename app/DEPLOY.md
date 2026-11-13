@@ -5,7 +5,7 @@ Passo a passo para publicar o MVP e deixá-lo com URL pública, HTTPS, deploy au
 - **[DONO]**: ação manual no portal (Supabase, Azure, GitHub).
 - **[CI]**: executado pelo workflow `.github/workflows/mvp.yml`.
 
-Estado em 11/11/2026: o deploy foi feito e está no ar em https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net. Os itens de monitoramento (teste de disponibilidade e regra de alerta) ainda não foram criados: ver `docs/engineering/pending/2026-11-11-monitoramento-alertas-portal.md`.
+Estado em 13/11/2026: o deploy está no ar desde 11/11/2026 em https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net, e o monitoramento (grupo de ações, regra 5xx e teste de disponibilidade) foi criado no portal em 13/11/2026 (seção 2.8).
 
 Segredos (`DATABASE_URL`, `JWT_SECRET`, publish profile): nunca commitar, nunca colar em chat nem em print. Os valores vão só para os locais indicados abaixo.
 
@@ -57,10 +57,10 @@ Região: o Web App, o App Service plan e o Application Insights ficam em **East 
    Trocar o `JWT_SECRET` depois invalida todos os logins. Não é preciso configurar a IA além da chave: o `Dockerfile` já copia `zonari_ia` e define `ZONARI_IA_PATH`. Não é preciso configurar a Visão: o `Dockerfile` já define `VISAO_PATH` e `TESSDATA_PREFIX`.
 6. **Configuração > Configurações gerais**: **HTTPS Only** = Ligado e **Always On** = Ligado.
 7. **Monitoramento > Verificação de integridade**: habilitar, com o caminho `/api/health`.
-8. **Alertas** (ainda não criados, ver `docs/engineering/pending/2026-11-11-monitoramento-alertas-portal.md`):
-   - Grupo de ações `ag-zonari`, com notificação por e-mail para a equipe.
-   - Regra de alerta com o Web App como recurso: sinal **Http Server Errors** (erros 5xx do App Service), agregação Total, condição **maior que 5**, janela de **5 minutos**, ação `ag-zonari`.
-   - Teste de disponibilidade **Standard** do Application Insights (`appi-zonari`): URL `/api/health` na URL do Web App, intervalo de **5 minutos**, **5 locais**, verificação de HTTP **200**, com alerta ligado.
+8. **Alertas** (criados em 13/11/2026, East US, grupo `rg-zonari`):
+   - Grupo de ações `ag-zonari`, com a notificação `email-equipe` por e-mail (status Verificado).
+   - Regra de métrica `alerta-5xx-zonari` no Web App `zonari-gs`: sinal **Http5xx** (Http Server Errors), agregação Total, **maior que 5**, janela de **5 minutos**, avaliada a cada 1 minuto, severidade 2 (Aviso), ação `ag-zonari`. Custo mostrado pelo portal: US$ 0,10 por mês.
+   - Teste de disponibilidade **Standard** `zonari-health` no Application Insights `appi-zonari`: `/api/health` na URL do Web App, a cada **5 minutos**, **5 locais**, espera HTTP **200**, com novas tentativas. Resultado em 13/11/2026: 100%, 60 execuções bem-sucedidas, 0 falhas. Ele cria a regra `zonari-health-appi-zonari` (dispara com 2 ou mais locais com falha), ligada ao `ag-zonari`. Cobrado por execução; o valor unitário não foi confirmado.
 
 ## 3. GitHub [DONO]
 
@@ -134,6 +134,6 @@ O que entra no PDF da disciplina de DevOps (prints sem segredos visíveis: masca
 - Pacote GHCR público.
 - Web App em execução, com HTTPS Only, Always On e health check configurados.
 - `/api/health` respondendo 200 na URL pública.
-- Application Insights recebendo requisições e a regra de alerta criada (pendente, ver topo deste arquivo).
+- Application Insights recebendo requisições e as regras de alerta e o teste de disponibilidade (seção 2.8).
 - Estimativa de custo (tabela acima).
 - Links clicáveis: URL do MVP e repositório. Ficha Técnica abrindo o `README.md`.

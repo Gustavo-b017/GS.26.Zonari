@@ -18,4 +18,4 @@
 - `.github/workflows/mvp.yml:91`: condição do kill switch.
 - `.github/workflows/mvp.yml:101` (`azure/webapps-deploy`), `:103` (`vars.AZURE_WEBAPP_NAME`), `:104` (`secrets.AZURE_WEBAPP_PUBLISH_PROFILE`), `:107` (health check), `:111` (curl em `webapp-url` + `/api/health`).
 - `app/Dockerfile:24` (Tesseract) e `:45` (uvicorn com proxy headers).
-- Monitoramento ainda não criado no portal: `docs/engineering/pending/2026-11-11-monitoramento-alertas-portal.md`.
+- Monitoramento criado em 13/11/2026: grupo de ações `ag-zonari` (e-mail), teste de disponibilidade `zonari-health` em `/api/health` e regra `alerta-5xx-zonari` (Http5xx > 5 em 5 min); ver `app/DEPLOY.md` seção 2.8.
