@@ -21,29 +21,29 @@ def _aneis(g):
                 yield list(r.coords)
 
 
-KIT = {"moldura_display", "painel_frontal_tela", "placa_rota"}   # kit minimo (fabricar agora)
+KIT = set()   # nada do tamanho real e fabricado agora: a MAQUETE 1:10 (fabricacao/maquete/) e o que vai ao laboratorio
 
 
 def _destaque(ax):
     ax.add_patch(Rectangle((-0.02, -0.04), 1.04, 1.12, transform=ax.transAxes, fc="#fff1e0", ec="#e07b00", lw=2.2, zorder=-5, clip_on=False))
 
 
-def _titulo(ax, txt, nome):
-    kit = nome in KIT
+def _titulo(ax, txt, nome, kit_set=None):
+    kit = nome in (KIT if kit_set is None else kit_set)
     ax.set_title(("KIT MÍNIMO - " if kit else "") + txt, fontsize=10.5, color="#b85c00" if kit else INK, fontweight="bold" if kit else "normal", pad=14 if kit else 6)
     if kit:
         _destaque(ax)
 
 
-def prancha(impressao, laser_itens, pasta):
+def prancha(impressao, laser_itens, pasta, nome_png="fabricacao_pecas.png", titulo=None, esp=3, max_edge=22.0, kit_set=None):
     fig = plt.figure(figsize=(20, 15), facecolor="white")
     gs = fig.add_gridspec(3, 20, hspace=0.38, wspace=0.3, height_ratios=[1, 1, 0.95])
     for i, (nome, m) in enumerate(impressao.items()):
         r, c = divmod(i, 5)
         ax = fig.add_subplot(gs[r, c * 4:c * 4 + 4])
-        desenhar(ax, {nome: (m, COR)}, CAM)
+        desenhar(ax, {nome: (m, COR)}, CAM, max_edge=max_edge)
         e = m.extents
-        _titulo(ax, f"{nome}\n{e[0]:.0f} x {e[1]:.0f} x {e[2]:.0f} mm  |  {m.volume / 1000:.0f} cm³", nome)
+        _titulo(ax, f"{nome}\n{e[0]:.0f} x {e[1]:.0f} x {e[2]:.0f} mm  |  {m.volume / 1000:.{1 if max_edge < 10 else 0}f} cm³", nome, kit_set)
     cw = 20 // len(laser_itens)
     for i, (nome, (itens, w, h)) in enumerate(laser_itens.items()):
         ax = fig.add_subplot(gs[2, i * cw:i * cw + cw])
@@ -61,8 +61,8 @@ def prancha(impressao, laser_itens, pasta):
                 ax.add_patch(PathPatch(Path(v, cd), fc="black", ec="black", lw=0.2))
         ax.set_xlim(-5, w + 5); ax.set_ylim(-5, h + 5)
         ax.set_aspect("equal"); ax.axis("off")
-        _titulo(ax, f"LASER: {nome}\n{w:.0f} x {h:.0f} mm (chapa 3 mm)", nome)
-    fig.suptitle("Fabricação: peças impressas 3D (FDM) e a laser (vermelho = corte, preto = gravação). Destaque laranja = KIT MÍNIMO a fabricar agora; demais = CAD completo (opcional)",
+        _titulo(ax, f"LASER: {nome}\n{w:.0f} x {h:.0f} mm (chapa {esp:g} mm)", nome, kit_set)
+    fig.suptitle(titulo or "Produção em tamanho real: peças impressas 3D (FDM) e a laser (vermelho = corte, preto = gravação). Nada disto é fabricado agora: ver a maquete 1:10",
                  fontsize=13, color=INK, y=0.94)
-    fig.savefig(pasta / "fabricacao_pecas.png", dpi=105, bbox_inches="tight")
+    fig.savefig(pasta / nome_png, dpi=105, bbox_inches="tight")
     plt.close(fig)

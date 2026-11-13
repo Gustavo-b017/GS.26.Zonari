@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32.00mm" height="10.50mm" viewBox="0 0 32.000 10.500">
+<title>chapa_vertical_topo_maq</title><desc>Unidades mm. Vermelho=CORTE, preto=GRAVACAO. Chapa 1.5 mm.</desc>
+<g id="CORTE" fill="none" stroke="#ff0000" stroke-width="0.1"><path d="M0.000,10.500 L32.000,10.500 L32.000,1.500 L23.500,1.500 L23.500,0.000 L20.500,0.000 L20.500,1.500 L11.500,1.500 L11.500,0.000 L8.500,0.000 L8.500,1.500 L0.000,1.500 L0.000,10.500 Z"/><circle cx="2.000" cy="8.000" r="0.600"/><circle cx="2.000" cy="4.000" r="0.600"/><circle cx="30.000" cy="8.000" r="0.600"/><circle cx="30.000" cy="4.000" r="0.600"/></g>
+<g id="GRAVACAO" fill="#000000" fill-rule="evenodd" stroke="none"></g>
+</svg>

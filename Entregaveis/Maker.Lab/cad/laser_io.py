@@ -129,7 +129,7 @@ def _rr_pts(x, y, w, h, r):
             (x + w - r, y + h, 0), (x + r, y + h, b), (x, y + h - r, 0), (x, y + r, b)], "xyb"
 
 
-def salvar(nome, itens, pasta):
+def salvar(nome, itens, pasta, esp=None):
     """Grava pasta/nome.dxf e pasta/nome.svg. Retorna dict com tamanho (mm), escala e metricas."""
     itens, w, h, esc, girou = ajustar_chapa(itens)
     corte_x_gravacao(nome, itens)
@@ -155,7 +155,7 @@ def salvar(nome, itens, pasta):
             alvo.append(f'<rect x="{n[1]:.3f}" y="{h - n[2] - n[4]:.3f}" width="{n[3]:.3f}" height="{n[4]:.3f}" rx="{n[5]:.3f}"/>')
     doc.saveas(Path(pasta) / f"{nome}.dxf")
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.2f}mm" height="{h:.2f}mm" viewBox="0 0 {w:.3f} {h:.3f}">\n'
-           f'<title>{nome}</title><desc>Unidades mm. Vermelho=CORTE, preto=GRAVACAO. Chapa {p.LASER_E} mm.</desc>\n'
+           f'<title>{nome}</title><desc>Unidades mm. Vermelho=CORTE, preto=GRAVACAO. Chapa {esp or p.LASER_E} mm.</desc>\n'
            f'<g id="CORTE" fill="none" stroke="#ff0000" stroke-width="0.1">{"".join(svg_c)}</g>\n'
            f'<g id="GRAVACAO" fill="#000000" fill-rule="evenodd" stroke="none">{"".join(svg_g)}</g>\n</svg>\n')
     (Path(pasta) / f"{nome}.svg").write_text(svg, encoding="utf-8")

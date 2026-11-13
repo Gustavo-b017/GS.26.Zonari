@@ -1,4 +1,4 @@
-"""Escreve fabricacao/LEIA-ME.txt: KIT MINIMO (fabricar agora) separado do CAD COMPLETO (opcional)."""
+"""Escreve fabricacao/LEIA-ME.txt: arquivos de PRODUCAO em tamanho real (nao fabricados agora; o fabricado e a maquete 1:10 em fabricacao/maquete/)."""
 import parametros as p
 from exportar import INFO, horas, gramas, fmt_tempo, laser_min
 
@@ -38,7 +38,7 @@ def leia_me(stl, laser, lt, pasta):
           f"Unidade de LEITURA: sanduiche z {p.PLACA_Z0:.0f}-{p.PLACA_Z1:.0f} (placa_rota na FRENTE, gravada, no lugar da folha; chapa_traseira na face TRASEIRA carrega a caixa); tela centro {p.Z_TELA_C:.0f} mm.",
           f"Unidade SUPERIOR (\"chapeu\"): chapeu_topo (horizontal, sobre o topo {p.TOTEM_A:.0f}) + 2 chapa_vertical_topo (z {p.VERT_Z0:.0f}-{p.TOTEM_A:.0f}, U invertido, linguetas nos rasgos do chapeu); pilha {p.Z_SUP0:.0f}-{p.Z_SUP_TOPO:.0f} (LED/PIR sob a aba, espelho a {p.Z_SUP0:.0f} mm, painel solar a {p.SOL_ANG:.0f} graus como telhado).",
           "PRODUCAO: o chapeu + chapas verticais viram UMA chapa de aluminio dobrada em U (o laser/MDF e a versao de prototipo); chapas de leitura em aluminio ou policarbonato. Eletroduto metalico D20 pela face traseira liga as duas unidades (so representado nos renders).", ""]
-    t += ["=" * 78, "KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.", "=" * 78, "",
+    t += ["=" * 78, "PRODUCAO EM TAMANHO REAL (painel + moldura + placa de rota): NAO e o fabricado agora. FABRICADO AGORA = MAQUETE 1:10: ver fabricacao/maquete/LEIA-ME.txt.", "=" * 78, "",
           "IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao."]
     h = 0.0
     for n in KIT_3D:
@@ -53,9 +53,9 @@ def leia_me(stl, laser, lt, pasta):
         t.append(_linha_laser(n, laser[n]))
         m += laser_min(laser[n])
     t += ["  PECA DE TESTE (cortar ANTES): canto do painel + 3 linhas de gravacao + quadrado de 20 mm para medir o kerf", _linha_laser("teste_encaixe", lt)]
-    t += ["", f"  TEMPO TOTAL DO KIT MINIMO: impressao ~{fmt_tempo(h)} + laser ~{m:.0f} min (ESTIMATIVAS).", "",
+    t += ["", f"  TEMPO DO GRUPO (tamanho real): impressao ~{fmt_tempo(h)} + laser ~{m:.0f} min (ESTIMATIVAS).", "",
           f"ENCAIXE (so as 2 pecas, sem caixa): o painel de {p.LASER_E:.0f} mm assenta no rebaixo da moldura ({p.CX_L + 2 * p.FOLGA:.1f} x {p.CX_A + 2 * p.FOLGA:.1f} mm = painel + folga {p.FOLGA} mm por lado; profundidade {p.LASER_E + p.FOLGA + p.MOLD_LABIO:.1f} mm). A tela gravada aparece pela janela {p.EINK_VIS_L:.1f} x {p.EINK_VIS_A:.2f} mm.",
-          f"  Os 4 furos M3 (passagem {p.M3_FURO} no painel e na moldura) estao alinhados (mesmos pinos: +-{p.PINO_DY:.0f} x +-{p.PINO_DZ:.0f} mm). Prototipo isolado: 4x M3x{p.PARAFUSO_L:.0f} ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16. Detalhes: kit_minimo/LEIA-ME.txt.",
+          f"  Os 4 furos M3 (passagem {p.M3_FURO} no painel e na moldura) estao alinhados (mesmos pinos: +-{p.PINO_DY:.0f} x +-{p.PINO_DZ:.0f} mm). Prototipo isolado: 4x M3x{p.PARAFUSO_L:.0f} ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16.",
           "  Fotografar: montado de frente (tela gravada na janela) e separado (moldura por tras + painel).", ""]
     t += ["=" * 78, "CAD COMPLETO (OPCIONAL) - restante das unidades; STL/DXF gerados, nada precisa ser fabricado.", "=" * 78, "",
           "IMPRESSAO 3D (impressao_3d/*.stl): so as caixas e acessorios; a fixacao e toda a laser (sanduiche).",
@@ -70,7 +70,7 @@ def leia_me(stl, laser, lt, pasta):
             t += _linha_3d(n, *s3[n])
             tot += horas(s3[n][1], n) * MULT.get(n, 1)
             totg += gramas(s3[n][1], n) * MULT.get(n, 1)
-    t += [f"  Total CAD completo (kit + restante, com quantidades): ~{tot:.0f} h e ~{totg:.0f} g de filamento (ESTIMATIVA).", "",
+    t += [f"  Total CAD completo (grupo acima + restante, com quantidades): ~{tot:.0f} h e ~{totg:.0f} g de filamento (ESTIMATIVA).", "",
           f"Sanduiche: as chapas cobrem L {p.TOTEM_L_MIN:.0f}-{p.TOTEM_L_MAX:.0f} e as barras de {p.BARRA_L:.0f} mm cobrem P {p.TOTEM_P_MIN:.0f}-{p.TOTEM_P_MAX:.0f} (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.",
           "Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.", "", "LASER (CAD completo):"]
     tl = sum(laser_min(laser[n]) for n in KIT_LASER)
@@ -78,7 +78,7 @@ def leia_me(stl, laser, lt, pasta):
         if n not in KIT_LASER:
             t.append(_linha_laser(n, d) + (" | CORTAR 2x (frente e tras)" if n == "chapa_vertical_topo" else ""))
             tl += laser_min(d) * (2 if n == "chapa_vertical_topo" else 1)
-    t.append(f"  Total de laser do CAD completo (kit + restante, com quantidades): ~{tl:.0f} min (ESTIMATIVA; cada chapa tem ~5 min de preparo).")
+    t.append(f"  Total de laser do CAD completo (grupo acima + restante, com quantidades): ~{tl:.0f} min (ESTIMATIVA; cada chapa tem ~5 min de preparo).")
     t += ["Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)",
           "           PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.",
           "Unidades mm. Texto convertido em curvas (sem fonte).", "", PARAFUSOS, "",

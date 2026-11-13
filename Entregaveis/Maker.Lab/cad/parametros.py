@@ -159,3 +159,18 @@ assert EINK_JANELA[0] < EINK_PCB_L and EINK_JANELA[1] < EINK_PCB_A, "janela do e
 assert SOL_C + 2 * SOL_MARG <= IMPRESSORA_MAX and SOL_L + 2 * SOL_MARG <= IMPRESSORA_MAX
 assert SOL_BOSS_Y <= EL_L / 2 - 12, "parafusos da cunha fora da caixa eletronica"
 assert MOLD_BORDA >= 5.0 and 2 * (CX_L / 2 + FOLGA + MOLD_BORDA) < IMPRESSORA_MAX
+
+# ---------------- MAQUETE 1:10 [DECIDIDO 2026-11-12]: e o que vai ao laboratorio (substitui o kit minimo em tamanho real) ----------------
+ESCALA_MAQUETE = 0.1                     # tudo (medidas e espacamentos) a 1:10
+MAQUETE_CORTE_Z0, MAQUETE_CORTE_Z1 = 100.0, 1300.0   # trecho do totem REMOVIDO (mm reais): 0,10 a 1,30 m; sobra um toco de 0,10 m e a base
+CHAPA_MAQUETE_E = 1.5                    # espessura das chapas da maquete (mm; o mais fino disponivel: acrilico/MDF/papelao)
+PINO_D_M, FURO_PINO_M = 1.0, 1.2         # pino = arame/clipe de O1 mm (substitui a barra M6); furo O1,2
+MAQ_PLACA_W = 32.0                       # chapa da maquete alargada (real 30): furo a +-14 mm fica a 1,4 mm da borda (>= 1 mm)
+MAQ_BASE = (60.0, 40.0, 3.0)             # base/sapata plana (mm da maquete)
+MAQ_DETALHE_MIN = 0.8                    # detalhe minimo impresso (2 perimetros com bico 0,4)
+MAQ_CAMADA = 0.12                        # camada sugerida (mm)
+MAQ_TEXTO_MIN = 1.5                      # altura minima (em) do texto gravado na maquete
+MAQ_PINO_L = 15.0                        # comprimento do pino (mm da maquete)
+MAQ_CM3_H = 15.0                         # vazao media a 0,12 mm (cm3/h) para estimar tempo
+assert MAQ_PLACA_W / 2 - (BARRA_Y * ESCALA_MAQUETE + FURO_PINO_M / 2) >= 1.0, "furo do pino a menos de 1 mm da borda da chapa da maquete"
+assert BARRA_Y * ESCALA_MAQUETE - FURO_PINO_M / 2 >= TOTEM_L_MAX * ESCALA_MAQUETE / 2, "furo do pino dentro da secao maxima (escala da maquete)"

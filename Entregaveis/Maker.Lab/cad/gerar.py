@@ -6,7 +6,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import cotas2d
 import exportar
-import kit_minimo
 import laser
 import leiame
 import teste_encaixe
@@ -20,7 +19,9 @@ import render_expl
 import render_fab
 import folha
 import render_dxf
-import render_kit
+import maquete
+import render_maquete
+import verificar_maquete
 from laser_io import salvar
 from pecas_original import original_partes
 
@@ -49,20 +50,16 @@ def main():
     print("laser ok:", len(lz) + 1)
     print(chr(10).join(verificar_encaixe.verificar(STL / "moldura_display.stl", LASER / "painel_frontal_tela.dxf")))
     leiame.leia_me(stl, lz, lt, RAIZ / "fabricacao")
-    kit = kit_minimo.montar(RAIZ, imp, stl, lz["painel_frontal_tela"], lt, lz["placa_rota"])
-    print("arquivos verificados:", verificar_arquivos.verificar([*STL.glob("*.stl"), *LASER.glob("*"), *kit.glob("*.*")]))
+    res = maquete.gerar(RAIZ)
+    print(verificar_maquete.verificar(res))
+    print("arquivos verificados:", verificar_arquivos.verificar([*res["pasta"].glob("*"), *STL.glob("*.stl"), *LASER.glob("*")]))
     orig, red = original_partes(), montagem.redesign_partes(locais)
     verificar(red, lz)
     render3d.renders(orig, red, REND)
     render_expl.explodida(locais, REND)
-    render_kit.kit_minimo(REND)
-    render_kit.miniaturas(REND)
-    render_dxf.dxf_png(kit / "painel_frontal_tela.dxf", REND / "kit_painel_dxf.png")
-    render_dxf.dxf_png(kit / "placa_rota.dxf", REND / "kit_placa_dxf.png")
-    render_dxf.dxf_png(kit / "teste_encaixe.dxf", REND / "kit_teste_dxf.png")
-    s3 = {n: v for n, _, v in stl}
-    folha.gerar(RAIZ / "fabricacao" / "folha_fabricacao.pdf", REND,
-                {n: (exportar.fmt_tempo(exportar.horas(s3[k], k)).removeprefix("0 h ").lstrip("0"), exportar.gramas(s3[k], k)) for n, k in (("moldura", "moldura_display"), ("teste", "teste_encaixe"))})
+    render_maquete.renders(res, REND)
+    render_dxf.dxf_png(res["pasta"] / "teste_encaixe_maq.dxf", REND / "maquete_teste_dxf.png")
+    folha.gerar(RAIZ / "fabricacao" / "folha_fabricacao.pdf", REND, res, maquete.tempos(res))
     lim = cotas2d.lims([orig, red])
     cotas2d.gerar(orig, "original", False, lim, REND)
     cotas2d.gerar(red, "redesign", True, lim, REND)

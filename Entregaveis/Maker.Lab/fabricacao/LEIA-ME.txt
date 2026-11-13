@@ -8,7 +8,7 @@ Unidade SUPERIOR ("chapeu"): chapeu_topo (horizontal, sobre o topo 2400) + 2 cha
 PRODUCAO: o chapeu + chapas verticais viram UMA chapa de aluminio dobrada em U (o laser/MDF e a versao de prototipo); chapas de leitura em aluminio ou policarbonato. Eletroduto metalico D20 pela face traseira liga as duas unidades (so representado nos renders).
 
 ==============================================================================
-KIT MINIMO (FABRICAR AGORA) - rubrica: 1 peca a laser + 1 peca impressa. Montadas = prototipo da UNIDADE DE LEITURA.
+PRODUCAO EM TAMANHO REAL (painel + moldura + placa de rota): NAO e o fabricado agora. FABRICADO AGORA = MAQUETE 1:10: ver fabricacao/maquete/LEIA-ME.txt.
 ==============================================================================
 
 IMPRESSAO 3D - FDM Bambu Lab (cubo max 250 mm), 0,2 mm; estanque (watertight), ja na orientacao de impressao.
@@ -25,10 +25,10 @@ LASER - MDF ou acrilico 3.0 mm, area util 400x300 mm; gravar primeiro, cortar de
   PECA DE TESTE (cortar ANTES): canto do painel + 3 linhas de gravacao + quadrado de 20 mm para medir o kerf
   teste_encaixe.dxf/.svg: 61.0 x 20.0 mm | corte 187 mm, gravacao 34 mm2 | ~5 min 
 
-  TEMPO TOTAL DO KIT MINIMO: impressao ~1 h 38 min + laser ~27 min (ESTIMATIVAS).
+  TEMPO DO GRUPO (tamanho real): impressao ~1 h 38 min + laser ~27 min (ESTIMATIVAS).
 
 ENCAIXE (so as 2 pecas, sem caixa): o painel de 3 mm assenta no rebaixo da moldura (200.6 x 140.6 mm = painel + folga 0.3 mm por lado; profundidade 4.3 mm). A tela gravada aparece pela janela 163.2 x 97.92 mm.
-  Os 4 furos M3 (passagem 3.5 no painel e na moldura) estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x10 ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16. Detalhes: kit_minimo/LEIA-ME.txt.
+  Os 4 furos M3 (passagem 3.5 no painel e na moldura) estao alinhados (mesmos pinos: +-92 x +-62 mm). Prototipo isolado: 4x M3x10 ESCAREADO (escareado 90 graus no piso, cabeca rente) + arruela + porca M3; na caixa: 4x M3x16.
   Fotografar: montado de frente (tela gravada na janela) e separado (moldura por tras + painel).
 
 ==============================================================================
@@ -49,7 +49,7 @@ Folga de encaixe: 0.3 mm.
       material: PETG (ou ASA, externa) | 3 paredes, 20% | SUPORTE sob a aba de fixacao (ou imprimir de ponta-cabeca)
   moldura_espelho.stl: 109.1 x 188.8 x 240.5 mm | 71 cm3 | ~3 h 15 min, ~76 g (ESTIMATIVA +-40%)
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
-  Total CAD completo (kit + restante, com quantidades): ~24 h e ~602 g de filamento (ESTIMATIVA).
+  Total CAD completo (grupo acima + restante, com quantidades): ~24 h e ~602 g de filamento (ESTIMATIVA).
 
 Sanduiche: as chapas cobrem L 220-260 e as barras de 130 mm cobrem P 80-100 (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.
 Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.
@@ -60,7 +60,7 @@ LASER (CAD completo):
   chapeu_topo.dxf/.svg: 270.0 x 172.0 mm | corte 879 mm, gravacao 0 mm2 | ~6 min 
   chapa_vertical_topo.dxf/.svg: 300.0 x 93.0 mm | corte 792 mm, gravacao 0 mm2 | ~6 min  | CORTAR 2x (frente e tras)
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
-  Total de laser do CAD completo (kit + restante, com quantidades): ~66 min (ESTIMATIVA; cada chapa tem ~5 min de preparo).
+  Total de laser do CAD completo (grupo acima + restante, com quantidades): ~66 min (ESTIMATIVA; cada chapa tem ~5 min de preparo).
 Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
            PRETO    = GRAVACAO (DXF layer GRAVACAO cor 7; SVG fill #000000). No DXF a gravacao sao contornos: preencher (fill) no software.
 Unidades mm. Texto convertido em curvas (sem fonte).
