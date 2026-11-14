@@ -81,6 +81,10 @@ Períodos (`silver.ssp_bo.periodo`): indefinido 577.049, madrugada 199.944, manh
 
 O nível é relativo (quantil), não absoluto: indica onde há mais registros, não prevê crime.
 
+## Semente do MVP (`exportar_app`)
+
+`score` = `percent_rank` de `indice_atencao_12m` (BOs + relatos em 365 dias) sobre todos os hexágonos, 4 casas; `nivel_atencao` pelos mesmos cortes (0,9 e 0,5) sobre o `score`; só hexágonos com `indice_atencao_12m` maior que 0. Colunas: `h3`, `score`, `nivel_atencao`, `bos_12m`, `bos_furto`, `bos_roubo`, `bos_contra_pessoa`, `bos_outros`, `total_relatos`, `bairro`.
+
 ## LGPD por coluna
 
 `LOGRADOURO` e `NUMERO_LOGRADOURO` não existem em nenhuma tabela. `latitude`/`longitude` existem só em `raw.*` (texto) e `bronze.*`; da silver em diante só `h3_r9`. `bairro` é rótulo de região. Os relatos são fictícios, sem dado pessoal.

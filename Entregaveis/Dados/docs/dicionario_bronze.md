@@ -24,7 +24,7 @@ Linhas na execução real: **150**. Grão e chave: 1 relato único. Chave: `rela
 | `flag_categoria_invalida` | BOOLEAN | Categoria fora do vocabulário | Bloqueante. | False |
 | `flag_texto_curto` | BOOLEAN | Texto nulo ou com menos de 10 caracteres | Bloqueante. | False |
 | `_source_file` | VARCHAR | Arquivo de origem da linha | Nome do xlsx (SSP) ou csv (relatos). | relatos_ficticios.csv |
-| `_ingested_at` | TIMESTAMP | Momento da ingestão na raw | `datetime.now()` do lote. | 2026-11-10 13:03:31.924793 |
+| `_ingested_at` | TIMESTAMP | Momento da ingestão na raw | `datetime.now()` do lote. | 2026-11-14 14:45:52.103561 |
 | `_row_id` | BIGINT | Identificador sequencial da linha na raw | Chave técnica; liga bronze e raw e o H3 na silver. | 7 |
 
 ### `bronze.ssp_bo`
@@ -48,5 +48,5 @@ Linhas na execução real: **1.833.922**. Grão e chave: Linha = BO x natureza (
 | `flag_data_fora_intervalo` | BOOLEAN | Data antes de 2000-01-01 ou depois do fim do ano do arquivo | Fato não pode ser posterior ao registro (a planilha é por ano de registro); não depende do dia da execução. Bloqueante na silver. | False |
 | `flag_hora_ausente` | BOOLEAN | BO sem hora utilizável | Não bloqueia: vira período `indefinido` na silver. | False |
 | `_source_file` | VARCHAR | Arquivo de origem da linha | Nome do xlsx (SSP) ou csv (relatos). | SPDadosCriminais_2022.xlsx |
-| `_ingested_at` | TIMESTAMP | Momento da ingestão na raw | `datetime.now()` do lote. | 2026-11-10 12:55:01.090337 |
+| `_ingested_at` | TIMESTAMP | Momento da ingestão na raw | `datetime.now()` do lote. | 2026-11-14 14:42:29.121145 |
 | `_row_id` | BIGINT | Identificador sequencial da linha na raw | Chave técnica; liga bronze e raw e o H3 na silver. | 7 |
