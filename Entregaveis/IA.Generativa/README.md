@@ -262,7 +262,7 @@ Gerados por `python -m evidencias.prints` (cada comando roda de verdade; a saíd
 10. ![App: chat sem resposta](evidencias/prints/10_app_chat_sem_resposta.png)
     Pergunta fora da base: o bot não encontra trecho relevante e não chama o modelo.
 11. ![Chat em produção](evidencias/prints/11_producao_chat.png)
-    Chat em produção no Azure, resposta do modelo com fontes (14/11/2026, viewport 390px, conta temporária já excluída). Pergunta `O que significa endereco_nao_localizado?`, `Fontes: endereco_nao_localizado`.
+    Chat em produção no Azure, resposta do modelo com fontes (14/11/2026, viewport 390px, conta temporária já excluída). Pergunta `Como confirmo um ponto de atenção?`, `Fontes: Como confirmar um ponto de atenção de outro morador (como confirmo)`, vinda da base ampliada com o uso das telas.
 
 **Execução real de 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)), sem edição à mão.** Resultado parcial: o `gemma-4-31b` e o `gemma-4-26b` devolveram 429 (limite de taxa dos modelos free) e `SSLError` intermitente na maior parte das tentativas; quem respondeu foi o fallback `nvidia/nemotron-3.5-super-vl:free` (e o `gemma-4-31b` em 1 resposta do bot).
 
