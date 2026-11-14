@@ -3,6 +3,7 @@ Uso, dentro de Entregaveis/Visão.Computacional:  python -m relatorio.gerar"""
 import os
 import json
 import re
+from urllib.parse import unquote
 from pathlib import Path
 
 from fpdf import FPDF
@@ -16,7 +17,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 NOME = "Gustavo Bezerra Assumção"
 RM = "RM 553076"
 DISCIPLINA = "Applied Computer Vision (Visão Computacional)"
-PROFESSOR = "Wilians Souza"
+PROFESSOR = "Wilians Douglas Conde Souza"
 TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Vis%C3%A3o.Computacional"
@@ -140,10 +141,18 @@ def para_pdf(md: str, destino: Path):
                 pdf.image(str(caminho), w=pdf.epw)
                 pdf.set_font("A", "I", 8)
                 pdf.multi_cell(0, 4, m.group(1)); pdf.ln(2)
+        elif m := re.fullmatch(r"\[(.*?)\]\((.*?)\)", s):  # link sozinho na linha: texto decodificado, href codificado
+            pdf.set_font("A", "", 9.5)
+            pdf.set_text_color(0, 60, 160)
+            pdf.write(5, unquote(m.group(1)).replace("https://", ""), link=m.group(2))
+            pdf.set_text_color(0, 0, 0)
+            pdf.ln(7)
         elif s.startswith("#"):
             nivel = len(s) - len(s.lstrip("#"))
             seguintes = [x for x in linhas[i + 1:] if x.strip()][:2]  # título, (texto) e imagem ficam juntos
             if any(x.startswith("![") for x in seguintes) and pdf.will_page_break(140):  # título não fica órfão antes da imagem
+                pdf.add_page()
+            if nivel > 1 and pdf.will_page_break(40):  # título não fica no pé da página com o conteúdo na seguinte
                 pdf.add_page()
             pdf.set_font("A", "B", {1: 18, 2: 13.5, 3: 11}[nivel])
             pdf.ln(3 if nivel > 1 else 0)
