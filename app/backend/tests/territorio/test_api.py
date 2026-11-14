@@ -40,7 +40,10 @@ def atencao(monkeypatch):
         dados["usuarios"].append(usuario_id)
         return list(dados["pontos"].get(h3, []))
 
-    monkeypatch.setattr(atencao_app, "confirmados_ativos_por_h3", confirmados)
+    def com_morador(db, h3s=None):
+        return {h: (n, 0) for h, n in confirmados(db, h3s).items()}
+
+    monkeypatch.setattr(atencao_app, "confirmados_com_morador_por_h3", com_morador)
     monkeypatch.setattr(atencao_app, "pontos_do_hex", pontos)
     return dados
 

@@ -29,8 +29,8 @@ def score_de(db: Session, h3: str) -> tuple[float, str]:
     from zonari_api.atencao import aplicacao as atencao_app
 
     base, _ = _base_de(db, h3)
-    confirmados = atencao_app.confirmados_ativos_por_h3(db, [h3]).get(h3, 0)
-    valor = dominio.score(base, confirmados)
+    confirmados, com_morador = atencao_app.confirmados_com_morador_por_h3(db, [h3]).get(h3, (0, 0))
+    valor = dominio.score(base, confirmados, com_morador)
     return valor, dominio.nivel(valor)
 
 
@@ -62,7 +62,7 @@ def listar(db: Session) -> list[dict]:
     """Hexágonos com score > 0: os da semente, os com pontos confirmados e os estimados pela vizinhança (uma passada em memória)."""
     from zonari_api.atencao import aplicacao as atencao_app
 
-    confirmados = atencao_app.confirmados_ativos_por_h3(db)
+    confirmados = atencao_app.confirmados_com_morador_por_h3(db)
     hexagonos = {h.h3: h for h in db.scalars(select(Hexagono))}
     bases_vizinhos: dict[str, list[float]] = {}
     for h3, hexo in hexagonos.items():
@@ -72,11 +72,11 @@ def listar(db: Session) -> list[dict]:
                     bases_vizinhos.setdefault(viz, []).append(hexo.score_base)
     estimadas = {h: b for h, v in bases_vizinhos.items() if (b := dominio.estimar_base(v)) is not None}
     saida = []
-    for h3 in sorted(set(hexagonos) | set(estimadas) | {h for h, n in confirmados.items() if n > 0}):
+    for h3 in sorted(set(hexagonos) | set(estimadas) | {h for h, (n, _) in confirmados.items() if n > 0}):
         hexo = hexagonos.get(h3)
-        n = confirmados.get(h3, 0)
+        n, com_morador = confirmados.get(h3, (0, 0))
         base = hexo.score_base if hexo else estimadas.get(h3, 0.0)
-        valor = dominio.score(base, n)
+        valor = dominio.score(base, n, com_morador)
         if valor <= 0:
             continue
         saida.append(

@@ -42,8 +42,8 @@ Regras: domínio não importa infra nem api; api não fala com o banco direto (c
 
 | Contexto | Expõe | Usa |
 |---|---|---|
-| territorio | `score_de(db, h3) -> tuple[float, str]` (score, nivel; h3 fora da semente = score só dos pontos); `carregar_semente(db, caminho_csv) -> int` (idempotente; chamada no lifespan do `main.py`) | `atencao.aplicacao.confirmados_ativos_por_h3` |
-| atencao | `confirmados_ativos_por_h3(db, h3s: list[str] \| None = None) -> dict[str, int]`; `pontos_do_hex(db, h3, usuario_id: int \| None) -> list[dict]` (formato `ponto`) | `compartilhado.geo.celula` |
+| territorio | `score_de(db, h3) -> tuple[float, str]` (score, nivel; h3 fora da semente = score só dos pontos); `carregar_semente(db, caminho_csv) -> int` (idempotente; chamada no lifespan do `main.py`) | `atencao.aplicacao.confirmados_com_morador_por_h3` |
+| atencao | `confirmados_ativos_por_h3(db, h3s: list[str] \| None = None) -> dict[str, int]`; `confirmados_com_morador_por_h3(db, h3s=None) -> dict[str, tuple[int, int]]` (confirmados, com morador verificado; lê `moradia.infra.Casa`); `pontos_do_hex(db, h3, usuario_id: int \| None) -> list[dict]` (formato `ponto`) | `compartilhado.geo.celula` |
 | moradia | `tem_casa(db, usuario_id) -> bool`; `nivel_da_casa(db, usuario_id) -> str \| None` | `territorio.aplicacao.score_de`; Visão (`pipeline.executar.processar`, `geo.geocodificar`) num adaptador em `moradia/infra.py` |
 | circulo | `membro_ids(db, usuario_id) -> set[int]` (ids dos membros atuais) | `identidade.aplicacao.obter`, `moradia.aplicacao.nivel_da_casa`, `localizacao.aplicacao.esquecer_vinculo` (em `remover`, import dentro da função) |
 | localizacao | `esquecer_vinculo(db, a, b)` (sem commit; chamado por `circulo.remover`) | `circulo.aplicacao.membro_ids`, `identidade.aplicacao.obter` |
@@ -74,6 +74,7 @@ Regras: tela nunca cria botão/input/dialog/estilo inline; precisou de peça vis
 ## Regra de cor e score [DECIDIDO 2026-11-11]
 
 - `score` (0..1) por hexágono = percentil do `indice_atencao_12m` da gold (BOs + relatos dos últimos 12 meses; o `indice_atencao` de 90 dias segue na gold só para a entrega de Dados) + 0,08 por ponto de atenção **confirmado e ativo** no hexágono, limitado a 1.
+- **Peso de morador verificado** [DECIDIDO 2026-11-14]: se o autor ou algum confirmador do ponto é morador verificado do território do ponto, o ponto vale `0,08 * PESO_MORADOR` = 0,12 (`PESO_MORADOR = 1.5`). Morador verificado = casa com `origem` `ocr_confirmado` ou `ocr_corrigido` (comprovante lido pelo OCR) e `casa.h3` em `grid_disk(h3 do ponto, RAIO_MORADOR_K)`, `RAIO_MORADOR_K = 1` (hexágono + 6 vizinhos). Um ponto conta uma vez (não soma por pessoa). `digitado`, `manual`, sem casa, casa fora do raio ou autor/confirmador anonimizado: peso normal. Mapa e detalhe usam a mesma regra. Valores iniciais, ajustáveis em `territorio/dominio.py`.
 - Cor contínua: 0 = verde `#2EAD5B`, 0,5 = amarelo `#F2C230`, 1 = vermelho `#E0453A` (pedido do dono; substitui a paleta "sem vermelho" do PoC).
 - `nivel` derivado do score, mesmos cortes da gold do pipeline: `baixo` < 0,5 <= `moderado` < 0,9 <= `elevado`. O `nivel_atencao` do CSV é ignorado pelo app (o nível é recalculado a partir do score, que inclui os pontos confirmados).
 - Semente: `app/backend/seed/hexagonos.csv` (colunas `h3,score,nivel_atencao,bos_12m,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`). Vem da execução real do pipeline (`ZONARI_FONTE=ssp`, run `ssp_todos_10`, 14/11/2026): 9.297 hexágonos, janela de 12 meses até 2026-09-30. A carga no start é upsert por `h3`: não apaga hexágono que saiu do CSV.

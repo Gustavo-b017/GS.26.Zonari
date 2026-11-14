@@ -1,4 +1,4 @@
-"""Casos de uso de atenção. Recebem a Session; `confirmados_ativos_por_h3` e `pontos_do_hex` são as portas usadas por territorio."""
+"""Casos de uso de atenção. Recebem a Session; `confirmados_ativos_por_h3`, `confirmados_com_morador_por_h3` e `pontos_do_hex` são as portas usadas por territorio."""
 from h3 import grid_disk
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
@@ -154,6 +154,43 @@ def confirmados_ativos_por_h3(db: Session, h3s: list[str] | None = None) -> dict
         .group_by(Ponto.h3)
     ).all()
     return {h3: n for h3, n in linhas}
+
+
+def confirmados_com_morador_por_h3(db: Session, h3s: list[str] | None = None) -> dict[str, tuple[int, int]]:
+    """h3 -> (pontos confirmados e ativos, quantos têm morador verificado como autor ou confirmador).
+    3 queries, sem N+1: pontos, confirmações e casas ocr_* dos usuários envolvidos. Autor/confirmador NULL = sem casa."""
+    from zonari_api.moradia.dominio import ORIGENS_OCR
+    from zonari_api.moradia.infra import Casa
+    from zonari_api.territorio import dominio as territorio
+
+    filtro = [] if h3s is None else [Ponto.h3.in_(h3s)]
+    pontos = db.execute(
+        select(Ponto.id, Ponto.h3, Ponto.autor_id)
+        .where(*_visiveis(), *filtro, Ponto.id.in_(select(Confirmacao.ponto_id)))
+    ).all()
+    envolvidos: dict[int, set[int]] = {pid: {a} if a is not None else set() for pid, _, a in pontos}
+    for pid, uid in db.execute(
+        select(Confirmacao.ponto_id, Confirmacao.usuario_id)
+        .join(Ponto, Ponto.id == Confirmacao.ponto_id)
+        .where(*_visiveis(), *filtro, Confirmacao.usuario_id.is_not(None))
+    ):
+        envolvidos[pid].add(uid)
+    usuarios = set().union(*envolvidos.values())
+    # ponytail: IN com todos os usuários envolvidos; paginar se passar de ~30 mil usuários distintos.
+    casas = {
+        uid: (origem, h3)
+        for uid, origem, h3 in db.execute(
+            select(Casa.usuario_id, Casa.origem, Casa.h3).where(Casa.usuario_id.in_(usuarios), Casa.origem.in_(ORIGENS_OCR))
+        )
+    }
+    saida: dict[str, tuple[int, int]] = {}
+    for pid, h3, _ in pontos:
+        n, m = saida.get(h3, (0, 0))
+        verificado = any(
+            territorio.morador_verificado(*casas[u], h3) for u in envolvidos[pid] if u in casas
+        )
+        saida[h3] = (n + 1, m + verificado)
+    return saida
 
 
 def pontos_do_hex(db: Session, h3: str, usuario_id: int | None) -> list[dict]:
