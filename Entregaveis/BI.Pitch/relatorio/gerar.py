@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 import render
-from render import Pdf, REL, _bloco, _fonte, link
+from render import Pdf, REL, _bloco, _esc, _fonte, link
 
 RAIZ = REL.parents[2]
 BASE = REL.parent
@@ -20,7 +20,7 @@ PROFESSOR = "Henio Luiz Scheidt"
 TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
 DATA = "13/11/2026"
-COR = {"VALIDADO": (200, 235, 205), "PARCIAL": (255, 240, 195), "HIPÓTESE": (255, 225, 220)}
+COR = {"VALIDADO": (200, 235, 205), "SUSTENTADA": (200, 235, 205), "PARCIAL": (255, 240, 195), "HIPÓTESE": (255, 225, 220)}
 
 
 def _ler(p: Path) -> str:
@@ -96,7 +96,7 @@ def caixa(pdf: Pdf, x, y, w, h, titulo, texto, status):
 
 def grade(pdf: Pdf, tab):
     """Grade clássica do Lean Canvas: 5 colunas, 2 linhas altas + linha de custo/receita."""
-    d = {l[0].split(". ", 1)[1]: (l[1], l[3]) for l in tab[1:]}
+    d = {l[0].split(". ", 1)[1]: (l[1], l[3].split(" (")[0]) for l in tab[1:]}
     x0, w, y0, hh = pdf.l_margin, pdf.epw / 5, pdf.get_y() + 1, 62
     pos = [("Problema", 0, 0, 2), ("Solução", 1, 0, 1), ("Métricas-chave", 1, 1, 1), ("Proposta de valor única", 2, 0, 2),
            ("Vantagem competitiva", 3, 0, 1), ("Canais", 3, 1, 1), ("Segmentos de cliente", 4, 0, 2)]
@@ -108,7 +108,7 @@ def grade(pdf: Pdf, tab):
         caixa(pdf, x0 + i * w * 2.5, y0 + hh, w * 2.5, 28, nome, t, s)
     pdf.set_y(y0 + hh + 30)
     pdf.set_font("A", "I", 8)
-    pdf.multi_cell(0, 4, "Verde: validado com evidência. Amarelo: parcial. Vermelho: hipótese a validar com morador real.", new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 4, "Verde: validado ou sustentado por persona e dado público. Amarelo: parcial (o detalhe diz o que falta). Vermelho: hipótese sem evidência.", new_x="LMARGIN", new_y="NEXT")
 
 
 def md(pdf: Pdf, texto: str):
@@ -132,15 +132,80 @@ def canvas(pdf: Pdf):
     md(pdf, "\n".join(linhas[fim:]))
 
 
+def _secao(txt: str, ini: str, fim: str | None = None) -> list[str]:
+    s = txt.split(ini, 1)[1]
+    return (s.split(fim, 1)[0] if fim else s).strip().split("\n")
+
+
+def _campo(sec: str, rot: str) -> str:
+    return re.search(rf"\*\*{rot}:\*\* (.*)", sec).group(1)
+
+
+def _paragrafo(pdf: Pdf, texto: str, fundo=(244, 244, 244), negrito=False):
+    pdf.set_fill_color(*fundo)
+    pdf.set_font("A", "B" if negrito else "", 9.5)
+    pdf.multi_cell(0, 5, _esc(texto), fill=True, markdown=True, new_x="LMARGIN", new_y="NEXT")
+
+
+def cartao(pdf: Pdf, sec: str):
+    """Cartão de persona: perfil, frase, respostas 1, 3 e 7, objeção e disposição a pagar."""
+    nome = sec.split("\n", 1)[0]
+    resp = {m.group(1): m.group(0) for m in re.finditer(r"^(\d)\. .*$", sec.split("### Respostas", 1)[1].split("### Jornada")[0], re.M)}
+    if pdf.will_page_break(95):
+        pdf.add_page()
+    pdf.set_text_color(255, 255, 255)
+    _paragrafo(pdf, nome, fundo=(40, 60, 90), negrito=True)
+    pdf.set_text_color(0, 0, 0)
+    _paragrafo(pdf, "**Perfil:** " + _campo(sec, "Perfil") + " **Rotina:** " + _campo(sec, "Rotina e trajetos"))
+    _paragrafo(pdf, "**Hoje usa:** " + _campo(sec, "Hoje usa"))
+    _paragrafo(pdf, "**Em uma frase:** " + _campo(sec, "Frase-síntese"))
+    for n in ("1", "3", "7"):
+        _paragrafo(pdf, resp[n])
+    _paragrafo(pdf, "**Objeção:** " + _campo(sec, "Objeção"), fundo=(255, 240, 215))
+    _paragrafo(pdf, "**Disposição a pagar:** " + _campo(sec, "Disposição a pagar"), fundo=(255, 240, 215))
+    pdf.ln(4)
+
+
+def fontes(pdf: Pdf, linhas: list[str]):
+    pdf.set_font("A", "", 9)
+    for l in linhas:
+        if m := re.match(r"- \[(.*?)\]\((https?://.*?)\)", l):
+            pdf.set_text_color(0, 0, 200)
+            pdf.write(4.8, m.group(1), link=m.group(2))
+            pdf.set_text_color(0, 0, 0)
+            pdf.ln(5.6)
+        elif l.strip():
+            md(pdf, l)
+
+
 def validacao(pdf: Pdf):
-    txt = _ler(BASE / "validacao" / "resultados.md")
-    preenchido = any(len(m.group(1).strip()) > 0 for m in re.finditer(r"^- Perfil .*\):(.*)$", txt, re.M))
+    from render import tabela
+    per = _ler(BASE / "validacao" / "personas.md")
+    evi = _ler(BASE / "validacao" / "evidencias-publicas.md")
     pdf.add_page()
-    md(pdf, "# Validação com moradores")
-    if preenchido:
-        md(pdf, "\n".join(txt.split("\n")[3:]))
-    else:
-        md(pdf, "PENDENTE: entrevistas a realizar. Roteiro e ficha de registro estão em Entregaveis/BI.Pitch/validacao/. Nenhuma hipótese do canvas foi validada com morador real até esta data.")
+    md(pdf, "# Validação com personas")
+    md(pdf, per.split("\n")[2])  # linha de método
+    md(pdf, "## Personas")
+    for sec in re.split(r"^## ", per, flags=re.M)[1:]:
+        if not sec.startswith("Leitura cruzada"):
+            cartao(pdf, sec)
+    md(pdf, "## O que cada persona confirma ou refuta")
+    md(pdf, "\n".join(_secao(per, "## Leitura cruzada")))
+    md(pdf, "## Evidências públicas por hipótese")
+    tab = tabela_md(_secao(evi, "## Hipótese, evidência e o que ela sustenta", "## Evidências internas"))
+    tabela(pdf, [l[:3] for l in tab])
+    if pdf.will_page_break(80):
+        pdf.add_page()
+    md(pdf, "## Status das hipóteses")
+    tabela(pdf, [["Hipótese", "Status"]] + [[l[0], l[3]] for l in tab[1:]])
+    md(pdf, "## Evidências internas (pipeline de Dados)")
+    md(pdf, "\n".join(_secao(evi, "## Evidências internas (pipeline de Dados)", "## Fontes")))
+    md(pdf, "## Fontes")
+    fontes(pdf, _secao(evi, "## Fontes"))
+    res = _ler(BASE / "validacao" / "resultados.md")
+    if any(m.group(1).strip() for m in re.finditer(r"^- Perfil .*\):(.*)$", res, re.M)):  # opcional: só com ficha preenchida
+        md(pdf, "## Entrevistas de campo")
+        md(pdf, "\n".join(res.split("\n")[3:]))
 
 
 def ficha(pdf: Pdf):

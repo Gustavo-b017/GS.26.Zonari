@@ -8,14 +8,14 @@ PENDENTE: o repositório registra um único integrante (Gustavo). Se houver mais
 
 | Bloco | Tempo | Quem fala | O que dizer (fatos já documentados) |
 |---|---|---|---|
-| 1. Problema e cidadão | 0:35 | a definir | Segurança lidera as preocupações do brasileiro (Ipsos, out/2026: 46%). O morador vê o bairro inteiro como seguro ou perigoso. Abertura: "Somos a Zonari, startup de engenharia que ajuda bairros a cuidar de quem é seu." |
+| 1. Problema e cidadão | 0:35 | a definir | Segurança lidera as preocupações do brasileiro (Ipsos, out/2026: 46%). Conheça a Ana, 24 anos, que desce na estação Santana às 23h e precisa escolher entre duas ruas; 56,8% das mulheres temem andar pela vizinhança à noite (FBSP/Datafolha, 2026). O aviso que ela tem é do grupo do bairro, sem data nem confirmação. Abertura: "Somos a Zonari, startup de engenharia que ajuda bairros a cuidar de quem é seu." Personas são arquétipos (`validacao/personas.md`); não dizer que são pessoas entrevistadas. |
 | 2. Solução e valor | 0:30 | a definir | Atenção por hexágono de ~170 m. Relato só conta depois de outro morador confirmar. Sem rastreio de localização: posição do círculo só com consentimento e expira em 2 min. |
 | 3. Demo do MVP | 2:00 | a definir | Roteiro abaixo, no celular ou em janela de 360 px, na URL pública. |
 | 4. Modelo de negócio | 0:45 | a definir | Três pagantes: cidadão (premium), condomínio (por unidade), prefeitura (licença). Custo de operação mínima R$ 705,76 por mês; a conta fecha com 1 condomínio de 100 unidades + 40 assinantes (`modelo-de-negocio.md`). Dizer que são premissas. |
 | 5. Impacto e ODS | 0:25 | a definir | ODS 11 (meta 11.7) e ODS 9. Indicadores: hexágonos ativos, relatos confirmados por semana, tempo de confirmação (`indicadores.md`). Baseline real: 10.100 hexágonos cobertos pelo pipeline. |
-| 6. Time e próximos passos | 0:25 | a definir | Quem somos; o que falta: validar com moradores (entrevistas), piloto com condomínio. Não afirmar validação que não ocorreu. |
+| 6. Time e próximos passos | 0:25 | a definir | Quem somos. O que as personas mostraram: a Célia, que cuida do pai, paga pelo círculo; o Marcos, síndico da Mooca, só leva à assembleia depois de um piloto gratuito. Próximo passo: piloto de 60 dias com um condomínio. Não afirmar teste com moradores reais. |
 
-Se a validação já tiver resultados em `validacao/resultados.md`, citar no bloco 1 ou 6 (só o que está registrado).
+Hipóteses e evidências públicas no PDF (seção Validação). Se houver entrevista de campo real em `validacao/resultados.md`, citar só o que está registrado.
 
 ## Demo: fluxo central em 2 min
 

@@ -41,6 +41,7 @@ def tabela(pdf: Pdf, tab: list[list[str]]):
     k = len(tab[0])
     if pdf.will_page_break(len(tab) * 8):
         pdf.add_page()
+    pdf.set_fill_color(255, 255, 255)  # sem herdar a cor de fundo de caixas anteriores
     pdf.set_font("A", "", 8.5)
     pesos = []
     for c in range(k):

@@ -1,6 +1,6 @@
 # Resultados das entrevistas
 
-Preencher depois de cada entrevista (roteiro em `roteiro-entrevista.md`). Enquanto nenhum campo `Perfil` tiver texto, o PDF mostra "PENDENTE: entrevistas a realizar". Com algum `Perfil` preenchido, o PDF inclui este arquivo.
+Arquivo opcional: só vale se houver entrevista de campo real (roteiro em `roteiro-entrevista.md`). Vazio, o PDF o ignora em silêncio. Com algum `Perfil` preenchido, o PDF acrescenta a seção "Entrevistas de campo" depois das personas.
 
 ## Entrevista 1
 
