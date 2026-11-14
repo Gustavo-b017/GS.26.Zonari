@@ -111,29 +111,9 @@ Um único MVP atravessa as sete disciplinas da GS: o Zonari nasce do pipeline de
 
 O ponto mais sensível é GenAI: a entrega da disciplina ainda está em aberto no documento oficial, então o escopo acima é uma proposta a confirmar direto com o professor Reinaldo.
 
-## Modelo de negócio
+## Modelo de negócio e Lean Canvas
 
-Três pagantes sustentam o Zonari — nenhum deles sozinho fecha a conta, mas juntos cobrem o produto inteiro.
-
-| Segmento | O que compra | Dor que resolve | Preço indicativo |
-| --- | --- | --- | --- |
-| Prefeitura / Guarda Municipal | Painel de hexágonos + relatos confirmados como sinal de alerta | Não enxergar os pontos de atenção reais, só a estatística | Licença mensal por região coberta |
-| Condomínios e empresas | Plano em grupo para moradores/funcionários | Falta de canal confiável de segurança do entorno | Assinatura por unidade/funcionário |
-| Cidadão | Plano premium (círculo de proteção ampliado, alertas por horário) | Medo de andar no próprio bairro sem informação | Freemium — plano gratuito + upgrade opcional |
-
-**Esboço do Lean Canvas**
-
-| Bloco | Conteúdo |
-| --- | --- |
-| Problema | Segurança é a maior preocupação do brasileiro, mas o cidadão só vê o bairro inteiro como "perigoso" ou "seguro" — sem granularidade nem confiança no dado |
-| Segmentos de cliente | Moradores de bairro, prefeitura/GCM, condomínios e empresas |
-| Proposta de valor única | Atenção por hexágono, não por bairro — com confiança comunitária e sem expor localização |
-| Solução | App com grade H3, 3 camadas de dado, círculo de proteção e painel para prefeitura |
-| Canais | App stores, parcerias com associações de bairro, licitação/contrato com prefeitura |
-| Fontes de receita | Licença municipal, assinatura condomínio/empresa, premium cidadão |
-| Estrutura de custos | Hospedagem Azure, pipeline de dados, moderação de relatos |
-| Métricas-chave | Hexágonos ativos, relatos confirmados por semana, tempo médio de confirmação, contratos com prefeitura |
-| Vantagem injusta | Camada colaborativa com confiança por confirmação — quanto mais usuários, mais difícil de copiar |
+Consolidados em `Entregaveis/BI.Pitch/`: [lean-canvas.md](../../Entregaveis/BI.Pitch/lean-canvas.md) (9 blocos com status), [modelo-de-negocio.md](../../Entregaveis/BI.Pitch/modelo-de-negocio.md) (segmentos, preços, custo e a conta), [indicadores.md](../../Entregaveis/BI.Pitch/indicadores.md). Roteiro do pitch e da demo: [pitch-e-demo.md](../../Entregaveis/BI.Pitch/pitch-e-demo.md). Três pagantes planejados: prefeitura/GCM, condomínios e empresas, cidadão (freemium).
 
 ## Estratégia comercial e de marketing
 
@@ -175,7 +155,7 @@ Faltam 10 dias (hoje é 9/11, prazo é 19/11 às 23h55). Abaixo, o que cada disc
 | --- | --- | --- | --- |
 | GenAI — Reinaldo Ramos | 14 | Ainda **TBD** no documento oficial — a atividade não está definida | Marcar conversa com o professor essa semana; levar proposta: IA que lê relatos e escreve o aviso do hexágono, ou detecta padrões nos hexágonos de maior incidência |
 | Dados — Ana Machado | 14 (pipeline 8 · doc 6) | Repositório com pipeline (scripts/DAGs) + instruções; diagrama de arquitetura e dicionário de dados; prints/vídeo do pipeline rodando — 1 PDF + link do repo | Pipeline Airflow que baixa e limpa os BOs (SSP-SP/SPSafe), agrega por hexágono H3 e horário; gerar diagrama e dicionário das tabelas de saída |
-| BI & Pitch — Henio Scheidt | 14 (pitch 7 · MVP 7) | Vídeo-pitch até 5 min com demo; Lean Canvas consolidado (9 blocos); modelo de negócio; MVP em URL pública + repo + Ficha Técnica — 1 PDF com links clicáveis | Fechar o Lean Canvas (já esboçado neste doc), gravar o pitch no roteiro de 6 blocos, montar a Ficha Técnica do MVP |
+| BI & Pitch — Henio Scheidt | 14 (pitch 7 · MVP 7) | Vídeo-pitch até 5 min com demo; Lean Canvas consolidado (9 blocos); modelo de negócio; MVP em URL pública + repo + Ficha Técnica — 1 PDF com links clicáveis | Lean Canvas, modelo de negócio, roteiro e PDF em `Entregaveis/BI.Pitch/`; falta validar com moradores e gravar o vídeo |
 | Visão — Wilians Souza | 14 (processamento 3 · extração 4 · integração 3 · testes 3 · doc 1) | Repo com pipeline de OCR funcional para 3 empresas (ex. Enel, Sabesp, Claro); documentos sintéticos de teste sem dado pessoal real; PDF com técnicas/métricas/limitações | OCR do comprovante de residência no cadastro, pra achar o hexágono do morador; gerar comprovantes fictícios de teste pras 3 empresas |
 | RPA — Cibele Ribeiro | 14 (doc 3 · vídeo 3 · automação 8) | Relatório PDF (escolha do processo + assessment + business case); automação no UiPath (.xaml); vídeo até 3 min — tudo em .zip pelo Teams | Diagnóstico RPA vs. API documentado (SSP não tem API, só download); robô que baixa e valida o formato dos boletins |
 | DevOps — Gabriel Arcanjo | 14 (deploy 3,5 · CI/CD 3 · segurança 3 · monitoramento 3 · custo/doc 1,5) | Repo com GitHub Actions; URL pública no Azure App Service; PDF com arquitetura, evidências e estimativa de custo; Ficha Técnica abrindo o README | Deploy do MVP no Azure, CI/CD, segredos fora do código, acesso separado morador x GCM, Application Insights com alerta |
@@ -184,5 +164,4 @@ Faltam 10 dias (hoje é 9/11, prazo é 19/11 às 23h55). Abaixo, o que cada disc
 **Pendências que cruzam mais de uma disciplina:**
 
 - [ ] Validar o conceito com 2–3 moradores reais antes de fechar o pitch
-- [ ] Fechar a Ficha Técnica do MVP — usada tanto por BI quanto por DevOps
 - [ ] Confirmar com o Reinaldo o escopo real de GenAI (é o único ainda em aberto no documento oficial)

@@ -1,0 +1,42 @@
+# Roteiro do pitch e da demo
+
+Vídeo de até 5 min, link público, todos os integrantes falando (critérios em `docs/oficial/desafio-gs-citizentech.md`, seção 4.3). Frases de abertura e fechamento estão em `docs/canvas/plano-do-produto.md` (seções "Empresa e como se apresentar").
+
+PENDENTE: o repositório registra um único integrante (Gustavo). Se houver mais gente na equipe, distribuir os blocos abaixo entre todos; a rubrica pede todos no vídeo.
+
+## Pitch em 6 blocos (4:40, com 20 s de folga)
+
+| Bloco | Tempo | Quem fala | O que dizer (fatos já documentados) |
+|---|---|---|---|
+| 1. Problema e cidadão | 0:35 | a definir | Segurança lidera as preocupações do brasileiro (Ipsos, out/2026: 46%). O morador vê o bairro inteiro como seguro ou perigoso. Abertura: "Somos a Zonari, startup de engenharia que ajuda bairros a cuidar de quem é seu." |
+| 2. Solução e valor | 0:30 | a definir | Atenção por hexágono de ~170 m. Relato só conta depois de outro morador confirmar. Sem rastreio de localização: posição do círculo só com consentimento e expira em 2 min. |
+| 3. Demo do MVP | 2:00 | a definir | Roteiro abaixo, no celular ou em janela de 360 px, na URL pública. |
+| 4. Modelo de negócio | 0:45 | a definir | Três pagantes: cidadão (premium), condomínio (por unidade), prefeitura (licença). Custo de operação mínima R$ 705,76 por mês; a conta fecha com 1 condomínio de 100 unidades + 40 assinantes (`modelo-de-negocio.md`). Dizer que são premissas. |
+| 5. Impacto e ODS | 0:25 | a definir | ODS 11 (meta 11.7) e ODS 9. Indicadores: hexágonos ativos, relatos confirmados por semana, tempo de confirmação (`indicadores.md`). Baseline real: 10.100 hexágonos cobertos pelo pipeline. |
+| 6. Time e próximos passos | 0:25 | a definir | Quem somos; o que falta: validar com moradores (entrevistas), piloto com condomínio. Não afirmar validação que não ocorreu. |
+
+Se a validação já tiver resultados em `validacao/resultados.md`, citar no bloco 1 ou 6 (só o que está registrado).
+
+## Demo: fluxo central em 2 min
+
+Preparar antes: duas contas de demonstração já criadas (A e B), conta A sem casa cadastrada, foto de comprovante sintético (`Entregaveis/Visão.Computacional/sintetico`), segunda sessão em aba anônima para a conta B. PENDENTE: criar as contas na produção e ensaiar o fluxo.
+
+| Tempo | Passo | Tela real |
+|---|---|---|
+| 0:00 | Entrar com a conta A | `EntrarScreen` ("Entrar", "Zonari: cuidar de quem é seu.") |
+| 0:10 | Perfil, "Cadastrar minha casa", opção "Foto da conta de luz, água ou internet" | `PerfilScreen`, `CadastroCasaScreen` |
+| 0:20 | Subir o comprovante sintético, conferir o endereço lido (OCR), confirmar, "Ver no mapa" | etapa revisão, depois sucesso |
+| 0:40 | Mapa de calor: tocar o hexágono da casa; mostrar nível em texto, "Resumo por IA", registros do último ano | `MapaScreen`, `DetalheHexagono` |
+| 1:10 | "Relatar": mirar na rua, "Confirmar local", tipo "Luz apagada", descrição, enviar | `PontosNoMapa`, `NovoPontoSheet` |
+| 1:30 | Conta B (aba anônima): tocar o pin, "Confirmar"; o ponto passa a contar no hexágono | `ListaPontos` |
+| 1:50 | Botão de chat: uma pergunta ("o que significa nível moderado?") ou mostrar o Círculo | `ChatBot` ou `CirculoScreen` |
+| 2:00 | Fim | |
+
+Regras: sem tela falsa; se a IA ou o OCR falhar ao vivo, gravar de novo (o app mostra mensagem neutra, mas o vídeo precisa do fluxo funcionando). O Círculo (código de convite, compartilhar localização) não cabe nos 2 min; citar em uma frase.
+
+## Gravação (checklist do usuário)
+
+- [ ] Ensaiar com cronômetro (limite 5:00).
+- [ ] Todos os integrantes aparecem e falam.
+- [ ] Publicar o vídeo com acesso público e testar o link fora da conta.
+- [ ] Gravar a URL em `video/link.txt` e regerar o PDF.
