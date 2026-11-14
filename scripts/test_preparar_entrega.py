@@ -1,4 +1,5 @@
 """Rodar: python scripts/test_preparar_entrega.py  (ou python -m pytest scripts)."""
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -23,11 +24,22 @@ def test_recusas():
         assert not (raiz / "Pre.Entrega").exists()  # nada parcial
         (raiz / "Entregue" / "Dados").mkdir(parents=True)
         assert "Entregue" in _recusa("Dados", raiz)
-        assert "indefinida" in _recusa("IA.Generativa", raiz)
         assert "desconhecida" in _recusa("Xis", raiz)
         assert not (raiz / "Pre.Entrega").exists()
 
 
+def test_genai_gera_pacote_so_com_links():
+    with tempfile.TemporaryDirectory() as t:
+        raiz = Path(t)
+        (raiz / "Entregaveis" / "IA.Generativa").mkdir(parents=True)
+        subprocess.run(["git", "init", "-q"], cwd=raiz, check=True)
+        subprocess.run(["git", "remote", "add", "origin", "https://github.com/x/y.git"], cwd=raiz, check=True)
+        txt = (preparar("IA.Generativa", raiz) / "ENTREGA.md").read_text(encoding="utf-8")
+        assert "https://github.com/x/y/tree/main/Entregaveis/IA.Generativa" in txt and "PÚBLICO" in txt
+        assert "19/11/2026 23h59" in txt and not list((raiz / "Pre.Entrega" / "IA.Generativa").glob("*.pdf"))
+
+
 if __name__ == "__main__":
     test_recusas()
+    test_genai_gera_pacote_so_com_links()
     print("ok")

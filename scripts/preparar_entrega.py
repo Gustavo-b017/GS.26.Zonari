@@ -58,11 +58,15 @@ DISCIPLINAS = {
         checklist=["Zip abre e traz relatorio.pdf, robo/ (.xaml), analise/, prints/ e link_video.txt",
                    "Vídeo de até 3 min mostra o robô rodando", "Prints do assessment e do Studio legíveis"]),
     "IA.Generativa": dict(
-        nome="Generative AI for Engineering", onde=PORTAL + "; formato a confirmar com o professor", links=["repo"], arquivos=[],
-        bloqueio="entrega ainda indefinida no enunciado (TBD, depende do professor) e print 04 pendente "
-                 "(docs/engineering/pending/2026-11-11-genai-print-04-fallback.md)",
-        pede="Indefinido no enunciado; a decisão vigente é o link do repositório com prints reais.",
-        checklist=[]),
+        nome="Generative AI for Engineering", onde="Portal da disciplina no ambiente virtual FIAP (vários envios permitidos; o repositório precisa estar PÚBLICO)",
+        links=["repo"], arquivos=[], prazo="19/11/2026 23h59",
+        pasta="Entregaveis/IA.Generativa",
+        pede="Link do repositório GitHub com: modelo via API (escolha e configuração), engenharia de prompts, saída estruturada com tratamento de falhas, README (problema, arquitetura, exemplos de prompts e saídas, limitações, aspectos éticos) e evidências de execução. Sem PDF nem anexo.",
+        checklist=["Modelo via API com escolha e configuração (README seção 3)", "Engenharia de prompts com contexto e instruções (seção 4)",
+                   "Saída estruturada (JSON) e tratamento de falhas (seção 5)",
+                   "README com problema, arquitetura, exemplos, limitações e aspectos éticos",
+                   "Evidências: prints em evidencias/prints e testes em evidencias/testes.txt",
+                   "Repositório PÚBLICO: abrir o link em janela anônima, sem login"]),
 }
 
 
@@ -82,7 +86,10 @@ def _links(raiz: Path, d: dict, fonte: Path) -> dict:
     out = {}
     if "repo" in d["links"]:
         url = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True, cwd=raiz).stdout.strip()
-        out["Repositório (raiz)"] = url.removesuffix(".git")
+        base = url.removesuffix(".git")
+        if d.get("pasta"):  # a pasta nunca muda de lugar: link estável para a disciplina
+            out["Repositório (pasta da disciplina, enviar este)"] = f"{base}/tree/main/{d['pasta']}"
+        out["Repositório (raiz)" if not d.get("pasta") else "Repositório (raiz, alternativa)"] = base
     if "mvp" in d["links"]:
         out["MVP"] = re.search(r"https://\S+\.azurewebsites\.net", (raiz / "README.md").read_text(encoding="utf-8")).group(0)
     if "video" in d["links"]:
@@ -124,9 +131,9 @@ def preparar(disc: str, raiz: Path = RAIZ) -> Path:
         shutil.copy2(src, destino / nome)
     linhas = [f"# Entrega: {d['nome']}", "",
               f"Gerado por `python scripts/preparar_entrega.py {disc}`. Não edite à mão: rode de novo.", "",
-              "## O que enviar", *(f"- `{n}`" for _, n in enviar), "", f"O enunciado pede: {d['pede']}", "",
-              f"## Onde\n{d['onde']}", f"\n## Prazo\n{PRAZO}", "",
-              "## Links para colar (raiz do repo: não quebra se uma pasta mudar de lugar)",
+              "## O que enviar", *(f"- `{n}`" for _, n in enviar), *([] if enviar else ["- Nenhum arquivo: só os links abaixo"]), "", f"O enunciado pede: {d['pede']}", "",
+              f"## Onde\n{d['onde']}", f"\n## Prazo\n{d.get('prazo', PRAZO)}", "",
+              "## Links para colar",
               *(f"- {k}: {v}" for k, v in links.items()), "", "## Checklist de revisão",
               *(f"- [ ] {c}" for c in d["checklist"]), "- [ ] Enviado no prazo e conferido no portal",
               f"- [ ] Depois de enviar: mover esta pasta para `Entregue/{disc}/` (só o dono)", ""]
