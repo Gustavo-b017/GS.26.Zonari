@@ -168,7 +168,7 @@ Testes automatizados: **21 testes** (`python -m pytest -q`, cerca de 10 s), por 
 4. `POST /api/casa/confirmar` recebe o endereço e a `origem` (`ocr_confirmado`, `ocr_corrigido` ou `digitado`). O backend valida de novo com `pipeline.validar` (a tela só exibe o erro), geocodifica com `geo.geocodificar` e grava o hexágono H3 res. 9. Erros 422 trazem `codigo` (`endereco_invalido` ou `endereco_nao_localizado`) e `erros[]`.
 5. Se o endereço não é localizado (fora da tabela de 42 logradouros), o morador marca a casa no mapa: `POST /api/casa/manual` (lat/lng dentro de SP) grava com `origem = manual`, sem passar pela Visão.
 
-**O que é gravado.** Tabela `casas`: `usuario_id`, `lat`, `lng`, `h3` e `origem`. Não há gravação de foto nem do endereço digitado. O código grava, além do h3, a lat e a lng do ponto geocodificado (nível de logradouro) e a origem. Não grava a foto nem o endereço digitado.
+**O que é gravado.** Tabela `casas`: `usuario_id`, `lat`, `lng`, `h3` e `origem`. O código grava, além do h3, a lat e a lng do ponto geocodificado (nível de logradouro) e a origem. Não grava a foto nem o endereço digitado.
 
 **Uso no MVP.** A casa aparece no Círculo: `GET /api/circulo` devolve o nível do hexágono do morador (`nivel_casa`), e o front mostra esse nível como selo do membro. **Pendente:** o peso de morador verificado no score dos relatos. Hoje `origem` é gravada, mas os módulos `atencao` e `territorio` não a lêem, então o score ainda não diferencia morador de visitante.
 
