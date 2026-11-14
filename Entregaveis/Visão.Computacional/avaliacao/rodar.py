@@ -56,11 +56,11 @@ def tabela_md(res: dict) -> str:
         return (f"| {nome} | {m['n']} | {m['acc_empresa']:.0%} | {m['perspectiva_ok']:.0%} | {c['logradouro']:.0%} | "
                 f"{c['numero']:.0%} | {c['cep']:.0%} | {m['acc_endereco_completo_normalizado']:.0%} | "
                 f"{m['cer_medio_endereco']:.3f} | {m['acc_h3']:.0%} | {m['tempo_medio_s']:.1f} |")
-    cab = ("| Grupo | N | Empresa | Perspectiva (erro de canto <= 2%) | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |\n"
+    cab = ("| Grupo | N | Identif. empresa | Perspectiva (erro de canto <= 2%) | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |\n"
            "|---|---|---|---|---|---|---|---|---|---|---|\n")
     partes = [cab + lin("**Geral**", res["geral"])]
     for tit, chave in (("Empresa", "por_empresa"), ("Distorção", "por_distorcao")):
-        partes.append(f"\n| {tit} | N | Empresa | Perspectiva | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |\n"
+        partes.append(f"\n| {tit} | N | Identif. empresa | Perspectiva | Logradouro | Número | CEP | Endereço completo | CER médio | H3 | Tempo (s) |\n"
                       + "|---|---|---|---|---|---|---|---|---|---|---|\n"
                       + "\n".join(lin(k, v) for k, v in res[chave].items()))
     return "\n".join(partes) + "\n"

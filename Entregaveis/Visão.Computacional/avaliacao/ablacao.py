@@ -10,8 +10,16 @@ from avaliacao.metricas import CAMPOS, media
 from avaliacao.rodar import avaliar_imagem
 from pipeline.preprocessamento import PADRAO, VARIANTES
 
+ROTULOS = {"iluminacao": "iluminação", "iluminacao+mediana": "iluminação+mediana",
+           "iluminacao+clahe+mediana": "iluminação+CLAHE+mediana", "binaria_adaptativa": "binária adaptativa",
+           "binaria_otsu": "binária Otsu"}  # só exibição no .md; chaves do JSON/código não mudam
 CONFIGS = {f"pré-proc: {n}": {"variante": n} for n in VARIANTES}
 CONFIGS["sem correção de perspectiva (pré-proc padrão)"] = {"variante": PADRAO, "corrigir_perspectiva": False}
+
+
+def rotulo(nome):
+    pre, _, v = nome.partition(": ")
+    return f"{pre}: {ROTULOS.get(v, v)}" if v else nome
 
 
 def main():
@@ -31,8 +39,8 @@ def main():
                      "endereco_completo": media(all(l["norm"][c] for c in CAMPOS) for l in ls),
                      "h3": media(l["h3_ok"] for l in ls), "tempo_s": media(l["tempo_s"] for l in ls)}
         print(nome, res[nome], flush=True)
-    md = ("| Configuração | Empresa | Logradouro | CEP | Endereço completo | H3 | Tempo (s) |\n|---|---|---|---|---|---|---|\n"
-          + "\n".join(f"| {n}{' **(padrão)**' if n.endswith(PADRAO) and "perspectiva" not in n else ''} | {r['empresa']:.0%} | {r['logradouro']:.0%} | "
+    md = ("| Configuração | Identif. empresa | Logradouro | CEP | Endereço completo | H3 | Tempo (s) |\n|---|---|---|---|---|---|---|\n"
+          + "\n".join(f"| {rotulo(n)}{' **(padrão)**' if n.endswith(PADRAO) and "perspectiva" not in n else ''} | {r['empresa']:.0%} | {r['logradouro']:.0%} | "
                       f"{r['cep']:.0%} | {r['endereco_completo']:.0%} | {r['h3']:.0%} | {r['tempo_s']:.1f} |" for n, r in res.items()) + "\n")
     (saida / "ablacao.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (saida / "ablacao.md").write_text(md, encoding="utf-8")
