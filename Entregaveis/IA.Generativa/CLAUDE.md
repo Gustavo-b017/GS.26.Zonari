@@ -1,6 +1,6 @@
 # IA Generativa (GS CitizenTech, disciplina GenAI)
 
-CLI Python que usa LLM (OpenRouter, `requests`) para (1) gerar o aviso JSON de um hexágono H3 a partir de relatos + agregados de BO e (2) responder dúvidas sobre o Zonari (bot com recuperação por IDF). Enunciado: `docs/oficial/desafio-gs-citizentech.md`. Briefing da aula: `_material-aula.md`. Uso/arquitetura/ética: `README.md`.
+CLI Python que usa LLM (OpenRouter, `requests`) para (1) gerar o aviso JSON de um hexágono H3 a partir de relatos + agregados de BO e (2) responder dúvidas sobre o Zonari (bot com recuperação por IDF). Enunciado do portal: `docs/oficial/genai-enunciado-portal.md` (entrega = link do repo; o README tem a tabela item do enunciado -> onde está atendido). Geral: `docs/oficial/desafio-gs-citizentech.md`. Briefing da aula: `_material-aula.md`. Uso/arquitetura/ética: `README.md`.
 Rodar tudo de DENTRO desta pasta (`python -m zonari_ia ...`, `python -m pytest`, `python -m evidencias.gerar`).
 
 ## Mapa (fluxo)
@@ -23,7 +23,7 @@ Bot: `recuperacao` (seções `##` de `base_conhecimento/*.md`, id `arquivo.md#Se
 - `response_format` é opcional (recusa 4xx => repete sem e `llm.SEM_RESPONSE_FORMAT` lembra o modelo no processo; testes limpam o set no conftest); a garantia é Pydantic. Modelos padrão existem no catálogo (10/11/2026) e foram exercitados com chave; os free dão 429/`SSLError` com frequência.
 - Chave só por env/`.env` (ignorado). Nunca imprimir/gravar. Limite de 300 linhas por arquivo (teto 500).
 
-- Todos os prints de evidência (CLI e app) em viewport mobile (390px). `evidencias/prints/`: 01-03 e 05-07 CLI; 03, 05 e 06 com resposta real de modelo em 13/11/2026; 08, 09 e 10 app integrado (aviso do hexágono; chat com resposta e fontes; chat sem resposta). Pendente: 04 (aviso com anonimização) segue em fallback (429/resposta vazia dos free em 13/11); o PNG é o de 12/11, mantido porque a regeração não deu resposta de modelo. Regerar com `python -m evidencias.prints 04_aviso_anonimizacao` e só substituir se sair `origem=modelo`. O 09 foi tirado com o app local (`app/backend`, SQLite isolado via `DATABASE_URL`, usuário de teste, uvicorn porta 8799), sem editar `app/`.
+- Todos os prints de evidência (CLI e app) em viewport mobile (390px). `evidencias/prints/`: 01-03 e 05-07 CLI; 03, 05 e 06 com resposta real de modelo em 13/11/2026; 08, 09 e 10 app integrado (aviso do hexágono; chat com resposta e fontes; chat sem resposta). O 04 (aviso com anonimização) é fallback por 429 (12/11), mantido de propósito e legendado no README como evidência do tratamento de falha; regerar com `.venv/Scripts/python -m evidencias.prints 04_aviso_anonimizacao` (playwright só no .venv) e só substituir se sair `origem=modelo`; em 14/11 a chave do `.env` deu HTTP 401. O 09 foi tirado com o app local (`app/backend`, SQLite isolado via `DATABASE_URL`, usuário de teste, uvicorn porta 8799), sem editar `app/`.
 
 ## Pendências reais
 

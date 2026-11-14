@@ -7,7 +7,21 @@ Componente de **Generative AI for Engineering** (prof. Reinaldo Ramos) da Global
 
 Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari (pasta `Entregaveis/IA.Generativa`). Prazo: 19/11/2026.
 
-> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo. Prints reais do terminal da CLI (7 PNGs) e do app integrado (3 PNGs: 08, 09 e 10), todos em viewport mobile 390px, em [`evidencias/prints/`](evidencias/prints/), na seção 7. Exceção: o print 04 (aviso com anonimização) segue em fallback (cota/429 em 13/11/2026); é o único pendente de regeração.
+> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo. Prints reais do terminal da CLI (7 PNGs) e do app integrado (3 PNGs: 08, 09 e 10), todos em viewport mobile 390px, em [`evidencias/prints/`](evidencias/prints/), na seção 7. Exceção: o print 04 (aviso com anonimização) mostra fallback e é usado como evidência do tratamento de falha (seção 7, item 4).
+
+## Atendimento ao enunciado do portal
+
+Enunciado (texto integral em `docs/oficial/genai-enunciado-portal.md`): entregar o link do repositório com os 5 itens abaixo.
+
+**O helper sugerido pelo professor existe e roda no app.** O bot de ajuda (`zonari_ia/bot.py`) responde dúvidas de uso, funcionalidades e erros comuns do Zonari por chat, só com trechos de `base_conhecimento/` (7 arquivos sobre o produto). No app, o botão de dúvidas chama `Bot.perguntar` pelo backend (`app/backend/zonari_api/ia/infra.py`); evidência nos prints 05, 06, 09 e 10 (seção 7). Além do helper, o componente gera o aviso JSON de cada hexágono.
+
+| Item do enunciado | Onde está atendido | Observação |
+|---|---|---|
+| Modelo via API, com escolha e configuração | `zonari_ia/llm.py:58-118` (OpenRouter, `requests`, fallback entre modelos); `zonari_ia/config.py:8-12` (3 modelos padrão) e `:41-50` (env: `ZONARI_LLM_MODELOS`, temperatura, `max_tokens`, timeout, JSON mode); `zonari_ia/catalogo.py` (comando `modelos`); seção 3 | Modelos free: 429 e `content` vazio frequentes, tratados (seção 5) |
+| Engenharia de prompts, contexto e instruções claras | `zonari_ia/prompts/aviso_system.md`, `prompts/bot_system.md`, `zonari_ia/prompts.py:14-22` (contexto delimitado em tags, dados tratados como dado); seção 4 | Regras de negócio ficam em código, não só no prompt |
+| Saída estruturada (JSON) e tratamento de falhas | `zonari_ia/schemas.py` (Pydantic); `llm.py:121-158` (extrai JSON, valida, 1 reparo, último recurso); `llm.py:58-104` (retry 1/2/4 s em timeout/429/5xx, resposta vazia, 401/403 sem retry); `regras.py:94` + `aviso.py:25-40` (fallback determinístico, `precisa_moderacao`); seção 5 | 83 testes com HTTP mockado cobrem cada caso |
+| README: problema, arquitetura, exemplos, limitações, ética | Seção 1 (problema), 2 (arquitetura, 2 diagramas mermaid), 7 (prompts e saídas), 8 (limitações), 9 (ética, inclui "Não avaliado") | Exemplos tirados do código e das execuções reais em `evidencias/` |
+| Evidências de execução | `evidencias/prints/` (10 PNGs mobile 390px), `evidencias/testes.txt` (83 passed), `evidencias/execucao_2026-11-10.md`, `execucao_2026-11-11_avisos_1.md` e `_2.md` (chamadas reais) | Print 04 mostra fallback (seção 7, item 4); `.env` atual com chave recusada (401) em 14/11, então não houve nova chamada real |
 
 ## 1. Problema
 
@@ -233,8 +247,8 @@ Gerados por `python -m evidencias.prints` (cada comando roda de verdade; a saíd
    `python -m zonari_ia modelos`: catálogo `:free` vigente, com contexto e `response_format` de cada um.
 3. ![Aviso moderado](evidencias/prints/03_aviso_moderado.png)
    Hexágono 2 em 13/11/2026: `origem=modelo`, `publicavel=True` (modelo `nvidia/nemotron-3.5-super-vl:free`). Na cota esgotada de 12/11 tinha saído fallback; resposta real anterior: [`execucao_2026-11-11_avisos_1.md`](evidencias/execucao_2026-11-11_avisos_1.md).
-4. ![Aviso com anonimização](evidencias/prints/04_aviso_anonimizacao.png)
-   Hexágono 3, também `origem=fallback` (429): mostra a contagem de dado pessoal removido antes do envio e os motivos de moderação. Resposta de modelo a esse hexágono: [`execucao_2026-11-11_avisos_2.md`](evidencias/execucao_2026-11-11_avisos_2.md).
+4. ![Aviso com anonimização: fallback](evidencias/prints/04_aviso_anonimizacao.png)
+   Hexágono 3 (dado pessoal + injeção), `origem=fallback` por 429 dos modelos free (print de 12/11/2026). **Não é resposta de modelo.** Serve como evidência do tratamento de falha: todos os modelos falharam, o código devolveu o template neutro e marcou `precisa_moderacao`, com a contagem de dado pessoal removido antes do envio e os motivos de moderação. Em 13 e 14/11 a regeração falhou (429, resposta vazia e, em 14/11, chave recusada com HTTP 401). A anonimização em si é comprovada pelo teste `test_anonimizacao_remove_valores_originais` e `test_prompt_enviado_ao_modelo_vai_anonimizado` (`tests/test_aviso.py:27,39`, sobre o hexágono 3: "Carlos", "ABC-1234", CPF, telefone e e-mail não aparecem no prompt enviado; passam em `evidencias/testes.txt`). Resposta real de modelo a esse hexágono: [`execucao_2026-11-11_avisos_2.md`](evidencias/execucao_2026-11-11_avisos_2.md).
 5. ![Pergunta](evidencias/prints/05_pergunta.png)
    `pergunta` em 13/11/2026: resposta real do modelo, com fonte `04-erros-comuns.md#endereco_nao_localizado`.
 6. ![Chat](evidencias/prints/06_chat.png)
@@ -328,7 +342,5 @@ Lista destacada no enunciado: 2, 3, 4, 9, 10, 11 e 13. Conexões:
 O ODS 16 (Paz, justiça e instituições eficazes) é afim ao tema, mas **não consta da lista destacada** do enunciado; por isso não é declarado como alvo.
 
 ## Entrega
-- Enviar: o enunciado ainda não define o formato (TBD); a decisão vigente é o link do repositório com prints reais (`docs/engineering/decisions/2026-11-11-entrega-genai-link-da-pasta.md`). Confirmar com o professor.
-- Onde: portal da disciplina (presumido). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
-- Pacote: o script recusa esta disciplina enquanto o escopo for indefinido.
-- Pendências: print 04 mostra fallback (`docs/engineering/pending/2026-11-11-genai-print-04-fallback.md`); print 09 do app.
+- Enviar: o link do repositório GitHub, que precisa estar **público**: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/IA.Generativa (alternativa: raiz https://github.com/Gustavo-b017/GS.26.Zonari). Confirmado pelo enunciado do portal (`docs/oficial/genai-enunciado-portal.md`); decisão em `docs/engineering/decisions/2026-11-11-entrega-genai-link-da-pasta.md`.
+- Onde: portal da disciplina. Prazo: 19/11/2026 às 23h59 (a equipe usa 23h55). Não há PDF nem anexo. Pacote: `python scripts/preparar_entrega.py IA.Generativa` gera `Pre.Entrega/IA.Generativa/ENTREGA.md`.

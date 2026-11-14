@@ -12,7 +12,7 @@ Decisões fechadas pelo dono do produto. Cada arquivo traz título, `[DECIDIDO A
 - **2026-11-11-pin-manual-sem-geocoder-externo.md** — endereço não localizado → o morador arrasta o pin; nenhum endereço vai a serviço externo; lat/lng da casa visíveis só ao dono.
 - **2026-11-11-deploy-ghcr-app-service-b1.md** — GitHub Actions → GHCR → Azure App Service B1 em East US (motivo: política de regiões da assinatura), com kill switch `ZONARI_DEPLOY_ATIVO`.
 - **2026-11-13-deploy-a-cada-commit-main.md** — todo push na `main` testa, publica e faz deploy no App Service; o kill switch pausa o deploy sem tocar no código.
-- **2026-11-11-entrega-genai-link-da-pasta.md** — entrega de Generative AI é o link do repositório na pasta `Entregaveis/IA.Generativa`, com prints reais.
+- **2026-11-11-entrega-genai-link-da-pasta.md** — entrega de Generative AI é o link do repositório na pasta `Entregaveis/IA.Generativa`, com prints reais; confirmado pelo enunciado do portal (14/11); print 04 fica como evidência de fallback.
 - **2026-11-11-ods-e-recorte-geografico.md** — ODS declarados 9 e 11; o recorte é o hexágono H3 res 9 e os pontos de atenção dentro dele, nunca quarteirão ou bairro inteiro.
 - **2026-11-11-supabase-schema-privado.md** — projeto `zonari` (FIAP, free, sa-east-1); tabelas no schema `zonari`, fora da Data API, sem acesso de `anon`/`authenticated`.
 - **2026-11-12-genai-integracao-app.md** — aviso por hexágono sob demanda com cache de 24 h (invalida com relato novo) e chat de dúvidas só para morador logado, via contexto `ia` do backend.
