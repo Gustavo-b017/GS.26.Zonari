@@ -46,7 +46,7 @@ Região: o Web App, o App Service plan e o Application Insights ficam em **East 
    | `ZONARI_AMBIENTE` | `producao` |
    | `WEBSITES_PORT` | `8000` (porta em que o container escuta) |
    | `APPLICATIONINSIGHTS_CONNECTION_STRING` | connection string do Application Insights (página Visão geral do recurso) |
-| `OPENROUTER_API_KEY` | chave do OpenRouter (https://openrouter.ai/keys), para o resumo por IA e o chat. Opcional: sem ela as rotas `/api/ia` respondem 503 e a tela mostra "indisponível"; o resto do app funciona. Só aqui, nunca em arquivo do repositório |
+   | `OPENROUTER_API_KEY` | chave do OpenRouter (https://openrouter.ai/keys), para o resumo por IA e o chat. Opcional: sem ela as rotas `/api/ia` respondem 503 e a tela mostra "indisponível"; o resto do app funciona. Só aqui, nunca em arquivo do repositório |
 
    Gerar o `JWT_SECRET` (no seu computador):
 
