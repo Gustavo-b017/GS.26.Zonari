@@ -34,6 +34,4 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 
 ## Pendências reais
 
-- O MVP ainda não usa `origem` no score dos relatos (ver §6 do relatório).
-
 Limitações medidas e descritas no relatório (dataset sintético, 42 logradouros, nível de rua, foto cortada sem fallback de contorno).
