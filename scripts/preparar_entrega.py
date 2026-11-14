@@ -1,0 +1,143 @@
+"""Monta o pacote de entrega de uma disciplina em Pre.Entrega/<Disciplina>/ (só o que o dono envia + ENTREGA.md).
+
+Uso, na raiz do repo:  python scripts/preparar_entrega.py <Disciplina>
+A fonte (Entregaveis/<Disciplina>/) nunca é alterada. Recusa se faltar artefato obrigatório, se a disciplina já estiver
+em Entregue/ ou se houver bloqueio declarado; nesses casos nada é criado. Rodar de novo sobrescreve o pacote.
+Mapeamento único: DISCIPLINAS abaixo (o que o enunciado pede: docs/oficial/desafio-gs-citizentech.md, seção 4)."""
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+PRAZO = "19/11/2026 23h55"
+PORTAL = "Portal da disciplina no ambiente virtual FIAP (um envio só, feito pelo Gustavo)"
+
+# arquivos: (origem relativa a Entregaveis/<Disc>, nome no pacote); obrigatorios: (origem, o que falta);
+# links: repo, mvp, video, makerworld; bloqueio: motivo que impede empacotar hoje; zip: gerado por empacotar.py da disciplina.
+DISCIPLINAS = {
+    "Dados": dict(
+        nome="Big Data Architecture & Data Integration", onde=PORTAL, links=["repo"],
+        arquivos=[("relatorio/relatorio.pdf", "Zonari_Dados.pdf")],
+        obrigatorios=[("relatorio/relatorio.pdf", "PDF de Dados (ver Entregaveis/Dados/CLAUDE.md)")],
+        pede="Link do repositório + 1 PDF com diagrama de arquitetura e dicionário de dados.",
+        checklist=["PDF abre e tem diagrama de arquitetura e dicionário de dados", "Link do repositório abre sem login"]),
+    "Visão.Computacional": dict(
+        nome="Applied Computer Vision", onde=PORTAL, links=["repo"],
+        arquivos=[("relatorio/relatorio.pdf", "Zonari_Visao.pdf")],
+        obrigatorios=[("relatorio/relatorio.pdf", "PDF (python -m relatorio.gerar em Entregaveis/Visão.Computacional)")],
+        pede="Link público do repositório + 1 PDF com documentação e resultados.",
+        checklist=["PDF abre e traz documentação e resultados", "Repositório público abre sem login"]),
+    "DevOps": dict(
+        nome="Secure DevOps Tools & Cloud Computing", onde=PORTAL, links=["mvp", "repo"],
+        arquivos=[("relatorio/relatorio.pdf", "Zonari_DevOps.pdf")],
+        obrigatorios=[("relatorio/relatorio.pdf", "PDF (python diagrama.py && python gerar.py em Entregaveis/DevOps/relatorio)")],
+        pede="1 PDF com links clicáveis (URL do MVP e repositório), CI/CD, segurança e monitoramento.",
+        checklist=["PDF abre; links do MVP e do repositório clicam", "MVP no ar: /api/health responde 200",
+                   "Prints do Azure e do GitHub legíveis"]),
+    "BI.Pitch": dict(
+        nome="Business Intelligence & Startup Development", onde=PORTAL, links=["mvp", "repo", "video"],
+        arquivos=[("relatorio/relatorio.pdf", "Zonari_BI_Pitch.pdf")],
+        obrigatorios=[("relatorio/relatorio.pdf", "PDF (python gerar.py em Entregaveis/BI.Pitch/relatorio)"),
+                      ("video/link.txt", "URL do vídeo-pitch (uma linha com http) em Entregaveis/BI.Pitch/video/link.txt")],
+        pede="1 PDF com Lean Canvas, modelo de negócio e links clicáveis (vídeo do pitch, MVP, repositório).",
+        checklist=["PDF abre; links do vídeo, do MVP e do repositório clicam", "Vídeo público, com o autor em todos os blocos"]),
+    "Maker.Lab": dict(
+        nome="Project-Based Maker Lab", onde=PORTAL, links=["makerworld", "repo"],
+        arquivos=[("relatorio/relatorio.pdf", "Zonari_Maker_Lab.pdf")],
+        obrigatorios=[("relatorio/relatorio.pdf", "PDF (python gerar.py em Entregaveis/Maker.Lab/relatorio)"),
+                      ("campo/makerworld_link.txt", "URL pública do MakerWorld (uma linha com http) em campo/makerworld_link.txt"),
+                      ("campo/prototipo/maquete_completa.jpg", "foto da maquete fabricada em campo/prototipo/ (ver Maker.Lab/README.md)")],
+        pede="1 PDF com links clicáveis (MakerWorld e pasta ou repositório dos arquivos).",
+        checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Fotos da maquete aparecem no PDF"]),
+    "RPA": dict(
+        nome="Robotic Process Automation", onde="Abertura da atividade no Teams (canal diferente das demais disciplinas)",
+        links=["repo", "video"], zip="RPA_Zonari_RM553076.zip",
+        pede=".zip com PDF + arquivos da automação (.xaml) + link do vídeo (até 3 min).",
+        checklist=["Zip abre e traz relatorio.pdf, robo/ (.xaml), analise/, prints/ e link_video.txt",
+                   "Vídeo de até 3 min mostra o robô rodando", "Prints do assessment e do Studio legíveis"]),
+    "IA.Generativa": dict(
+        nome="Generative AI for Engineering", onde=PORTAL + "; formato a confirmar com o professor", links=["repo"], arquivos=[],
+        bloqueio="entrega ainda indefinida no enunciado (TBD, depende do professor) e print 04 pendente "
+                 "(docs/engineering/pending/2026-11-11-genai-print-04-fallback.md)",
+        pede="Indefinido no enunciado; a decisão vigente é o link do repositório com prints reais.",
+        checklist=[]),
+}
+
+
+class Recusa(Exception):
+    pass
+
+
+def _url(arq: Path) -> str | None:
+    """Primeira linha do arquivo se for http(s); senão None."""
+    if not arq.is_file():
+        return None
+    linhas = arq.read_text(encoding="utf-8").strip().splitlines()
+    return linhas[0].strip() if linhas and linhas[0].strip().startswith("http") else None
+
+
+def _links(raiz: Path, d: dict, fonte: Path) -> dict:
+    out = {}
+    if "repo" in d["links"]:
+        url = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True, cwd=raiz).stdout.strip()
+        out["Repositório (raiz)"] = url.removesuffix(".git")
+    if "mvp" in d["links"]:
+        out["MVP"] = re.search(r"https://\S+\.azurewebsites\.net", (raiz / "README.md").read_text(encoding="utf-8")).group(0)
+    if "video" in d["links"]:
+        out["Vídeo"] = _url(fonte / "video" / "link.txt") or "(cole a URL do vídeo antes de enviar)"
+    if "makerworld" in d["links"]:
+        out["MakerWorld"] = _url(fonte / "campo" / "makerworld_link.txt")
+    return out
+
+
+def preparar(disc: str, raiz: Path = RAIZ) -> Path:
+    if disc not in DISCIPLINAS:
+        raise Recusa(f"disciplina desconhecida '{disc}'. Use: {', '.join(DISCIPLINAS)}")
+    d = DISCIPLINAS[disc]
+    fonte, destino = raiz / "Entregaveis" / disc, raiz / "Pre.Entrega" / disc
+    if (raiz / "Entregue" / disc).exists():
+        raise Recusa(f"{disc} já está em Entregue/; só o dono move de lá")
+    if d.get("bloqueio"):
+        raise Recusa(f"{disc} não pode ser empacotada: {d['bloqueio']}")
+    faltas = []
+    for p, msg in d.get("obrigatorios", []):
+        ok = _url(fonte / p) if p.endswith(".txt") else (fonte / p).exists()
+        if not ok:
+            faltas.append(msg)
+    zip_origem = None
+    if d.get("zip"):  # RPA: o empacotador da disciplina valida PDF, vídeo e prints
+        r = subprocess.run([sys.executable, str(fonte / "empacotar.py")], capture_output=True, text=True, cwd=fonte) \
+            if (fonte / "empacotar.py").exists() else None
+        if r is None or r.returncode:
+            faltas.append((r.stdout.strip() or r.stderr.strip()) if r else "Entregaveis/RPA/empacotar.py ausente")
+        zip_origem = fonte / "dist" / d["zip"]
+    if faltas:
+        raise Recusa(f"{disc} não pode ser empacotada, falta:\n  - " + "\n  - ".join(faltas))
+    links = _links(raiz, d, fonte)
+    if destino.exists():
+        shutil.rmtree(destino)
+    destino.mkdir(parents=True)
+    enviar = [(fonte / o, n) for o, n in d.get("arquivos", [])] + ([(zip_origem, d["zip"])] if zip_origem else [])
+    for src, nome in enviar:
+        shutil.copy2(src, destino / nome)
+    linhas = [f"# Entrega: {d['nome']}", "",
+              f"Gerado por `python scripts/preparar_entrega.py {disc}`. Não edite à mão: rode de novo.", "",
+              "## O que enviar", *(f"- `{n}`" for _, n in enviar), "", f"O enunciado pede: {d['pede']}", "",
+              f"## Onde\n{d['onde']}", f"\n## Prazo\n{PRAZO}", "",
+              "## Links para colar (raiz do repo: não quebra se uma pasta mudar de lugar)",
+              *(f"- {k}: {v}" for k, v in links.items()), "", "## Checklist de revisão",
+              *(f"- [ ] {c}" for c in d["checklist"]), "- [ ] Enviado no prazo e conferido no portal",
+              f"- [ ] Depois de enviar: mover esta pasta para `Entregue/{disc}/` (só o dono)", ""]
+    (destino / "ENTREGA.md").write_text("\n".join(linhas), encoding="utf-8")
+    return destino
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("uso: python scripts/preparar_entrega.py <Disciplina>  (" + ", ".join(DISCIPLINAS) + ")")
+    try:
+        print(f"Pacote em {preparar(sys.argv[1]).relative_to(RAIZ).as_posix()}")
+    except Recusa as e:
+        sys.exit(f"RECUSADO: {e}")
