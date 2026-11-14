@@ -4,7 +4,7 @@ Pasta da disciplina de DevOps: só o PDF de entrega e as evidências. O que ele 
 
 ## Mapa
 - `Prints/`: evidências do portal Azure e do GitHub, usadas pelo PDF. `Azure.Alerta.Regra.5xx.v1.png` é subconjunto da v2 e não entra no PDF.
-- `relatorio/`: `modelo.md` (texto), `gerar.py` (fpdf2, identidade da equipe no topo), `diagrama.py` (matplotlib: `arquitetura.png` e `cicd.png`), `requirements.txt`, `relatorio.pdf` (gerado).
+- `relatorio/`: `modelo.md` (texto), `gerar.py` (fpdf2, identidade do trabalho no topo), `diagrama.py` (matplotlib: `arquitetura.png` e `cicd.png`), `requirements.txt`, `relatorio.pdf` (gerado).
 
 ## Regerar o PDF
 Em `Entregaveis/DevOps/relatorio`: `pip install -r requirements.txt`, `python diagrama.py` (só se mudou a arquitetura) e `python gerar.py`. Print ausente vira aviso vermelho "PRINT PENDENTE" no PDF.

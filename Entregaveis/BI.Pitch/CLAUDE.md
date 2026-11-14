@@ -1,13 +1,13 @@
 # BI.Pitch: negócio e pitch (BI & Startup Development, prof. Henio Scheidt, 14 pts: pitch 7 + MVP 7)
 
-Entrega: vídeo-pitch (até 5 min, demo, todos falam) + PDF único com Lean Canvas, modelo de negócio e links clicáveis. Critérios em `docs/oficial/desafio-gs-citizentech.md` (seção 4.3).
+Entrega: vídeo-pitch (até 5 min, demo, o autor fala em todos os blocos) + PDF único com Lean Canvas, modelo de negócio e links clicáveis. Critérios em `docs/oficial/desafio-gs-citizentech.md` (seção 4.3).
 
 ## Mapa
 
 - `lean-canvas.md`: 9 blocos (resumo, detalhe, status VALIDADO/SUSTENTADA/PARCIAL/HIPÓTESE, evidência) + "o que mudou pelo caminho". Fonte única do canvas.
 - `modelo-de-negocio.md`: segmentos, preços e premissas (P1 a P7), custo mensal R$ 705,76, ponto de equilíbrio. Único dado medido: infra US$ 12,41/mês (`Entregaveis/DevOps`).
 - `indicadores.md`: indicadores, fórmula, fonte, baseline (só o que a gold do pipeline de Dados prova), meta, ODS 9 e 11 (meta 11.7).
-- `pitch-e-demo.md`: roteiro do pitch em 6 blocos (4:40) e demo de 2 min; quem fala por bloco ainda a definir.
+- `pitch-e-demo.md`: roteiro do pitch em 6 blocos (4:40) e demo de 2 min; falado pelo autor (entrega individual).
 - `validacao/`: `personas.md` (3 arquétipos: Ana, Marcos, Célia; respostas às 8 perguntas, jornada, H1 a H8, objeções), `evidencias-publicas.md` (hipótese → fonte, ano, número, link; evidências internas do pipeline; fontes), `roteiro-entrevista.md` (as 8 perguntas) e `resultados.md` (opcional, ficha de entrevista de campo; vazia hoje).
 - `video/link.txt`: URL pública do vídeo (não existe ainda).
 - `relatorio/`: `gerar.py` (monta o PDF) e `render.py` (renderizador copiado do DevOps).
@@ -30,8 +30,8 @@ O gerador lê: os .md desta pasta; `README.md` raiz (URL do MVP = 1ª URL `azure
 ## Falta para o usuário
 
 1. Informar hipóteses validadas nos CP1 e CP2 e o que mudou (bloco "O que mudou pelo caminho"; a linha PENDENTE no canvas).
-2. Definir quem fala em cada bloco (todos os integrantes devem aparecer), ensaiar, gravar, publicar com acesso público e gravar a URL em `video/link.txt` (sem ele o PDF mostra LINK DO VÍDEO PENDENTE).
+2. Ensaiar, gravar, publicar com acesso público e gravar a URL em `video/link.txt` (sem ele o PDF mostra LINK DO VÍDEO PENDENTE).
 3. Criar as contas de demonstração na produção.
 4. Confirmar as premissas de preço, câmbio e custo (P1 a P7) ou trocar por números pesquisados.
-5. Regerar o PDF e enviar no portal (um integrante) até 19/11/2026 23h55.
+5. Regerar o PDF e enviar no portal (envio individual) até 19/11/2026 23h55.
 6. Opcional: entrevistas de campo reais em `validacao/resultados.md`.

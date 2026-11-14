@@ -1,6 +1,6 @@
 # Indicadores de impacto
 
-Baseline só quando computável a partir de dados reais do repositório; senão "a medir". Metas são hipóteses do grupo, a recalibrar depois da validação. O app está no ar desde 11/11/2026 e ainda não tem uso real de moradores: indicadores de uso são "a medir".
+Baseline só quando computável a partir de dados reais do repositório; senão "a medir". Metas são hipóteses do autor, a recalibrar depois da validação. O app está no ar desde 11/11/2026 e ainda não tem uso real de moradores: indicadores de uso são "a medir".
 
 | Indicador | Fórmula | Fonte do dado | Baseline | Meta (hipótese) | ODS |
 |---|---|---|---|---|---|

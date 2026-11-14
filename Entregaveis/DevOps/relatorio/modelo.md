@@ -13,12 +13,12 @@ O Zonari é um sistema de segurança comunitária por bairro: cruza boletins de 
 | Deploy | 3,5 | MVP em URL pública com HTTPS Only, Always On e health check em /api/health | 3 e 4 |
 | CI/CD | 3,0 | Workflow do GitHub Actions com 3 jobs encadeados (testes, imagem no GHCR, deploy), a cada push na main | 5 |
 | Segurança | 3,0 | Segredos fora do código (GitHub Secrets e App Settings), falha na subida sem segredo válido, acesso por papel (morador e operador) | 6 |
-| Monitoramento | 3,0 | Application Insights, teste de disponibilidade a cada 5 minutos em 5 regiões e duas regras de alerta que avisam a equipe por e-mail | 7 |
+| Monitoramento | 3,0 | Application Insights, teste de disponibilidade a cada 5 minutos em 5 regiões e duas regras de alerta que avisam o responsável por e-mail | 7 |
 | Custo e documentação | 1,5 | Estimativa de custo (cerca de US$ 34,21 por mês, com o teste de disponibilidade), diagrama, README com Ficha Técnica e DEPLOY.md | 8 |
 
 # 2. Arquitetura
 
-O cidadão acessa o app pelo navegador, sempre por HTTPS. Um único contêiner no App Service serve a API em /api/* e o build do React em /. A imagem é construída pelo GitHub Actions e publicada no GitHub Container Registry (GHCR), que é público; o App Service puxa a imagem de lá, sem credenciais. O banco é o Postgres do Supabase, acessado por DATABASE_URL. O Application Insights recebe a telemetria e as regras de alerta do Azure Monitor avisam a equipe por e-mail.
+O cidadão acessa o app pelo navegador, sempre por HTTPS. Um único contêiner no App Service serve a API em /api/* e o build do React em /. A imagem é construída pelo GitHub Actions e publicada no GitHub Container Registry (GHCR), que é público; o App Service puxa a imagem de lá, sem credenciais. O banco é o Postgres do Supabase, acessado por DATABASE_URL. O Application Insights recebe a telemetria e as regras de alerta do Azure Monitor avisam o responsável por e-mail.
 
 ![Diagrama da arquitetura de produção](arquitetura.png)
 
@@ -94,7 +94,7 @@ O workflow `.github/workflows/mvp.yml` roda em push para `main` e `feat/mvp`, em
 
 # 7. Monitoramento e alerta
 
-O monitoramento foi configurado no portal Azure em 13/11/2026 e avisa a equipe antes de o cidadão reclamar:
+O monitoramento foi configurado no portal Azure em 13/11/2026 e avisa o responsável antes de o cidadão reclamar:
 
 | O que avisa | Quando dispara | Para quem |
 |---|---|---|

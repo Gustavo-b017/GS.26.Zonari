@@ -2,7 +2,7 @@
 
 Zonari é um sistema de segurança comunitária por bairro. Ele cruza boletins de ocorrência da SSP-SP com relatos dos próprios moradores, dentro de uma grade de hexágonos (H3), para mostrar onde a atenção é necessária agora, e não o bairro inteiro.
 
-Este repositório é o MVP da equipe na GS CitizenTech (FIAP 2026, 4º ano de Engenharia de Software). Um único produto atravessa as sete disciplinas: cada uma entrega um componente que se encaixa no mesmo sistema.
+Este repositório é o MVP individual na GS CitizenTech (FIAP 2026, 4º ano de Engenharia de Software). Um único produto atravessa as sete disciplinas: cada uma entrega um componente que se encaixa no mesmo sistema.
 
 ## 1. Ficha Técnica do MVP
 
@@ -28,7 +28,7 @@ Este repositório é o MVP da equipe na GS CitizenTech (FIAP 2026, 4º ano de En
 | Generative AI for Engineering               | IA Generativa: aviso do hexágono e bot de ajuda        | `Entregaveis/IA.Generativa`                                        | CLI no terminal e integrada ao app: o backend chama o pacote para o resumo por hexágono e o chat de dúvidas (`app/backend/zonari_api/ia`). Prints 03, 05, 06 e 09 com resposta real; print 04 em fallback. Escopo a confirmar com o professor.             |
 | Robotic Process Automation                  | Automação: robô UiPath de triagem de relatos         | `Entregaveis/RPA`                                                  | Robô e portal web local de demonstração. Não conectado à API do app. Falta: prints e vídeo de demonstração.                                                                                  |
 | Secure DevOps Tools & Cloud Computing       | Produção: container, CI/CD e deploy no Azure          | `app/Dockerfile`, `.github/workflows/mvp.yml`, `app/DEPLOY.md` | Deploy a cada commit na `main` [DECIDIDO 2026-11-13], atrás do kill switch `ZONARI_DEPLOY_ATIVO`. Limitador de tentativas em memória até haver 2ª instância. |
-| Business Intelligence & Startup Development | Negócio e pitch                                        | `Entregaveis/BI.Pitch/`                                             | Lean Canvas, modelo de negócio, indicadores, validação por personas com evidências públicas e PDF gerado. Falta: vídeo-pitch (`video/link.txt`) e definir quem fala em cada bloco.                                   |
+| Business Intelligence & Startup Development | Negócio e pitch                                        | `Entregaveis/BI.Pitch/`                                             | Lean Canvas, modelo de negócio, indicadores, validação por personas com evidências públicas e PDF gerado. Falta: vídeo-pitch (`video/link.txt`).                                   |
 | Project-Based Maker Lab                     | Físico: totem metálico de ponto de ônibus (SPTrans), com leitura e-ink e solar no topo     | `Entregaveis/Maker.Lab/`                                           | CAD, textos e PDF prontos. Falta: fabricar e fotografar a maquete 1:10, medir o totem com trena e publicar no MakerWorld (link pendente).                                    |
 
 ## 3. Arquitetura do MVP

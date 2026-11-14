@@ -15,4 +15,4 @@ Status: aberto · levantado em 2026-11-11
 
 **Como fechar.** Dono escolhe: (a) manter e ampliar a tabela local, ou (b) aceitar envio a serviço externo e registrar isso como nova decisão, revisando a decisão de pin manual.
 
-**Dono.** Dono do produto (decisão de privacidade) e equipe da Visão (tabela).
+**Dono.** Gustavo (decisão de privacidade e tabela da Visão).

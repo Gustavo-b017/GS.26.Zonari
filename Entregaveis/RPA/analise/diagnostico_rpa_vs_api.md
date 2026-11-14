@@ -39,7 +39,7 @@ nenhuma API: o portal ainda não expõe API e os relatos chegam em planilha. O r
 (o que é ambíguo, o que pode ofender o tom "atenção") com o moderador, nos relatos marcados `REVISAO`/`DUPLICADO`.
 
 ## 4. Avaliação crítica: RPA é solução tática
-- O portal é nosso: o robô digita numa tela que a própria equipe controla, o que é um sinal de que RPA é solução tática. Quando o
+- O portal é do próprio projeto: o robô digita numa tela que o próprio autor controla, o que é um sinal de que RPA é solução tática. Quando o
   MVP tiver backend, a validação nativa no cadastro (schema, bairro/categoria/coordenada, dado pessoal, deduplicação por consulta ao
   banco, rejeição imediata com mensagem ao morador) substitui o robô, que passa a ser custo sem benefício e deve ser desligado.
 - Justificam o RPA agora: prazo (entrega acadêmica), ausência de backend de relatos, e custo zero no piloto (UiPath Community).

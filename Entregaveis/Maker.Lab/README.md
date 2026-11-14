@@ -49,7 +49,7 @@ Os números que dependem de campo estão marcados ESTIMATIVA.
 4. Escolher e baixar 1 peça do MakerWorld (candidatos em `pesquisa/makerworld_bonus.md`), verificar autor e licença, integrá-la ao módulo e fotografar. Vale +0,5 de bônus.
 5. Publicar no MakerWorld seguindo `textos/makerworld.md` (título de até 60 caracteres, descrição, fotos reais, arquivos com a maquete primeiro, crédito).
 6. Colar o link público em `campo/makerworld_link.txt` (uma linha) e regerar o PDF.
-7. Conferir os links clicáveis do PDF e enviar no portal da disciplina até 19/11/2026, 23h55 (um envio por equipe).
+7. Conferir os links clicáveis do PDF e enviar no portal da disciplina até 19/11/2026, 23h55 (envio individual).
 
 Opcional: vídeo de até 2 minutos (bônus de +0,5; a nota máxima da disciplina continua 14) e display funcional com ESP32 e e-ink.
 

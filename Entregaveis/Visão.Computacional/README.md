@@ -5,7 +5,7 @@ Componente de Visão da GS CitizenTech (FIAP 2026). No cadastro do Zonari, o mor
 **endereço do titular** dos demais endereços da fatura (sede, agência, central). O usuário **confirma ou corrige** e o
 endereço vira lat/lng e **hexágono H3 (res. 9)**, que habilita relatos de "morador verificado".
 
-Empresas (escolhidas pelo grupo): **Enel** (energia), **Sabesp** (água e esgoto), **Claro** (telecom).
+Empresas (escolhidas pelo autor): **Enel** (energia), **Sabesp** (água e esgoto), **Claro** (telecom).
 Documentos de teste 100% **sintéticos** (nomes, CPFs inválidos e números fictícios), com gabarito.
 
 Relatório com técnicas, métricas, limitações e plano de uso no MVP: [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf)

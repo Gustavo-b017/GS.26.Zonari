@@ -32,4 +32,4 @@ Ajustes provocados pelas objeções das personas (`validacao/personas.md`):
 - **Denúncia falsa:** Ana teme relatar assalto; o relato só conta depois da confirmação de outro morador (já no MVP). [PROPOSTO] mostrar a data do relato na lista de pontos, que hoje não aparece.
 - **Atrito do idoso:** o cuidador faz o cadastro e o convite; quem é cuidado só usa o código e o interruptor de localização.
 
-PENDENTE: o grupo informar as hipóteses validadas nos CP1 e CP2 (a rubrica pede; o repositório não guarda esse histórico).
+PENDENTE: o autor informar as hipóteses validadas nos CP1 e CP2 (a rubrica pede; o repositório não guarda esse histórico).

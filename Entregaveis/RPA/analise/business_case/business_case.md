@@ -71,13 +71,13 @@ Volume mínimo = (licença + manutenção + investimento ÷ prazo) ÷ valor por 
 Volume do piloto: 1.733/mês (80/dia). Com licença comercial a folga é pequena (payback em 12 meses exige
 ~74/dia); abaixo disso o robô só se paga diluído em um portfólio de robôs.
 
-## 7. Premissas (confirmar com a equipe)
+## 7. Premissas (confirmar com o autor)
 - Volume 80/dia, AHT 4 min, frequência diária, 260 dias úteis: premissas do piloto, sem medição real (o app ainda não tem tráfego).
 - Salário de assistente administrativo em SP de R$ 2.800 e encargos de 70%: premissa de mercado (o material de aula não traz esse cargo;
   `dados.cargo.salario.exemplo.xlsx` tem estagiário R$ 1.800 e analista júnior R$ 4.500). Referência alternativa do material: R$ 60/h.
 - Licença comercial R$ 1,400/mês e investimento R$ 12,000: valores do material (`dados.roi.xlsx`, porte Pequeno para Low Effort),
   usados como proxy de UiPath Unattended + Orchestrator; preço real de mercado varia e deve ser cotado.
-- Desenvolvimento 80 h e manutenção 4 h/mês a R$ 60/h: estimativa da equipe.
+- Desenvolvimento 80 h e manutenção 4 h/mês a R$ 60/h: estimativa do autor.
 - Percentuais do assessment (exceções 15%, erros 5%): estimativas, não medidas.
 
 ## 8. Riscos e mitigação

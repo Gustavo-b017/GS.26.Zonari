@@ -18,4 +18,4 @@ Status: aberto · levantado em 2026-11-11
 3. [x] Feito 2026-11-13: `docs/dicionario_gold.md` ganhou `bos_12m`, `relatos_12m` e `indice_atencao_12m` (tipos e regras conferidos com DESCRIBE de uma execução amostra; descrições em `relatorio/descricoes.py`). Pendente na execução ssp: regerar com `relatorio/dicionario.py` para preencher exemplo e contagem reais (hoje `-`), e regerar `relatorio/relatorio.pdf` (exige `data/relatorios/qualidade.json` da execução ssp).
 4. Rodar os testes do backend (`.venv/Scripts/python -m pytest -q` em `app/backend`).
 
-**Dono.** Equipe de dados (pipeline) e dono do produto para validar o resultado.
+**Dono.** Gustavo (pipeline de dados), que também valida o resultado como dono do produto.

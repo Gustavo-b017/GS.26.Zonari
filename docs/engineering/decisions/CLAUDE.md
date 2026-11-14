@@ -19,3 +19,4 @@ Decisões fechadas pelo dono do produto. Cada arquivo traz título, `[DECIDIDO A
 - **2026-11-13-limitador-em-memoria.md** — limitador de tentativas fica em memória enquanto houver uma instância; migra para Redis ou gateway só ao escalar.
 - **2026-11-13-lgpd-exclusao-anonimizar.md** — exclusão de conta e de casa com anonimização (pontos ficam sem autor); lat/lng exatos da casa mantidos, nunca expostos a outros moradores.
 - **2026-11-11-maker-modulo-ponto-onibus.md** — Maker Lab: redesign do totem de ônibus com unidade de leitura e-ink e unidade solar no topo; kit mínimo de fabricação, controlador CN3791; QR e luminária descartados. Revisto em 12/11 (totem independente, maquete 1:10).
+- **2026-11-14-entrega-individual.md** — projeto entregue por uma pessoa só (Gustavo): vídeo com o autor em todos os blocos, sem divisão de falas nem "grupo" nos documentos.

@@ -15,7 +15,7 @@ MODELO = (r"G:\Outros computadores\Platinum Notebook\Conhecimentos\05_FIAP\gesta
           r"\automacao.robotica.de.processos\business.case.roi\case.onepager.business.case.pptx")
 
 P = dict(
-    relatos_dia=80, aht_min=4, dias_ano=260,          # premissas de mercado/piloto (confirmar com a equipe)
+    relatos_dia=80, aht_min=4, dias_ano=260,          # premissas de mercado/piloto (confirmar com o autor)
     beneficio=0.83,                                    # resultado do assessment (F29): fração automatizável
     salario=2800.0, encargos=0.70, horas_mes=160,      # assistente administrativo SP, CLT; premissa de mercado
     valor_hora_curso=60.0,                             # referência do material (dados.roi.xlsx)
@@ -141,13 +141,13 @@ Volume mínimo = (licença + manutenção + investimento ÷ prazo) ÷ valor por 
 Volume do piloto: {d(r['volume_mes'])}/mês ({p['relatos_dia']}/dia). Com licença comercial a folga é pequena (payback em 12 meses exige
 ~{V['B']['p12'] / 21.7:.0f}/dia); abaixo disso o robô só se paga diluído em um portfólio de robôs.
 
-## 7. Premissas (confirmar com a equipe)
+## 7. Premissas (confirmar com o autor)
 - Volume {p['relatos_dia']}/dia, AHT {p['aht_min']} min, frequência diária, 260 dias úteis: premissas do piloto, sem medição real (o app ainda não tem tráfego).
 - Salário de assistente administrativo em SP de {brl(p['salario'])} e encargos de {pct(p['encargos'])}: premissa de mercado (o material de aula não traz esse cargo;
   `dados.cargo.salario.exemplo.xlsx` tem estagiário R$ 1.800 e analista júnior R$ 4.500). Referência alternativa do material: R$ 60/h.
 - Licença comercial R$ {p['lic_comercial']:,.0f}/mês e investimento R$ {p['invest_comercial']:,.0f}: valores do material (`dados.roi.xlsx`, porte Pequeno para Low Effort),
   usados como proxy de UiPath Unattended + Orchestrator; preço real de mercado varia e deve ser cotado.
-- Desenvolvimento {p['dev_horas']} h e manutenção {p['manut_horas_mes']} h/mês a {brl(p['dev_hora'])}/h: estimativa da equipe.
+- Desenvolvimento {p['dev_horas']} h e manutenção {p['manut_horas_mes']} h/mês a {brl(p['dev_hora'])}/h: estimativa do autor.
 - Percentuais do assessment (exceções 15%, erros 5%): estimativas, não medidas.
 
 ## 8. Riscos e mitigação

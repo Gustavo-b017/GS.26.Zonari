@@ -1,19 +1,19 @@
 # Roteiro do pitch e da demo
 
-Vídeo de até 5 min, link público, todos os integrantes falando (critérios em `docs/oficial/desafio-gs-citizentech.md`, seção 4.3). Frases de abertura e fechamento estão em `docs/canvas/plano-do-produto.md` (seções "Empresa e como se apresentar").
+Vídeo de até 5 min, link público, o autor falando em todos os blocos (critérios em `docs/oficial/desafio-gs-citizentech.md`, seção 4.3). Frases de abertura e fechamento estão em `docs/canvas/plano-do-produto.md` (seções "Empresa e como se apresentar").
 
-PENDENTE: o repositório registra um único integrante (Gustavo). Se houver mais gente na equipe, distribuir os blocos abaixo entre todos; a rubrica pede todos no vídeo.
+Entrega individual [DECIDIDO 2026-11-14]: o Gustavo fala todos os blocos abaixo. O projeto não tem equipe; o requisito de participação de todos os integrantes é cumprido com 1 integrante.
 
 ## Pitch em 6 blocos (4:40, com 20 s de folga)
 
-| Bloco | Tempo | Quem fala | O que dizer (fatos já documentados) |
-|---|---|---|---|
-| 1. Problema e cidadão | 0:35 | a definir | Segurança lidera as preocupações do brasileiro (Ipsos, out/2026: 46%). Conheça a Ana, 24 anos, que desce na estação Santana às 23h e precisa escolher entre duas ruas; 56,8% das mulheres temem andar pela vizinhança à noite (FBSP/Datafolha, 2026). O aviso que ela tem é do grupo do bairro, sem data nem confirmação. Abertura: "Somos a Zonari, startup de engenharia que ajuda bairros a cuidar de quem é seu." Personas são arquétipos (`validacao/personas.md`); não dizer que são pessoas entrevistadas. |
-| 2. Solução e valor | 0:30 | a definir | Atenção por hexágono de ~170 m. Relato só conta depois de outro morador confirmar. Sem rastreio de localização: posição do círculo só com consentimento e expira em 2 min. |
-| 3. Demo do MVP | 2:00 | a definir | Roteiro abaixo, no celular ou em janela de 360 px, na URL pública. |
-| 4. Modelo de negócio | 0:45 | a definir | Três pagantes: cidadão (premium), condomínio (por unidade), prefeitura (licença). Custo de operação mínima R$ 705,76 por mês; a conta fecha com 1 condomínio de 100 unidades + 40 assinantes (`modelo-de-negocio.md`). Dizer que são premissas. |
-| 5. Impacto e ODS | 0:25 | a definir | ODS 11 (meta 11.7) e ODS 9. Indicadores: hexágonos ativos, relatos confirmados por semana, tempo de confirmação (`indicadores.md`). Baseline real: 10.100 hexágonos cobertos pelo pipeline. |
-| 6. Time e próximos passos | 0:25 | a definir | Quem somos. O que as personas mostraram: a Célia, que cuida do pai, paga pelo círculo; o Marcos, síndico da Mooca, só leva à assembleia depois de um piloto gratuito. Próximo passo: piloto de 60 dias com um condomínio. Não afirmar teste com moradores reais. |
+| Bloco | Tempo | O que dizer (fatos já documentados) |
+|---|---|---|
+| 1. Problema e cidadão | 0:35 | Segurança lidera as preocupações do brasileiro (Ipsos, out/2026: 46%). Conheça a Ana, 24 anos, que desce na estação Santana às 23h e precisa escolher entre duas ruas; 56,8% das mulheres temem andar pela vizinhança à noite (FBSP/Datafolha, 2026). O aviso que ela tem é do grupo do bairro, sem data nem confirmação. Abertura: "Somos a Zonari, startup de engenharia que ajuda bairros a cuidar de quem é seu." Personas são arquétipos (`validacao/personas.md`); não dizer que são pessoas entrevistadas. |
+| 2. Solução e valor | 0:30 | Atenção por hexágono de ~170 m. Relato só conta depois de outro morador confirmar. Sem rastreio de localização: posição do círculo só com consentimento e expira em 2 min. |
+| 3. Demo do MVP | 2:00 | Roteiro abaixo, no celular ou em janela de 360 px, na URL pública. |
+| 4. Modelo de negócio | 0:45 | Três pagantes: cidadão (premium), condomínio (por unidade), prefeitura (licença). Custo de operação mínima R$ 705,76 por mês; a conta fecha com 1 condomínio de 100 unidades + 40 assinantes (`modelo-de-negocio.md`). Dizer que são premissas. |
+| 5. Impacto e ODS | 0:25 | ODS 11 (meta 11.7) e ODS 9. Indicadores: hexágonos ativos, relatos confirmados por semana, tempo de confirmação (`indicadores.md`). Baseline real: 10.100 hexágonos cobertos pelo pipeline. |
+| 6. Autor e próximos passos | 0:25 | Quem somos. O que as personas mostraram: a Célia, que cuida do pai, paga pelo círculo; o Marcos, síndico da Mooca, só leva à assembleia depois de um piloto gratuito. Próximo passo: piloto de 60 dias com um condomínio. Não afirmar teste com moradores reais. |
 
 Hipóteses e evidências públicas no PDF (seção Validação). Se houver entrevista de campo real em `validacao/resultados.md`, citar só o que está registrado.
 
@@ -37,6 +37,6 @@ Regras: sem tela falsa; se a IA ou o OCR falhar ao vivo, gravar de novo (o app m
 ## Gravação (checklist do usuário)
 
 - [ ] Ensaiar com cronômetro (limite 5:00).
-- [ ] Todos os integrantes aparecem e falam.
+- [ ] O autor aparece e fala todos os blocos.
 - [ ] Publicar o vídeo com acesso público e testar o link fora da conta.
 - [ ] Gravar a URL em `video/link.txt` e regerar o PDF.

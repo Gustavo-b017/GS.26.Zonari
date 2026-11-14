@@ -51,19 +51,19 @@ O nome escolhido é **Zonari** — empresa e produto com a mesma marca. Vem de "
 
 ## Empresa e como se apresentar
 
-**Nome da empresa: Zonari é a marca única, para empresa e produto.** O enunciado trata a equipe como uma startup de engenharia; manter um nome só reduz o que a banca precisa lembrar e reforça o slogan. Marcas como Nubank e QuintoAndar fazem a mesma coisa: um nome só para empresa e produto.
+**Nome da empresa: Zonari é a marca única, para empresa e produto.** O enunciado trata o projeto como uma startup de engenharia; manter um nome só reduz o que a banca precisa lembrar e reforça o slogan. Marcas como Nubank e QuintoAndar fazem a mesma coisa: um nome só para empresa e produto.
 
 **Linha de abertura do pitch (bloco 01 do roteiro):**
 
 > "Somos a Zonari, startup de engenharia que ajuda bairros a cuidar de quem é seu."
 
-**Como se apresentar sendo um time de uma pessoa só.** Não esconda que é solo — isso é um ponto a favor quando bem contado, não uma desculpa. A rubrica avalia funcionalidade ponta a ponta e valor entregue, não tamanho de equipe, então o pitch não precisa se justificar por ser um time pequeno.
+**Como se apresentar sendo entrega de uma pessoa só.** Não esconda que é solo — isso é um ponto a favor quando bem contado, não uma desculpa. A rubrica avalia funcionalidade ponta a ponta e valor entregue, não quantidade de integrantes, então o pitch não precisa se justificar por ser solo.
 
-**Linha de fechamento (bloco 06, Time e próximos passos):**
+**Linha de fechamento (bloco 06, Autor e próximos passos):**
 
-> "Eu sou o Gustavo Assumpção, fundador e único integrante da Zonari — já levei três produtos do zero à produção sozinho, e esse é o quarto. O que falta agora é [validar com mais moradores / fechar o contrato piloto com a prefeitura — ajustar conforme o status real]."
+> "Eu sou o Gustavo Assumpção, fundador e único autor da Zonari — já levei três produtos do zero à produção sozinho, e esse é o quarto. O que falta agora é [validar com mais moradores / fechar o contrato piloto com a prefeitura — ajustar conforme o status real]."
 
-Essa linha faz duas coisas ao mesmo tempo: explica o time sem pedir desculpas e usa a sua experiência já construída como prova de que o MVP vai sair do papel.
+Essa linha faz duas coisas ao mesmo tempo: explica por que é solo sem pedir desculpas e usa a sua experiência já construída como prova de que o MVP vai sair do papel.
 
 ## Fontes de dados
 

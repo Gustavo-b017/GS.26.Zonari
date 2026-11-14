@@ -62,7 +62,7 @@ Pasta no GitHub: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregav
 
 ## Crédito e remix (peça baixada, bônus +0,5)
 
-Regra do bônus: a peça baixada precisa ter função real no projeto, creditada com link; a parte principal do redesign é da equipe. Hoje nenhuma peça baixada está integrada. Candidatos (autor e licença PENDENTES: o MakerWorld bloqueou a leitura automática, HTTP 403; abrir no navegador, conferir a licença e a furação):
+Regra do bônus: a peça baixada precisa ter função real no projeto, creditada com link; a parte principal do redesign é do autor. Hoje nenhuma peça baixada está integrada. Candidatos (autor e licença PENDENTES: o MakerWorld bloqueou a leitura automática, HTTP 403; abrir no navegador, conferir a licença e a furação):
 
 | Candidato | Link | Uso possível |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Regra do bônus: a peça baixada precisa ter função real no projeto, creditada
 | Meshtastic Node Solar Station (ID 1570539) | https://makerworld.com/models/1570539 | Suportes de painel de 25° |
 | SenseCAP Solar Node P1 mount (ID 2812768) | https://makerworld.com/models/2812768 | Fixação em tubo ou poste com abraçadeira |
 
-Texto de crédito (preencher e colar na descrição): "Peça `<nome>` de `<autor>`, `<link>`, licença `<licença>`, usada como `<função no módulo>`. Restante do projeto: equipe Zonari." Se a peça for base de uma peça nova, publicar como "Remix" e creditar o autor original. Copiar o mesmo crédito para a seção 8 do PDF.
+Texto de crédito (preencher e colar na descrição): "Peça `<nome>` de `<autor>`, `<link>`, licença `<licença>`, usada como `<função no módulo>`. Restante do projeto: autoria própria (Zonari)." Se a peça for base de uma peça nova, publicar como "Remix" e creditar o autor original. Copiar o mesmo crédito para a seção 8 do PDF.
 
 ## Passo a passo de publicação
 

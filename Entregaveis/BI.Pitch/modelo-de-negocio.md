@@ -1,6 +1,6 @@
 # Modelo de negócio
 
-Toda cifra abaixo é **premissa** do grupo, salvo o custo de infra (medido). Nenhuma receita existe hoje e nenhum preço foi testado com cliente.
+Toda cifra abaixo é **premissa** do autor, salvo o custo de infra (medido). Nenhuma receita existe hoje e nenhum preço foi testado com cliente.
 
 ## Segmentos e o que cada um compra
 

@@ -49,4 +49,4 @@ Fontes: wiki oficial Bambu Lab (https://wiki.bambulab.com/en/makerworld/tutorial
 
 ## Relevância para o projeto
 
-O módulo é de fixação em poste; qualquer peça impressa nossa que parta de um candidato precisa de crédito e licença compatível. Antes de remixar, confirmar a licença de cada candidato na página (hoje não verificada).
+O módulo é de fixação em poste; qualquer peça impressa própria que parta de um candidato precisa de crédito e licença compatível. Antes de remixar, confirmar a licença de cada candidato na página (hoje não verificada).

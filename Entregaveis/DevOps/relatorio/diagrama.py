@@ -51,7 +51,7 @@ def arquitetura():
     caixa(ax, 98, 42, 20, 9, "OpenRouter (LLM)\nOPENROUTER_API_KEY\n(opcional)", AZUL, fs=6.8)
     seta(ax, 86, 52, 98, 61, "SQL", dy=1.8)
     seta(ax, 86, 49, 98, 46.5, "API", dy=1.5)
-    caixa(ax, 98, 14, 20, 12, "Grupo de ações\nag-zonari\ne-mail da equipe\n(email-equipe)", VERM, fs=7.2, bold=True)
+    caixa(ax, 98, 14, 20, 12, "Grupo de ações\nag-zonari\ne-mail\n(email-equipe)", VERM, fs=7.2, bold=True)
     seta(ax, 89, 22, 98, 20, "aviso")
     # GitHub / GHCR
     caixa(ax, 2, 22, 22, 12, "GitHub Actions\nmvp.yml\n(testes, imagem, deploy)", AZUL, fs=7.2, bold=True)
