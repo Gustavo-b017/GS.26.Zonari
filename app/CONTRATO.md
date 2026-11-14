@@ -102,6 +102,15 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 - Se `endereco_nao_localizado`, o morador arrasta o pin no mapa e confirma.
 - Guarda `lat`, `lng` e `h3` da casa visíveis **só para o próprio morador**; a foto nunca é gravada; o círculo vê só o nível de atenção em texto.
 
+## Exclusão de conta e de casa (LGPD) [DECIDIDO 2026-11-13]
+
+- Regra = **anonimizar**. `DELETE /api/me` com a senha no corpo (limite de confiança) apaga numa transação: usuário, casa (lat/lng/h3), convites, vínculos do círculo (nos dois sentidos), posição ao vivo e compartilhamentos. Contas dos outros membros não mudam.
+- Círculo não tem dono (vínculo é mútuo): excluir a conta só desfaz os vínculos dele; o círculo dos outros segue existindo.
+- Pontos criados ficam com `autor_id` NULL; confirmações dadas ficam com `usuario_id` NULL. Contagem de confirmações, gravidade e score não mudam. Ponto sem autor nunca é `meu`.
+- `confirmacoes` ganhou PK `id` e `usuario_id` nullable (unique `ponto_id`+`usuario_id`; NULLs não colidem); `pontos.autor_id` virou nullable. **Migração (create_all não altera tabela existente)**, rodar no Supabase antes de subir esta versão (compatível com a anterior): `alter table zonari.pontos alter column autor_id drop not null; alter table zonari.confirmacoes drop constraint confirmacoes_pkey; alter table zonari.confirmacoes add column id serial primary key; alter table zonari.confirmacoes alter column usuario_id drop not null; alter table zonari.confirmacoes add constraint uq_confirmacao_ponto_usuario unique (ponto_id, usuario_id);`
+- `DELETE /api/casa` apaga só a casa. UI: Perfil tem "Excluir casa" e "Excluir minha conta" (BottomSheet de confirmação; conta pede a senha e depois faz logout).
+- Lat/lng exatos da casa [DECIDIDO 2026-11-13]: servem para o mapa mostrar a casa ao próprio morador (`GET /api/casa`) e para derivar o h3 do nível de atenção. Nunca expostos a outros moradores: o círculo recebe só `nivel_casa` em texto (`circulo/aplicacao.py`, `_membro`). Apagados com a casa ou com a conta.
+
 ## Círculo de proteção
 
 - Morador gera código de convite (6 caracteres, válido 48 h). Quem entra com o código passa a ser membro mútuo.
@@ -125,6 +134,7 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 | `POST /api/auth/registrar` (público) | `{nome, email, senha}` (senha >= 8) | `{token, usuario}` |
 | `POST /api/auth/login` (público) | `{email, senha}` | `{token, usuario}` |
 | `GET /api/me` | - | `usuario` |
+| `DELETE /api/me` | `{senha}` | 204. Exclusão de conta (LGPD): senha errada = 403 (não 401, o front trata 401 como sessão expirada), 5 falhas/15 min = 429 |
 | `GET /api/me/resumo` | - | `{relatos, confirmacoes, membros_circulo}` (contagens do próprio usuário: pontos que criou, confirmações que deu, membros no círculo) |
 | `GET /api/hexagonos` (público) | - | `[{h3, score, nivel, bos_12m, pontos_ativos, estimado}]` (todos com score > 0; inclui células estimadas) |
 | `GET /api/hexagonos/{h3}` (público) | - | `{h3, score, nivel, bos_12m, bos_por_categoria{furto,roubo,contra_pessoa,outros}, bairro, pontos:[ponto], estimado}` (célula res 9 válida sem dados: vazio; 404 célula inválida ou outra resolução) |
@@ -136,6 +146,7 @@ Objetivo: não calcular nem desenhar milhares de ocorrências individuais.
 | `POST /api/casa/confirmar` | `{endereco:{logradouro,numero,complemento?,bairro,cidade,uf,cep}, origem}` | `casa` ou 422 `{codigo:"endereco_invalido"|"endereco_nao_localizado", erros}` |
 | `POST /api/casa/manual` | `{lat, lng}` | `casa` |
 | `GET /api/casa` | - | `casa` ou 404 |
+| `DELETE /api/casa` | - | 204 (apaga só a casa, mantém a conta; idempotente) |
 | `POST /api/circulo/convite` | - | `{codigo, expira_em}` |
 | `POST /api/circulo/entrar` | `{codigo}` | `membro` (404 inválido/expirado, 409 já membro ou próprio) |
 | `GET /api/circulo` | - | `[membro]` |

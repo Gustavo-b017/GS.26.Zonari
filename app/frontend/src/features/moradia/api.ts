@@ -24,3 +24,5 @@ export async function obterCasa(): Promise<Casa | null> {
     throw err;
   }
 }
+
+export const excluirCasa = () => requisitar<void>('DELETE', '/casa');

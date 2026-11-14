@@ -6,7 +6,7 @@ Desligada por padrão. O morador escolhe (allowlist) com quais membros do círcu
 
 - `dominio.py`: `TTL` (120 s), `MAX_MEMBROS` (50), `posicao_vigente`, `validar_destinatarios`, exceções `ForaDoCirculo` e `SemCompartilhamento`. Puro.
 - `aplicacao.py`: `com_quem_compartilho`, `definir_compartilhamento`, `atualizar_posicao`, `membros_ao_vivo`, `esquecer_vinculo` (chamado por `circulo.remover`, sem commit).
-- `infra.py`: `PosicaoAoVivo` (PK usuario_id) e `CompartilhamentoPosicao` (PK composta; `usuario_id` compartilha com `membro_id`).
+- `infra.py`: `PosicaoAoVivo` (PK usuario_id) e `CompartilhamentoPosicao` (PK composta; `usuario_id` compartilha com `membro_id`). `eliminar_do_usuario` (LGPD) apaga posição e compartilhamentos nos dois sentidos.
 - `api.py`: `/api/localizacao`: `GET|PUT /compartilhamento` (`{membro_ids}`), `PUT /posicao` (204), `GET /membros`. Todas exigem `usuario_atual`.
 
 ## Não óbvio

@@ -66,3 +66,13 @@ def esquecer_vinculo(db: Session, a: int, b: int) -> None:
     for uid in (a, b):
         if db.scalar(select(Comp.membro_id).where(Comp.usuario_id == uid).limit(1)) is None:
             db.execute(delete(PosicaoAoVivo).where(PosicaoAoVivo.usuario_id == uid))
+
+
+def eliminar_do_usuario(db: Session, usuario_id: int) -> None:
+    """LGPD: apaga posição e compartilhamentos do usuário (nos dois sentidos); quem ficou sem compartilhar perde a posição. Sem commit."""
+    outros = set(db.scalars(select(Comp.membro_id).where(Comp.usuario_id == usuario_id))) | set(
+        db.scalars(select(Comp.usuario_id).where(Comp.membro_id == usuario_id)))
+    for outro in outros:
+        esquecer_vinculo(db, usuario_id, outro)
+    db.execute(delete(Comp).where(or_(Comp.usuario_id == usuario_id, Comp.membro_id == usuario_id)))
+    db.execute(delete(PosicaoAoVivo).where(PosicaoAoVivo.usuario_id == usuario_id))

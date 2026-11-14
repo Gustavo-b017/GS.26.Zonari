@@ -2,6 +2,7 @@
 
 Nível da casa vem de territorio.aplicacao.score_de (import dentro da função: evita ciclo entre contextos).
 """
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from zonari_api.compartilhado.geo import celula
@@ -73,3 +74,11 @@ def _gravar(db: Session, usuario_id: int, lat: float, lng: float, origem: str) -
 def _saida(db: Session, casa: Casa) -> dict:
     score, nivel = _score(db, casa.h3)
     return {"lat": casa.lat, "lng": casa.lng, "h3": casa.h3, "nivel": nivel, "score": score, "origem": casa.origem}
+
+
+def excluir_casa(db: Session, usuario_id: int, commit: bool = True) -> bool:
+    """Apaga a casa (lat/lng/h3). False se não havia. `commit=False` quando a exclusão de conta commita no fim."""
+    apagou = db.execute(delete(Casa).where(Casa.usuario_id == usuario_id)).rowcount > 0
+    if commit:
+        db.commit()
+    return apagou

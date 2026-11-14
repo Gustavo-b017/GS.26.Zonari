@@ -89,3 +89,10 @@ def _membro(db: Session, usuario_id: int) -> dict:
     nivel = moradia.nivel_da_casa(db, usuario_id)
     # Só nome e nível em texto: lat/lng/h3 da casa nunca saem do círculo.
     return {"usuario_id": usuario_id, "nome": usuario.nome, "nivel_casa": nivel, "tem_casa": nivel is not None}
+
+
+def eliminar_do_usuario(db: Session, usuario_id: int) -> None:
+    """LGPD: apaga convites e vínculos do usuário nos dois sentidos. Não há dono de círculo (vínculo é mútuo): os
+    outros membros só perdem o vínculo com ele. Sem commit."""
+    db.execute(delete(Convite).where(Convite.usuario_id == usuario_id))
+    db.execute(delete(MembroCirculo).where(or_(MembroCirculo.usuario_id == usuario_id, MembroCirculo.membro_id == usuario_id)))

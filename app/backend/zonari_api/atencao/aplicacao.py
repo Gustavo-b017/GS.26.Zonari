@@ -1,6 +1,6 @@
 """Casos de uso de atenção. Recebem a Session; `confirmados_ativos_por_h3` e `pontos_do_hex` são as portas usadas por territorio."""
 from h3 import grid_disk
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -39,14 +39,14 @@ def _dict(ponto: Ponto, confirmacoes: int, usuario_id: int | None, ja_confirmei:
         "gravidade": dominio.gravidade(confirmacoes),
         "criado_em": iso_utc(ponto.criado_em),  # ponto único de datas dos pontos; hexágono devolve este dict sem DTO
         "expira_em": iso_utc(ponto.expira_em),
-        "meu": ponto.autor_id == usuario_id,
+        "meu": usuario_id is not None and ponto.autor_id == usuario_id,
         "ja_confirmei": ja_confirmei,
     }
 
 
 def _formatar(db: Session, ponto: Ponto, usuario_id: int | None) -> dict:
     n = db.scalar(select(func.count()).select_from(Confirmacao).where(Confirmacao.ponto_id == ponto.id)) or 0
-    ja = usuario_id is not None and db.get(Confirmacao, (ponto.id, usuario_id)) is not None
+    ja = usuario_id is not None and _confirmou(db, ponto.id, usuario_id)
     return _dict(ponto, n, usuario_id, ja)
 
 
@@ -69,6 +69,12 @@ def _visivel(db: Session, ponto_id: int) -> Ponto:
     if ponto is None:
         raise PontoNaoEncontrado()
     return ponto
+
+
+def _confirmou(db: Session, ponto_id: int, usuario_id: int) -> bool:
+    return db.scalar(
+        select(Confirmacao.id).where(Confirmacao.ponto_id == ponto_id, Confirmacao.usuario_id == usuario_id)
+    ) is not None
 
 
 def _gravar_confirmacao(db: Session, ponto: Ponto, usuario_id: int) -> None:
@@ -96,7 +102,7 @@ def criar(db: Session, usuario_id: int, tipo: str, descricao: str | None, lat: f
     h3 = celula(lat, lng)
     existente = _proximo(db, tipo, lat, lng, h3)
     if existente is not None:
-        ja = db.get(Confirmacao, (existente.id, usuario_id)) is not None
+        ja = _confirmou(db, existente.id, usuario_id)
         if dominio.ja_relatou(existente.autor_id, usuario_id, ja):
             raise ConfirmacaoRecusada(MSG_JA_RELATOU)
         _gravar_confirmacao(db, existente, usuario_id)
@@ -119,7 +125,7 @@ def criar(db: Session, usuario_id: int, tipo: str, descricao: str | None, lat: f
 
 def confirmar(db: Session, ponto_id: int, usuario_id: int) -> dict:
     ponto = _visivel(db, ponto_id)
-    ja = db.get(Confirmacao, (ponto_id, usuario_id)) is not None
+    ja = _confirmou(db, ponto_id, usuario_id)
     motivo = dominio.motivo_nao_confirmar(ponto.autor_id, usuario_id, ja)
     if motivo:
         raise ConfirmacaoRecusada(motivo)
@@ -164,3 +170,9 @@ def contar_do_usuario(db: Session, usuario_id: int) -> tuple[int, int]:
         .where(Confirmacao.usuario_id == usuario_id, Ponto.oculto.is_(False))
     ) or 0
     return relatos, confirmacoes
+
+
+def anonimizar_do_usuario(db: Session, usuario_id: int) -> None:
+    """LGPD: pontos e confirmações do usuário ficam com autor/usuário NULL (score e gravidade não mudam). Sem commit."""
+    db.execute(update(Ponto).where(Ponto.autor_id == usuario_id).values(autor_id=None))
+    db.execute(update(Confirmacao).where(Confirmacao.usuario_id == usuario_id).values(usuario_id=None))

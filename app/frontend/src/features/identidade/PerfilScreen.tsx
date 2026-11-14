@@ -5,6 +5,7 @@ import type { Casa, Resumo } from '../../shared/tipos';
 import { obterCasa } from '../moradia/api';
 import { rotuloNivel } from '../territorio/cor';
 import { obterResumo } from './api';
+import { ExclusaoDados } from './ExclusaoDados';
 
 const ORIGEM: Record<string, string> = {
   manual: 'Marcada no mapa',
@@ -82,7 +83,9 @@ function Participacao({ estado }: { estado: Carga<Resumo> }) {
 
 export function PerfilScreen() {
   const { usuario, sair } = useSessao();
-  const casa = useCarga(obterCasa);
+  const casaCarregada = useCarga(obterCasa);
+  const [casaExcluida, setCasaExcluida] = useState(false);
+  const casa: Carga<Casa | null> = casaExcluida ? { status: 'ok', dado: null } : casaCarregada;
   const resumo = useCarga(obterResumo);
 
   if (!usuario) return null;
@@ -118,6 +121,7 @@ export function PerfilScreen() {
         </Card>
       </Secao>
 
+      <ExclusaoDados temCasa={casa.status === 'ok' && casa.dado !== null} aoExcluirCasa={() => setCasaExcluida(true)} />
       <Button variant="ghost" block onClick={sair}>
         Sair
       </Button>

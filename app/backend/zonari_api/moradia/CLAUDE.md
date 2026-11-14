@@ -21,6 +21,7 @@ Cadastro da casa por foto de comprovante (OCR da Visão), confirmação do ender
 - `ImagemGrandeEmPixels` é definida em `infra.py` e importada por `api.py` (não passa por `aplicacao`, que só repassa `ler_comprovante`).
 - `aplicacao.py` é a porta do contexto: `tem_casa` (usada por `identidade`), `nivel_da_casa` (usada por `circulo`), `obter_casa`, `confirmar_endereco`, `definir_manual`, `ler_comprovante`.
 - `nivel_da_casa` e a saída (`nivel`, `score`) vêm de `territorio.aplicacao.score_de`, importado dentro da função (sem ciclo). Testes injetam esse módulo em `sys.modules`.
+- `excluir_casa` (`DELETE /api/casa`, 204, idempotente) apaga a casa; também chamada pela exclusão de conta.
 - Gravação é upsert por `usuario_id` (PK): um usuário tem no máximo uma casa; `criado_em` só é preenchido na primeira vez.
 
 ## Testes

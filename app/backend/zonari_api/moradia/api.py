@@ -1,5 +1,5 @@
 """Rotas da casa do morador e DTOs. Só traduz HTTP <-> aplicacao."""
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, field_validator
 from sqlalchemy.orm import Session
@@ -88,3 +88,9 @@ def obter(db: Session = Depends(get_db), principal: Principal = Depends(usuario_
     if casa is None:
         raise HTTPException(404, "Casa não cadastrada.")
     return casa
+
+
+@router.delete("", status_code=204, response_class=Response)
+def excluir(db: Session = Depends(get_db), principal: Principal = Depends(usuario_atual)):
+    aplicacao.excluir_casa(db, principal.usuario_id)
+    return Response(status_code=204)

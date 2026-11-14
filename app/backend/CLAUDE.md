@@ -7,7 +7,7 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 - Venv: `.venv/` (Python 3.11). Instalar: `.venv/Scripts/python -m pip install -r requirements.txt`.
 - Dev completo (API + front, Windows/Linux/macOS): `node app/dev.mjs` na raiz do repo (define `ZONARI_AMBIENTE=dev` e `JWT_SECRET` de dev). Lê `app/backend/.env` (`DATABASE_URL`, copiar de `.env.example`) com precedência ambiente > .env > padrões; com `DATABASE_URL` postgres liga o Supabase, que é o **mesmo banco da produção**. Sem o arquivo, SQLite.
 - Dev só API: `ZONARI_AMBIENTE=dev .venv/Scripts/python -m uvicorn zonari_api.main:app --reload` (PowerShell: `$env:ZONARI_AMBIENTE="dev"`). Cria `zonari.db` aqui (gitignored).
-- Testes: `.venv/Scripts/python -m pytest -q` → 202 passed (o teste de OCR real é pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
+- Testes: `.venv/Scripts/python -m pytest -q` → 220 passed (o teste de OCR real é pulado sem Tesseract). `tests/conftest.py` define `ZONARI_AMBIENTE=teste` e `DATABASE_URL=sqlite://` antes de importar a app; `limite` é limpo a cada teste.
 
 ## Configuração (env, `compartilhado/config.py`)
 
@@ -26,10 +26,10 @@ API do MVP Zonari. Entrada: `zonari_api/main.py` (`app`). Serve também o build 
 
 | Contexto | Rotas | Detalhe |
 |---|---|---|
-| identidade | `/api/auth/registrar`, `/api/auth/login`, `/api/me` | sem CLAUDE próprio; ver `app/CONTRATO.md` |
+| identidade | `/api/auth/registrar`, `/api/auth/login`, `/api/me` (GET, DELETE = exclusão LGPD com senha; `aplicacao.excluir_conta` orquestra as portas `anonimizar/eliminar_do_usuario` dos outros contextos numa transação) | sem CLAUDE próprio; ver `app/CONTRATO.md` |
 | territorio | `/api/hexagonos`, `/api/hexagonos/{h3}` (públicas) | `zonari_api/territorio/CLAUDE.md` |
 | atencao | `/api/pontos` (GET público; POST, confirmar, ocultar) | `zonari_api/atencao/CLAUDE.md` |
-| moradia | `/api/casa` (ocr, confirmar, manual, GET) | `zonari_api/moradia/CLAUDE.md` |
+| moradia | `/api/casa` (ocr, confirmar, manual, GET, DELETE) | `zonari_api/moradia/CLAUDE.md` |
 | circulo | `/api/circulo` (convite, entrar, GET, DELETE) | `zonari_api/circulo/CLAUDE.md` |
 | localizacao | `/api/localizacao` (compartilhamento GET/PUT, posicao PUT, membros GET) | `zonari_api/localizacao/CLAUDE.md` |
 | ia | `/api/ia/avisos/{h3}`, `/api/ia/chat` (logado) | `zonari_api/ia/CLAUDE.md` |

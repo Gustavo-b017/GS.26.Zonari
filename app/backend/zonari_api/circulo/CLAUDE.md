@@ -6,7 +6,7 @@ Morador gera código de 6 caracteres (válido 48 h, uso único) e quem entra vir
 
 - `dominio.py`: alfabeto do código (sem 0/O/1/I/L), `gerar_codigo` (`secrets`), validade, regras de entrada e exceções (`CodigoInvalido`, `ConviteProprio`, `JaMembro`, `NaoMembro`). Puro.
 - `aplicacao.py`: `gerar_convite`, `entrar`, `listar`, `remover`. `_membro` monta `{usuario_id, nome, nivel_casa, tem_casa}`.
-- `infra.py`: `Convite` (PK = código) e `MembroCirculo` (uma linha por sentido).
+- `infra.py`: `Convite` (PK = código) e `MembroCirculo` (uma linha por sentido). `eliminar_do_usuario` (LGPD, usada por `identidade.excluir_conta`) apaga convites e vínculos nos dois sentidos; não há dono de círculo.
 - `api.py`: `/api/circulo` (convite, entrar, listar, remover). Só traduz HTTP.
 
 ## Não óbvio

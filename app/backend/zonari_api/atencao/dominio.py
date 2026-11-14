@@ -95,7 +95,7 @@ def gravidade(confirmacoes: int) -> str:
     return "media" if confirmacoes <= 2 else "alta"
 
 
-def motivo_nao_confirmar(autor_id: int, usuario_id: int, ja_confirmou: bool) -> str | None:
+def motivo_nao_confirmar(autor_id: int | None, usuario_id: int, ja_confirmou: bool) -> str | None:
     if usuario_id == autor_id:
         return "Você não pode confirmar o próprio ponto."
     if ja_confirmou:
@@ -103,6 +103,6 @@ def motivo_nao_confirmar(autor_id: int, usuario_id: int, ja_confirmou: bool) -> 
     return None
 
 
-def ja_relatou(autor_id: int, usuario_id: int, ja_confirmou: bool) -> bool:
+def ja_relatou(autor_id: int | None, usuario_id: int, ja_confirmou: bool) -> bool:
     """Relatar algo que já existe perto: autor ou quem já confirmou não reconfirma."""
     return usuario_id == autor_id or ja_confirmou

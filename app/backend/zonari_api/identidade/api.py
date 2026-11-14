@@ -1,5 +1,5 @@
 """Rotas de identidade e DTOs. Só traduz HTTP <-> aplicacao."""
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, field_validator
 from sqlalchemy.orm import Session
 
@@ -121,3 +121,25 @@ class ResumoOut(BaseModel):
 @router.get("/api/me/resumo", response_model=ResumoOut)
 def resumo(principal: Principal = Depends(usuario_atual), db: Session = Depends(get_db)):
     return aplicacao.resumo(db, principal.usuario_id)
+
+
+class ExcluirContaIn(BaseModel):
+    senha: str
+
+    @field_validator("senha")
+    @classmethod
+    def _senha(cls, v: str) -> str:
+        return dominio.validar_senha(v, novo=False)
+
+
+@router.delete("/api/me", status_code=204, response_class=Response)
+def excluir_conta(body: ExcluirContaIn, principal: Principal = Depends(usuario_atual), db: Session = Depends(get_db)):
+    # Senha errada = 403 (não 401: o front trata 401 como sessão expirada). Só falhas contam, como no login.
+    chave = f"excluir-conta:{principal.usuario_id}"
+    limite.checar(chave, 5, 900, contar=False)
+    try:
+        aplicacao.excluir_conta(db, principal.usuario_id, body.senha)
+    except aplicacao.CredenciaisInvalidas:
+        limite.registrar(chave)
+        raise HTTPException(403, "Senha incorreta.")
+    return Response(status_code=204)

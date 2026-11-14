@@ -61,3 +61,23 @@ def resumo(db: Session, usuario_id: int) -> dict:
 
     relatos, confirmacoes = atencao.contar_do_usuario(db, usuario_id)
     return {"relatos": relatos, "confirmacoes": confirmacoes, "membros_circulo": circulo.contar_membros(db, usuario_id)}
+
+
+def excluir_conta(db: Session, usuario_id: int, senha: str) -> None:
+    """LGPD, regra [DECIDIDO 2026-11-13]: apaga usuário, casa, círculo e localização; pontos e confirmações ficam
+    anonimizados (NULL). Exige a senha (CredenciaisInvalidas). Uma transação só: falhou, nada muda."""
+    usuario = db.get(Usuario, usuario_id)
+    if usuario is None or not verificar_senha(senha, usuario.senha_hash):
+        raise CredenciaisInvalidas()
+    # imports dentro da função: os contextos leem identidade, evita ciclo
+    from zonari_api.atencao import aplicacao as atencao
+    from zonari_api.circulo import aplicacao as circulo
+    from zonari_api.localizacao import aplicacao as localizacao
+    from zonari_api.moradia import aplicacao as moradia
+
+    atencao.anonimizar_do_usuario(db, usuario_id)
+    circulo.eliminar_do_usuario(db, usuario_id)
+    localizacao.eliminar_do_usuario(db, usuario_id)
+    moradia.excluir_casa(db, usuario_id, commit=False)
+    db.delete(usuario)
+    db.commit()
