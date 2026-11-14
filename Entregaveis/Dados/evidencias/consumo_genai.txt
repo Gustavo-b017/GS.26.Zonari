@@ -1,6 +1,6 @@
 Consumo dos JSONs exportados pelo schema real da IA Generativa (sem chamar o LLM)
 
-Arquivos: data/exportacao/genai/hexagono_01.json a hexagono_10.json (gerados pelo run ssp_todos_9, dado real).
+Arquivos: data/exportacao/genai/hexagono_01.json a hexagono_10.json (gerados pelo run ssp_todos_10, dado real).
 Caminho validado, o mesmo do `python -m zonari_ia aviso --arquivo <json>` até antes do LLM:
   Hexagono.model_validate_json (leitura + validação pydantic) -> anonimizar_relatos -> sinais_de_moderacao
   -> mensagens_aviso (prompt montado, não enviado) -> aviso_fallback (o contrato AvisoHexagono aceita um aviso do hexágono)

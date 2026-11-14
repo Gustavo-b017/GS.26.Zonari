@@ -13,6 +13,7 @@ Resumo dos runs anteriores à execução vigente (`ssp_todos_7` foi a de 10/11, 
 | `ssp_todos_2` e `_3` | todos os anos (2022 a 2026) | success, 289 s | raw com 2.263.870 linhas da capital (inclui BO sem coordenada); `_3` repetiu as contagens com cache |
 | `ssp_todos_4` | todos os anos | success, 368 s | BO sem localização passou a ser descartado na raw: raw 1.833.941 |
 | `ssp_todos_5` e `_6` | todos os anos | success, 633 s e 304 s | banco recriado a cada run: contagens iguais e DuckDB estável (227 e 225 MB) |
+| `ssp_todos_8` e `_9` | todos os anos | success, 370 s e 268 s | `_8` baixou os xlsx de novo; `_9` (SSP voltou ao ar em 14/11) gerou a semente de 9.297 hexágonos, ainda com as colunas depois removidas por redundância |
 
 Contagens do último run do histórico (`ssp_todos_6`, comparadas com a execução vigente em `execucao_2026-11-14.md`): `raw.ssp_bo` 1.833.941; `bronze.ssp_bo` 1.833.919; `silver.ssp_bo` 1.833.301; `gold.atencao_hexagono` 10.100; `gold.serie_mensal_hexagono` 575.700; `gold.atencao_trimestral_hexagono` 191.900; relatos 150 em cada camada; níveis de atenção baixo 5.600, moderado 3.509, elevado 991. Nesse run `relatos_90d` era 0 em todos os hexágonos (os relatos eram de 2025, fora da janela de 90 dias até 2026-09-30) e a dedup de negócio ainda ficava na bronze.
 
