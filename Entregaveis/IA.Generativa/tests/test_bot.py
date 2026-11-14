@@ -9,6 +9,10 @@ def test_recuperacao_traz_trecho_certo():
     assert recuperar("o que significa endereco_nao_localizado?", base)[0].id.startswith("04-erros-comuns.md#endereco_nao_localizado")
     assert recuperar("o que é revisão reforçada no cadastro?", base)[0].id == "03-cadastro-comprovante.md#Revisão reforçada"
     assert recuperar("o círculo de proteção mostra minha localização em tempo real?", base)[0].id.startswith("05-circulo-protecao.md")
+    assert recuperar("Como confirmo um ponto de atenção?", base)[0].id.startswith("02-relatos-e-confirmacao.md#Como confirmar")
+    assert recuperar("Quem vê minha localização ao vivo?", base)[0].id.startswith("08-localizacao-ao-vivo.md")
+    assert recuperar("Como excluo minha conta?", base)[0].id == "10-excluir-casa-e-conta.md#Como excluir minha conta"
+    assert any(t.id.startswith("07-conta-e-entrada.md") for t in recuperar("Como crio minha conta?", base))
 
 
 def test_pergunta_sem_relacao_nao_recupera_nada():
@@ -45,3 +49,4 @@ def test_janela_preserva_system_e_limita_mensagens():
     hist = [{"role": "system", "content": "S"}] + [{"role": "user", "content": str(i)} for i in range(20)]
     p = podar(hist, 6)
     assert p[0]["role"] == "system" and len(p) == 7 and p[-1]["content"] == "19"
+

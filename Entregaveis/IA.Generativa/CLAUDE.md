@@ -19,7 +19,7 @@ Bot: `recuperacao` (seções `##` de `base_conhecimento/*.md`, id `arquivo.md#Se
 - Limiares de nível (`regras.py`): elevado >=10 volume e >=3 relatos; moderado >=4; baixo <=19. Mudar exige ajustar prompt, README e testes.
 - Os testes patcham `requests.post` e `llm.ARQUIVO_LOG`; `Config.backoff=(0,0,0)` evita sleep. Não chamar rede em teste.
 - Bot sem trecho relevante NÃO chama o modelo (`recuperar` devolve `[]`; cobertura mínima 0,4). Fontes devem estar entre os ids enviados.
-- Base de conhecimento: só fato do repo; o que não existe fica marcado `[PLANEJADO]`. O app real é React + FastAPI (Supabase só como Postgres) e já usa esta IA; não afirmar recurso do app que o código não tem.
+- Base de conhecimento (11 arquivos, cobre uso do app: conta, casa, mapa, relatos, círculo, localização ao vivo, chat, exclusão): só fato do repo; o que não existe fica marcado `[PLANEJADO]`. O app real é React + FastAPI (Supabase só como Postgres) e já usa esta IA; não afirmar recurso do app que o código não tem.
 - `response_format` é opcional (recusa 4xx => repete sem e `llm.SEM_RESPONSE_FORMAT` lembra o modelo no processo; testes limpam o set no conftest); a garantia é Pydantic. Modelos padrão existem no catálogo (10/11/2026) e foram exercitados com chave; os free dão 429/`SSLError` com frequência.
 - Chave só por env/`.env` (ignorado). Nunca imprimir/gravar. Limite de 300 linhas por arquivo (teto 500).
 

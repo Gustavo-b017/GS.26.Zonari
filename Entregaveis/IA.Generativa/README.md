@@ -13,7 +13,7 @@ Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositór
 
 Enunciado (texto integral em `docs/oficial/genai-enunciado-portal.md`): entregar o link do repositório com os 5 itens abaixo.
 
-**O helper sugerido pelo professor existe e roda no app.** O bot de ajuda (`zonari_ia/bot.py`) responde dúvidas de uso, funcionalidades e erros comuns do Zonari por chat, só com trechos de `base_conhecimento/` (7 arquivos sobre o produto). No app, o botão de dúvidas chama `Bot.perguntar` pelo backend (`app/backend/zonari_api/ia/infra.py`); evidência nos prints 05, 06, 09 e 10 (seção 7). Além do helper, o componente gera o aviso JSON de cada hexágono.
+**O helper sugerido pelo professor existe e roda no app.** O bot de ajuda (`zonari_ia/bot.py`) responde dúvidas de uso, funcionalidades e erros comuns do Zonari por chat, só com trechos de `base_conhecimento/` (11 arquivos sobre o produto, incluindo uso das telas). No app, o botão de dúvidas chama `Bot.perguntar` pelo backend (`app/backend/zonari_api/ia/infra.py`); evidência nos prints 05, 06, 09 e 10 (seção 7). Além do helper, o componente gera o aviso JSON de cada hexágono.
 
 | Item do enunciado | Onde está atendido | Observação |
 |---|---|---|
