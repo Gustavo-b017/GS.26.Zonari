@@ -1,4 +1,4 @@
-# Zonari: Pipeline de Dados do MVP (Dados / Big Data)
+# Zonari: Pipeline de Dados do MVP (Dados / Big Data Architecture & Data Integration)
 
 Pipeline orquestrado (Airflow) que leva o dado bruto de boletins de ocorrência da SSP-SP até o dado pronto para uso: alimenta o mapa de atenção do MVP (hexágonos H3) e os modelos de IA (exporta os hexágonos no formato de entrada da IA Generativa).
 

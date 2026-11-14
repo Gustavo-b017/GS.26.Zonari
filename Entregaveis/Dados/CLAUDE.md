@@ -1,6 +1,6 @@
 # Entregaveis/Dados
 
-Pipeline de dados do Zonari (disciplina Dados/Big Data): SSP-SP (BOs reais) + relatos FICTÍCIOS -> raw -> bronze -> silver (H3 res 9) -> gold -> qualidade -> exportar (JSON da GenAI) -> exportar_app (CSV semente do MVP). DuckDB único (`data/zonari.duckdb`; amostra em `data/amostra/`), orquestrado por Airflow 2.10.5 em Docker. Como rodar e decisões: `README.md`. Evidências: `evidencias/`.
+Pipeline de dados do Zonari (disciplina Dados / Big Data Architecture & Data Integration): SSP-SP (BOs reais) + relatos FICTÍCIOS -> raw -> bronze -> silver (H3 res 9) -> gold -> qualidade -> exportar (JSON da GenAI) -> exportar_app (CSV semente do MVP). DuckDB único (`data/zonari.duckdb`; amostra em `data/amostra/`), orquestrado por Airflow 2.10.5 em Docker. Como rodar e decisões: `README.md`. Evidências: `evidencias/`.
 
 ## Mapa
 

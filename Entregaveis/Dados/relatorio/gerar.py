@@ -16,7 +16,7 @@ from variaveis import variaveis  # noqa: E402
 TITULO = "Zonari: Pipeline de Dados do MVP CitizenTech"
 NOME = "Gustavo Bezerra Assumção"
 RM = "RM 553076"
-DISCIPLINA = "Big Data"
+DISCIPLINA = "Big Data Architecture & Data Integration"
 PROFESSOR = "Ana Machado"
 TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
