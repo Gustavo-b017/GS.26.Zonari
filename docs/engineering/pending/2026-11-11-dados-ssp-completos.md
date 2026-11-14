@@ -15,7 +15,7 @@ Status: aberto · levantado em 2026-11-11
 **Como fechar.**
 1. `cd Entregaveis/Dados && PYTHONUTF8=1 ZONARI_FONTE=ssp ZONARI_SSP_ANOS=2025,2026 .venv/Scripts/python -m zonari_dados`
 2. Copiar `Entregaveis/Dados/data/exportacao/app/hexagonos.csv` para `app/backend/seed/hexagonos.csv`.
-3. Regerar o dicionário (`relatorio/dicionario.py`, precisa do `data/zonari.duckdb` da execução ssp): as colunas `bos_12m`, `relatos_12m` e `indice_atencao_12m` ainda não aparecem em `docs/dicionario_gold.md`.
+3. [x] Feito 2026-11-13: `docs/dicionario_gold.md` ganhou `bos_12m`, `relatos_12m` e `indice_atencao_12m` (tipos e regras conferidos com DESCRIBE de uma execução amostra; descrições em `relatorio/descricoes.py`). Pendente na execução ssp: regerar com `relatorio/dicionario.py` para preencher exemplo e contagem reais (hoje `-`), e regerar `relatorio/relatorio.pdf` (exige `data/relatorios/qualidade.json` da execução ssp).
 4. Rodar os testes do backend (`.venv/Scripts/python -m pytest -q` em `app/backend`).
 
 **Dono.** Equipe de dados (pipeline) e dono do produto para validar o resultado.

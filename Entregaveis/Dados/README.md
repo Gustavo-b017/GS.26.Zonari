@@ -31,7 +31,7 @@ Resultado do dado real em `data/`, da amostra em `data/amostra/`. A DAG roda soz
 
 ### CLI (sem Airflow)
 
-Python testado: 3.12 no container (imagem `apache/airflow:2.10.5-python3.12`) e 3.13 localmente. Use `PYTHONUTF8=1` no Windows (acentos na saída e nos arquivos).
+Python testado: 3.12 no container (imagem `apache/airflow:2.10.5-python3.12`) e 3.13 localmente. Venv local exige Python >= 3.12 (`numpy==2.5.4` não instala em 3.11; testado com 3.12 e 3.13). Use `PYTHONUTF8=1` no Windows (acentos na saída e nos arquivos).
 
 ```bash
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt     # Linux/macOS: .venv/bin/pip
