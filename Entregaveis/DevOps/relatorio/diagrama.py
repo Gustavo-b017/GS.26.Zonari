@@ -38,7 +38,7 @@ def arquitetura():
     ax.text(61, 69, "Azure: grupo de recursos rg-zonari (East US)", ha="center", fontsize=8.5, fontweight="bold", color="#0b5cad")
     caixa(ax, 33, 38, 56, 27, "", "#f4f8fd", ec="#0b5cad", ls="--")
     ax.text(61, 62.4, "App Service plan plan-zonari (B1, Linux)  |  Web App zonari-gs", ha="center", fontsize=7.4, fontweight="bold")
-    caixa(ax, 36, 42, 50, 15, "Contêiner único (imagem do GHCR)\nFastAPI /api/* (5 contextos DDD) + build do React\n"
+    caixa(ax, 36, 42, 50, 15, "Contêiner único (imagem do GHCR)\nFastAPI /api/* (7 contextos DDD) + build do React\n"
           "Visão: Tesseract + OpenCV  |  HTTPS Only, Always On\nHealth check do App Service em /api/health", VERDE, fs=7.2)
     caixa(ax, 33, 12, 26, 20, "Application Insights\nappi-zonari\n\ntelemetria, logs e\nteste de disponibilidade\nzonari-health (5 min, 5 regiões)", LAR, fs=7)
     caixa(ax, 63, 12, 26, 20, "Alertas (Azure Monitor)\n\nalerta-5xx-zonari\n(Http5xx > 5 em 5 min)\nzonari-health-appi-zonari\n(2+ locais com falha)", LAR, fs=7)
@@ -68,7 +68,7 @@ def cicd():
     etapas = [("push em main", "ou pull request\npara main", AZUL), ("1. testes", "pytest (backend)\nbuild do front", VERDE),
               ("2. imagem", "build e push no GHCR\ntags sha e latest\n(só em push)", VERDE),
               ("3. deploy", "só push na main com\nZONARI_DEPLOY_ATIVO=true\nenvironment producao", LAR),
-              ("health check", "curl /api/health\naté 10 tentativas,\n15 s de intervalo", VERDE)]
+              ("health check", "curl /api/health\naté 10 novas\ntentativas,\n15 s de intervalo", VERDE)]
     for i, (t, c, fc) in enumerate(etapas):
         x = 2 + i * 26
         caixa(ax, x, 5, 21, 17, "", fc)

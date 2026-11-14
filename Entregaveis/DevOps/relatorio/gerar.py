@@ -28,6 +28,7 @@ ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "I": ["ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"],
        "BI": ["arialbi.ttf", "DejaVuSans-BoldOblique.ttf", "LiberationSans-BoldItalic.ttf"]}
 ALT_MAX = 105  # altura máxima (mm) de uma imagem
+ALT_DIAGRAMA = 88  # diagrama da arquitetura: cabe na página da seção 2, sem deixar meia página em branco
 
 
 def _fonte(estilo):
@@ -103,7 +104,7 @@ def _imagem(pdf: Pdf, legenda: str, rel: str):
     if caminho.exists():
         from PIL import Image
         w, h = Image.open(caminho).size
-        alt = min(ALT_MAX, pdf.epw * h / w)
+        alt = min(ALT_DIAGRAMA if "arquitetura" in rel else ALT_MAX, pdf.epw * h / w)
         larg = alt * w / h
         if pdf.will_page_break(alt + 12):
             pdf.add_page()
