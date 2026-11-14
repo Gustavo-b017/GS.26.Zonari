@@ -1,17 +1,26 @@
-import { useEffect, useState, type FC } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Spinner, TabBar, type NomeIcone } from './design-system';
 import { useSessao } from './shared/sessao';
 import { EntrarScreen } from './features/identidade/EntrarScreen';
-import { PerfilScreen } from './features/identidade/PerfilScreen';
-import { MapaScreen } from './features/territorio/MapaScreen';
-import { CirculoScreen } from './features/circulo/CirculoScreen';
-import { CadastroCasaScreen } from './features/moradia/CadastroCasaScreen';
 import { ChatBot } from './features/ia/ChatBot';
 import { EnvioPosicao } from './features/localizacao/EnvioPosicao';
 
+const lazyTela = (carregar: () => Promise<Record<string, unknown>>, nome: string) =>
+  lazy(() => carregar().then((m) => ({ default: m[nome] as ComponentType<any> })));
+const PerfilScreen = lazyTela(() => import('./features/identidade/PerfilScreen'), 'PerfilScreen');
+const MapaScreen = lazyTela(() => import('./features/territorio/MapaScreen'), 'MapaScreen');
+const CirculoScreen = lazyTela(() => import('./features/circulo/CirculoScreen'), 'CirculoScreen');
+const CadastroCasaScreen = lazyTela(() => import('./features/moradia/CadastroCasaScreen'), 'CadastroCasaScreen');
+
+const Carregando = () => (
+  <div className="carregando">
+    <Spinner rotulo="Carregando" />
+  </div>
+);
+
 type Aba = 'mapa' | 'circulo' | 'perfil';
 
-const ABAS: { id: Aba; rotulo: string; icone: NomeIcone; Tela: FC }[] = [
+const ABAS: { id: Aba; rotulo: string; icone: NomeIcone; Tela: ComponentType }[] = [
   { id: 'mapa', rotulo: 'Mapa', icone: 'mapa', Tela: MapaScreen },
   { id: 'circulo', rotulo: 'Círculo', icone: 'circulo', Tela: CirculoScreen },
   { id: 'perfil', rotulo: 'Perfil', icone: 'perfil', Tela: PerfilScreen },
@@ -56,6 +65,7 @@ export function App() {
       <div className="shell">
         <div className="palco">
         <div className="conteudo">
+          <Suspense fallback={<Carregando />}>
           <CadastroCasaScreen
             atualizando={usuario.tem_casa}
             aoConcluir={() => {
@@ -63,6 +73,7 @@ export function App() {
             }}
             aoVoltar={() => irPara('perfil')}
           />
+          </Suspense>
         </div>
         <ChatBot />
         </div>
@@ -77,7 +88,9 @@ export function App() {
     <div className="shell">
       <div className="palco">
         <div className="conteudo">
-          <Tela />
+          <Suspense fallback={<Carregando />}>
+            <Tela />
+          </Suspense>
         </div>
         <ChatBot />
       </div>
