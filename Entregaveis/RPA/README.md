@@ -14,14 +14,16 @@ Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech,
 
 ## Checklist do aluno (em ordem)
 
+Todos os comandos rodam dentro de `Entregaveis/RPA` (`cd` até a pasta). Dependências do PDF: `pip install -r relatorio/requirements.txt`.
+
 0. Antes de rodar: `python robo/referencia/gerar_dados.py` (limpa a planilha), botão **Limpar base** no portal, xlsx fechado no Excel, extensão UiPath do Edge com acesso a URLs de arquivo.
 1. Abrir `robo/project.json` no UiPath Studio e rodar `Main.xaml` (passo a passo em `robo/GUIA_STUDIO.md`).
 2. Conferir o resultado com `robo/referencia/esperado/` (38 lidos, 18 aprovados ZN-0001..0018, 17 revisão, 3 duplicados, 0 falhas). Opcional: salvar o CSV exportado em `robo/evidencias/relatos_aprovados.csv` (entra no zip).
-3. Tirar os prints e salvar em `relatorio/prints/`: `studio_main.png`, `studio_navegador.png` (card Use Browser com Type Into/Click/Get Text), `execucao_portal.png` (portal com relatos e protocolos), `planilha_resultado.png` (colunas J e K preenchidas), `resumo_messagebox.png`, e o `assessment.png` (passo 4).
+3. Tirar os prints e salvar em `relatorio/prints/`: `studio_main.png`, `studio_navegador.png` (card Use Browser com Type Into/Click/Get Text), `execucao_portal.png` (portal com relatos e protocolos), `planilha_resultado.png` (colunas J e K preenchidas), `resumo_messagebox.png`, e o `assessment.png` (passo 4). A pasta `relatorio/prints/` já existe (vazia). Print do portal (`execucao_portal.png`) em viewport mobile (F12 do Edge, alternar dispositivo, 390 px de largura); os demais são de desktop. Nome exato, minúsculas e `.png`.
 4. Abrir `analise/assessment/process_assessment_zonari.xlsx` no Excel, conferir com `resultado_calculado.md` e salvar o print do resultado em `relatorio/prints/assessment.png`.
 5. Conferir os `.bpmn` no Bizagi ou bpmn.io e abrir o `onepager.pptx`.
 6. Gravar o vídeo seguindo `video/roteiro.md`, subir e criar `video/link.txt` (só a URL).
-7. `python relatorio/gerar.py` (dependências em `relatorio/requirements.txt`) e conferir o PDF: sem aviso vermelho de pendência.
+7. `python relatorio/gerar.py` e conferir `relatorio/relatorio.pdf`: sem aviso vermelho "PRINT PENDENTE" nem "PENDENTE" de vídeo. Rodar de novo sempre que um print ou o link mudar.
 8. `python empacotar.py` (falha dizendo o que falta; `--rascunho` ignora as faltas).
 9. Enviar `dist/RPA_Zonari_RM553076.zip` pela atividade do Teams (canal diferente das demais disciplinas), até 19/11/2026 às 23h55.
 

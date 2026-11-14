@@ -41,7 +41,7 @@ Dois processos do Zonari foram avaliados com os critérios de viabilidade da aul
 
 ## 4. Modelagem BPM (As-Is e To-Be)
 
-Os dois fluxos estão em BPMN 2.0 (`analise/bpm/as_is.bpmn` e `to_be.bpmn`, importáveis no Bizagi ou bpmn.io). Cada diagrama ocupa uma página em paisagem.
+Os dois fluxos estão em BPMN 2.0 (`analise/bpm/as_is.bpmn` e `to_be.bpmn`, para abrir no Bizagi ou bpmn.io). Cada diagrama ocupa uma página em paisagem.
 
 !![BPM As-Is: o moderador faz tudo à mão](../analise/bpm/as_is.png)
 
@@ -61,7 +61,7 @@ Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB), um único `Main.
 
 **Atividades usadas, e por quê só elas.** O trabalho só pode usar os componentes ensinados em aula, então o robô foi desenhado com esta lista fechada: Sequence, Assign, If / Else If, Use Excel File (Excel Process Scope), For Each Excel Row, Write Cell, Use Browser (Edge), Type Into, Click, Get Text e Message Box. Não há sub-workflows (Invoke Workflow), Try Catch, Retry Scope, Log Message, arquivos CSV nem Regex; expressões VB simples (`Trim`, `ToLower`, `Replace`, `Contains`, `Length`, `Double.TryParse`) fazem o resto.
 
-**Estrutura do `Main.xaml`** (árvore igual à vista em aula):
+**Estrutura do `Main.xaml`** (árvore do fluxo):
 
 ```
 Sequence (Main)
@@ -85,7 +85,7 @@ Sequence (Main)
 
 **Regras de triagem**, na ordem em que são avaliadas (o primeiro motivo que falha vence): relato já com status (pulado, o que torna a reexecução idempotente), texto curto (menos de 15 caracteres), bairro inválido (26 bairros, comparados em maiúsculas e sem acento), categoria inválida (6 categorias), coordenada inválida ou fora da caixa de São Paulo, possível dado pessoal no texto (menção a `cpf`, `telefone`, `whats`), palavra de alerta (termos agressivos, em respeito ao tom "atenção") e duplicado (mesmo bairro normalizado e mesmo texto em minúsculas de um relato já registrado). Duplicados recebem o status `DUPLICADO` e não são reenviados.
 
-**Resiliência, só com o permitido.** (1) Idempotência: o status na coluna J é a memória do robô e a planilha é salva a cada linha; reexecutar pula o que já foi feito e só refaz `FALHA NO ENVIO`. (2) Validação antes de digitar: as regras rodam antes de abrir o navegador. (3) Conferência do envio: o portal zera o protocolo a cada clique em Registrar, então protocolo vazio no Get Text vira `FALHA NO ENVIO`, refeita na próxima execução. (4) Propriedades das atividades de UI: `Timeout`, `ContinueOnError` e verificação (Verify) em Type Into, Click e Get Text.
+**Resiliência, só com o permitido.** (1) Idempotência: o status na coluna J é a memória do robô e a planilha é salva a cada linha; reexecutar pula o que já foi feito e só refaz `FALHA NO ENVIO` (comportamento checado na simulação; no Studio, a confirmar). (2) Validação antes de digitar: as regras rodam antes de abrir o navegador. (3) Conferência do envio: o portal zera o protocolo a cada clique em Registrar, então protocolo vazio no Get Text vira `FALHA NO ENVIO`, refeita na próxima execução. (4) Propriedades das atividades de UI: `Timeout`, `ContinueOnError` e verificação (Verify) em Type Into, Click e Get Text.
 
 **LGPD.** Nome, telefone e CPF ficam nas colunas B, C e D, que o robô nunca lê nem digita: o dado pessoal não sai da planilha. Relato cujo texto cita CPF ou telefone vai para `REVISAO: possivel dado pessoal` e não é enviado ao portal. Todos os dados de teste são fictícios (CPFs inválidos, telefones `(11) 90000-00NN`).
 
@@ -143,7 +143,7 @@ Riscos principais: baixo volume (usar Community, revisar no ponto de virada), mu
 
 ## 8. Limitações e próximos passos
 
-- O `Main.xaml` foi gerado por script e validado por parse XML, referências e simulação do fluxo contra as 38 linhas; a execução no Studio (seletores no Edge real) é comprovada pelos prints desta entrega.
+- O `Main.xaml` foi gerado por script e nunca foi aberto no UiPath Studio. Verificado: XML bem formado, prefixos e referências, variáveis, só atividades da lista, propriedades e enums contra os pacotes oficiais, expressões compiladas com VB real e o fluxo traduzido do XAML executado contra Excel e portal simulados (38 linhas, 0 divergências em relação a `regras.py`). O portal foi testado no Chromium (Playwright). Só a execução no Studio confirma: seletores no Edge real, atributo `Timeout` em segundos, `Excel.Sheet("x").Range(...)`, `Assign` em forma de atributo, `Double.TryParse` com variável por referência e carga do XAML no designer. Os prints do Studio e da execução (marcados PENDENTE) são a evidência dessa execução, a ser feita pelo aluno.
 - Por restrição didática (só componentes dados em aula), o robô não usa Try Catch, Retry Scope nem Log Message. Próximo passo de robustez: Retry Scope na abertura da planilha, Try Catch por relato e logs estruturados.
 - Volume, AHT e taxas de exceção e erro são estimativas do piloto; medir com o resumo da execução e recalcular o business case.
 - A heurística de dado pessoal (palavras-chave) não cobre todo texto livre, e a lista de palavras de alerta exige manutenção.
