@@ -64,11 +64,11 @@ python -m pipeline.cli dataset/amostra/enel_00_leve.jpg --texto --salvar-corrigi
 # 3) API + página de demonstração em http://localhost:8000
 python -m uvicorn api.main:app --port 8000
 
-# 4) Testes (19, ~10 s)
+# 4) Testes (21, ~10 s)
 python -m pytest -q
 
 # 5) Métricas sobre o dataset (-> resultados/metricas.json, metricas.md, exemplos/*.png) e ablação do pré-processamento
-#    (a ablação leva ~8 min)
+#    (a ablação leva ~6 min)
 python -m avaliacao.rodar
 python -m avaliacao.ablacao
 
@@ -97,7 +97,7 @@ Consumido pelo **MVP Zonari** em produção: o backend (`app/backend/zonari_api/
 
 | Método e rota | Entrada | Saída |
 |---|---|---|
-| `POST /comprovantes/ocr` | `multipart` com `imagem` (JPG/PNG, até 10 MB); `?texto_bruto=true` opcional | `empresa`, `tipo_documento`, `confianca_empresa`, `endereco_titular{logradouro,numero,complemento,bairro,cidade,uf,cep}`, `confianca_endereco`, `erros_validacao[]`, `cep_consistente` (CEP bate com o logradouro na tabela), `candidatos[]`, `conf_ocr_media`, `perspectiva{corrigida,metodo,cantos,deskew_graus}`, `imagem_corrigida_base64`, `revisao_reforcada` (confiança < 0,70 ou campo obrigatório vazio, bairro incluso), `aviso` (diz qual campo/motivo), `texto_bruto` (só com `?texto_bruto=true`). Erros: 413 (> 10 MB), 422 (não é imagem) |
+| `POST /comprovantes/ocr` | `multipart` com `imagem` (JPG/PNG, até 10 MB); `?texto_bruto=true` opcional | `empresa`, `tipo_documento`, `confianca_empresa`, `endereco_titular{logradouro,numero,complemento,bairro,cidade,uf,cep}`, `confianca_endereco`, `erros_validacao[]`, `cep_consistente` (CEP bate com o logradouro na tabela), `candidatos[]`, `conf_ocr_media`, `perspectiva{corrigida,metodo,cantos,deskew_graus}`, `imagem_corrigida_base64`, `revisao_reforcada` (confiança < 0,70 ou campo obrigatório vazio, bairro incluso), `aviso` (diz qual campo/motivo), `texto_bruto` (só com `?texto_bruto=true`). Erros: 413 (> 10 MB ou > 25 megapixels), 422 (não é imagem) |
 | `POST /comprovantes/confirmar` | JSON com o endereço confirmado/corrigido + `origem` (`ocr_confirmado`, `ocr_corrigido`, `digitado`) | `endereco` normalizado, `origem`, `lat`, `lng`, `h3_index`, `h3_resolucao`, `hexagono[]`, `geocodificacao{fonte,nivel}`, `morador_verificavel`. Erros **422** `{codigo, erros[]}`: `endereco_invalido` (formato de CEP/UF/número) ou `endereco_nao_localizado` (fora da tabela, CEP sem logradouro semelhante, ou cidade/UF diferentes de São Paulo/SP) |
 | `GET /health` | - | `{"status":"ok"}` |
 
@@ -119,4 +119,4 @@ nível de rua, OCR sensível a foto muito borrada/cortada, 1 layout por empresa 
 - Enviar: link público do repositório (raiz) + `relatorio/relatorio.pdf` (regerar: `python -m relatorio.gerar` aqui dentro).
 - Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
 - Pacote: `python scripts/preparar_entrega.py Visão.Computacional` (na raiz do repo) monta o pacote em `Pre.Entrega/Visão.Computacional/` e recusa se faltar artefato.
-- Pendências: nenhuma conhecida; limitações ficam na seção anterior.
+- Pendências: o MVP ainda não usa `origem` no score dos relatos (ver §6 do relatório); limitações medidas na seção anterior.
