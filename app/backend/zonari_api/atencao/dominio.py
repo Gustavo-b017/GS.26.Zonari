@@ -18,7 +18,10 @@ _DADO_PESSOAL = (
     re.compile(r"\b(?:\(?\d{2}\)?\s?)?\d{4,5}-?\d{4}\b"),  # telefone
     re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+"),  # e-mail
     re.compile(r"\b[A-Z]{3}-?\d[A-Z0-9]\d{2}\b", re.IGNORECASE),  # placa
-    re.compile(r"\b(?:arroba|at)\b.*?(?:\bponto\s+com\b|\bcom\.br\b)", re.IGNORECASE),  # e-mail por extenso
+    re.compile(r"\b(?:arroba|at)\b.*?(?:\b(?:ponto|dot)\s+com\b|\bcom\.br\b)", re.IGNORECASE),  # e-mail por extenso
+    re.compile(r"\b(?:ponto|dot)\s+com\b|[\[(]\s*(?:at|dot|arroba|ponto)\s*[\])]", re.IGNORECASE),  # domínio/[at] ofuscado
+    # telefone por extenso: 8+ palavras-dígito seguidas; "nove horas" passa
+    re.compile(r"(?:\b(?:zero|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove)\b[\s,.\-]*){8,}", re.IGNORECASE),
 )
 _SEPARADORES = re.compile(r"[\s.\-/()]")
 _SEQUENCIA_DIGITOS = re.compile(r"\d{10,11}")  # telefone (10-11) ou CPF (11) já sem pontuação

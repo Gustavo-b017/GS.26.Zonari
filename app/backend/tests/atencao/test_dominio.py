@@ -29,10 +29,17 @@ def test_descricao_recusa_dado_pessoal(texto):
         dominio.validar_descricao(texto)
 
 
-@pytest.mark.parametrize("texto", ["ligue 11 98888 7777", "123 456 789 10", "fulano arroba gmail ponto com"])
+@pytest.mark.parametrize("texto", ["ligue 11 98888 7777", "123 456 789 10", "fulano arroba gmail ponto com",
+    "fulano arroba gmail dot com", "fulano [at] gmail [dot] com", "fulano (at) gmail", "me chama no zap nove nove oito sete seis cinco quatro três dois um",
+    "onze nove oito oito oito sete sete sete sete"])
 def test_descricao_recusa_pii_disfarcada(texto):
     with pytest.raises(ValueError):
         dominio.validar_descricao(texto)
+
+
+@pytest.mark.parametrize("texto", ["poste apagado desde as nove horas", "duas casas sem luz", "um dois três postes apagados", "ponto comercial escuro"])
+def test_descricao_falso_positivo_aceita(texto):
+    assert dominio.validar_descricao(texto) == texto
 
 
 def test_descricao_sem_pii_aceita():
