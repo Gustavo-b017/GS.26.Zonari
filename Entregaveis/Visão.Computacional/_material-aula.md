@@ -1,7 +1,7 @@
 # Briefing — material de Visão Computacional (FIAP 4ESPR, prof. Wilians Souza)
 
-Origem (somente leitura): material de aula `05_FIAP/inteligencia.artificial/visao.computacional` (fora do repo)
-Extraído em 2026-11-09. Caminhos abaixo são relativos a essa origem.
+Origem: material de aula da disciplina, fora do repo (somente leitura).
+Extraído em 2026-11-09. Nomes de pastas e arquivos abaixo são relativos a esse material.
 
 ## 0. Enunciado da GS
 
@@ -18,15 +18,6 @@ Extraído em 2026-11-09. Caminhos abaixo são relativos a essa origem.
 Regras gerais da GS (seção 3 do mesmo doc): entrega até **19/11/2026 23h55** no portal da disciplina; **um integrante envia** por disciplina; equipe até 5 alunos da mesma turma; **repositórios e links públicos e funcionando durante a correção** (correção em até 1 semana após o encerramento); 14 pontos por disciplina.
 
 Princípios de engenharia do produto (seção 2, valem para todas): dados de verdade ou **simulados com geração justificada e documentada**; LGPD by design (dados pessoais minimizados, credenciais fora do código); IA responsável (manter pessoa no circuito nas decisões que afetam o cidadão, ou seja, a confirmação do usuário); reprodutível (README e requirements).
-
-### Divergências entre o resumo do usuário e o enunciado oficial
-
-1. **Falta no resumo:** "identifique automaticamente o documento" (detectar de qual empresa/tipo de fatura é a imagem). Precisa de etapa própria.
-2. **Gabarito:** o oficial pede documentos sintéticos **com gabarito**; o resumo só diz "sem dado pessoal real". Os testes precisam comparar a extração com um gabarito.
-3. **Uso no MVP:** o oficial exige que o endereço seja "utilizado pelo MVP" e que o PDF explique essa utilização. O resumo omite; é parte da pontuação de Integração (3).
-4. **Três empresas "escolhidas pelo grupo":** Enel, Sabesp e Claro são exemplos ("por ex."), não obrigação.
-5. **Confirmação/correção do usuário** e **PDF com técnicas, métricas, limitações** conferem com o oficial; o oficial acrescenta "utilização do endereço no MVP".
-6. **Pontuação e prazo** conferem (3+4+3+3+1 = 14). Prazo 19/11/2026 23h55 vem da regra geral.
 
 ## 1. Mapa do material
 
@@ -76,53 +67,16 @@ Faces: Haar Cascade (`.xml`), dlib HOG e landmarks 5/68 pontos, MediaPipe (malha
 
 **Métricas ensinadas:** só a `conf` por palavra do Tesseract (exemplo de limiar: 70%) e confiança média. Não há acurácia, precisão, recall, CER ou F1 no material (grep em notas, código e slides extraídos não achou nenhum). Para o PDF da GS, métricas de extração contra gabarito terão de ser definidas por conta própria.
 
-**Limitação relevante para a GS:** o código da aula usa **coordenadas fixas** para os quatro cantos (`origem = [[545,198],[1063,251],[168,870],[999,1036]]`). O enunciado do CP1 proíbe coordenadas pré-definidas, e o slide sugere detectar o documento por Canny + `findContours`. Para três empresas com layouts diferentes, a detecção automática dos cantos é necessária e não está pronta no material.
+**Limitação relevante para a GS:** o material usa **coordenadas fixas** para os quatro cantos do documento nas práticas de perspectiva. O enunciado do CP1 proíbe coordenadas pré-definidas, e o slide sugere detectar o documento por Canny + `findContours`. Para três empresas com layouts diferentes, a detecção automática dos cantos é necessária e não está pronta no material.
 
-## 3. Trechos de código-padrão do professor (curtos, para seguir o estilo)
+## 3. Técnicas das práticas da aula
 
-Perspectiva (`perspectiva.ocr/pratica.perspectiva.rotacao.nota.fiscal.py`):
-```python
-origem = np.float32([[545,198],[1063,251],[168,870],[999,1036]])  # sup-esq, sup-dir, inf-esq, inf-dir
-largura, altura = 620, 965
-destino = np.float32([[0,0],[largura-1,0],[0,altura-1],[largura-1,altura-1]])
-M = cv2.getPerspectiveTransform(origem, destino)
-corrigida = cv2.warpPerspective(imagem, M, (largura, altura))
-```
-
-Pré-processamento antes do OCR (`perspectiva.ocr/preparo.de.imagem.para.ocr.md`):
-```python
-cinza = cv2.cvtColor(corrigida, cv2.COLOR_BGR2GRAY)
-_, binaria = cv2.threshold(cinza, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-texto = pytesseract.image_to_string(binaria, lang="por")
-```
-
-OCR com confiança por palavra (`perspectiva.ocr/pratica.ocr.tesseract.completo.py`, trecho):
-```python
-dados = pytesseract.image_to_data(imagem, lang="por", output_type=pytesseract.Output.DICT)
-for i in range(len(dados["text"])):
-    palavra = dados["text"][i].strip()
-    if not palavra: continue
-    confianca = float(dados["conf"][i])
-    if confianca < 0: continue          # bloco sem texto
-    # ... confianca < 70 -> palavra suspeita
-```
-
-Contornos e caixas (`contornos.medicoes/pratica.mascara.contornos.medicoes.completo.py`, trecho):
-```python
-contornos, _ = cv2.findContours(mascara, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-for contorno in contornos:
-    area = cv2.contourArea(contorno)
-    x, y, w, h = cv2.boundingRect(contorno)
-    retangulo = cv2.minAreaRect(contorno); pontos = cv2.boxPoints(retangulo).astype(int)
-```
-
-Otsu para máscara de peça (`classificador.svm/pratica.treinamento.classificador.svm.py`):
-```python
-_, mascara = cv2.threshold(cinza, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-if mascara[0, 0] == 255: mascara = cv2.bitwise_not(mascara)   # peça branca, fundo preto
-```
-
-Estilo: português nos comentários e nomes (`imagem`, `texto`, `caminho_saida`), blocos separados por comentários `# ----`, caminhos de tesseract testados numa lista com `for ... else: raise FileNotFoundError`, e `cv2.imshow` + `waitKey(0)` nos scripts.
+- **Correção de perspectiva:** escolhem-se os quatro cantos do documento e aplica-se uma transformação de perspectiva para um retângulo de tamanho fixo.
+- **Pré-processamento para OCR:** conversão para cinza, limiarização (Otsu), filtro de mediana e ajuste de brilho/contraste (CLAHE), com comparação entre versões.
+- **Segmentação por cor:** máscara em HSV, operações morfológicas (erosão, dilatação, abertura, fechamento) e medição de contornos (área, caixa delimitadora, retângulo mínimo).
+- **Bordas e retas:** Canny, Sobel/Laplaciano e transformada de Hough (retas e círculos).
+- **OCR:** Tesseract via pytesseract, em texto corrido ou palavra a palavra com confiança por palavra e limiar para marcar palavras suspeitas.
+- **Classificação simples:** SVM com uma única feature (circularidade), modelo salvo e carregado com joblib.
 
 ## 4. Ambiente usado em aula
 
