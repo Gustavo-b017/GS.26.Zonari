@@ -92,7 +92,7 @@ As 45 imagens do dataset completo são ignoradas pelo git e regeneradas pelo pas
 
 ## Contrato HTTP
 
-Hoje consumido pela **página de demonstração da própria API** (`/`: upload, confirmação, hexágono). O MVP Zonari (React + Supabase) ainda não existe; ele consumirá este mesmo contrato (próximo passo, ver §6 do relatório).
+Consumido pelo **MVP Zonari** em produção: o backend (`app/backend/zonari_api/moradia/`) chama a Visão por dentro do container em `POST /api/casa/ocr` e `POST /api/casa/confirmar` (ver §6 do relatório). A página `/` desta API é uma demonstração standalone do mesmo fluxo.
 
 
 | Método e rota | Entrada | Saída |
@@ -101,11 +101,11 @@ Hoje consumido pela **página de demonstração da própria API** (`/`: upload, 
 | `POST /comprovantes/confirmar` | JSON com o endereço confirmado/corrigido + `origem` (`ocr_confirmado`, `ocr_corrigido`, `manual`) | `endereco` normalizado, `origem`, `lat`, `lng`, `h3_index`, `h3_resolucao`, `hexagono[]`, `geocodificacao{fonte,nivel}`, `morador_verificavel`. Erros **422** `{codigo, erros[]}`: `endereco_invalido` (formato de CEP/UF/número) ou `endereco_nao_localizado` (fora da tabela, CEP sem logradouro semelhante, ou cidade/UF diferentes de São Paulo/SP) |
 | `GET /health` | - | `{"status":"ok"}` |
 
-Documentação interativa em `/docs`. A imagem nunca é persistida. Plano para o MVP (não implementado): gravar só `h3_index` e `origem` em `moradores`.
+Documentação interativa em `/docs`. A imagem nunca é persistida. No MVP, a confirmação grava na tabela `casas` o `h3`, `lat`, `lng` e `origem` (ver §6 do relatório).
 
 ## LGPD, IA responsável, acessibilidade
 
-- Minimização: a imagem é decodificada em memória e descartada; nada vai a disco ou a log. O plano para o MVP é guardar o hexágono, não o endereço completo nem o documento.
+- Minimização: a imagem é decodificada em memória e descartada; nada vai a disco ou a log. No MVP, o que fica gravado é o hexágono (com lat/lng) e a origem, não o endereço completo nem o documento.
 - Humano no circuito: o OCR **sugere**; só `/comprovantes/confirmar` produz um hexágono, e só com endereço validado pelo usuário.
 - Sem rede por padrão: geocodificação usa tabela local de 42 logradouros; fora dela o endereço é recusado (`endereco_nao_localizado`, 422), mesmo digitado à mão. Em produção, ative o geocodificador (Nominatim ou serviço pago com CEP). O fallback Nominatim (`ZONARI_NOMINATIM=1`) envia só logradouro, número, cidade e UF, com User-Agent genérico `zonari-gs-ocr`.
 - Página de demonstração: rótulos associados, foco visível, navegação por teclado, região `aria-live` e contraste AA.

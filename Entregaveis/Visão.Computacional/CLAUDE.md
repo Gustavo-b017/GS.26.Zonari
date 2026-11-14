@@ -28,7 +28,8 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 - API não persiste imagem (LGPD): não adicionar gravação em disco/log da foto. `confirmar` é a única rota que gera hexágono (humano no circuito).
 - Tesseract: `ocr.configurar()` acha o `.exe` no Windows e usa `tessdata/por.traineddata` do repo (o instalador só traz `eng`).
 - `processar()` devolve `intermediarios` (imagem pré-processada, palavras do OCR) só para `avaliacao/etapas.py`; a API faz `pop` dele. `robustez.parametrizado` precisa restaurar `layouts`/`comum`/`foto.NIVEIS` (testado): o dataset versionado tem de continuar byte-idêntico.
-- Integração: o MVP React+Supabase NÃO existe; o contrato é consumido só pela página `/` da API. Não afirmar o contrário em doc/PDF.
+- Integração real: `app/backend/zonari_api/moradia/infra.py` importa `pipeline.executar.processar`, `pipeline.validar` e `geo.geocodificar` (caminho via `VISAO_PATH`; no container, `/app/visao`, copiado pelo `app/Dockerfile`). Mudar assinatura ou chaves de retorno desses módulos quebra `/api/casa/ocr` e `/api/casa/confirmar` do MVP (testes em `app/backend/tests/moradia/`). A casa grava `h3`, `lat`, `lng`, `origem`; a imagem não.
+- A `api/` desta pasta é a demonstração standalone; o MVP em produção usa o adaptador acima, não a `api/`.
 - Limite de 300 linhas por arquivo (teto 500).
 
 ## Pendências reais
