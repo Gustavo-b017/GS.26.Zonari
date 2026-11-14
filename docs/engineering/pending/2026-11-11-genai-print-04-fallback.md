@@ -15,4 +15,6 @@ Status: aberto · levantado em 2026-11-11
 
 **Como fechar.** No diretório `Entregaveis/IA.Generativa`, com chave configurada: `python -m evidencias.prints 04_aviso_anonimizacao`. Conferir que o print mostra `Origem: modelo`; se não, manter o pendente.
 
+**Tentativa em 2026-11-13.** `python -m evidencias.prints 04_aviso_anonimizacao` (3 tentativas): `origem=fallback` (429 do `google/gemma-4-26b-a4b-it:free` e resposta vazia do `nvidia/nemotron-3.5-super-vl:free`). PNG não substituído; segue o de 12/11.
+
 **Dono.** Equipe de IA Generativa.

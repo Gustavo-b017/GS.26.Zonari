@@ -7,7 +7,7 @@ Componente de **Generative AI for Engineering** (prof. Reinaldo Ramos) da Global
 
 Integrante: **Gustavo Bezerra Assumção, RM 553076** (projeto solo). Repositório: https://github.com/Gustavo-b017/GS.26.Zonari (pasta `Entregaveis/IA.Generativa`). Prazo: 19/11/2026.
 
-> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo. Prints reais do terminal da CLI (7 PNGs) e do app integrado (2 PNGs, 08 e 10; o print de chat com resposta e fontes está pendente: cota diária do OpenRouter esgotada em 12/11/2026), todos em viewport mobile 390px, em [`evidencias/prints/`](evidencias/prints/), na seção 7.
+> **Estado das evidências.** Testes automatizados (83, HTTP mockado) em [`evidencias/testes.txt`](evidencias/testes.txt). Chamadas **reais** ao OpenRouter, geradas por `python -m evidencias.gerar`: bot e avisos em 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)) e avisos em 11/11/2026, duas rodadas ([`_1`](evidencias/execucao_2026-11-11_avisos_1.md) e [`_2`](evidencias/execucao_2026-11-11_avisos_2.md)). Execuções **parciais** (ver seção 7); somadas as rodadas de 11/11, os 4 hexágonos têm resposta real de modelo. Exemplos marcados como **mock** (testes) ou **determinístico** (template em código) não são de modelo. Prints reais do terminal da CLI (7 PNGs) e do app integrado (3 PNGs: 08, 09 e 10), todos em viewport mobile 390px, em [`evidencias/prints/`](evidencias/prints/), na seção 7. Exceção: o print 04 (aviso com anonimização) segue em fallback (cota/429 em 13/11/2026); é o único pendente de regeração.
 
 ## 1. Problema
 
@@ -232,18 +232,20 @@ Gerados por `python -m evidencias.prints` (cada comando roda de verdade; a saíd
 2. ![Modelos](evidencias/prints/02_modelos.png)
    `python -m zonari_ia modelos`: catálogo `:free` vigente, com contexto e `response_format` de cada um.
 3. ![Aviso moderado](evidencias/prints/03_aviso_moderado.png)
-   Hexágono 2 em 12/11/2026: cota diária dos modelos free do OpenRouter esgotada (429, `free-models-per-day`), então saiu `origem=fallback`, `publicavel=False`. Resposta real de modelo a esse hexágono: [`execucao_2026-11-11_avisos_1.md`](evidencias/execucao_2026-11-11_avisos_1.md).
+   Hexágono 2 em 13/11/2026: `origem=modelo`, `publicavel=True` (modelo `nvidia/nemotron-3.5-super-vl:free`). Na cota esgotada de 12/11 tinha saído fallback; resposta real anterior: [`execucao_2026-11-11_avisos_1.md`](evidencias/execucao_2026-11-11_avisos_1.md).
 4. ![Aviso com anonimização](evidencias/prints/04_aviso_anonimizacao.png)
    Hexágono 3, também `origem=fallback` (429): mostra a contagem de dado pessoal removido antes do envio e os motivos de moderação. Resposta de modelo a esse hexágono: [`execucao_2026-11-11_avisos_2.md`](evidencias/execucao_2026-11-11_avisos_2.md).
 5. ![Pergunta](evidencias/prints/05_pergunta.png)
-   `pergunta` em 12/11/2026 (ver o próprio print: resposta do modelo ou fallback por 429 da cota diária).
+   `pergunta` em 13/11/2026: resposta real do modelo, com fonte `04-erros-comuns.md#endereco_nao_localizado`.
 6. ![Chat](evidencias/prints/06_chat.png)
-   `chat` com 2 perguntas: a do círculo de proteção caiu no fallback por 429; a fora do escopo devolve "não sei" sem chamar o modelo (`tentativas=0`).
+   `chat` em 13/11/2026 com 2 perguntas: a do círculo de proteção veio do modelo com fontes; a fora do escopo devolve "não sei" sem chamar o modelo (`tentativas=0`).
 7. ![Erro sem chave](evidencias/prints/07_erro_sem_chave.png)
    Sem `OPENROUTER_API_KEY`: erro controlado `LLM: OPENROUTER_API_KEY ausente`.
 8. ![App: aviso do hexágono](evidencias/prints/08_app_aviso_hexagono.png)
    Sheet do hexágono no app integrado (390px) com o resumo por IA publicado.
-9. ![App: chat sem resposta](evidencias/prints/10_app_chat_sem_resposta.png)
+9. ![App: chat com resposta e fontes](evidencias/prints/09_app_chat_resposta_fontes.png)
+    Chat do app integrado (390px) em 13/11/2026: resposta real do modelo com `Fontes: Privacidade do círculo`. Banco local SQLite isolado, usuário de teste.
+10. ![App: chat sem resposta](evidencias/prints/10_app_chat_sem_resposta.png)
     Pergunta fora da base: o bot não encontra trecho relevante e não chama o modelo.
 
 **Execução real de 10/11/2026 ([`evidencias/execucao_2026-11-10.md`](evidencias/execucao_2026-11-10.md)), sem edição à mão.** Resultado parcial: o `gemma-4-31b` e o `gemma-4-26b` devolveram 429 (limite de taxa dos modelos free) e `SSLError` intermitente na maior parte das tentativas; quem respondeu foi o fallback `nvidia/nemotron-3.5-super-vl:free` (e o `gemma-4-31b` em 1 resposta do bot).
@@ -313,6 +315,7 @@ Abaixo, o que é verificável sem chave.
 - **Humano no circuito:** aviso com sinal de risco (dado pessoal, alarmismo, injection, falha do modelo) **não é publicado**; precisa de revisão. A IA sugere, a pessoa decide.
 - **Viés de quem reporta:** bairros com mais uso do app geram mais relatos; o volume sozinho não define "elevado" (exige BO + relatos) e o aviso deixa claro o que veio de cada fonte. Não elimina o viés; é uma mitigação.
 - **Custo, latência e limites:** modelos `:free` custam zero, mas têm limite de taxa; o backoff tem teto (1+2+4 s por modelo) e o fallback evita travar a interface.
+- **Não avaliado (limitação declarada):** não houve avaliação formal de viés (por bairro, faixa de renda, gênero ou idioma/regionalismo) das saídas do modelo; não há métrica de acerto da anonimização em nomes próprios (só padrões estruturados: e-mail, telefone, CPF, placa, número de endereço); não houve validação das recomendações com moradores; os BOs são fictícios, então nenhuma correlação real foi medida. Todas as salvaguardas acima são de código e de teste, não de auditoria de viés.
 
 ### ODS (obrigatório no enunciado geral)
 

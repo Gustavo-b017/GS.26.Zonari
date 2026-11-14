@@ -23,7 +23,7 @@ Bot: `recuperacao` (seções `##` de `base_conhecimento/*.md`, id `arquivo.md#Se
 - `response_format` é opcional (recusa 4xx => repete sem e `llm.SEM_RESPONSE_FORMAT` lembra o modelo no processo; testes limpam o set no conftest); a garantia é Pydantic. Modelos padrão existem no catálogo (10/11/2026) e foram exercitados com chave; os free dão 429/`SSLError` com frequência.
 - Chave só por env/`.env` (ignorado). Nunca imprimir/gravar. Limite de 300 linhas por arquivo (teto 500).
 
-- Todos os prints de evidência (CLI e app) em viewport mobile (390px). `evidencias/prints/`: 01-07 CLI, 08 e 10 app integrado (aviso do hexágono, chat sem resposta). Pendente: 09 (chat com resposta e fontes), bloqueado pela cota diária free do OpenRouter (50/dia, reseta 00:00 UTC); 03-06 de 12/11 saíram em fallback pelo mesmo motivo, regerar com `python -m evidencias.prints 03_aviso_moderado 05_pergunta 06_chat 04_aviso_anonimizacao` quando a cota voltar.
+- Todos os prints de evidência (CLI e app) em viewport mobile (390px). `evidencias/prints/`: 01-03 e 05-07 CLI; 03, 05 e 06 com resposta real de modelo em 13/11/2026; 08, 09 e 10 app integrado (aviso do hexágono; chat com resposta e fontes; chat sem resposta). Pendente: 04 (aviso com anonimização) segue em fallback (429/resposta vazia dos free em 13/11); o PNG é o de 12/11, mantido porque a regeração não deu resposta de modelo. Regerar com `python -m evidencias.prints 04_aviso_anonimizacao` e só substituir se sair `origem=modelo`. O 09 foi tirado com o app local (`app/backend`, SQLite isolado via `DATABASE_URL`, usuário de teste, uvicorn porta 8799), sem editar `app/`.
 
 ## Pendências reais
 
