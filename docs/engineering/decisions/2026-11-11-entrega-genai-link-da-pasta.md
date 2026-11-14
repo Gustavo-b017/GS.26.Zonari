@@ -12,3 +12,5 @@
 - `Entregaveis/IA.Generativa/evidencias/prints.py:20,28,81`: cenários de print e filtro por nome de cenário.
 - `Entregaveis/IA.Generativa/evidencias/prints/`: 01 a 07 (`.png`).
 - Ressalva: o print `04_aviso_anonimizacao.png` mostra fallback; ver `docs/engineering/pending/2026-11-11-genai-print-04-fallback.md`.
+
+**Nota.** [CONFIRMADO 2026-11-14 pelo enunciado do portal] A entrega é o link do repositório GitHub (`docs/oficial/genai-enunciado-portal.md`), com 5 itens: modelo via API, prompts, saída estruturada com tratamento de falhas, README com 5 seções e evidências de execução. O repositório precisa estar público. Prazo 19/11 às 23h59; 10 pontos.

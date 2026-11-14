@@ -131,6 +131,8 @@ Aviso oficial na página: **"Por favor, entre em contato diretamente com o Reina
 | Entregáveis | TBD |
 | Formato, entrega e avaliação | TBD |
 
+**[NOTA 2026-11-14]** O enunciado do portal foi colado pelo dono e está em `genai-enunciado-portal.md` (10 pontos, prazo 19/11 23h59, link do repositório GitHub). O `TBD` abaixo vem do PDF v3 e foi mantido.
+
 **[NOTA]** GenAI continua **indefinido** no v3: sem pontuação detalhada, entregável, formato ou canal. Só vale a regra geral (14 pontos, 19/11 23h55, portal da disciplina, um envio por equipe).
 
 ### 4.2 Big Data Architecture & Data Integration — Disciplina 2 de 7 (Dados)
