@@ -58,7 +58,7 @@ $env:ZONARI_FONTE = "ssp"; $env:ZONARI_SSP_ANOS = "2025"; .venv\Scripts\python -
 | exportar | top N hexágonos (padrão 10) em JSON no formato de `IA.Generativa/dados/` |
 | exportar_app | CSV da semente do mapa do MVP: `data/exportacao/app/hexagonos.csv` (uma linha por hexágono com `indice_atencao_12m > 0`; colunas `h3,score,nivel_atencao,bos_12m,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`; `score` = percent_rank de `indice_atencao_12m` (BOs + relatos em 365 dias) sobre todos os hexágonos, 4 casas, 0..1; `nivel_atencao` pelos mesmos cortes sobre esse score; `bos_*` na mesma janela de 12 meses). Sem logradouro, número nem lat/lon. Task final da DAG |
 
-Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exportar_app`. A cópia commitada ainda vem da amostra (978 hexágonos; o portal da SSP estava fora do ar em 11/11/2026). A execução `ssp_todos_9` (SSP voltou em 14/11/2026) gerou 9.297 hexágonos, mas a troca da semente depende de decisão do dono do app: o teste `app/backend/tests/territorio/test_api.py::test_carregar_semente_idempotente` fixa 978 (ver `docs/engineering/pending/2026-11-11-dados-ssp-completos.md`).
+Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exportar_app`. A cópia commitada vem da execução real `ssp_todos_10` (14/11/2026): 9.297 hexágonos e 371.806 BOs na janela; o teste `test_carregar_semente_idempotente` compara com as linhas do CSV, então não fixa a contagem.
 
 `indice_atencao` = BOs + relatos dos últimos 90 dias (relativos à maior data de BO); `indice_atencao_12m` = o mesmo em 365 dias (semente do app; as colunas de 90 dias continuam na gold). `nivel_atencao`: `elevado` no top 10% (percent_rank >= 0.9), `moderado` >= 0.5, `baixo` no resto e nos hexágonos sem ocorrência recente. Vocabulário de "atenção", nunca "perigo".
 
@@ -135,4 +135,3 @@ flowchart LR
 - Enviar: link do repositório (raiz) + `relatorio/relatorio.pdf` (diagrama de arquitetura e dicionário de dados).
 - Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
 - Pacote: `python scripts/preparar_entrega.py Dados` (na raiz do repo) monta o pacote em `Pre.Entrega/Dados/` e recusa se faltar artefato. O PDF vem da execução vigente (`evidencias/execucao_2026-11-14.md`): regerar o PDF exige `data/` de uma execução `ssp` (ver os comandos acima).
-- Pendência: trocar a semente do app pela execução real (`docs/engineering/pending/2026-11-11-dados-ssp-completos.md`).

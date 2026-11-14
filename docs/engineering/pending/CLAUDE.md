@@ -2,9 +2,6 @@
 
 Questões abertas: falta o dono decidir ou falta construir. Cada arquivo traz o estado atual com `path:linha`, por que importa, as opções, o caminho provável, como fechar e o dono. Ao fechar: decisão vai para `decisions/` (se tiver valor próprio) ou some; o arquivo sai desta pasta.
 
-Dados:
-- **2026-11-11-dados-ssp-completos.md** — portal da SSP fora do ar; a semente do app veio da amostra (978 hexágonos, 12 meses).
-
 Visão e IA:
 - **2026-11-11-geocodificacao-42-logradouros.md** — a Visão localiza só 42 logradouros; fora disso o morador usa o pin manual.
 
