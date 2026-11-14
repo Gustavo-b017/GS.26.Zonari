@@ -1,9 +1,10 @@
 """Calcula o business case e gera business_case.md + onepager.pptx (a partir do modelo oficial da aula).
 
-Uso: python gerar.py [caminho_do_modelo.pptx]   (requer python-pptx)
+Uso: python gerar.py [caminho_do_modelo.pptx]  (ou variável ZONARI_MODELO_ONEPAGER; requer python-pptx)
 Premissas ficam todas em P; mudou premissa, rode de novo.
 """
 import copy
+import os
 import sys
 from pathlib import Path
 
@@ -11,8 +12,7 @@ from pptx import Presentation
 from pptx.util import Pt
 
 AQUI = Path(__file__).parent
-MODELO = (r"G:\Outros computadores\Platinum Notebook\Conhecimentos\05_FIAP\gestao.de.software"
-          r"\automacao.robotica.de.processos\business.case.roi\case.onepager.business.case.pptx")
+MODELO = os.environ.get("ZONARI_MODELO_ONEPAGER")  # modelo oficial da aula (fora do repo)
 
 P = dict(
     relatos_dia=80, aht_min=4, dias_ano=260,          # premissas de mercado/piloto (confirmar com o autor)
@@ -215,8 +215,11 @@ def preencher_ppt(r, modelo):
 
 
 if __name__ == "__main__":
+    modelo = sys.argv[1] if len(sys.argv) > 1 else MODELO
+    if not modelo:
+        sys.exit("Informe o modelo oficial (one-pager .pptx) como argumento ou em ZONARI_MODELO_ONEPAGER.")
     res = calcular()
     (AQUI / "business_case.md").write_text(md(res), encoding="utf-8")
-    preencher_ppt(res, sys.argv[1] if len(sys.argv) > 1 else MODELO)
+    preencher_ppt(res, modelo)
     print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in res.items() if k not in ("A", "B", "virada", "s60")})
     print(res["A"]); print(res["B"]); print(res["virada"]); print(res["s60"])

@@ -9,7 +9,7 @@ Análise da disciplina de RPA para o processo "Triagem de relatos de moradores" 
 - `diagnostico_rpa_vs_api.md`: matriz de critérios, triagem (RPA, tática: o portal é nosso e o backend futuro a substitui) x download SSP-SP (HTTP).
 
 ## Regenerar
-Python com openpyxl, python-pptx e matplotlib. `python assessment/preencher.py`, `python bpm/desenhar.py`, `python business_case/gerar.py`. Os modelos .xlsx/.pptx de origem ficam no material de aula (caminho padrão nos scripts; aceita outro como argumento).
+Python com openpyxl, python-pptx e matplotlib. `python assessment/preencher.py`, `python bpm/desenhar.py`, `python business_case/gerar.py`. Os modelos .xlsx/.pptx de origem ficam no material de aula, fora do repo: passar como argumento ou nas variáveis `ZONARI_MODELO_ASSESSMENT` / `ZONARI_MODELO_ONEPAGER` (sem modelo, o script avisa e sai).
 
 ## O que quebra
 - Resposta do assessment diferente do texto exato de uma opção do Scorecard dá #N/A (o script aborta antes).

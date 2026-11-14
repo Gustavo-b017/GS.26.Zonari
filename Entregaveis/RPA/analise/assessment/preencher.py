@@ -1,11 +1,12 @@
 """Preenche a cópia do modelo oficial (Process Assessment Tool) e calcula o resultado em Python.
 
-Uso: python preencher.py [caminho_do_modelo.xlsx]
+Uso: python preencher.py [caminho_do_modelo.xlsx]  (ou variável ZONARI_MODELO_ASSESSMENT)
 
 Por que XML direto e não openpyxl.save: o modelo tem listas suspensas (dataValidation x14)
 que o openpyxl descarta ao salvar. Aqui só as células de resposta (coluna E) são escritas;
 fórmulas, estilos, nomes definidos e validações ficam intactos. O Excel recalcula ao abrir.
 """
+import os
 import re
 import sys
 import warnings
@@ -16,8 +17,7 @@ import openpyxl
 
 warnings.filterwarnings("ignore")
 AQUI = Path(__file__).parent
-MODELO = (r"G:\Outros computadores\Platinum Notebook\Conhecimentos\05_FIAP\gestao.de.software"
-          r"\automacao.robotica.de.processos\descoberta.avaliacao.processos\dados.process.assessment.tool.xlsx")
+MODELO = os.environ.get("ZONARI_MODELO_ASSESSMENT")  # modelo oficial da aula (fora do repo)
 SAIDA = AQUI / "process_assessment_zonari.xlsx"
 
 # célula -> (resposta, faixa do Scorecard com as opções válidas, ou None para número livre)
@@ -130,6 +130,9 @@ def relatorio(r):
 
 
 if __name__ == "__main__":
-    res = preencher(sys.argv[1] if len(sys.argv) > 1 else MODELO)
+    modelo = sys.argv[1] if len(sys.argv) > 1 else MODELO
+    if not modelo:
+        sys.exit("Informe o modelo oficial (Process Assessment Tool .xlsx) como argumento ou em ZONARI_MODELO_ASSESSMENT.")
+    res = preencher(modelo)
     (AQUI / "resultado_calculado.md").write_text(relatorio(res), encoding="utf-8")
     print(f"{res['fac_excel']:.3f} {res['faixa_f'](res['fac_excel'])} | {res['ben']:.3f} {res['faixa_b']} | FTE {res['fte']:.3f} | {res['horas']:.1f} h/ano")
