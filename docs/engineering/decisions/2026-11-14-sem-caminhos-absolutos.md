@@ -2,7 +2,7 @@
 
 [DECIDIDO 2026-11-14]
 
-**Decisão.** O projeto roda em qualquer máquina após clonar. Nenhum código, script, config ou doc de uso depende de caminho absoluto (letra de drive, pasta de usuário do Windows, /Users, /home, AppData).
+**Decisão.** O projeto roda em qualquer máquina após clonar. Nenhum código, script, config ou doc de uso depende de caminho absoluto (letra de drive, pasta de usuário do Windows ou do Linux/macOS, pasta de dados de aplicativo).
 
 **Regras.**
 - Python: caminho relativo ao próprio arquivo (`Path(__file__).resolve().parent / ...`); nunca depende do cwd.
