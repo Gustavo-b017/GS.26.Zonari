@@ -14,7 +14,7 @@ O Zonari é um sistema de segurança comunitária por bairro: cruza boletins de 
 | CI/CD | 3,0 | Workflow do GitHub Actions com 3 jobs encadeados (testes, imagem no GHCR, deploy), a cada push na main | 5 |
 | Segurança | 3,0 | Segredos fora do código (GitHub Secrets e App Settings), falha na subida sem segredo válido, acesso por papel (morador e operador) | 6 |
 | Monitoramento | 3,0 | Application Insights, teste de disponibilidade a cada 5 minutos em 5 regiões e duas regras de alerta que avisam a equipe por e-mail | 7 |
-| Custo e documentação | 1,5 | Estimativa de custo (cerca de US$ 12,41 por mês), diagrama, README com Ficha Técnica e DEPLOY.md | 8 |
+| Custo e documentação | 1,5 | Estimativa de custo (cerca de US$ 34,21 por mês, com o teste de disponibilidade), diagrama, README com Ficha Técnica e DEPLOY.md | 8 |
 
 # 2. Arquitetura
 
@@ -42,7 +42,7 @@ Na configuração do Web App: **Somente HTTPS** ligado, **Sempre ativado** ligad
 
 # 4. Deploy automático a cada commit
 
-Cada push na `main` dispara o workflow e leva a nova versão ao ar sem passo manual. O health check ao final do job de deploy confirma que a versão publicada responde (seção 5).
+Cada push na `main` dispara o workflow inteiro: testes (backend e frontend), imagem publicada no GHCR, deploy no Azure App Service e health check em `/api/health`, sem passo manual. A variável `ZONARI_DEPLOY_ATIVO` é o kill switch: com `false`, o job de deploy é pulado e a imagem continua sendo publicada. Verificado em 13/11/2026: `ZONARI_DEPLOY_ATIVO=true` no repositório e as 10 últimas execuções de `mvp.yml`, todas em push na `main`, concluídas com sucesso (no run 43426411640, o job de deploy concluiu com sucesso). O health check confirma que a versão publicada responde (seção 5).
 
 # 5. CI/CD com GitHub Actions
 
@@ -134,13 +134,15 @@ Valores exibidos no portal Azure em 11/11/2026 (região East US):
 | Item | Custo |
 |---|---|
 | App Service plan B1 Linux (East US) | US$ 12,41 por mês |
+| Teste de disponibilidade Standard `zonari-health` (estimativa: 5 locais, a cada 5 min, 43.200 execuções por mês a US$ 0,0005) | US$ 21,60 por mês |
+| Regras de alerta `alerta-5xx-zonari` e `zonari-health-appi-zonari` (US$ 0,10 cada) | US$ 0,20 por mês |
 | Application Insights | Nível gratuito até 5 GB por mês |
 | GHCR (pacote público) | Gratuito |
 | Supabase (plano free) | Gratuito |
 | GitHub Actions (repositório público) | Gratuito |
-| Total | Cerca de US$ 12,41 por mês |
+| Total | Cerca de US$ 34,21 por mês |
 
-**Monitoramento (fora do total acima).** A regra de alerta `alerta-5xx-zonari` tem custo de US$ 0,10 por mês, valor mostrado pelo portal; a regra `zonari-health-appi-zonari` mostra o mesmo valor estimado (US$ 0,10 por mês). O teste de disponibilidade Standard é cobrado por execução agendada, segundo a página de preços do Azure Monitor; o valor unitário não pôde ser confirmado (a página oficial não exibiu o preço na consulta), por isso ele não entra no total e não é estimado aqui.
+**Fontes.** Preço do teste: API pública de preços do Azure (`prices.azure.com/api/retail/prices`, serviço Azure Monitor, meter "Standard Web Test Execution", eastus, US$ 0,0005 por execução), consultada em 13/11/2026; a página de preços do Azure Monitor não exibiu o valor. Custo do plano e das regras: portal Azure (11/11/2026 e 13/11/2026). A contagem (5 locais × 288 execuções por dia × 30 dias) é estimativa: a configuração (5 locais, a cada 5 min) veio do cadastro no portal, mas não foi relida do Azure em 13/11/2026 (az CLI não instalado na máquina de trabalho). Não verificado se há franquia gratuita de execuções.
 
 **Encerramento de recursos.** Um App Service parado continua cobrando. Após a correção e a entrega, o grupo de recursos `rg-zonari` (plano, Web App e Application Insights) será apagado para encerrar a cobrança.
 

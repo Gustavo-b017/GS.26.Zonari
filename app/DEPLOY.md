@@ -60,7 +60,7 @@ Região: o Web App, o App Service plan e o Application Insights ficam em **East 
 8. **Alertas** (criados em 13/11/2026, East US, grupo `rg-zonari`):
    - Grupo de ações `ag-zonari`, com a notificação `email-equipe` por e-mail (status Verificado).
    - Regra de métrica `alerta-5xx-zonari` no Web App `zonari-gs`: sinal **Http5xx** (Http Server Errors), agregação Total, **maior que 5**, janela de **5 minutos**, avaliada a cada 1 minuto, severidade 2 (Aviso), ação `ag-zonari`. Custo mostrado pelo portal: US$ 0,10 por mês.
-   - Teste de disponibilidade **Standard** `zonari-health` no Application Insights `appi-zonari`: `/api/health` na URL do Web App, a cada **5 minutos**, **5 locais**, espera HTTP **200**, com novas tentativas. Resultado em 13/11/2026: 100%, 60 execuções bem-sucedidas, 0 falhas. Ele cria a regra `zonari-health-appi-zonari` (dispara com 2 ou mais locais com falha), ligada ao `ag-zonari`. Cobrado por execução; o valor unitário não foi confirmado.
+   - Teste de disponibilidade **Standard** `zonari-health` no Application Insights `appi-zonari`: `/api/health` na URL do Web App, a cada **5 minutos**, **5 locais**, espera HTTP **200**, com novas tentativas. Resultado em 13/11/2026: 100%, 60 execuções bem-sucedidas, 0 falhas. Ele cria a regra `zonari-health-appi-zonari` (dispara com 2 ou mais locais com falha), ligada ao `ag-zonari`. Cobrado por execução: US$ 0,0005 por execução (API de preços do Azure, consulta em 13/11/2026; ver seção 6).
 
 ## 3. GitHub [DONO]
 
@@ -86,7 +86,7 @@ Região: o Web App, o App Service plan e o Application Insights ficam em **East 
 1. **[CI]** Push em `feat/mvp` dispara o workflow `MVP Zonari`. Ele roda os jobs `testes` e `imagem`. O job `deploy` não roda nessa branch.
 2. **[DONO]** Em **Actions**, conferir que o run está verde. Depois, tornar o pacote `zonari` público (passo 3.5).
 3. **[DONO]** Abrir PR de `feat/mvp` para `main` e fazer o merge.
-4. **[CI]** O push em `main` roda `testes` > `imagem` > `deploy` (se `ZONARI_DEPLOY_ATIVO` for `true`) > health check. O health check usa a URL que o próprio deploy devolve (`steps.deploy.outputs.webapp-url`), porque o domínio pode ter sufixo; tenta `/api/health` por até 10 vezes, com 15 segundos entre tentativas.
+4. **[CI]** O push em `main` roda `testes` > `imagem` > `deploy` (se `ZONARI_DEPLOY_ATIVO` for `true`) > health check. Vale para todo commit na `main`, não só para o primeiro: é o deploy a cada commit (decisão `docs/engineering/decisions/2026-11-13-deploy-a-cada-commit-main.md`). O health check usa a URL que o próprio deploy devolve (`steps.deploy.outputs.webapp-url`), porque o domínio pode ter sufixo; tenta `/api/health` por até 10 vezes, com 15 segundos entre tentativas.
 5. **[DONO] Verificação:**
    - Actions: os jobs `Testes (backend e frontend)`, `Imagem Docker (GHCR)` e `Deploy (Azure App Service)` em verde, e o passo "Health check em produção" com sucesso.
    - No navegador ou no terminal: `curl <URL-do-Web-App>/api/health` deve responder `{"status":"ok"}` com HTTP 200. A URL é a da **Visão geral** do Web App (no MVP: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net).
@@ -114,16 +114,18 @@ A mudança vale na hora (conferido em 11/11/2026).
 
 ## 6. Custo e evidências para a disciplina
 
-Custo real, valor exibido no portal Azure em 11/11/2026:
+Custo estimado: plano e regras de alerta pelo portal Azure (11/11/2026 e 13/11/2026); teste de disponibilidade pela API de preços do Azure (13/11/2026).
 
 | Item | Custo |
 | --- | --- |
 | App Service plan B1 Linux (East US) | US$ 12,41 por mês |
+| Teste de disponibilidade Standard `zonari-health` (estimativa: 5 locais, a cada 5 min, 43.200 execuções por mês a US$ 0,0005) | US$ 21,60 por mês |
+| Regras de alerta `alerta-5xx-zonari` e `zonari-health-appi-zonari` (US$ 0,10 cada) | US$ 0,20 por mês |
 | Application Insights | nível gratuito até 5 GB por mês |
 | GHCR (pacote público) | gratuito |
 | Supabase (plano free) | gratuito |
 | GitHub Actions (repositório público) | gratuito |
-| Total | cerca de US$ 12,41 por mês |
+| Total | cerca de US$ 34,21 por mês |
 
 Um App Service parado continua cobrando. Ao terminar a correção ou a entrega, apagar o Resource Group `rg-zonari` (ele contém o plano, o Web App e o Application Insights).
 
