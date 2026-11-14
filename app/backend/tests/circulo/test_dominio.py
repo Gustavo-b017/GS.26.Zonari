@@ -14,7 +14,8 @@ def test_codigo_tem_6_caracteres_sem_ambiguos():
 
 
 def test_codigos_gerados_sao_distintos_na_amostra():
-    assert len({d.gerar_codigo() for _ in range(1000)}) == 1000
+    # paradoxo do aniversário: ~0,06% de chance de 1 colisão em 1000 sorteios (31^6 códigos); tolera 1
+    assert len({d.gerar_codigo() for _ in range(1000)}) >= 999
 
 
 def test_normalizar_codigo_tira_espaco_e_maiuscula():
