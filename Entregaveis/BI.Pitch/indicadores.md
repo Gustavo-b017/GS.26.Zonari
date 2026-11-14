@@ -18,6 +18,6 @@ Baseline só quando computável a partir de dados reais do repositório; senão 
 
 - **ODS 11, meta 11.7** (espaços públicos seguros e inclusivos): o mapa mostra atenção por hexágono de ~170 m, sem rotular o bairro inteiro.
 - **ODS 9** (infraestrutura urbana): relatos de luz apagada e calçada ruim ficam no mapa como pontos de atenção depois de confirmados por outro morador.
-- Limites do MVP: os relatos não são encaminhados a órgão de zeladoria; os BOs entram pela amostra do pipeline, não ao vivo.
+- Limites do MVP: os relatos não são encaminhados a órgão de zeladoria; os BOs entram pelo pipeline com a base real da SSP (carga mensal), não ao vivo.
 
-Os 10.100 hexágonos são da camada gold completa; o app carrega uma semente menor (978 hexágonos em `app/backend/seed/hexagonos.csv`).
+Os 10.100 hexágonos são da camada gold completa; o app carrega a semente de 12 meses (9.297 hexágonos com atenção maior que zero, em `app/backend/seed/hexagonos.csv`).

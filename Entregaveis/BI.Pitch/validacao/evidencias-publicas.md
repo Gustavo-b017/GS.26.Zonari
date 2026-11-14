@@ -19,7 +19,7 @@ Cada número abaixo foi lido na fonte citada (lista no fim, com link). Quando s�
 ## Evidências internas (pipeline de Dados)
 
 - **[I1]** `gold.atencao_hexagono`: 10.100 hexágonos H3 res 9. Em 2026-T3: 951 elevados (9,4%), 3.643 moderados e 5.506 baixos. Fonte: `Entregaveis/Dados/evidencias/consulta_camadas.txt`.
-- **[I2]** Seed do app (`app/backend/seed/hexagonos.csv`, 978 hexágonos): variação de nível dentro do bairro, por exemplo Mooca (14 hexágonos: 5 elevados, 9 baixos), Santana (5 e 9), Santo Amaro (28: 6 e 22), Capão Redondo (11: 3 e 8).
+- **[I2]** Seed do app (`app/backend/seed/hexagonos.csv`, 9.297 hexágonos, SSP real, janela de 12 meses até 2026-09-30): variação de nível dentro do bairro, por exemplo Mooca (83 hexágonos: 18 elevados, 47 moderados, 18 baixos), Santana (109: 19, 65 e 25), Santo Amaro (139: 34, 60 e 45), Capão Redondo (136: 20, 104 e 12).
 - **[I3]** 1.833.922 BOs na bronze (2022 a 2026). Na capital em 2022 foram 486.864 BOs e 100.851 (cerca de 20,7%) vieram sem localização e foram descartados na raw. Fonte: mesmo arquivo de [I1].
 - Limite: os 150 relatos do pipeline são fictícios; o app só tem relatos reais pelo uso.
 

@@ -20,7 +20,7 @@ Mudanças verificáveis no repositório (o histórico de checkpoints CP1 e CP2 d
 
 - Nome fechado como Zonari (empresa e produto com a mesma marca).
 - Painel da prefeitura e plano em grupo ficaram fora do MVP: o MVP entrega o lado do morador.
-- Fonte oficial: o portal da SSP estava fora do ar, então a semente do mapa vem da amostra do pipeline de Dados.
+- Fonte oficial: o portal da SSP voltou ao ar em 14/11/2026 e a semente do mapa vem dos BOs reais, pelo pipeline de Dados.
 - Relatos do pipeline são fictícios; relatos reais só existem pelo app.
 
 Ajustes provocados pelas objeções das personas (`validacao/personas.md`):
