@@ -13,7 +13,7 @@ Portal da disciplina no ambiente virtual FIAP (um envio só, feito pelo Gustavo)
 ## Prazo
 19/11/2026 23h55
 
-## Links para colar (raiz do repo: não quebra se uma pasta mudar de lugar)
+## Links para colar
 - Repositório (raiz): https://github.com/Gustavo-b017/GS.26.Zonari
 
 ## Checklist de revisão
