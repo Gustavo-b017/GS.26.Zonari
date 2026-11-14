@@ -31,6 +31,10 @@ ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "M": ["cour.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf"]}
 
 
+MANTER_MM = 90  # tabela mais baixa que isso não se parte entre páginas; mais alta parte-se (cabeçalho repete)
+ALTURA_IMG = 225  # altura máxima de um print de celular, em mm
+
+
 def _fonte(estilo):
     for nome in ARQ[estilo]:
         for d in FONTES:
@@ -68,7 +72,7 @@ def capa(pdf: Pdf, data: str):
 def tabela(pdf: Pdf, tab: list[list[str]]):
     k = len(tab[0])
     est = len(tab) * (5.4 if k >= 5 else 7)  # tabela que cabe numa página não se parte
-    if est < 150 and pdf.will_page_break(est):
+    if est < MANTER_MM and pdf.will_page_break(est):
         pdf.add_page()
     pdf.set_font("A", "", 6.8 if k >= 5 else 8.5)
     pesos = []
@@ -112,7 +116,30 @@ def _pular(linhas, j):
 
 
 def _comprida(tab: list[list[str]]) -> bool:
-    return len(tab) * (5.4 if len(tab[0]) >= 5 else 7) >= 150  # não cabe numa página: parte-se de qualquer jeito
+    return len(tab) * (5.4 if len(tab[0]) >= 5 else 7) >= MANTER_MM  # não cabe numa página: parte-se de qualquer jeito
+
+
+def _par(pdf: Pdf, a, b):
+    """Dois prints lado a lado, mesma altura, cada um com a própria legenda."""
+    from PIL import Image
+    ims = []
+    for m in (a, b):
+        c = (REL / m.group(2)).resolve()
+        w, h = Image.open(c).size
+        ims.append((c, w / h, m.group(1)))
+    gap = 6
+    alt = min(ALTURA_IMG - 40, (pdf.epw - gap) / sum(r for _, r, _ in ims))
+    pdf.set_font("A", "I", 8)
+    cap_h = 4 * max(len(pdf.multi_cell(alt * r, 4, leg, dry_run=True, output="LINES")) for _, r, leg in ims)
+    if pdf.will_page_break(alt + cap_h + 4):
+        pdf.add_page()
+    x, y = pdf.l_margin, pdf.get_y()
+    for c, r, leg in ims:
+        pdf.image(str(c), x=x, y=y, w=alt * r)
+        pdf.set_xy(x, y + alt + 1)
+        pdf.multi_cell(alt * r, 4, leg)
+        x += alt * r + gap
+    pdf.set_xy(pdf.l_margin, y + alt + cap_h + 3)
 
 
 def _bloco(pdf: Pdf, linhas: list[str], i: int, juntar: bool = True) -> int:
@@ -123,6 +150,8 @@ def _bloco(pdf: Pdf, linhas: list[str], i: int, juntar: bool = True) -> int:
         j = i + 1
         while not linhas[j].startswith("```"):
             j += 1
+        if pdf.will_page_break(4 * (j - i) + 4):
+            pdf.add_page()  # bloco de código não se parte
         pdf.set_font("M", "", 8)
         pdf.set_fill_color(240, 242, 245)
         pdf.multi_cell(0, 4, "\n".join(linhas[i + 1:j]), fill=True)
@@ -134,12 +163,15 @@ def _bloco(pdf: Pdf, linhas: list[str], i: int, juntar: bool = True) -> int:
             i += 1
         tabela(pdf, tab)
         return i
+    if (m := re.match(r"!\[(.*?)\]\((.*?)\)", s)) and i + 1 < len(linhas) and (m2 := re.match(r"!\[(.*?)\]\((.*?)\)", linhas[i + 1])):
+        _par(pdf, m, m2)  # dois prints em linhas seguidas ficam lado a lado
+        return i + 2
     if m := re.match(r"!\[(.*?)\]\((.*?)\)", s):
         caminho = (REL / m.group(2)).resolve()
         if caminho.exists():
             from PIL import Image
             w, h = Image.open(caminho).size
-            lw = min(pdf.epw, 150 * w / h)  # print de celular é alto: limita a altura a 150 mm
+            lw = min(pdf.epw, ALTURA_IMG * w / h)  # print de celular é alto: limita a altura
             if pdf.will_page_break(lw * h / w + 10):
                 pdf.add_page()
             pdf.image(str(caminho), w=lw)
@@ -174,7 +206,7 @@ def _bloco(pdf: Pdf, linhas: list[str], i: int, juntar: bool = True) -> int:
     return i + 1
 
 
-def _unidade(linhas: list[str], i: int) -> tuple[int, bool]:
+def _unidade(linhas: list[str], i: int, salto: int = 0) -> tuple[int, bool]:
     """Fim (exclusive) do que deve ficar colado ao título/parágrafo em `i`; e se termina antes de uma tabela comprida."""
     titulo, j = linhas[i].startswith("#"), _pular(linhas, i + 1)
     if j >= len(linhas):
@@ -191,12 +223,12 @@ def _unidade(linhas: list[str], i: int) -> tuple[int, bool]:
     if seg.startswith("!["):
         return j + 1, False
     if seg.startswith("#"):
-        return (i + 1, False) if titulo else _unidade(linhas, j)
+        return (i + 1, False) if titulo or salto >= 1 else _unidade(linhas, j, salto + 1)  # parágrafo cola no título seguinte, 1 salto só
     if seg.startswith("- "):
         return (j + 1 if titulo else i + 1), False
     if seg.startswith("```"):
         return i + 1, False
-    return _unidade(linhas, j) if titulo else (i + 1, False)  # título + parágrafo: segue a cadeia do parágrafo
+    return _unidade(linhas, j, salto) if titulo else (i + 1, False)  # título + parágrafo: segue a cadeia do parágrafo
 
 
 def _juntar(pdf: Pdf, linhas: list[str], i: int):

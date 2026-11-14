@@ -21,6 +21,8 @@ def n(x) -> str:
 
 def exemplo(con, tabela: str, col: str, tipo: str) -> str:
     ordem = "_row_id" if "_row_id" in [c[0] for c in con.execute(f"DESCRIBE {tabela}").fetchall()] else col
+    if tabela == "raw.ingest_log":
+        ordem = "rowid"  # exemplos de uma mesma linha (senão cada coluna viria de uma aba diferente)
     filtro = f"AND regexp_matches({col}::VARCHAR, {ASCII})" if tipo == "VARCHAR" else ""
     r = con.execute(f"SELECT {col} FROM {tabela} WHERE {col} IS NOT NULL {filtro} ORDER BY {ordem} LIMIT 1 OFFSET 7").fetchone()
     if r is None:
@@ -72,7 +74,7 @@ def dominios(con) -> str:
 
 def principal(con, q: dict) -> str:
     cont = "\n".join(f"| `{t}` | {n(v)} |" for t, v in q["contagens"].items())
-    flags = "\n".join(f"| `{f}` | {p}% |" for f, p in q["flags_pct"]["bronze.ssp_bo"].items())
+    flags = "\n".join(f"| `{f}` | {str(p).replace('.', ',')}% |" for f, p in q["flags_pct"]["bronze.ssp_bo"].items())
     sil = {r[0]: r[1] for r in con.execute("SELECT categoria, count(*) FROM silver.ssp_bo GROUP BY 1").fetchall()}
     per = {r[0]: r[1] for r in con.execute("SELECT periodo, count(*) FROM silver.ssp_bo GROUP BY 1").fetchall()}
     niv = con.execute("SELECT nivel_atencao, count(*), min(indice_atencao), max(indice_atencao) FROM gold.atencao_hexagono "

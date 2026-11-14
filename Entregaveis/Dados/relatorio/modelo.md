@@ -45,10 +45,9 @@ Tipos, contagens e exemplos vêm do DuckDB real (`DESCRIBE`), gerados por `relat
 Execução real em {{data_exec}}, DAG `zonari_bo_h3`, run `{{run_id}}` (dado real SSP-SP, todos os anos do índice: {{anos}}), todas as {{n_tasks}} tasks em `success`; prints, log e consulta são desse run. Airflow 2.10.5, duckdb 1.1.3 e pandas 2.1.4 no container. Runs anteriores: `evidencias/historico_execucoes.md`.
 
 ![Lista de DAGs no Airflow](../evidencias/prints/01_lista_dags.png)
+![Grid da DAG: run {{run_id}} verde, as {{n_tasks}} tasks em success](../evidencias/prints/02_grid_run_{{run_id}}.png)
 
 O cabeçalho do Airflow mostra "Next Run ID" 2026-11-01, a data lógica do intervalo; a execução agendada ocorre no fim do intervalo, em 2026-12-01 (`start_date` 2026-11-01, `@monthly`).
-
-![Grid da DAG: run {{run_id}} verde, as {{n_tasks}} tasks em success](../evidencias/prints/02_grid_run_{{run_id}}.png)
 
 ![Log real da task raw_ssp do run {{run_id}} (texto em evidencias/log_raw_ssp.txt): dez abas (2022 a 2026), linhas lidas e da capital por aba](../evidencias/prints/04_log_raw_ssp.png)
 
@@ -76,9 +75,9 @@ Fato anterior a 2022 (BO registrado depois) fica na silver, fora da série mensa
 
 Sem localização (coluna `sem localização` da tabela por arquivo acima), descartados na raw e só contados em `raw.ingest_log`: {{sem_loc}} de {{capital}} BOs da capital ({{pct_sem}}%).
 
-Dedup técnica na bronze: {{dedup_tecnica}} linhas. Dedup de negócio na silver: {{dedup_negocio}} linhas. Descartadas na silver por flag bloqueante de data: {{descartadas}}; a silver mantém {{silver_bo}} BOs. Flags na bronze.ssp_bo:
+Dedup técnica na bronze: {{dedup_tecnica}} linhas. Dedup de negócio na silver: {{dedup_negocio}} linhas. Descartadas na silver por flag bloqueante de data: {{descartadas}}; a silver mantém {{silver_bo}} BOs. Percentuais por flag: seção 4 ("Flags de qualidade"); hora ausente ({{pct_hora}}%) não bloqueia.
 
-{{tabela_flags}}
+Grão da bronze: linha = BO x natureza. O `bo_id` (`nome_delegacia`, `num_bo` e `ano_bo` inteiro, unidos por barra vertical) identifica o BO e repete entre as naturezas dele: {{bo_distintos}} BOs em {{bo_linhas}} linhas.
 
 Hexágonos por nível de atenção: {{niveis}}.
 
@@ -87,8 +86,6 @@ Hexágonos por nível de atenção: {{niveis}}.
 O bairro é só rótulo de região (moda do `BAIRRO` dos BOs do hexágono).
 
 {{tabela_top10}}
-
-Grão da bronze: linha = BO x natureza. O `bo_id` (`nome_delegacia`, `num_bo` e `ano_bo` inteiro, unidos por barra vertical) identifica o BO e repete entre as naturezas dele: {{bo_distintos}} BOs em {{bo_linhas}} linhas.
 
 ### Perfil da raw e consumo pela GenAI
 

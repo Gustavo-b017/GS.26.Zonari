@@ -35,9 +35,9 @@ BO sem localização utilizável (lat/lon nulos, zero, não numéricos ou fora d
 
 | flag | % |
 |---|---|
-| `flag_data_ausente` | 0.02% |
-| `flag_data_fora_intervalo` | 0.01% |
-| `flag_hora_ausente` | 31.48% |
+| `flag_data_ausente` | 0,02% |
+| `flag_data_fora_intervalo` | 0,01% |
+| `flag_hora_ausente` | 31,48% |
 
 ## Categorias (`silver.ssp_bo.categoria`)
 

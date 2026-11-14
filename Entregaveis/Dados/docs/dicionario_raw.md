@@ -12,10 +12,10 @@ Linhas na execução real: **10**. Grão e chave: 1 linha por (arquivo, aba) lid
 | coluna | tipo | descrição | origem / regra | exemplo |
 |---|---|---|---|---|
 | `arquivo` | VARCHAR | Arquivo xlsx lido | Nome do arquivo. | SPDadosCriminais_2025.xlsx |
-| `aba` | VARCHAR | Aba da planilha | Uma por semestre; abas `CAMPOS*` (dicionário de campos) não são lidas. | JUL-DEZ_2024 |
-| `linhas_lidas` | BIGINT | Linhas da aba (estado todo) | Contador do laço de leitura. | 613974 |
-| `linhas_capital` | BIGINT | Linhas com `S.PAULO` | Contador do filtro (valor sem espaços nas pontas), antes do descarte por localização. | 249354 |
-| `linhas_sem_localizacao` | BIGINT | Linhas da capital descartadas por falta de localização | Lat/lon nulos, `NULL`, zero, não numéricos ou fora da caixa de SP (`raw.localizado`). Não entram em nenhuma tabela; a soma de `linhas_capital - linhas_sem_localizacao` é `count(raw.ssp_bo)`. | 49079 |
+| `aba` | VARCHAR | Aba da planilha | Uma por semestre; abas `CAMPOS*` (dicionário de campos) não são lidas. | JUL-DEZ_2025 |
+| `linhas_lidas` | BIGINT | Linhas da aba (estado todo) | Contador do laço de leitura. | 575705 |
+| `linhas_capital` | BIGINT | Linhas com `S.PAULO` | Contador do filtro (valor sem espaços nas pontas), antes do descarte por localização. | 233443 |
+| `linhas_sem_localizacao` | BIGINT | Linhas da capital descartadas por falta de localização | Lat/lon nulos, `NULL`, zero, não numéricos ou fora da caixa de SP (`raw.localizado`). Não entram em nenhuma tabela; a soma de `linhas_capital - linhas_sem_localizacao` é `count(raw.ssp_bo)`. | 44927 |
 | `status` | VARCHAR | `ok` ou `ignorada` | `ignorada` = aba sem alguma coluna essencial, não harmonizável. | ok |
 | `motivo` | VARCHAR | Por que a aba foi ignorada | Colunas essenciais ausentes; nulo quando `ok`. | - |
 

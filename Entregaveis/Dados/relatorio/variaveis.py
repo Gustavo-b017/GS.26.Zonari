@@ -67,7 +67,8 @@ def variaveis() -> dict:
     arqs = sorted((RAIZ / "data" / "downloads").glob("SPDadosCriminais_*.xlsx"))
     lidas = sum(r["linhas_lidas"] for r in q["raw_ingest_log"])
     anos = sorted({int(re.search(r"\d{4}", r["arquivo"]).group()) for r in q["raw_ingest_log"] if r["status"] == "ok"})
-    testes = re.search(r"(\d+ passed in [\d.]+s)", (RAIZ / "evidencias" / "testes.txt").read_text(encoding="utf-8")).group(1)
+    tm = re.search(r"(\d+) passed in ([\d.]+)s", (RAIZ / "evidencias" / "testes.txt").read_text(encoding="utf-8"))
+    testes = f"{tm.group(1)} testes passaram em {tm.group(2).replace('.', ',')} s"
     ing = (RAIZ / "evidencias" / "consumo_genai.txt").read_text(encoding="utf-8")
     pct = lambda a, b: f"{a / b * 100:.1f}".replace(".", ",")
     return {
@@ -81,9 +82,9 @@ def variaveis() -> dict:
         "duckdb_mb": re.search(r"Tamanho do DuckDB: (\d+) MB", ex).group(1),
         "data_exec": data_exec, "data_br": "/".join(reversed(data_exec.split("-"))), "arq_exec": arq_ex.name,
         "semente": f"{n(len(semente))} hexágonos de {n(c['gold.atencao_hexagono'])} da gold (os com `indice_atencao_12m` maior que 0), {n(sum(int(l['bos_12m']) for l in semente))} BOs na janela de 12 meses",
-        "n_tasks": len(dur), "dur_gold": dur["gold"], "run_id": re.search(r"run `(\w+)`", ex).group(1),
+        "n_tasks": len(dur), "dur_gold": dur["gold"].replace(".", ","), "run_id": re.search(r"run `(\w+)`", ex).group(1),
         "tabela_resumo": resumo_tabelas(q), "dicionario": dicionario_md(),
-        "tabela_duracao": "\n".join(["| task | estado | duração (s) |", "|---|---|---|"] + tab[2:]),
+        "tabela_duracao": "\n".join(["| task | estado | duração (s) |", "|---|---|---|"] + [l.replace(".", ",") for l in tab[2:]]),
         "duracao_nota": f"Run completo de {run_s} s (inclui a latência de agendamento entre tasks). `extrair` levou poucos segundos porque os cinco xlsx já estavam no cache; `raw_ssp` domina porque lê dez abas de cerca de 600 mil linhas cada.",
         "dedup_tecnica": n(rm["dedup_tecnica_bronze"]), "dedup_negocio": n(rm["dedup_negocio_silver"]),
         "descartadas": n(rm["descartados_flags_silver"]), "silver_bo": n(c["silver.ssp_bo"]),

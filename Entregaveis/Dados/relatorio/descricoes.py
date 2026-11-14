@@ -82,7 +82,7 @@ D = {
         "h3_r9": ("Célula H3 res 9", "Calculada da coordenada, que é descartada."),
     },
     "gold.atencao_hexagono": {
-        "h3_r9": ("Célula H3 res 9 (chave)", "Full join de BOs da silver com relatos."),
+        "h3_r9": ("Célula H3 res 9 (chave)", "Junção completa (full join) de BOs da silver com relatos."),
         "total_bos": ("BOs no período todo da silver", "`count(*)` por hexágono."),
         "bos_furto": ("BOs de furto", "`categoria = 'furto'`."), "bos_roubo": ("BOs de roubo", "`categoria = 'roubo'`."),
         "bos_contra_pessoa": ("BOs contra a pessoa", "`categoria = 'contra_pessoa'`."),

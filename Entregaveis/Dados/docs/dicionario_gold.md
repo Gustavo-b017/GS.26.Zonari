@@ -11,7 +11,7 @@ Linhas na execução real: **10.100**. Grão e chave: 1 linha por hexágono H3 r
 
 | coluna | tipo | descrição | origem / regra | exemplo |
 |---|---|---|---|---|
-| `h3_r9` | VARCHAR | Célula H3 res 9 (chave) | Full join de BOs da silver com relatos. | 89a81000027ffff |
+| `h3_r9` | VARCHAR | Célula H3 res 9 (chave) | Junção completa (full join) de BOs da silver com relatos. | 89a81000027ffff |
 | `total_bos` | BIGINT | BOs no período todo da silver | `count(*)` por hexágono. | 1 |
 | `bos_furto` | BIGINT | BOs de furto | `categoria = 'furto'`. | 0 |
 | `bos_roubo` | BIGINT | BOs de roubo | `categoria = 'roubo'`. | 0 |
