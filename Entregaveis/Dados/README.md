@@ -2,12 +2,7 @@
 
 Pipeline orquestrado (Airflow) que leva o dado bruto de boletins de ocorrência da SSP-SP até o dado pronto para uso: alimenta o mapa de atenção do MVP (hexágonos H3) e os modelos de IA (exporta os hexágonos no formato de entrada da IA Generativa).
 
-```
-SSP-SP (xlsx, público)  ─┐
-                         ├─> extrair ─> raw ─> bronze ─> silver ─> gold ─> qualidade ─> exportar
-Relatos FICTÍCIOS (csv) ─┘                                  (H3 res 9)    │                └─> data/exportacao/genai/*.json
-                                                                          └─> gold.atencao_hexagono, serie_mensal_hexagono, atencao_trimestral_hexagono
-```
+Diagrama de arquitetura: `docs/arquitetura.png` (e o mermaid no fim deste arquivo).
 
 Um único arquivo DuckDB, com um schema por camada (`raw`, `bronze`, `silver`, `gold`). Tasks lineares de propósito: o DuckDB aceita um escritor por vez.
 
@@ -63,14 +58,14 @@ $env:ZONARI_FONTE = "ssp"; $env:ZONARI_SSP_ANOS = "2025"; .venv\Scripts\python -
 | exportar | top N hexágonos (padrão 10) em JSON no formato de `IA.Generativa/dados/` |
 | exportar_app | CSV da semente do mapa do MVP: `data/exportacao/app/hexagonos.csv` (uma linha por hexágono com `indice_atencao_12m > 0`; colunas `h3,score,nivel_atencao,bos_12m,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro`; `score` = percent_rank de `indice_atencao_12m` (BOs + relatos em 365 dias) sobre todos os hexágonos, 4 casas, 0..1; `nivel_atencao` pelos mesmos cortes sobre esse score; `bos_*` na mesma janela de 12 meses). Sem logradouro, número nem lat/lon. Task final da DAG |
 
-Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exportar_app`. Hoje vem da execução com `ZONARI_FONTE=amostra` (285 hexágonos), porque o portal da SSP estava fora do ar em 11/11/2026; trocar pela execução com `ZONARI_FONTE=ssp` (ver `docs/engineering/pending/`). Regerar e recopiar quando a gold mudar.
+Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exportar_app`. A cópia commitada ainda vem da amostra (978 hexágonos; o portal da SSP estava fora do ar em 11/11/2026). A execução `ssp_todos_9` (SSP voltou em 14/11/2026) gerou 9.297 hexágonos, mas a troca da semente depende de decisão do dono do app: o teste `app/backend/tests/territorio/test_api.py::test_carregar_semente_idempotente` fixa 978 (ver `docs/engineering/pending/2026-11-11-dados-ssp-completos.md`).
 
 `indice_atencao` = BOs + relatos dos últimos 90 dias (relativos à maior data de BO); `indice_atencao_12m` = o mesmo em 365 dias (semente do app; as colunas de 90 dias continuam na gold). `nivel_atencao`: `elevado` no top 10% (percent_rank >= 0.9), `moderado` >= 0.5, `baixo` no resto e nos hexágonos sem ocorrência recente. Vocabulário de "atenção", nunca "perigo".
 
 ## Fontes
 
-- **SSP-SP real**: dados criminais públicos (transparência), 2022 a 2026 (o índice não lista anos anteriores; 2026 é parcial, até set/2026). Execução completa: 5.607.730 linhas no estado, 2.263.870 da capital, dos quais 429.929 (19%) sem coordenada utilizável foram descartados na raw e 1.833.941 entraram (ver `evidencias/execucao_2026-11-10.md`).
-- **Relatos de moradores: FICTÍCIOS.** O MVP ainda não existe; `amostras/relatos_ficticios.csv` (150 linhas) é gerado por `scripts/gerar_relatos.py` com seed fixa, em 14 hexágonos H3 reais da gold (coordenada do centro com ruído de cerca de 40 m), sem dado pessoal. As datas ficam na janela de 90 dias do dado real (100 relatos de 2026-06-01 a 2026-09-30) e da amostra de testes (50 de 2025-10 a 2025-12), senão `relatos_90d` seria 0. Passam por raw, bronze e silver (H3) e são cruzados na gold (84 relatos na janela, em 14 hexágonos). Quando o MVP existir, esta fonte é trocada pela real.
+- **SSP-SP real**: dados criminais públicos (transparência), 2022 a 2026 (o índice não lista anos anteriores; 2026 é parcial, até set/2026). Execução completa: 5.607.730 linhas no estado, 2.263.870 da capital, dos quais 429.929 (19%) sem coordenada utilizável foram descartados na raw e 1.833.941 entraram (ver `evidencias/execucao_2026-11-14.md`).
+- **Relatos de moradores: FICTÍCIOS.** `amostras/relatos_ficticios.csv` (150 linhas) é gerado por `scripts/gerar_relatos.py` com seed fixa, em 14 hexágonos H3 reais da gold (coordenada do centro com ruído de cerca de 40 m), sem dado pessoal. As datas ficam na janela de 90 dias do dado real (100 relatos de 2026-06-01 a 2026-09-30) e da amostra de testes (50 de 2025-10 a 2025-12), senão `relatos_90d` seria 0. Passam por raw, bronze e silver (H3) e são cruzados na gold (84 relatos na janela, em 14 hexágonos). Os pontos que moradores criam no MVP ficam no banco do app e não voltam ao pipeline.
 - **Amostra**: `amostras/ssp_amostra_2022.xlsx` e `ssp_amostra_2025.xlsx` (cerca de 3 mil linhas da capital no total e algumas de outros municípios, com as abas e colunas de cada ano: os dois layouts), geradas por `scripts/gerar_amostra.py` (seed fixa) a partir dos arquivos reais.
 
 ## LGPD e segurança
@@ -85,10 +80,10 @@ Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exporta
 - **Descarte na raw: desvio consciente do padrão da aula (raw fiel + quarentena).** A raw só grava BO da capital (igualdade exata, pois existe `PAULO DE FARIA`) com coordenada válida (nula, `NULL`, `0`, não numérica ou fora da caixa de SP ficam de fora): cerca de 19% da capital (429.929 de 2.263.870). É decisão do dono do produto, com estes motivos: o produto é por hexágono e linha sem coordenada não tem uso; minimização LGPD; e a rastreabilidade fica em `raw.ingest_log` (lidas, capital e descartadas por aba) e em `qualidade.json`. Custo: mudar a regra exige reler o xlsx, que fica em cache (`data/downloads`, cerca de 1 GB). A cobertura por hexágono é subestimada e enviesada para onde o registro traz coordenada.
 - **Dedup em duas etapas**: a bronze só remove linha idêntica (técnica); a silver faz a de negócio. Na prática quase nada repete entre anos (as planilhas são por ano de registro): 19 linhas técnicas e 3 de negócio no run vigente.
 - **Determinismo**: nenhuma regra depende da data de execução. A janela de 90 dias usa a maior data de BO da silver, e `flag_data_fora_intervalo` usa o ano do arquivo.
-- **Perfilamento da raw** no `qualidade.json` (`perfil_raw`): achados do run vigente em `evidencias/execucao_2026-11-10.md` (por exemplo, `desc_periodo` inutilizável: 53% da coluna é o texto `NULL` (971.254 de 1.833.941 linhas; são 75,8% dos 1.281.480 nulos e vazios) e uma data de ocorrência no ano 0202).
-- **Agendamento**: `@monthly` (a SSP atualiza todo mês), `catchup=False`, `max_active_runs=1`, `retries=1` com espera de 2 min; disparável à mão com params. O primeiro run agendado é em 2026-12-01. O Airflow mostra em "Next Run" a data lógica do intervalo (2026-11-01, print 01); a execução ocorre no fim do intervalo (2026-12-01).
+- **Perfilamento da raw** no `qualidade.json` (`perfil_raw`): achados do run vigente em `evidencias/execucao_2026-11-14.md` (por exemplo, `desc_periodo` inutilizável: 53% da coluna é o texto `NULL` (971.254 de 1.833.941 linhas; são 75,8% dos 1.281.480 nulos e vazios) e uma data de ocorrência no ano 0202).
+- **Agendamento**: `@monthly` (a SSP atualiza todo mês), `catchup=False`, `max_active_runs=1`, `retries=1` com espera de 2 min; disparável à mão com params. O primeiro run agendado é em 2026-12-01. O Airflow mostra em "Next Run" a data lógica do intervalo (2026-11-01, "Next Run ID" no cabeçalho do print 02); a execução ocorre no fim do intervalo (2026-12-01).
 - `hora` ausente em cerca de 31% dos BOs: viram período `indefinido`.
-- Pico de memória medido com os 5 anos: 4,20 GiB no container durante `raw_ssp` (o calamine carrega a aba inteira, uma por vez; linha de base de 1,86 GiB; nos runs do histórico, até 4,79 GiB); o Docker Desktop precisa de pelo menos 6 GiB. DuckDB final: 229 MB, estável entre execuções (a `raw_ssp` recria o arquivo a cada run); download inicial: cerca de 1 GB (5 xlsx).
+- Pico de memória medido com os 5 anos: 4,15 GiB no container durante `raw_ssp` (o calamine carrega a aba inteira, uma por vez; nos runs do histórico, até 4,79 GiB); o Docker Desktop precisa de pelo menos 6 GiB. DuckDB final: 207 MB, estável entre execuções (a `raw_ssp` recria o arquivo a cada run); download inicial: cerca de 1 GB (5 xlsx).
 - Layouts diferem entre anos (2022: `CIDADE`, `DESCR_PERIODO`, texto com espaços à direita); `raw.py` harmoniza por `ALIAS`. Aba sem coluna essencial é ignorada e registrada em `raw.ingest_log` (`status`, `motivo`); nenhuma foi ignorada nos 5 anos.
 - Linha do tempo: a série mensal começa em jan do ano do arquivo mais antigo; fatos anteriores (BO registrado depois) ficam fora dela. O último mês/trimestre da fonte pode estar subestimado.
 - Versões: Python 3.12 no container (imagem `apache/airflow:2.10.5-python3.12`) e 3.13 local. O container segue a constraint do Airflow 2.10.5 (duckdb 1.1.3, pandas 2.1.4); localmente `requirements.txt` fixa versões mais novas. O SQL usado é comum às duas.
@@ -99,7 +94,7 @@ Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exporta
 ## Evidência
 
 - `evidencias/testes.txt`: `pytest -v` (só amostra).
-- `evidencias/execucao_2026-11-10.md`: **só a execução vigente** (run `ssp_todos_7`): comandos, durações por task, pico de RAM, contagens por camada e por ano, diferenças em relação ao run anterior, descartes, qualidade, perfil da raw e top 10.
+- `evidencias/execucao_2026-11-14.md`: **só a execução vigente** (run `ssp_todos_9`): comandos, durações por task, pico de RAM, contagens por camada e por ano, descartes, qualidade, perfil da raw e top 10.
 - `evidencias/historico_execucoes.md`: runs anteriores, decisões que nasceram deles e layouts encontrados.
 - `evidencias/consumo_genai.txt`: os 10 JSONs exportados lidos e validados com o schema real da IA Generativa (`Hexagono`, anonimização, regras de moderação e prompt), sem chamar o LLM: 10/10 válidos.
 
@@ -107,7 +102,7 @@ Alimenta o MVP: `app/backend/seed/hexagonos.csv` é cópia da saída de `exporta
 
 - **Diagrama de arquitetura**: `docs/arquitetura.png` (gerado por `relatorio/diagrama.py`).
 - **Dicionário de dados** (colunas e tipos extraídos do DuckDB real, grão, chaves, flags, `nivel_atencao`, categorias): `docs/dicionario_de_dados.md` (índice e regras) e um arquivo por camada, `docs/dicionario_raw.md`, `dicionario_bronze.md`, `dicionario_silver.md`, `dicionario_gold.md` (gerados por `relatorio/dicionario.py`).
-- **Prints da execução** (Airflow 2.10.5): `evidencias/prints/01_lista_dags.png`, `02_grid_run_ssp_todos_7.png`, `03_graph_dag.png`, `04_log_raw_ssp.png`, `05_consulta_camadas.png` (saída em texto: `evidencias/consulta_camadas.txt`, de `scripts/consulta_camadas.py`).
+- **Prints da execução** (Airflow 2.10.5): `evidencias/prints/01_lista_dags.png`, `02_grid_run_ssp_todos_9.png`, `04_log_raw_ssp.png` (texto do log real em `evidencias/log_raw_ssp.txt`), `05_consulta_camadas.png` (saída em texto: `evidencias/consulta_camadas.txt`, de `scripts/consulta_camadas.py`).
 - **PDF único** (capa, problema e ODS 11, arquitetura, decisões, dicionário, evidências, como rodar, limitações): `relatorio/relatorio.pdf` (cita o perfil da raw e a prova de consumo pela GenAI).
 
 ```bash
@@ -139,5 +134,5 @@ flowchart LR
 ## Entrega
 - Enviar: link do repositório (raiz) + `relatorio/relatorio.pdf` (diagrama de arquitetura e dicionário de dados).
 - Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
-- Pacote: `python scripts/preparar_entrega.py Dados` (na raiz do repo) monta o pacote em `Pre.Entrega/Dados/` e recusa se faltar artefato. O PDF não é regerado de rotina (depende de dados brutos ausentes na máquina).
-- Pendências: ver `docs/engineering/pending/2026-11-11-dados-ssp-completos.md`.
+- Pacote: `python scripts/preparar_entrega.py Dados` (na raiz do repo) monta o pacote em `Pre.Entrega/Dados/` e recusa se faltar artefato. O PDF vem da execução vigente (`evidencias/execucao_2026-11-14.md`): regerar o PDF exige `data/` de uma execução `ssp` (ver os comandos acima).
+- Pendência: trocar a semente do app pela execução real (`docs/engineering/pending/2026-11-11-dados-ssp-completos.md`).

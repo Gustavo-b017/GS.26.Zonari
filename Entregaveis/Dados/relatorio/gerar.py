@@ -23,7 +23,6 @@ PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari"
 REPO_PASTA = "Entregaveis/Dados"
 REPO_LINK = f"{REPO_URL}/tree/main/{REPO_PASTA}"  # link clicável na capa
-DATA = "10/11/2026"
 FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
@@ -49,7 +48,7 @@ class Pdf(FPDF):
         self.cell(0, 8, f"Zonari - Dados - {NOME} ({RM}) - pág. {self.page_no()}", align="C")
 
 
-def capa(pdf: Pdf):
+def capa(pdf: Pdf, data: str):
     pdf.add_page()
     pdf.set_y(60)
     pdf.set_font("A", "B", 24)
@@ -57,7 +56,7 @@ def capa(pdf: Pdf):
     pdf.ln(6)
     pdf.set_font("A", "", 13)
     for linha in (f"Disciplina: {DISCIPLINA}", f"Professora: {PROFESSOR}", PROJETO, "", f"{NOME} - {RM}", f"Turma {TURMA}", "",
-                  "Repositório (pasta Entregaveis/Dados):", None, "", DATA):
+                  "Repositório (pasta Entregaveis/Dados):", None, "", data):
         if linha is None:
             pdf.set_text_color(0, 0, 200)
             pdf.cell(0, 8, REPO_LINK, align="C", link=REPO_LINK, new_x="LMARGIN", new_y="NEXT")
@@ -140,9 +139,10 @@ def _bloco(pdf: Pdf, linhas: list[str], i: int, juntar: bool = True) -> int:
         if caminho.exists():
             from PIL import Image
             w, h = Image.open(caminho).size
-            if pdf.will_page_break(pdf.epw * h / w + 10):
+            lw = min(pdf.epw, 150 * w / h)  # print de celular é alto: limita a altura a 150 mm
+            if pdf.will_page_break(lw * h / w + 10):
                 pdf.add_page()
-            pdf.image(str(caminho), w=pdf.epw)
+            pdf.image(str(caminho), w=lw)
             pdf.set_font("A", "I", 8)
             pdf.multi_cell(0, 4, m.group(1)); pdf.ln(2)
         return i + 1
@@ -214,7 +214,7 @@ def _juntar(pdf: Pdf, linhas: list[str], i: int):
         pdf.add_page()
 
 
-def para_pdf(md: str, destino: Path):
+def para_pdf(md: str, destino: Path, data: str):
     pdf = Pdf(format="A4")
     pdf.set_title(TITULO)
     pdf.set_author(NOME)
@@ -223,7 +223,7 @@ def para_pdf(md: str, destino: Path):
     for est in ("", "B", "I", "BI"):
         pdf.add_font("A", est, _fonte(est))
     pdf.add_font("M", "", _fonte("M"))
-    capa(pdf)
+    capa(pdf, data)
     pdf.add_page()
     linhas, i = md.split("\n"), 0
     while i < len(linhas):
@@ -235,7 +235,7 @@ def main():
     modelo = (REL / "modelo.md").read_text(encoding="utf-8")
     v = variaveis()
     md = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), modelo)
-    para_pdf(md, REL / "relatorio.pdf")
+    para_pdf(md, REL / "relatorio.pdf", v["data_br"])
     print("relatorio.pdf gerado")
 
 

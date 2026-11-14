@@ -1,6 +1,6 @@
 # Dados da SSP completos na semente do app
 
-Status: aberto · levantado em 2026-11-11
+Status: aberto (pipeline e PDF de Dados concluídos em 2026-11-14; falta trocar a semente do app) · levantado em 2026-11-11
 
 **O que é.**
 - O portal da SSP estava fora do ar em 2026-11-11. A semente do app (`app/backend/seed/hexagonos.csv`, 978 hexágonos + cabeçalho, janela de 12 meses) veio da amostra do pipeline.
@@ -14,8 +14,8 @@ Status: aberto · levantado em 2026-11-11
 
 **Como fechar.**
 1. `cd Entregaveis/Dados && PYTHONUTF8=1 ZONARI_FONTE=ssp ZONARI_SSP_ANOS=2025,2026 .venv/Scripts/python -m zonari_dados`
-2. Copiar `Entregaveis/Dados/data/exportacao/app/hexagonos.csv` para `app/backend/seed/hexagonos.csv`.
-3. [x] Feito 2026-11-13: `docs/dicionario_gold.md` ganhou `bos_12m`, `relatos_12m` e `indice_atencao_12m` (tipos e regras conferidos com DESCRIBE de uma execução amostra; descrições em `relatorio/descricoes.py`). Pendente na execução ssp: regerar com `relatorio/dicionario.py` para preencher exemplo e contagem reais (hoje `-`), e regerar `relatorio/relatorio.pdf` (exige `data/relatorios/qualidade.json` da execução ssp).
+2. Copiar `Entregaveis/Dados/data/exportacao/app/hexagonos.csv` (9.297 hexágonos, 371.806 BOs na janela, gerado em 2026-11-14; regerar com o comando acima) para `app/backend/seed/hexagonos.csv`. Testado em 2026-11-14: só falha `app/backend/tests/territorio/test_api.py::test_carregar_semente_idempotente`, que fixa 978; ajustar o teste junto e conferir prints/docs do app que citam 978.
+3. [x] Feito 2026-11-13: `docs/dicionario_gold.md` ganhou `bos_12m`, `relatos_12m` e `indice_atencao_12m` (tipos e regras conferidos com DESCRIBE de uma execução amostra; descrições em `relatorio/descricoes.py`). Feito 2026-11-14: o portal voltou; execução `ssp_todos_9` (dado real), dicionários, evidências e `relatorio/relatorio.pdf` regerados.
 4. Rodar os testes do backend (`.venv/Scripts/python -m pytest -q` em `app/backend`).
 
 **Dono.** Gustavo (pipeline de dados), que também valida o resultado como dono do produto.

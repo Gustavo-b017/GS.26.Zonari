@@ -1,4 +1,5 @@
 """Variáveis do modelo.md do relatório: tudo vem de evidencias/, data/relatorios/qualidade.json e docs/ (nada digitado à mão)."""
+import csv
 import json
 import re
 from pathlib import Path
@@ -54,7 +55,10 @@ def tabela_perfil(p: dict, total: int) -> str:
 
 def variaveis() -> dict:
     q = json.loads((RAIZ / "data" / "relatorios" / "qualidade.json").read_text(encoding="utf-8"))
-    ex = (RAIZ / "evidencias" / "execucao_2026-11-10.md").read_text(encoding="utf-8")
+    arq_ex = max((RAIZ / "evidencias").glob("execucao_*.md"))  # a execução vigente é a de data mais recente
+    ex = arq_ex.read_text(encoding="utf-8")
+    data_exec = arq_ex.stem.removeprefix("execucao_")
+    semente = list(csv.DictReader(open(RAIZ / "data" / "exportacao" / "app" / "hexagonos.csv", encoding="utf-8")))
     tab = secao(ex, "Duração por task")
     dur = {l.split("|")[1].strip(): l.split("|")[3].strip() for l in tab[2:]}
     run_s = re.search(r"[Rr]un completo (?:de )?(\d+) s", ex).group(1)
@@ -72,18 +76,19 @@ def variaveis() -> dict:
         "cobertura": f"{q['cobertura_silver']['min']} a {q['cobertura_silver']['max']}",
         "tabela_arquivos": "\n".join(secao(ex, "Linhas por arquivo e camada")),
         "tabela_ano_fato": "\n".join(secao(ex, "Linhas por ano do fato")),
-        "tabela_descartes": "\n".join(secao(ex, "Descartados por ano")),
         "sem_loc": n(sl["descartadas_raw"]), "capital": n(sl["capital"]), "pct_sem": pct(sl["descartadas_raw"], sl["capital"]),
         "ram_pico": re.search(r"Pico de memória do container: ([\d,]+ GiB)", ex).group(1),
         "duckdb_mb": re.search(r"Tamanho do DuckDB: (\d+) MB", ex).group(1),
+        "data_exec": data_exec, "data_br": "/".join(reversed(data_exec.split("-"))), "arq_exec": arq_ex.name,
+        "semente": f"{n(len(semente))} hexágonos de {n(c['gold.atencao_hexagono'])} da gold (os com `indice_atencao_12m` maior que 0), {n(sum(int(l['bos_12m']) for l in semente))} BOs na janela de 12 meses",
         "n_tasks": len(dur), "dur_gold": dur["gold"], "run_id": re.search(r"run `(\w+)`", ex).group(1),
         "tabela_resumo": resumo_tabelas(q), "dicionario": dicionario_md(),
         "tabela_duracao": "\n".join(["| task | estado | duração (s) |", "|---|---|---|"] + tab[2:]),
         "duracao_nota": f"Run completo de {run_s} s (inclui a latência de agendamento entre tasks). `extrair` levou poucos segundos porque os cinco xlsx já estavam no cache; `raw_ssp` domina porque lê dez abas de cerca de 600 mil linhas cada.",
         "dedup_tecnica": n(rm["dedup_tecnica_bronze"]), "dedup_negocio": n(rm["dedup_negocio_silver"]),
         "descartadas": n(rm["descartados_flags_silver"]), "silver_bo": n(c["silver.ssp_bo"]),
-        "tabela_flags": "\n".join(["| flag | % das linhas |", "|---|---|"] + [f"| `{k}` | {v}% |" for k, v in fl.items()]),
-        "niveis": str(q["niveis_atencao"]).replace("'", ""), "tabela_top10": "\n".join(secao(ex, "Top 10 hexágonos")), "testes": testes,
+        "tabela_flags": "\n".join(["| flag | % das linhas |", "|---|---|"] + [f"| `{k}` | {str(v).replace('.', ',')}% |" for k, v in fl.items()]),
+        "niveis": ", ".join(f"{k} {n(q['niveis_atencao'][k])}" for k in ("baixo", "moderado", "elevado")), "tabela_top10": "\n".join(secao(ex, "Top 10 hexágonos")), "testes": testes,
         "tabela_perfil": tabela_perfil(q["perfil_raw"], c["raw.ssp_bo"]),
         "perfil_datas": f"{q['perfil_raw']['data_ocorrencia']['min']} a {q['perfil_raw']['data_ocorrencia']['max']}",
         "hex_relatos": n(q["relatos_gold"]["hexagonos_com_relatos_90d"]), "relatos_90d": n(q["relatos_gold"]["relatos_90d"]),

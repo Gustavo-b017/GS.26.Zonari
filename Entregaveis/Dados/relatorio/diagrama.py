@@ -19,8 +19,8 @@ def caixa(x, y, w, h, txt, fc=CINZA, ec="#555", fs=8, bold=False, ls="-", va="ce
             fontweight="bold" if bold else "normal", linespacing=1.35)
 
 
-def seta(x1, y1, x2, y2, cor="#333", ls="-"):
-    ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", color=cor, lw=1.3, ls=ls))
+def seta(x1, y1, x2, y2, cor="#333", ls="-", rad=0):
+    ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", color=cor, lw=1.3, ls=ls, connectionstyle=f"arc3,rad={rad}"))
 
 
 def lgpd(x, y, txt, w=19):
@@ -31,18 +31,18 @@ ax.text(80, 87.2, "Zonari: arquitetura do pipeline de dados (ELT medalhão)", ha
 
 # fontes
 caixa(2, 54, 26, 20, "Portal SSP-SP (público)\n\níndice JSON\n+ SPDadosCriminais_AAAA.xlsx\n(BOs reais)", AZUL, fs=8)
-caixa(2, 20, 26, 22, "Relatos de moradores\n(FICTÍCIOS)\n\nrelatos_ficticios.csv\n(MVP ainda não existe)", AZUL, fs=8)
+caixa(2, 20, 26, 22, "Relatos de moradores\n(FICTÍCIOS)\n\nrelatos_ficticios.csv\n(gerados, seed fixa)", AZUL, fs=8)
 ax.text(15, 78, "FONTES", ha="center", fontsize=8, color="#666", fontweight="bold")
 
 # airflow
 ax.add_patch(FancyBboxPatch((32, 6), 90, 77, boxstyle="round,pad=0.2,rounding_size=1.5", fc="white", ec="#2c3e50", lw=1.8))
 ax.text(77, 79.6, "Airflow 2.10.5 (Docker, airflow standalone)  |  DAG zonari_bo_h3", ha="center", fontsize=9.5, fontweight="bold")
-tasks = ["extrair", "raw_ssp", "raw_relatos", "bronze", "silver", "gold", "qualidade", "exportar"]
-tw, gap, x0, ty = 9.6, 1.2, 34.2, 64
+tasks = ["extrair", "raw_ssp", "raw_relatos", "bronze", "silver", "gold", "qualidade", "exportar", "exportar_app"]
+tw, gap, x0, ty = 8.4, 1.1, 34.2, 64
 cx = {}
 for i, t in enumerate(tasks):
     x = x0 + i * (tw + gap)
-    caixa(x, ty, tw, 10, t, VERDE, fs=7.2, bold=True)
+    caixa(x, ty, tw, 10, t, VERDE, fs=5.6, bold=True)
     cx[t] = x + tw / 2
     if i:
         seta(x - gap, ty + 5, x, ty + 5)
@@ -75,15 +75,17 @@ caixa(36, 10.5, 82, 5, "LGPD: LOGRADOURO e NUMERO_LOGRADOURO nunca são lidos (n
 
 # saídas
 ax.text(142, 78, "SAÍDAS", ha="center", fontsize=8, color="#666", fontweight="bold")
-caixa(130, 60, 28, 14, "Export JSON\nhexagono_01..10.json\n(top N, formato da GenAI)", VERDE, fs=7.2)
-caixa(130, 44, 28, 9, "IA Generativa\naviso --arquivo", AZUL, fs=7.6, bold=True)
-caixa(130, 26, 28, 13, "Relatório de qualidade\nqualidade.json\n(contagens, % de flags,\nremovidos por etapa)", VERDE, fs=7.2)
-caixa(130, 8, 28, 10, "MVP: mapa de atenção\n(hexágonos H3 res 9)", AZUL, fs=7.6, bold=True)
-seta(cx["exportar"] + 4.8, ty + 5, 130, 67)
-seta(144, 60, 144, 53)
+caixa(130, 62, 28, 12, "Export JSON\nhexagono_01..10.json\n(top N, formato da GenAI)", VERDE, fs=7.2)
+caixa(130, 51, 28, 7, "IA Generativa\naviso --arquivo", AZUL, fs=7.6, bold=True)
+caixa(130, 35, 28, 11, "Semente do MVP\nhexagonos.csv (12 meses,\nsem dado pessoal)", VERDE, fs=7.2)
+caixa(130, 22, 28, 8, "MVP: mapa de atenção\n(hexágonos H3 res 9)", AZUL, fs=7.6, bold=True)
+caixa(130, 6, 28, 12, "Relatório de qualidade\nqualidade.json\n(contagens, % de flags,\nremovidos por etapa)", VERDE, fs=7.2)
+seta(cx["exportar"], ty + 10, 130, 70, rad=-0.35)
+seta(144, 62, 144, 58)
+seta(cx["exportar_app"] + 3, ty, 130, 40.5, rad=-0.15)
+seta(144, 35, 144, 30)
 seta(cx["qualidade"], ty, cx["qualidade"], 57.2, "#888", "--")  # qualidade lê as camadas
-seta(120.4, 32.5, 130, 32.5)
-seta(120.4, 20, 130, 13)
+seta(120.4, 12, 130, 12)
 
 # entradas
 seta(28, 63, 32, 70)

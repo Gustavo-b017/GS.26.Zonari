@@ -1,4 +1,4 @@
-"""DAG zonari_bo_h3: SSP-SP (BOs) + relatos fictícios -> raw -> bronze -> silver -> gold -> qualidade -> exportar.
+"""DAG zonari_bo_h3: SSP-SP (BOs) + relatos fictícios -> raw -> bronze -> silver -> gold -> qualidade -> exportar -> exportar_app.
 Tasks finas que chamam o pacote zonari_dados. Linear de propósito: o DuckDB admite um único escritor por vez."""
 import os
 from datetime import datetime, timedelta

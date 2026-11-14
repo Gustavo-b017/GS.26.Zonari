@@ -27,7 +27,7 @@ D = {
     },
     "raw.relatos": {
         "relato_id": ("Id do relato", "CSV fictício."), "bairro": ("Bairro do relato", "CSV."),
-        "latitude": ("Latitude (texto)", "CSV, coordenada aproximada do bairro."),
+        "latitude": ("Latitude (texto)", "CSV, centro do hexágono com ruído de cerca de 40 m."),
         "longitude": ("Longitude (texto)", "CSV."), "categoria": ("Categoria do relato", "CSV."),
         "data": ("Data do relato (texto)", "CSV, ISO."), "texto": ("Texto livre fictício", "CSV, sem dado pessoal."),
         "confirmacoes": ("Confirmações de outros moradores (texto)", "CSV."),

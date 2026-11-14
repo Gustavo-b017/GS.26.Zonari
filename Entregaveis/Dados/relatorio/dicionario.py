@@ -51,7 +51,7 @@ INTRO = {
     "raw": "Dado como veio da fonte: tudo VARCHAR mais linhagem. Só a capital (`NOME_MUNICIPIO = 'S.PAULO'`). `LOGRADOURO` e `NUMERO_LOGRADOURO` nunca são lidos.",
     "bronze": "Tipagem, flags de qualidade (sinalizam, não resolvem) e dedup técnica (linha idêntica). Única camada com latitude e longitude.",
     "silver": "Dado confiável: dedup de negócio, sem linhas com flag bloqueante (data), sem coordenada, com categoria, período e célula H3 res 9.",
-    "gold": "Pronta para uso do MVP e da IA: atenção por hexágono e série mensal. Vocabulário de atenção, nunca de perigo.",
+    "gold": "Pronta para uso do MVP e da IA: atenção por hexágono (estado atual), série mensal e nível por trimestre. Vocabulário de atenção, nunca de perigo.",
 }
 
 
@@ -148,6 +148,10 @@ Períodos (`silver.ssp_bo.periodo`): {', '.join(f"{k} {n(v)}" for k, v in sorted
 {niv_md}
 
 O nível é relativo (quantil), não absoluto: indica onde há mais registros, não prevê crime.
+
+## Semente do MVP (`exportar_app`)
+
+`score` = `percent_rank` de `indice_atencao_12m` (BOs + relatos em 365 dias) sobre todos os hexágonos, 4 casas; `nivel_atencao` pelos mesmos cortes (0,9 e 0,5) sobre o `score`; só hexágonos com `indice_atencao_12m` maior que 0. Colunas: `h3`, `score`, `nivel_atencao`, `bos_12m`, `bos_furto`, `bos_roubo`, `bos_contra_pessoa`, `bos_outros`, `total_relatos`, `bairro`.
 
 ## LGPD por coluna
 
