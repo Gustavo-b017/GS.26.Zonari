@@ -1,4 +1,5 @@
 """Renderizador markdown simples para PDF (copiado de DevOps/relatorio/gerar.py; mesmo estilo). Tabelas, listas, títulos, links sozinhos na linha e **negrito**."""
+import os
 import re
 from pathlib import Path
 
@@ -6,7 +7,7 @@ from fpdf import FPDF
 
 REL = Path(__file__).resolve().parent
 RODAPE = ""
-FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
+FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
        "I": ["ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"],

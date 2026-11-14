@@ -2,6 +2,7 @@
 Uso, dentro de Entregaveis/Maker.Lab/relatorio:  python gerar.py
 Diretivas do modelo.md: `@incluir textos/x.md` (texto, sem o título), `@codigo caminho`, `@prancha laser|3d`,
 `@arquivos` (lista de fabricacao/ com link). Imagem ausente vira quadro "FOTO PENDENTE"."""
+import os
 import math
 import re
 import textwrap
@@ -26,7 +27,7 @@ TITULO = "Módulo solar para ponto de ônibus de bairro"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari"
 REPO_PASTA = f"{REPO_URL}/tree/main/Entregaveis/Maker.Lab"
 MVP_URL = "https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net"
-FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
+FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
        "I": ["ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"],

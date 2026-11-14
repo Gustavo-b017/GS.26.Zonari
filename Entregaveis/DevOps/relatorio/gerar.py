@@ -1,6 +1,7 @@
 """Gera relatorio.pdf (fpdf2) a partir de modelo.md. Uso, em Entregaveis/DevOps/relatorio:  python diagrama.py && python gerar.py
 Marcadores do modelo: ![legenda](caminho) imagem (caminho relativo a esta pasta; arquivo ausente vira aviso vermelho de pendência);
 [texto](https://...) sozinho na linha vira link clicável; tabelas e listas em markdown simples; **negrito** em parágrafos."""
+import os
 import re
 from pathlib import Path
 
@@ -21,7 +22,7 @@ MVP_LINK = "https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari"
 LINKS = [("URL pública do MVP:", MVP_LINK), ("Repositório:", REPO_URL),
          ("Ficha Técnica (abre o README):", REPO_URL + "/blob/main/README.md")]
-FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
+FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
        "I": ["ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"],

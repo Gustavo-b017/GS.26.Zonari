@@ -3,6 +3,7 @@ Uso, em Entregaveis/RPA:  python relatorio/gerar.py
 Embute prints de relatorio/prints/ (os que faltarem viram aviso vermelho "PRINT PENDENTE") e o link de video/link.txt (se faltar: aviso).
 Marcadores do modelo: ![legenda](caminho) imagem na largura da pagina; !![legenda](caminho) imagem em pagina paisagem;
 {{tab:arquivo.md:N}} N-esima tabela de um md em analise/; {{resumo}} resumo_execucao.txt; {{link_video}}."""
+import os
 import re
 from pathlib import Path
 
@@ -21,7 +22,7 @@ TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
 REPO_LINK = "https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/RPA"
 DATA = "10/11/2026"
-FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
+FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
        "I": ["ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"],

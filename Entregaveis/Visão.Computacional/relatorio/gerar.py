@@ -1,5 +1,6 @@
 """Gera relatorio.md (a partir de modelo.md + números de resultados/) e relatorio.pdf (fpdf2).
 Uso, dentro de Entregaveis/Visão.Computacional:  python -m relatorio.gerar"""
+import os
 import json
 import re
 import sys
@@ -20,7 +21,7 @@ PROFESSOR = "Wilians Souza"
 TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Vis%C3%A3o.Computacional"
-FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
+FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
        "I": ["ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"],

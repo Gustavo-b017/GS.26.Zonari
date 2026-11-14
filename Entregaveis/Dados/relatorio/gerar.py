@@ -1,5 +1,6 @@
 """Gera relatorio/relatorio.pdf (fpdf2) a partir de modelo.md + evidencias/ + docs/ + qualidade.json (variáveis em variaveis.py).
 Uso, em Entregaveis/Dados:  python relatorio/gerar.py   (rode antes relatorio/dicionario.py, diagrama.py e consulta_png.py)"""
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,7 +24,7 @@ REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari"
 REPO_PASTA = "Entregaveis/Dados"
 REPO_LINK = f"{REPO_URL}/tree/main/{REPO_PASTA}"  # link clicável na capa
 DATA = "10/11/2026"
-FONTES = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
+FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
        "I": ["ariali.ttf", "DejaVuSans-Oblique.ttf", "LiberationSans-Italic.ttf"],
