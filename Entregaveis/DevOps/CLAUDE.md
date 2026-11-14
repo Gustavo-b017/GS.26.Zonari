@@ -14,3 +14,9 @@ Em `Entregaveis/DevOps/relatorio`: `pip install -r requirements.txt`, `python di
 - Preço do teste Standard do Application Insights: US$ 0,0005 por execução (API de preços do Azure, meter "Standard Web Test Execution", eastus, consulta em 13/11/2026). Cálculo e PDF usam esse valor. Configuração (5 locais, 5 min) não relida do Azure em 13/11/2026 (az CLI ausente): o total é estimativa até conferir no portal; se intervalo, regiões ou número de locais mudarem, recalcular.
 - Prints mostram um e-mail pessoal parcial (grupo de ações) e um OTP já expirado (`Azure.Alerta.Email.Teste.png`); nenhum segredo de produção aparece.
 - Apagar o `rg-zonari` após a correção encerra o app: a URL do PDF deixa de responder.
+
+## Entrega
+- Enviar: `relatorio/relatorio.pdf` com links clicáveis (MVP e repositório).
+- Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
+- Pacote: `python scripts/preparar_entrega.py DevOps` (na raiz do repo) monta o pacote em `Pre.Entrega/DevOps/` e recusa se faltar artefato.
+- Pendências: nenhuma conhecida.

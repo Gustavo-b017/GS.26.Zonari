@@ -96,7 +96,19 @@ Detalhes: `app/backend/CLAUDE.md` (configuração, testes, segurança), `app/fro
 | `docs/canvas/`              | Plano do produto (problema, proposta de valor, indicadores, Lean Canvas esboçado) e PoC           |
 | `docs/reunioes/`            | Registro de reuniões                                                                              |
 | `Entregaveis/`              | Um componente por disciplina: `Dados`, `IA.Generativa`, `RPA`, `Visão.Computacional`, `BI.Pitch`, `Maker.Lab`, `DevOps`      |
+| `Pre.Entrega/`, `Entregue/` | Pacotes de envio: pronto para o dono revisar, e já enviado |
 | `app/`                      | MVP: `backend/` (FastAPI), `frontend/` (React), `CONTRATO.md`, `Dockerfile`, `DEPLOY.md` |
 | `.github/workflows/mvp.yml` | CI/CD: testes, imagem no GHCR e deploy no Azure                                                    |
 
-Backend, frontend e cada componente em `Entregaveis/` têm um `CLAUDE.md` com o detalhe técnico. Comece pelo da pasta que você vai mexer.
+`Pre.Entrega/` e `Entregue/` guardam só pacotes de envio (ver "Gestão de entregas"). Backend, frontend e cada componente em `Entregaveis/` têm um `CLAUDE.md` com o detalhe técnico. Comece pelo da pasta que você vai mexer.
+
+## Gestão de entregas
+
+Fonte completa de cada disciplina (`Dados`, `Visão.Computacional`, `IA.Generativa`, `RPA`, `Maker.Lab`, `BI.Pitch`, `DevOps`) fica sempre em `Entregaveis/<Disciplina>/` e nunca muda de lugar. Fluxo:
+
+1. Fonte pronta em `Entregaveis/`.
+2. `python scripts/preparar_entrega.py <Disciplina>` copia só o que se envia (PDF, zip) e um `ENTREGA.md` (onde enviar, prazo 19/11/2026 23h55, links, checklist) para `Pre.Entrega/<Disciplina>/`. Recusa se faltar artefato.
+3. O dono revisa `Pre.Entrega/` e envia.
+4. Depois de enviar, o dono move a pasta do pacote para `Entregue/<Disciplina>/` (nenhum agente mexe em `Entregue/`).
+
+Nos links entregues aos professores, use a raiz do repositório (o `ENTREGA.md` já traz), nunca um caminho de pasta de disciplina.

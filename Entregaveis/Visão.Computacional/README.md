@@ -114,3 +114,9 @@ Documentação interativa em `/docs`. A imagem nunca é persistida. No MVP, a co
 
 Veja a seção de limitações do relatório: dataset sintético (layouts controlados), tabela com 42 logradouros (sem `ZONARI_NOMINATIM=1`, endereços fora dela são recusados na confirmação), geocodificação em
 nível de rua, OCR sensível a foto muito borrada/cortada, 1 layout por empresa (3 layouts no total).
+
+## Entrega
+- Enviar: link público do repositório (raiz) + `relatorio/relatorio.pdf` (regerar: `python -m relatorio.gerar` aqui dentro).
+- Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
+- Pacote: `python scripts/preparar_entrega.py Visão.Computacional` (na raiz do repo) monta o pacote em `Pre.Entrega/Visão.Computacional/` e recusa se faltar artefato.
+- Pendências: nenhuma conhecida; limitações ficam na seção anterior.

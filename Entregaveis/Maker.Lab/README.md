@@ -60,3 +60,9 @@ Opcional: vídeo de até 2 minutos (bônus de +0,5; a nota máxima da disciplina
 - Medidas do totem (`TOTEM_L/P/A`) vêm de foto (profundidade com lata de escala); largura e altura precisam de trena. Preços de barras M6, EVA e MDF são ESTIMATIVA.
 - Altura da tela (~1,50 m) é valor de projeto (ESTIMATIVA); a faixa da NBR 9050 não foi confirmada.
 - Energia: controlador CN3791 MPPT 6 V no lugar do TP4056 (que não aceita painel de 6 V); preço em R$ não encontrado (ESTIMATIVA em `textos/capex.md`).
+
+## Entrega
+- Enviar: `relatorio/relatorio.pdf` com links clicáveis (MakerWorld e repositório).
+- Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
+- Pacote: `python scripts/preparar_entrega.py Maker.Lab` (na raiz do repo) monta o pacote em `Pre.Entrega/Maker.Lab/` e recusa se faltar artefato. Exige `campo/makerworld_link.txt` e a foto `campo/prototipo/maquete_completa.jpg`.
+- Pendências: o checklist acima (fabricação e MakerWorld).

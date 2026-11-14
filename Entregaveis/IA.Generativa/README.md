@@ -326,3 +326,9 @@ Lista destacada no enunciado: 2, 3, 4, 9, 10, 11 e 13. Conexões:
 - **ODS 9 (Indústria, inovação e infraestrutura):** uso de IA generativa com validação e fallback como infraestrutura confiável de informação urbana.
 
 O ODS 16 (Paz, justiça e instituições eficazes) é afim ao tema, mas **não consta da lista destacada** do enunciado; por isso não é declarado como alvo.
+
+## Entrega
+- Enviar: o enunciado ainda não define o formato (TBD); a decisão vigente é o link do repositório com prints reais (`docs/engineering/decisions/2026-11-11-entrega-genai-link-da-pasta.md`). Confirmar com o professor.
+- Onde: portal da disciplina (presumido). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
+- Pacote: o script recusa esta disciplina enquanto o escopo for indefinido.
+- Pendências: print 04 mostra fallback (`docs/engineering/pending/2026-11-11-genai-print-04-fallback.md`); print 09 do app.

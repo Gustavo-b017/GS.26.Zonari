@@ -35,3 +35,9 @@ O gerador lê: os .md desta pasta; `README.md` raiz (URL do MVP = 1ª URL `azure
 4. Confirmar as premissas de preço, câmbio e custo (P1 a P7) ou trocar por números pesquisados.
 5. Regerar o PDF e enviar no portal (envio individual) até 19/11/2026 23h55.
 6. Opcional: entrevistas de campo reais em `validacao/resultados.md`.
+
+## Entrega
+- Enviar: `relatorio/relatorio.pdf` (Lean Canvas, modelo de negócio e links de vídeo, MVP e repositório).
+- Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
+- Pacote: `python scripts/preparar_entrega.py BI.Pitch` (na raiz do repo) monta o pacote em `Pre.Entrega/BI.Pitch/` e recusa se faltar artefato. Exige `video/link.txt` com a URL do vídeo.
+- Pendências: vídeo do pitch.

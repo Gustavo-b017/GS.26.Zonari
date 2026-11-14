@@ -135,3 +135,9 @@ flowchart LR
   EXP --> GENAI["IA Generativa<br/>aviso --arquivo"]
   GLD --> MVP["MVP: mapa de atenção"]
 ```
+
+## Entrega
+- Enviar: link do repositório (raiz) + `relatorio/relatorio.pdf` (diagrama de arquitetura e dicionário de dados).
+- Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
+- Pacote: `python scripts/preparar_entrega.py Dados` (na raiz do repo) monta o pacote em `Pre.Entrega/Dados/` e recusa se faltar artefato. O PDF não é regerado de rotina (depende de dados brutos ausentes na máquina).
+- Pendências: ver `docs/engineering/pending/2026-11-11-dados-ssp-completos.md`.
