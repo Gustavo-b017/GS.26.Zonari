@@ -15,7 +15,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "evidencias" / "prints"
-PROMPT = r"PS D:\Repositorio.Github\GS.26.Zonari\Entregaveis\IA.Generativa>"
+PROMPT = r"PS Zonari\Entregaveis\IA.Generativa>"  # prompt ilustrativo, sem caminho da máquina
 CHAT_IN = ["o circulo de protecao mostra minha localizacao?", "qual a capital da franca?", "sair"]
 REDE = {"03_aviso_moderado", "04_aviso_anonimizacao", "05_pergunta", "06_chat"}
 AVISO_2 = ["-m", "zonari_ia", "aviso", "--arquivo", "dados/hexagono_exemplo_2.json"]

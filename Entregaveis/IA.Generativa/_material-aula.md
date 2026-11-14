@@ -1,6 +1,6 @@
 # Briefing: material da disciplina Generative AI for Engineering (FIAP, 4ESPR)
 
-Origem (somente leitura): `G:/Outros computadores/Platinum Notebook/Conhecimentos/05_FIAP/inteligencia.artificial/ia.generativa/`
+Origem (somente leitura): material de aula `05_FIAP/inteligencia.artificial/ia.generativa/` (fora do repo)
 Tem `CLAUDE.md` próprio (vault de conceitos) e `moc.ia.generativa.md` (índice). Notas de conceito em `fundamentos.ia.generativa/`, `llms.api.openrouter/`, `contexto.saidas.estruturadas/`, `avaliacoes/`.
 
 Ressalva: as pastas `avaliacoes/lab.checkpoint.*` contêm trabalho já feito pelo aluno (não do professor). Servem de referência de estilo, não de regra. O notebook `lab.checkpoint.contexto.longo/atividade.ipynb` foi executado com sucesso (LLM respondeu, `[OK]` nos critérios).
