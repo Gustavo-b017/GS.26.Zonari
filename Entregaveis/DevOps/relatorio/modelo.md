@@ -42,13 +42,13 @@ Na configuração do Web App: **Somente HTTPS** ligado, **Sempre ativado** ligad
 
 # 4. Deploy automático a cada commit
 
-Cada push na `main` dispara o workflow inteiro: testes (backend e frontend), imagem publicada no GHCR, deploy no Azure App Service e health check em `/api/health`, sem passo manual. A variável `ZONARI_DEPLOY_ATIVO` é o kill switch: com `false`, o job de deploy é pulado e a imagem continua sendo publicada. Verificado em 13/11/2026: `ZONARI_DEPLOY_ATIVO=true` no repositório e as 10 últimas execuções de `mvp.yml`, todas em push na `main`, concluídas com sucesso (no run 43426411640, o job de deploy concluiu com sucesso). O health check confirma que a versão publicada responde (seção 5).
+Cada push na `main` dispara o workflow inteiro: testes (backend e frontend), imagem publicada no GHCR, deploy no Azure App Service e health check em `/api/health`, sem passo manual. A variável `ZONARI_DEPLOY_ATIVO` é o kill switch: com `false`, o job de deploy é pulado e a imagem continua sendo publicada. Verificado em 14/11/2026: `ZONARI_DEPLOY_ATIVO=true` no repositório e, nos 37 pushes na `main` registrados em `mvp.yml`, 35 execuções concluídas com sucesso, incluindo o deploy (último run, 43626764209: os três jobs verdes). As 2 que falharam pararam no job de testes (uma guarda contra caminho absoluto de máquina e um teste intermitente de sorteio de códigos, já corrigido); nelas a imagem e o deploy foram pulados, e a versão em produção não mudou. O health check confirma que a versão publicada responde (seção 5).
 
 # 5. CI/CD com GitHub Actions
 
 O workflow `.github/workflows/mvp.yml` roda em push para `main` e `feat/mvp`, em pull request para `main` e manualmente (`workflow_dispatch`), com três jobs encadeados por `needs`:
 
-- **1. testes** (`Testes (backend e frontend)`): Python 3.11, `pytest` do backend e build do front com Node 24. Roda também em pull requests.
+- **1. testes** (`Testes (backend e frontend)`): guarda que recusa caminho absoluto de máquina nos arquivos versionados, Python 3.11, `pytest` do backend e build do front com Node 24. Roda também em pull requests.
 - **2. imagem** (`Imagem Docker (GHCR)`): só em push. Faz login no GHCR com o `GITHUB_TOKEN` e publica `ghcr.io/<dono>/zonari` com as tags `sha` do commit (rastreabilidade e rollback) e `latest`.
 - **3. deploy** (`Deploy (Azure App Service)`): só em push na `main` e só se a variável `ZONARI_DEPLOY_ATIVO` for `true` (kill switch: com `false` o deploy é pulado e a imagem continua sendo publicada). Usa o environment `producao` e a action `azure/webapps-deploy`, que troca a imagem do App Service pela do commit. Em seguida, o health check chama `/api/health` na URL devolvida pelo deploy, com até 10 tentativas e 15 segundos entre elas, e falha o job se o app não responder.
 
@@ -129,7 +129,7 @@ O monitoramento foi configurado no portal Azure em 13/11/2026 e avisa o respons�
 
 # 8. Estimativa de custo
 
-Valores exibidos no portal Azure em 11/11/2026 (região East US):
+Valores do portal Azure (11/11/2026 e 13/11/2026) e da API de preços do Azure (13/11/2026), região East US:
 
 | Item | Custo |
 |---|---|

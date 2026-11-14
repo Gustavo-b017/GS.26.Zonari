@@ -17,7 +17,7 @@ DISCIPLINA = "Secure DevOps Tools & Cloud Computing"
 PROFESSOR = "Gabriel Henrique Boyczuk Arcanjo"
 TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
-DATA = "13/11/2026"
+DATA = "14/11/2026"
 MVP_LINK = "https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari"
 LINKS = [("URL pública do MVP:", MVP_LINK), ("Repositório:", REPO_URL),
@@ -136,7 +136,7 @@ def _bloco(pdf: Pdf, linhas: list[str], i: int) -> int:
         _imagem(pdf, m.group(1), m.group(2))
     elif s.startswith("#"):
         nivel = len(s) - len(s.lstrip("#"))
-        if pdf.will_page_break(45):  # título não fica sozinho no fim da página
+        if pdf.will_page_break(100 if nivel == 1 else 45):  # título (seção + 1º bloco) não fica sozinho no fim da página
             pdf.add_page()
         pdf.set_font("A", "B", {1: 18, 2: 14, 3: 11}[nivel])
         pdf.ln(3 if nivel > 1 else 0)
