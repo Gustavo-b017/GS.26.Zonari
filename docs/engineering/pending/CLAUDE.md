@@ -4,23 +4,13 @@ Questões abertas: falta o dono decidir ou falta construir. Cada arquivo traz o 
 
 Dados:
 - **2026-11-11-dados-ssp-completos.md** — portal da SSP fora do ar; a semente do app veio da amostra (978 hexágonos, 12 meses).
-- **2026-11-11-dados-numpy-pin.md** — `numpy==2.5.4` no `requirements.txt` do pipeline não instala no venv Python 3.11 local.
-
-Infra e produto:
-- **2026-11-11-lgpd-exclusao-de-conta.md** — não há rota para o morador excluir conta e casa.
-
-Qualidade e segurança:
-- **2026-11-11-pii-numero-por-extenso.md** — filtro da descrição não pega telefone por extenso nem "dot com".
-- **2026-11-11-limite-em-memoria.md** — limitador de tentativas é por processo; com várias instâncias precisa de Redis ou gateway.
-- **2026-11-11-bundle-front-1-5mb.md** — chunk principal de ~1,5 MB (MapLibre); sem code-split.
-- **2026-11-11-ocr-real-no-container.md** — OCR com Tesseract não foi exercitado localmente; validar no container publicado.
 
 Visão e IA:
 - **2026-11-11-geocodificacao-42-logradouros.md** — a Visão localiza só 42 logradouros; fora disso o morador usa o pin manual.
 - **2026-11-11-genai-print-04-fallback.md** — o print 04 mostra fallback por 429; a resposta real existe em outro arquivo de evidência.
 
-Maker Lab:
-- **2026-11-11-maker-campo-fotos-medidas.md** — faltam 3 fotos de campo e as medidas da placa e do poste (`cad/parametros.py` usa PADRAO).
-- **2026-11-11-maker-fabricacao-prototipo.md** — kit mínimo (`painel_frontal_tela` a laser + `moldura_display` 3D) não fabricado; faltam fotos do protótipo.
+Maker Lab (objeto: totem metálico da SPTrans, maquete 1:10 decidida em 12/11; ver `Entregaveis/Maker.Lab/CLAUDE.md`):
+- **2026-11-11-maker-campo-fotos-medidas.md** — fotos de campo feitas; falta medir o totem com trena (largura prioritária); `cad/parametros.py` usa estimativas.
+- **2026-11-11-maker-fabricacao-prototipo.md** — fabricar e fotografar a maquete 1:10 (kit de chapas e impressão, monobloco).
 - **2026-11-11-maker-makerworld-bonus.md** — publicação no MakerWorld não feita; peça bônus sem autor/licença verificados.
 - **2026-11-11-maker-display-funcional-esp32.md** — opcional: firmware ESP32 + Olho Vivo; energia só estimada.
