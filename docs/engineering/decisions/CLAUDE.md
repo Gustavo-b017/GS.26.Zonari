@@ -5,7 +5,7 @@ Decisões fechadas pelo dono do produto. Cada arquivo traz título, `[DECIDIDO A
 - **2026-11-11-arquitetura-mvp.md** — um container no Azure App Service (FastAPI serve a API e o React), Postgres do Supabase só como banco, auth JWT própria com papéis morador/operador.
 - **2026-11-11-ddd-e-design-system.md** — backend em DDD (5 contextos x 4 camadas, regras de dependência) e front por feature com design system único.
 - **2026-11-11-paleta-de-atencao.md** — escala contínua verde → amarelo → vermelho para o score, substituindo a regra "sem vermelho" do PoC; vocabulário "atenção".
-- **2026-11-11-score-e-nivel.md** — score = percentil da gold + 0,08 por ponto confirmado ativo (máx. 1); cortes 0,5 e 0,9.
+- **2026-11-11-score-e-nivel.md** — score = percentil da gold + 0,08 por ponto confirmado ativo, 0,12 com morador verificado (máx. 1); cortes 0,5 e 0,9.
 - **2026-11-14-peso-morador-verificado.md** — ponto confirmado com autor/confirmador morador verificado (casa por OCR, raio k=1) vale 0,12 em vez de 0,08; `PESO_MORADOR = 1,5` e `RAIO_MORADOR_K = 1` iniciais.
 - **2026-11-11-agrupamento-e-gravidade.md** — mesmo tipo a 50 m vira confirmação; gravidade por número de confirmações; cluster de pins; calor agregado por zoom com máximo.
 - **2026-11-11-circulo-membros-nivel-da-casa.md** — convite por código de 6 caracteres; o círculo vê o nível da casa em texto (revisada pela decisão de localização ao vivo).
