@@ -5,7 +5,6 @@ import json
 import random
 from pathlib import Path
 
-import cv2
 import h3
 import numpy as np
 

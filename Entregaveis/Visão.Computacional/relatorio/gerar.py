@@ -3,7 +3,6 @@ Uso, dentro de Entregaveis/Visão.Computacional:  python -m relatorio.gerar"""
 import os
 import json
 import re
-import sys
 from pathlib import Path
 
 from fpdf import FPDF

@@ -3,7 +3,7 @@
 import math
 import re
 
-from pipeline.texto import norm, sem_acento
+from pipeline.texto import norm
 from pipeline.validar import UFS, CEP_RE
 
 # Âncoras POSITIVAS: rótulos que antecedem o endereço do cliente. Por empresa + genéricas.
@@ -63,7 +63,7 @@ def _contexto(linhas, i):
 def candidatos(linhas, empresa="desconhecida"):
     """Lista de candidatos [{'texto','campos','score','confianca_ocr','linhas':[bbox...],'motivos'}], melhor primeiro."""
     ancoras = ANCORAS.get(empresa, []) + ANCORAS["geral"]
-    saida, usadas = [], set()
+    saida = []
     for i, l in enumerate(linhas):
         m = _LOGR.search(norm(l["texto"]))
         if not m:

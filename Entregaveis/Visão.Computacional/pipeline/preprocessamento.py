@@ -1,7 +1,6 @@
 """Pré-processamento para OCR: cinza, remoção de sombra/iluminação desigual, CLAHE, denoise,
 limiar adaptativo e deskew residual."""
 import cv2
-import numpy as np
 
 
 def para_cinza(img):
