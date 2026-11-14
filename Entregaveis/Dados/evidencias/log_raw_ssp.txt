@@ -1,0 +1,13 @@
+log da task raw_ssp, run ssp_todos_9 (Airflow, attempt 1)
+
+14:42:33 [raw] SPDadosCriminais_2022.xlsx/JAN-JUN_2022: 583999 lidas, 236177 da capital, 52122 sem localização
+14:42:56 [raw] SPDadosCriminais_2022.xlsx/JUL-DEZ_2022: 613974 lidas, 250687 da capital, 48729 sem localização
+14:43:19 [raw] SPDadosCriminais_2023.xlsx/JAN-JUN_2023: 618397 lidas, 249354 da capital, 49079 sem localização
+14:43:43 [raw] SPDadosCriminais_2023.xlsx/JUL-DEZ_2023: 623514 lidas, 252145 da capital, 49528 sem localização
+14:44:07 [raw] SPDadosCriminais_2024.xlsx/JAN-JUN_2024: 592391 lidas, 237639 da capital, 47170 sem localização
+14:44:29 [raw] SPDadosCriminais_2024.xlsx/JUL-DEZ_2024: 599423 lidas, 239274 da capital, 47447 sem localização
+14:44:52 [raw] SPDadosCriminais_2025.xlsx/JAN-JUN_2025: 585427 lidas, 234461 da capital, 47262 sem localização
+14:45:14 [raw] SPDadosCriminais_2025.xlsx/JUL-DEZ_2025: 575705 lidas, 233443 da capital, 44927 sem localização
+14:45:36 [raw] SPDadosCriminais_2026.xlsx/JAN-JUN_2026: 555404 lidas, 223712 da capital, 33633 sem localização
+14:45:46 [raw] SPDadosCriminais_2026.xlsx/JUL-DEZ_2026: 259496 lidas, 106978 da capital, 10032 sem localização
+14:45:46 task raw_ssp, run ssp_todos_9: SUCCESS

@@ -1,15 +1,11 @@
 Consumo dos JSONs exportados pelo schema real da IA Generativa (sem chamar o LLM)
 
-Código da GenAI: Entregaveis/IA.Generativa (branch feat/ia-generativa), venv próprio, somente leitura.
-Nesta execução, a GenAI veio da branch feat/ia-generativa, pelo checkout principal (o worktree feat/dados não tem a pasta IA.Generativa); o venv usado foi o da GenAI nesse checkout.
-Arquivos: data/exportacao/genai/hexagono_01.json a hexagono_10.json (gerados pelo run ssp_todos_7, dado real).
+Arquivos: data/exportacao/genai/hexagono_01.json a hexagono_10.json (gerados pelo run ssp_todos_9, dado real).
 Caminho validado, o mesmo do `python -m zonari_ia aviso --arquivo <json>` até antes do LLM:
   Hexagono.model_validate_json (leitura + validação pydantic) -> anonimizar_relatos -> sinais_de_moderacao
   -> mensagens_aviso (prompt montado, não enviado) -> aviso_fallback (o contrato AvisoHexagono aceita um aviso do hexágono)
-Comando documentado (a partir de Entregaveis/Dados):
+Comando (a partir de Entregaveis/Dados, venv da GenAI):
   ../IA.Generativa/.venv/Scripts/python -I -B -X utf8 scripts/validar_consumo_genai.py
-Comando executado nesta rodada (GenAI da branch feat/ia-generativa, em <raiz do repo>/Entregaveis/IA.Generativa, caminho relativo ao repo):
-  <raiz do repo>/Entregaveis/IA.Generativa/.venv/Scripts/python.exe -I -B -X utf8 scripts/validar_consumo_genai.py <raiz do repo>/Entregaveis/IA.Generativa data/exportacao/genai
 
 OK   hexagono_01.json  h3=89a8100c333ffff bos_30d=266 relatos=5 volume=271 pii_removida={} sinais_moderacao=0 mensagens_prompt=2
 OK   hexagono_02.json  h3=89a8100cc6bffff bos_30d=179 relatos=5 volume=184 pii_removida={} sinais_moderacao=0 mensagens_prompt=2

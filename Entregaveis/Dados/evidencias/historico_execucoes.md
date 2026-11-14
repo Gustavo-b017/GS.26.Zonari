@@ -1,6 +1,6 @@
-# Histórico de execuções (2026-11-10)
+# Histórico de execuções (até 2026-11-10)
 
-Resumo dos runs anteriores à execução vigente (`execucao_2026-11-10.md`). Todos no container `dados-airflow-1` (Airflow 2.10.5, duckdb 1.1.3, pandas 2.1.4). Foram feitos com versões anteriores do código; os prints desses runs foram substituídos pelos da execução vigente.
+Resumo dos runs anteriores à execução vigente (`ssp_todos_7` foi a de 10/11, com 8 tasks; o `ssp_todos_8` repetiu a cadeia com 9 tasks e baixou os xlsx de novo em 14/11) (`execucao_2026-11-14.md`). Todos no container `dados-airflow-1` (Airflow 2.10.5, duckdb 1.1.3, pandas 2.1.4). Foram feitos com versões anteriores do código; os prints desses runs foram substituídos pelos da execução vigente.
 
 ## Runs
 
@@ -14,7 +14,7 @@ Resumo dos runs anteriores à execução vigente (`execucao_2026-11-10.md`). Tod
 | `ssp_todos_4` | todos os anos | success, 368 s | BO sem localização passou a ser descartado na raw: raw 1.833.941 |
 | `ssp_todos_5` e `_6` | todos os anos | success, 633 s e 304 s | banco recriado a cada run: contagens iguais e DuckDB estável (227 e 225 MB) |
 
-Contagens do último run do histórico (`ssp_todos_6`, comparadas com a execução vigente em `execucao_2026-11-10.md`): `raw.ssp_bo` 1.833.941; `bronze.ssp_bo` 1.833.919; `silver.ssp_bo` 1.833.301; `gold.atencao_hexagono` 10.100; `gold.serie_mensal_hexagono` 575.700; `gold.atencao_trimestral_hexagono` 191.900; relatos 150 em cada camada; níveis de atenção baixo 5.600, moderado 3.509, elevado 991. Nesse run `relatos_90d` era 0 em todos os hexágonos (os relatos eram de 2025, fora da janela de 90 dias até 2026-09-30) e a dedup de negócio ainda ficava na bronze.
+Contagens do último run do histórico (`ssp_todos_6`, comparadas com a execução vigente em `execucao_2026-11-14.md`): `raw.ssp_bo` 1.833.941; `bronze.ssp_bo` 1.833.919; `silver.ssp_bo` 1.833.301; `gold.atencao_hexagono` 10.100; `gold.serie_mensal_hexagono` 575.700; `gold.atencao_trimestral_hexagono` 191.900; relatos 150 em cada camada; níveis de atenção baixo 5.600, moderado 3.509, elevado 991. Nesse run `relatos_90d` era 0 em todos os hexágonos (os relatos eram de 2025, fora da janela de 90 dias até 2026-09-30) e a dedup de negócio ainda ficava na bronze.
 
 ## Decisões que nasceram dos runs
 
