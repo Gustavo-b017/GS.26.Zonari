@@ -7,12 +7,14 @@ GET  /health, GET /           (/ serve a página de demonstração)
 LGPD: a imagem é decodificada em memória e descartada ao fim da requisição (nunca vai a disco nem a log).
 """
 import base64
+import io
 from pathlib import Path
 from typing import Literal
 
 import cv2
 import h3
 import numpy as np
+from PIL import Image
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
@@ -22,6 +24,7 @@ from pipeline.executar import processar
 from pipeline.validar import normalizar_cep, validar
 
 LIMITE_BYTES = 10 * 1024 * 1024
+LIMITE_MEGAPIXELS = 25_000_000  # mesmo limite do MVP (moradia/infra.py)
 app = FastAPI(title="Zonari - OCR de comprovante de residência", version="1.0")
 
 
@@ -33,7 +36,7 @@ class EnderecoConfirmado(BaseModel):
     cidade: str
     uf: str
     cep: str
-    origem: Literal["ocr_confirmado", "ocr_corrigido", "manual"] = "ocr_confirmado"
+    origem: Literal["ocr_confirmado", "ocr_corrigido", "digitado"] = "ocr_confirmado"
 
 
 OBRIGATORIOS = ("logradouro", "numero", "bairro", "cidade", "uf", "cep")
@@ -62,6 +65,12 @@ def ocr(imagem: UploadFile = File(...), texto_bruto: bool = False):
     dados = imagem.file.read(LIMITE_BYTES + 1)
     if len(dados) > LIMITE_BYTES:
         raise HTTPException(413, "imagem maior que 10 MB")
+    try:  # dimensões pelo cabeçalho (lazy), antes do decode completo
+        largura, altura = Image.open(io.BytesIO(dados)).size
+    except Exception:
+        largura = altura = 0  # formato desconhecido: segue para o fluxo normal (422)
+    if largura * altura > LIMITE_MEGAPIXELS:
+        raise HTTPException(413, "imagem muito grande em pixels (máximo 25 megapixels)")
     img = cv2.imdecode(np.frombuffer(dados, np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         raise HTTPException(422, "arquivo não é uma imagem válida (use JPG ou PNG)")

@@ -55,3 +55,12 @@ def test_revisao_reforcada_por_campo_vazio_ou_confianca_baixa():
     ref, aviso = revisao({**completo, "bairro": ""}, 0.92)
     assert ref and "bairro" in aviso
     assert revisao(completo, 0.6)[0] is True
+
+
+def test_ocr_rejeita_pixels_demais():
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("1", (6000, 6000), 1).save(buf, "PNG")  # ~36 Mpx, poucos KB
+    r = cli.post("/comprovantes/ocr", files={"imagem": ("g.png", buf.getvalue(), "image/png")})
+    assert r.status_code == 413
