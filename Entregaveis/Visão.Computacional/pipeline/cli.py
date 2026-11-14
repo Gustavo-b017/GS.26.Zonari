@@ -17,6 +17,7 @@ def main():
     r = processar_arquivo(a.imagem)
     corrigida = r.pop("imagem_corrigida")
     r.pop("bbox_endereco")
+    r.pop("intermediarios", None)
     if a.salvar_corrigida:
         cv2.imwrite(a.salvar_corrigida, corrigida)
     if not a.texto:
