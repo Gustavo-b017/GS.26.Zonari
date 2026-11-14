@@ -3,7 +3,7 @@
 Componente de Visão da GS CitizenTech (FIAP 2026). No cadastro do Zonari, o morador envia a **foto** de uma conta
 (energia, água ou telecom); o pipeline corrige a perspectiva, identifica a empresa, lê o texto por OCR e separa o
 **endereço do titular** dos demais endereços da fatura (sede, agência, central). O usuário **confirma ou corrige** e o
-endereço vira lat/lng e **hexágono H3 (res. 9)**, que habilita relatos de "morador verificado".
+endereço vira lat/lng e **hexágono H3 (res. 9)**, que habilita relatos de "morador verificado" (no MVP, peso 0,12 em vez de 0,08 no score do hexágono).
 
 Empresas (escolhidas pelo autor): **Enel** (energia), **Sabesp** (água e esgoto), **Claro** (telecom).
 Documentos de teste 100% **sintéticos** (nomes, CPFs inválidos e números fictícios), com gabarito.

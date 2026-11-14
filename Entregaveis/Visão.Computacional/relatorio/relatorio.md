@@ -170,7 +170,13 @@ Testes automatizados: **21 testes** (`python -m pytest -q`, cerca de 10 s), por 
 
 **O que é gravado.** Tabela `casas`: `usuario_id`, `lat`, `lng`, `h3` e `origem`. O código grava, além do h3, a lat e a lng do ponto geocodificado (nível de logradouro) e a origem. Não grava a foto nem o endereço digitado.
 
-**Uso no MVP.** A casa aparece no Círculo: `GET /api/circulo` devolve o nível do hexágono do morador (`nivel_casa`), e o front mostra esse nível como selo do membro. **Pendente:** o peso de morador verificado no score dos relatos. Hoje `origem` é gravada, mas os módulos `atencao` e `territorio` não a lêem, então o score ainda não diferencia morador de visitante.
+**Uso no MVP.** A casa aparece no Círculo: `GET /api/circulo` devolve o nível do hexágono do morador (`nivel_casa`), e o front mostra esse nível como selo do membro. Além disso, a origem entra no score dos relatos (abaixo).
+
+**Peso de morador verificado no score.** Um ponto de atenção (relato) confirmado e ativo soma 0,08 ao score do hexágono; se o autor ou algum confirmador do ponto é morador verificado do território, soma 0,12 (`PESO_MORADOR = 1,5`, valor inicial ajustável). Morador verificado é quem tem casa com `origem` `ocr_confirmado` ou `ocr_corrigido`, ou seja, comprovante lido pelo OCR, e cujo `casa.h3` está no hexágono do ponto ou em um vizinho (`grid_disk` com `RAIO_MORADOR_K = 1`). Casas com `origem` `digitado` ou `manual` não contam. Um ponto conta uma vez, mesmo que autor e confirmador sejam ambos verificados, e o score continua limitado a 1.
+
+**Onde está e como é testada.** A regra mora em `territorio/dominio.py` (`score`, `morador_verificado`, `PESO_MORADOR`, `RAIO_MORADOR_K`); a contagem de confirmados com morador vem de `atencao/aplicacao.confirmados_com_morador_por_h3`. O mapa (`GET /api/hexagonos`) e o detalhe do hexágono usam a mesma regra. Está coberta por `app/backend/tests/territorio/test_morador_verificado.py` (18 casos, entre eles elegibilidade por origem e por raio, ponto contado uma vez, usuário sem casa e autor anonimizado).
+
+**Efeito para o usuário.** O comprovante verificado dá mais peso aos relatos de quem mora no território, e o nível do hexágono sobe mais rápido quando moradores confirmam.
 
 A demonstração da Visão (`/`) tem rótulos associados, foco visível, navegação por teclado, mensagens em região `aria-live` e contraste AA.
 
@@ -211,6 +217,6 @@ Leitura honesta: (1) o controle (seed nova, mesma distribuição) confirma que o
 
 ## 9. ODS conectados
 
-- **ODS 11 - Cidades e comunidades sustentáveis (principal), metas 11.3 e 11.7.** Planejado (ainda não implementado, ver §6): o comprovante verificado dará peso a quem vive no território, o que melhoraria a qualidade das informações de segurança por bairro e apoia a participação comunitária no planejamento urbano e em espaços públicos mais seguros.
+- **ODS 11 - Cidades e comunidades sustentáveis (principal), metas 11.3 e 11.7.** Implementado (ver §6): o comprovante verificado dá peso maior (0,12 em vez de 0,08 por ponto confirmado) aos relatos de quem vive no território, o que melhora a qualidade das informações de segurança por bairro; o MVP também apoia a participação comunitária no planejamento urbano e em espaços públicos mais seguros.
 - **ODS 9 - Indústria, inovação e infraestrutura.** Pipeline de visão computacional aberto e reproduzível, que automatiza uma etapa de cadastro que hoje é manual.
 - **ODS 10 - Redução das desigualdades.** Reduz a barreira de digitação e permite o cadastro por foto de celular, com revisão sempre possível e alternativa manual, sem excluir quem não tem conta em nome próprio ou não consegue ser lido pelo sistema.

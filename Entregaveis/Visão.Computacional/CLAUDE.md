@@ -28,10 +28,10 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 - API não persiste imagem (LGPD): não adicionar gravação em disco/log da foto. Recusa com 413 acima de 10 MB ou 25 Mpx (dimensões lidas pelo cabeçalho com PIL antes do decode, mesmo limite do MVP). `origem` do `/confirmar`: `ocr_confirmado|ocr_corrigido|digitado` (igual ao MVP). `confirmar` é a única rota que gera hexágono (humano no circuito).
 - Tesseract: `ocr.configurar()` acha o `.exe` no PATH, em `TESSERACT_CMD` ou em `%ProgramFiles%\Tesseract-OCR` e usa `tessdata/por.traineddata` do repo (o instalador só traz `eng`).
 - `processar()` devolve `intermediarios` (imagem pré-processada, palavras do OCR) só para `avaliacao/etapas.py`; a API e o CLI fazem `pop` dele (senão o `json.dumps` quebra com ndarray; `tests/test_cli.py`). `robustez.parametrizado` precisa restaurar `layouts`/`comum`/`foto.NIVEIS` (testado): o dataset versionado tem de continuar byte-idêntico.
-- Integração real: `app/backend/zonari_api/moradia/infra.py` importa `pipeline.executar.processar`, `pipeline.validar` e `geo.geocodificar` (caminho via `VISAO_PATH`; no container, `/app/visao`, copiado pelo `app/Dockerfile`). Mudar assinatura ou chaves de retorno desses módulos quebra `/api/casa/ocr` e `/api/casa/confirmar` do MVP (testes em `app/backend/tests/moradia/`). A casa grava `h3`, `lat`, `lng`, `origem`; a imagem não.
+- Integração real: `app/backend/zonari_api/moradia/infra.py` importa `pipeline.executar.processar`, `pipeline.validar` e `geo.geocodificar` (caminho via `VISAO_PATH`; no container, `/app/visao`, copiado pelo `app/Dockerfile`). Mudar assinatura ou chaves de retorno desses módulos quebra `/api/casa/ocr` e `/api/casa/confirmar` do MVP (testes em `app/backend/tests/moradia/`). A casa grava `h3`, `lat`, `lng`, `origem`; a imagem não. O score do MVP lê `origem` (`ocr_confirmado`/`ocr_corrigido` = morador verificado, peso 0,12 em vez de 0,08; ver `app/backend/zonari_api/territorio/CLAUDE.md`).
 - A `api/` desta pasta é a demonstração standalone; o MVP em produção usa o adaptador acima, não a `api/`.
 - Limite de 300 linhas por arquivo (teto 500).
 
 ## Pendências reais
 
-Limitações medidas e descritas no relatório (dataset sintético, 42 logradouros, nível de rua, foto cortada sem fallback de contorno).
+Nenhuma de integração (o peso de morador verificado está implementado no MVP). Limitações medidas e descritas no relatório (dataset sintético, 42 logradouros, nível de rua, foto cortada sem fallback de contorno).
