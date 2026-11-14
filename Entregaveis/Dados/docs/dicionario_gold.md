@@ -27,10 +27,9 @@ Linhas na execução real: **10.100**. Grão e chave: 1 linha por hexágono H3 r
 | `bos_12m` | BIGINT | BOs nos 12 meses até a referência | `data > ref - 365`; mesma referência. | 0 |
 | `total_relatos` | BIGINT | Relatos fictícios no hexágono | `count(*)` de `silver.relatos`. | 0 |
 | `relatos_90d` | BIGINT | Relatos dos últimos 90 dias | Mesma referência. | 0 |
-| `relatos_12m` | BIGINT | Relatos dos últimos 12 meses | `(ref - 365, ref]`; mesma referência. | 0 |
 | `bairro_principal` | VARCHAR | Rótulo da região | `mode(bairro)` dos BOs (ou dos relatos se não houver BO). | AGUA RASA |
 | `indice_atencao` | BIGINT | Índice de atenção | `bos_90d + relatos_90d`. | 0 |
-| `indice_atencao_12m` | BIGINT | Índice de atenção (12 meses) | `bos_12m + relatos_12m`; base do `score` da semente do app. | 0 |
+| `indice_atencao_12m` | BIGINT | Índice de atenção (12 meses) | `bos_12m` + relatos dos 12 meses (`(ref - 365, ref]`, calculado na consulta, sem coluna própria); base do `score` da semente do app. | 0 |
 | `nivel_atencao` | VARCHAR | Nível de atenção | Ver regra do `nivel_atencao` (índice de 90 dias). | baixo |
 
 ### `gold.atencao_trimestral_hexagono`
@@ -58,10 +57,3 @@ Linhas na execução real: **575.700**. Grão e chave: 1 linha por hexágono e m
 | `total_bos` | INTEGER | BOs no mês | `count(*)` da silver; 0 quando não houve BO. | 0 |
 | `bos_furto` | INTEGER | BOs de furto no mês | `categoria = 'furto'`. | 0 |
 | `bos_roubo` | INTEGER | BOs de roubo no mês | `categoria = 'roubo'`. | 0 |
-| `bos_contra_pessoa` | INTEGER | BOs contra a pessoa no mês | `categoria = 'contra_pessoa'`. | 0 |
-| `bos_outros` | INTEGER | Demais BOs no mês | `categoria = 'outros'`. | 0 |
-| `total_relatos` | INTEGER | Relatos fictícios no mês | `count(*)` de `silver.relatos`. | 0 |
-| `media_movel_3m` | DOUBLE | Média móvel de `total_bos` | Média do mês e dos 2 anteriores (nos 2 primeiros, só os existentes); arredondada a 2 casas. | 0.0 |
-| `bos_ano_anterior` | INTEGER | `total_bos` do mesmo mês um ano antes | `lag(total_bos, 12)`; nulo nos 12 primeiros meses. | 0 |
-| `var_ano_anterior_pct` | DOUBLE | Variação % sobre o mesmo mês do ano anterior | `100 x (total_bos - anterior) / anterior`; nulo se não há ano anterior ou ele foi 0. | -100.0 |
-| `mes_parcial` | BOOLEAN | Mês incompleto na fonte | Verdadeiro só no último mês, quando a maior data da silver não é o último dia dele. | False |

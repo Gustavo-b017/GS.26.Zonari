@@ -29,7 +29,7 @@ Pontos de LGPD no diagrama: `LOGRADOURO` e `NUMERO_LOGRADOURO` nunca entram; lat
 - **Perfilamento da raw.** A task `qualidade` grava no `qualidade.json` o perfil da raw (nulos, cardinalidade, top 5 das categóricas, menor e maior data), em SQL, antes de qualquer limpeza (seção 5).
 - **Agendamento.** A DAG roda todo mês (`@monthly`, a SSP atualiza mensalmente) com `catchup=False`, `max_active_runs=1` (um escritor no DuckDB), `retries=1` e espera de 2 minutos; continua disparável à mão com params.
 - **Duas janelas de índice.** `indice_atencao` (90 dias) define o `nivel_atencao` da gold e o top N da IA; `indice_atencao_12m` (365 dias) é a base do `score` da semente do MVP. As duas são relativas à maior data de BO da silver, nunca à data de hoje.
-- **Linha do tempo na gold.** `serie_mensal_hexagono` é uma grade densa (hexágono x mês, zeros incluídos) com categoria, média móvel de 3 meses e variação sobre o mesmo mês do ano anterior; `atencao_trimestral_hexagono` guarda o nível de atenção por trimestre; `atencao_hexagono` segue sendo o estado atual.
+- **Linha do tempo na gold.** `serie_mensal_hexagono` é uma grade densa (hexágono x mês, zeros incluídos) com total de BOs e furto/roubo (o que a trimestral agrega); `atencao_trimestral_hexagono` guarda o nível de atenção por trimestre; `atencao_hexagono` segue sendo o estado atual.
 - **Relatos de moradores são fictícios no pipeline.** 150 relatos gerados com seed fixa (datas dentro das janelas de 90 dias e 12 meses do dado real, em 14 hexágonos reais da gold) passam pelas mesmas camadas e são cruzados na gold. Os pontos que moradores criam dentro do MVP ficam no banco do app e não voltam ao pipeline; trocar a fonte fica como evolução.
 
 ## 4. Dicionário de dados

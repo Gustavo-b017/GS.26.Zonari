@@ -69,7 +69,6 @@ def test_gold_coerente_com_silver(con):
     assert q("SELECT sum(total_relatos) FROM gold.atencao_hexagono") == q("SELECT count(*) FROM silver.relatos")
     assert q("SELECT sum(bos_furto+bos_roubo+bos_contra_pessoa+bos_outros) FROM gold.atencao_hexagono") == q("SELECT count(*) FROM silver.ssp_bo")
     assert q("SELECT sum(total_bos) FROM gold.serie_mensal_hexagono") == q("SELECT count(*) FROM silver.ssp_bo WHERE data_ocorrencia >= '2022-01-01'")
-    assert q("SELECT sum(total_relatos) FROM gold.serie_mensal_hexagono") == q("SELECT count(*) FROM silver.relatos WHERE ano_mes BETWEEN '2022-01' AND (SELECT strftime(max(data_ocorrencia), '%Y-%m') FROM silver.ssp_bo)")
     assert {n for (n,) in con.execute("SELECT DISTINCT nivel_atencao FROM gold.atencao_hexagono").fetchall()} <= {"baixo", "moderado", "elevado"}
 
 
@@ -236,22 +235,13 @@ def test_serie_mensal_sem_buracos_e_coerente_com_a_silver(con):
     hexs = q("SELECT count(DISTINCT h3_r9) FROM gold.serie_mensal_hexagono")
     assert q("SELECT count(*) FROM gold.serie_mensal_hexagono") == hexs * len(meses)  # grade densa
     assert hexs == q("SELECT count(*) FROM gold.atencao_hexagono")
-    assert q("SELECT count(*) FROM gold.serie_mensal_hexagono WHERE total_bos <> bos_furto+bos_roubo+bos_contra_pessoa+bos_outros") == 0
+    assert q("SELECT count(*) FROM gold.serie_mensal_hexagono WHERE bos_furto+bos_roubo > total_bos") == 0
     assert q("SELECT count(*) FROM gold.serie_mensal_hexagono WHERE total_bos = 0") > 0  # meses sem ocorrência = 0
     # por mês, bate com a silver
     dif = q("""SELECT count(*) FROM (SELECT ano_mes, sum(total_bos) a FROM gold.serie_mensal_hexagono GROUP BY 1) g
                FULL JOIN (SELECT ano_mes, count(*) b FROM silver.ssp_bo GROUP BY 1) s USING (ano_mes)
                WHERE s.ano_mes >= '2022-01' AND coalesce(a, 0) <> coalesce(b, 0)""")
     assert dif == 0
-    # média móvel e variação anual recalculadas à mão em um hexágono
-    h = q("SELECT h3_r9 FROM gold.serie_mensal_hexagono GROUP BY 1 ORDER BY sum(total_bos) DESC LIMIT 1")
-    s = con.execute("SELECT ano_mes, total_bos, media_movel_3m, bos_ano_anterior, var_ano_anterior_pct FROM gold.serie_mensal_hexagono "
-                    "WHERE h3_r9 = ? ORDER BY 1", [h]).fetchall()
-    for i, (am, t, mm, ant, var) in enumerate(s):
-        jan = [x[1] for x in s[max(0, i - 2):i + 1]]
-        assert mm == pytest.approx(sum(jan) / len(jan), abs=0.01)
-        assert (ant is None) == (i < 12) and (ant is None or ant == s[i - 12][1])
-        assert var is None if not ant else var == pytest.approx(100 * (t - ant) / ant, abs=0.1)
 
 
 def test_atencao_trimestral_coerente_com_a_serie(con):
@@ -261,3 +251,9 @@ def test_atencao_trimestral_coerente_com_a_serie(con):
     assert q("SELECT count(*) FROM gold.atencao_trimestral_hexagono WHERE indice_atencao = 0 AND nivel_atencao <> 'baixo'") == 0
     trimestres = q("SELECT count(DISTINCT trimestre) FROM gold.atencao_trimestral_hexagono")
     assert q("SELECT count(*) FROM gold.atencao_trimestral_hexagono") == trimestres * q("SELECT count(*) FROM gold.atencao_hexagono")
+
+
+def test_colunas_redundantes_nao_existem(con):
+    cols = lambda t: {c for (c,) in con.execute("SELECT column_name FROM information_schema.columns WHERE table_schema || '.' || table_name = ?", [t]).fetchall()}
+    assert "relatos_12m" not in cols("gold.atencao_hexagono") and "categoria" not in cols("silver.relatos")
+    assert cols("gold.serie_mensal_hexagono") == {"h3_r9", "ano_mes", "total_bos", "bos_furto", "bos_roubo"}

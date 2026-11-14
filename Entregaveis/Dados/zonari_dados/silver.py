@@ -46,7 +46,7 @@ def transformar() -> dict:
                 "flag_coord_ausente OR flag_categoria_invalida OR flag_texto_curto)")
     _h3(con, "rel_ok", "_row_id")
     con.execute("""CREATE OR REPLACE TABLE silver.relatos AS
-      SELECT r.relato_id, r.data_relato, strftime(r.data_relato, '%Y-%m') AS ano_mes, r.categoria, upper(r.bairro) AS bairro,
+      SELECT r.relato_id, r.data_relato, strftime(r.data_relato, '%Y-%m') AS ano_mes, upper(r.bairro) AS bairro,
         r.texto, r.confirmacoes, t.h3_r9
       FROM rel_ok r JOIN tmp_h3 t ON t.k = r._row_id""")
     r = {t: con.execute(f"SELECT count(*) FROM silver.{t}").fetchone()[0] for t in ("ssp_bo", "relatos")}

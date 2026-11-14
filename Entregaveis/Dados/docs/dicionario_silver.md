@@ -14,7 +14,6 @@ Linhas na execução real: **150**. Grão e chave: 1 relato válido. Chave: `rel
 | `relato_id` | VARCHAR | Id do relato | Da bronze. | rel-0008 |
 | `data_relato` | DATE | Data | Da bronze. | 2025-10-20 |
 | `ano_mes` | VARCHAR | Mês | `%Y-%m`. | 2025-10 |
-| `categoria` | VARCHAR | Categoria do relato (vocabulário próprio) | Da bronze. | furto |
 | `bairro` | VARCHAR | Bairro em maiúsculas | `upper`. | BARRA FUNDA |
 | `texto` | VARCHAR | Texto fictício | Da bronze. | Pessoas relatam furto de objetos e |
 | `confirmacoes` | INTEGER | Confirmações | Da bronze. | 0 |

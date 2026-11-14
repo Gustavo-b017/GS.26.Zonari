@@ -56,7 +56,7 @@ INTRO = {
 
 
 DOMINIOS = [("raw.ssp_bo", "desc_periodo", "período como a SSP informa (opcional)"), ("silver.ssp_bo", "categoria", "categoria do Zonari"),
-            ("silver.ssp_bo", "periodo", "período derivado da hora"), ("silver.relatos", "categoria", "categoria do relato (vocabulário próprio)"),
+            ("silver.ssp_bo", "periodo", "período derivado da hora"),
             ("gold.atencao_hexagono", "nivel_atencao", "estado atual: ver faixas abaixo"),
             ("gold.atencao_trimestral_hexagono", "nivel_atencao", "por trimestre, mesma regra")]
 

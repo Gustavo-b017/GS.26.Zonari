@@ -61,7 +61,6 @@ Períodos (`silver.ssp_bo.periodo`): indefinido 577.049, madrugada 199.944, manh
 | `raw.ssp_bo.desc_periodo` | `NULL` (971.254), `(nulo)` (310.226), `A tarde` (134.802), `A noite` (131.526), `Pela manhã` (114.602), `De madrugada` (85.931), `A NOITE` (18.601), `A TARDE` (18.092), `PELA MANHÃ` (17.150), `DE MADRUGADA` (13.058), `Em hora incerta` (9.811), `EM HORA INCERTA` (8.888) | período como a SSP informa (opcional) |
 | `silver.ssp_bo.categoria` | `furto` (1.098.375), `roubo` (545.906), `outros` (96.001), `contra_pessoa` (93.015) | categoria do Zonari |
 | `silver.ssp_bo.periodo` | `indefinido` (577.049), `noite` (425.819), `tarde` (341.198), `manha` (289.287), `madrugada` (199.944) | período derivado da hora |
-| `silver.relatos.categoria` | `iluminação` (42), `furto` (40), `roubo` (26), `perturbação` (18), `outro` (17), `golpe digital` (7) | categoria do relato (vocabulário próprio) |
 | `gold.atencao_hexagono.nivel_atencao` | `baixo` (5.600), `moderado` (3.509), `elevado` (991) | estado atual: ver faixas abaixo |
 | `gold.atencao_trimestral_hexagono.nivel_atencao` | `baixo` (102.877), `moderado` (70.609), `elevado` (18.414) | por trimestre, mesma regra |
 
