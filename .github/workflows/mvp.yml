@@ -17,6 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Sem caminho absoluto de máquina
+        run: |
+          if git grep -nIE '(^|[^A-Za-z])[A-Za-z]:[\/]|/Users/|/home/|AppData' -- . ':!docs/oficial' ':!docs/reunioes' ':!.github/workflows/mvp.yml'; then
+            echo "::error::caminho absoluto de máquina nos arquivos versionados (ver docs/engineering/decisions/2026-11-14-sem-caminhos-absolutos.md)"
+            exit 1
+          fi
+
       - name: Setup Python 3.11
         uses: actions/setup-python@v7
         with:
