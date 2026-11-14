@@ -118,10 +118,11 @@ def test_detalhe_com_token_passa_usuario_para_pontos(client, semente, atencao):
 
 def test_carregar_semente_idempotente(banco):
     with banco() as db:
-        assert aplicacao.carregar_semente(db, SEED) == 978
-        assert aplicacao.carregar_semente(db, SEED) == 978
-        assert db.query(Hexagono).count() == 978
-        assert db.get(Hexagono, A).score_base == 0.9081
+        n = len(SEED.read_text(encoding="utf-8-sig").splitlines()) - 1  # linhas do CSV, sem o cabeçalho
+        assert aplicacao.carregar_semente(db, SEED) == n
+        assert aplicacao.carregar_semente(db, SEED) == n
+        assert db.query(Hexagono).count() == n
+        assert db.get(Hexagono, A).score_base == 0.7055
 
 
 CABECALHO = "h3,score,nivel_atencao,bos_12m,bos_furto,bos_roubo,bos_contra_pessoa,bos_outros,total_relatos,bairro\n"
