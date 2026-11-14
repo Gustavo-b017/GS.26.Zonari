@@ -26,7 +26,7 @@ Rodar tudo de DENTRO desta pasta (imports absolutos `pipeline`, `geo`, `sintetic
 - `geo/logradouros.py` é usado pelo gerador E pelo geocodificador: o gabarito H3 nasce dessa tabela. Trocar uma coordenada exige regerar dataset e métricas.
 - `buscar_tabela`: CEP sozinho nunca localiza; exige logradouro com similaridade >= 0,75 (>= 0,85 sem CEP) e cidade/UF = São Paulo/SP, senão `endereco_nao_localizado`. `api.main.revisao` liga `revisao_reforcada` com confiança < 0,70 ou campo obrigatório vazio.
 - API não persiste imagem (LGPD): não adicionar gravação em disco/log da foto. `confirmar` é a única rota que gera hexágono (humano no circuito).
-- Tesseract: `ocr.configurar()` acha o `.exe` no Windows e usa `tessdata/por.traineddata` do repo (o instalador só traz `eng`).
+- Tesseract: `ocr.configurar()` acha o `.exe` no PATH, em `TESSERACT_CMD` ou em `%ProgramFiles%\Tesseract-OCR` e usa `tessdata/por.traineddata` do repo (o instalador só traz `eng`).
 - `processar()` devolve `intermediarios` (imagem pré-processada, palavras do OCR) só para `avaliacao/etapas.py`; a API faz `pop` dele. `robustez.parametrizado` precisa restaurar `layouts`/`comum`/`foto.NIVEIS` (testado): o dataset versionado tem de continuar byte-idêntico.
 - Integração real: `app/backend/zonari_api/moradia/infra.py` importa `pipeline.executar.processar`, `pipeline.validar` e `geo.geocodificar` (caminho via `VISAO_PATH`; no container, `/app/visao`, copiado pelo `app/Dockerfile`). Mudar assinatura ou chaves de retorno desses módulos quebra `/api/casa/ocr` e `/api/casa/confirmar` do MVP (testes em `app/backend/tests/moradia/`). A casa grava `h3`, `lat`, `lng`, `origem`; a imagem não.
 - A `api/` desta pasta é a demonstração standalone; o MVP em produção usa o adaptador acima, não a `api/`.

@@ -6,7 +6,9 @@ from pathlib import Path
 import pytesseract
 
 _RAIZ = Path(__file__).resolve().parent.parent
-_CAMINHOS_WIN = [r"C:\Program Files\Tesseract-OCR\tesseract.exe", r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"]
+# fora do PATH: variável TESSERACT_CMD ou a instalação padrão do Windows (ProgramFiles)
+_CAMINHOS_WIN = [os.environ["TESSERACT_CMD"]] if os.environ.get("TESSERACT_CMD") else []
+_CAMINHOS_WIN += [str(Path(os.environ[v]) / "Tesseract-OCR" / "tesseract.exe") for v in ("ProgramFiles", "ProgramFiles(x86)") if v in os.environ]
 
 
 def configurar():
@@ -17,7 +19,7 @@ def configurar():
                 pytesseract.pytesseract.tesseract_cmd = c
                 break
         else:
-            raise FileNotFoundError("Tesseract não encontrado: veja README (instalação).")
+            raise FileNotFoundError("Tesseract não encontrado: veja README (instalação) ou defina TESSERACT_CMD.")
     if (_RAIZ / "tessdata" / "por.traineddata").exists():
         os.environ["TESSDATA_PREFIX"] = str(_RAIZ / "tessdata")
 

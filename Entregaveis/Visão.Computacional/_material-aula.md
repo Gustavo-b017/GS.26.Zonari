@@ -1,6 +1,6 @@
 # Briefing — material de Visão Computacional (FIAP 4ESPR, prof. Wilians Souza)
 
-Origem (somente leitura): `G:/Outros computadores/Platinum Notebook/Conhecimentos/05_FIAP/inteligencia.artificial/visao.computacional`
+Origem (somente leitura): material de aula `05_FIAP/inteligencia.artificial/visao.computacional` (fora do repo)
 Extraído em 2026-11-09. Caminhos abaixo são relativos a essa origem.
 
 ## 0. Enunciado da GS
@@ -69,7 +69,7 @@ Faces: Haar Cascade (`.xml`), dlib HOG e landmarks 5/68 pontos, MediaPipe (malha
 **OCR (único motor ensinado): Tesseract via `pytesseract`.**
 - `pytesseract.image_to_string(img, lang="por")` devolve texto.
 - `pytesseract.image_to_data(img, lang="por", output_type=pytesseract.Output.DICT)` devolve por palavra: `text`, `conf` (0-100, `-1` para blocos sem texto), `left`, `top`, `width`, `height`, `block_num`, `line_num`, `par_num`.
-- No Windows: `pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"` (ou `Program Files (x86)`).
+- No Windows: `pytesseract.pytesseract.tesseract_cmd = r"<pasta de instalação>\Tesseract-OCR\tesseract.exe"` (em Program Files ou Program Files (x86)).
 - Pacote de idioma `por` obrigatório (`tesseract-ocr-por` no apt; `por.traineddata` no Windows).
 - Notas do professor: texto horizontal e fundo claro; ~300 dpi (letra de 20-30 px); binarização agressiva pode apagar "°C", "1/2"; testar `image_to_string` em cinza e em binária e comparar.
 - Não ensinados: EasyOCR, PaddleOCR, reconhecimento de layout, extração por campo/regex, OCR em documento sem perspectiva corrigida.

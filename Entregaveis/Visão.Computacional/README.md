@@ -33,8 +33,8 @@ python -m venv .venv ; .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 O instalador do Windows traz só `eng`. O repositório já inclui `tessdata/por.traineddata` (tessdata_fast) e o código
-aponta `TESSDATA_PREFIX` para essa pasta automaticamente; nada a configurar. O executável é achado em
-`C:\Program Files\Tesseract-OCR\` mesmo fora do PATH.
+aponta `TESSDATA_PREFIX` para essa pasta automaticamente; nada a configurar. O executável é achado no PATH, em `TESSERACT_CMD` (caminho do `tesseract.exe`) ou na
+instalação padrão do Windows (`%ProgramFiles%\Tesseract-OCR\`).
 
 **Linux (Ubuntu/Debian)**
 ```bash

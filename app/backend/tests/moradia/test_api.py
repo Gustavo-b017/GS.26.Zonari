@@ -167,7 +167,7 @@ def test_casa_visivel_so_ao_proprio_usuario(client, territorio):
 
 
 def _tesseract_disponivel() -> bool:
-    return bool(shutil.which("tesseract") or os.path.exists(r"C:\Program Files\Tesseract-OCR\tesseract.exe"))
+    return bool(shutil.which("tesseract") or os.path.exists(os.path.join(os.environ.get("ProgramFiles", ""), "Tesseract-OCR", "tesseract.exe")))
 
 
 @pytest.mark.skipif(not _tesseract_disponivel() or not (AMOSTRA / "enel_00_leve.jpg").exists(),
