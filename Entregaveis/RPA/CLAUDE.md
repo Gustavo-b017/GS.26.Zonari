@@ -1,5 +1,7 @@
 # RPA (entrega de Robotic Process Automation)
 
+Roteiro operacional simples para o aluno: `PASSO-A-PASSO.md`.
+
 Pacote da disciplina de RPA: robô UiPath de triagem de relatos (só componentes de aula; registra no Portal Zonari web) + análise (assessment, BPM, business case) + relatório PDF + roteiro de vídeo + empacotador do `.zip`. Checklist do aluno no `README.md`.
 
 ## Mapa
