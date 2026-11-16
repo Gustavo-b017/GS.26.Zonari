@@ -14,7 +14,19 @@ Origem: `Poste/WhatsApp Unknown 2026-11-12 at 19.34.23/` (15 JPEG; a pasta `Post
 | `escala_lata.jpg` | Lata de energético de 473 ml (Ø66) encostada no totem: escala da profundidade |
 | `adesivo_arrancado.jpg` | Adesivo arrancado e cola raspada na face do totem, com a lata ao lado |
 
-Nomes antigos `placa_perto.jpg` e `fixacao_poste.jpg` não existem mais (o objeto é um totem). Medidas em `../cad/parametros.py` (`TOTEM_L`, `TOTEM_P`, `TOTEM_A`) são ESTIMATIVA por foto: a profundidade (90 mm) usou a lata como escala; a largura (240 mm) e a altura (2.400 mm) são menos firmes. **Pendente: medir com trena, prioridade na largura**, trocar os valores e rodar `python gerar.py` em `../cad/`.
+## Medição com trena, em `campo/` (2026-11-16)
+
+O dono mediu o totem com trena: face larga (frontal, onde ficam folha, ícones e adesivo arrancado) 250 mm, face estreita 66 mm, altura 2.400 mm. Entram no relatório (`relatorio/modelo.md`) como evidência das medidas do CAD.
+
+| Arquivo | O que mostra |
+| --- | --- |
+| `trena_face_frontal.png` | Trena na face larga (frontal), 250 mm, com o adesivo arrancado |
+| `trena_face_estreita.png` | Trena na face estreita, ~66 mm |
+| `trena_face_estreita_2.png` | Segunda foto da face estreita |
+| `trena_profundidade.png` | Medida da profundidade (print de visualizador de foto) |
+| `trena_altura.png` | Trena na marca de 240 cm, altura do totem |
+
+Nomes antigos `placa_perto.jpg` e `fixacao_poste.jpg` não existem mais (o objeto é um totem). Medidas em `../cad/parametros.py` (`TOTEM_L` 250, `TOTEM_P` 66, `TOTEM_A` 2.400) são MEDIDAS COM TRENA (2026-11-16). A estimativa por foto com a lata (`escala_lata.jpg`, 90 mm de profundidade) estava errada em 24 mm; a foto fica só como registro do campo.
 
 ## Fotos da maquete 1:10, em `prototipo/`
 
