@@ -11,7 +11,7 @@ O objeto é o totem da SPTrans do ponto de ônibus de bairro (perfil metálico r
 | Pasta | Conteúdo |
 | --- | --- |
 | `cad/` | CAD paramétrico em Python; `parametros.py` é o único lugar das medidas |
-| `fabricacao/` | `maquete/` (maquete 1:10, a única fabricada), `folha_fabricacao.pdf`, e em `impressao_3d/` e `laser/` os STL e DXF/SVG de produção em tamanho real, mais `LEIA-ME.txt` |
+| `fabricacao/` | `maquete/` (maquete 1:10; só `maquete_completa.stl` é fabricada), `folha_fabricacao.pdf`, e em `impressao_3d/` e `laser/` os STL e DXF/SVG de produção em tamanho real, mais `LEIA-ME.txt` |
 | `renders/` | PNGs do original, redesign, lado a lado, cotas, vista explodida e da maquete |
 | `pesquisa/` | Pesquisa bruta com fontes (dimensões, diagnóstico, Olho Vivo, CAPEX, MakerWorld) |
 | `textos/` | Textos do trabalho: diagnóstico, redesign, energia, CAPEX, antes e depois, MakerWorld |
@@ -38,14 +38,10 @@ Os números que dependem de campo, exceto as medidas do totem (trena), estão ma
 
 1. Fotos de campo: feitas em 2026-11-12 (5 fotos em `campo/`, nomes em `campo/LEIA-ME.md`).
 2. Medir o totem com trena: **feito em 2026-11-16** (5 fotos `campo/trena_*.png`): face larga/frontal 250 mm, face estreita 66 mm, altura 2.400 mm. O CAD aceita 220 a 260 x 60 a 80; para outro totem, trocar `TOTEM_L/P/A` em `cad/parametros.py` e rodar `python gerar.py` em `cad/`, depois em `relatorio/`.
-3. Fabricar a **maquete 1:10** [DECIDIDO 2026-11-12], nesta ordem (parâmetros em `fabricacao/maquete/LEIA-ME.txt`; 1 página para levar ao laboratório: `fabricacao/folha_fabricacao.pdf`):
-   1. Cortar o **teste de encaixe** (`fabricacao/maquete/teste_encaixe_maq.dxf` ou `.svg`): a lingueta entra no rasgo sem forçar e o arame de Ø1 mm passa no furo. Se precisar, ajustar `CHAPA_MAQUETE_E` em `cad/parametros.py` e rodar `python gerar.py` em `cad/`.
-   2. Imprimir o **kit** (5 STL: `totem_maq`, `display_maq`, `eletronica_maq`, `led_pir_maq`, `espelho_maq`; ~2 h 10 min, ~33 g) e cortar as **chapas de 1,5 mm** (acrílico, MDF ou papelão; `placa_rota_maq` gravada, `chapa_traseira_maq`, `chapeu_topo_maq`, `chapa_vertical_topo_maq` 2x; ~26 min de laser). Estimativas.
-   3. Montar: colar display, LED/PIR, eletrônica e espelho; encaixar as chapas verticais no chapéu, vestir no topo do totem e passar os 8 pinos de arame (Ø1 mm x 15 mm), dobrando as pontas.
-   4. Imprimir também o **monobloco** `maquete_completa.stl` (com suporte; ~2 h 47 min, ~39 g).
-   5. Fotografar e salvar em `campo/prototipo/`: `laser.jpg`, `impressao_3d.jpg`, `montado.jpg`, `maquete_completa.jpg` e, se der, `no_totem.jpg` (nomes em `campo/LEIA-ME.md`).
+3. Fabricar a **peça única da maquete 1:10** [DECIDIDO 2026-11-16]: imprimir `fabricacao/maquete/maquete_completa.stl` em 3D (com suporte; ~2 h 47 min, ~39 g, estimativa; parâmetros em `fabricacao/maquete/LEIA-ME.txt`; folha de 1 página: `fabricacao/folha_fabricacao.pdf`). A atividade aceita um só processo de fabricação (impressão 3D ou laser) e basta ao menos uma peça fabricada.
+   Fotografar e salvar em `campo/prototipo/maquete_completa.jpg` (opcional: `no_totem.jpg`; nomes em `campo/LEIA-ME.md`).
 
-   A maquete é o protótipo: o totem é encurtado (trecho de 0,10 a 1,30 m removido, marcado por um friso), base de 60 x 40 x 3 mm, ~138 mm de altura. A peça a laser e a peça 3D da rubrica são as da maquete. Os arquivos em tamanho real (7 STL e 8 peças de laser em `fabricacao/impressao_3d/` e `laser/`; ~24 h e ~602 g, estimativa) são de produção e não são fabricados agora.
+   O totem da maquete é encurtado (trecho de 0,10 a 1,30 m removido, marcado por um friso), base de 60 x 40 x 3 mm, ~140 mm de altura. O kit de 5 STL `*_maq`, as chapas a laser da maquete, o teste de encaixe e os arquivos em tamanho real (7 STL e 8 peças de laser em `fabricacao/impressao_3d/` e `laser/`; ~24 h e ~602 g, estimativa) são arquivos de fabricação para reprodução, não fabricados.
 4. Escolher e baixar 1 peça do MakerWorld (candidatos em `pesquisa/makerworld_bonus.md`), verificar autor e licença, integrá-la ao módulo e fotografar. Vale +0,5 de bônus.
 5. Publicar no MakerWorld seguindo `textos/makerworld.md` (título de até 60 caracteres, descrição, fotos reais, arquivos com a maquete primeiro, crédito).
 6. Colar o link público em `campo/makerworld_link.txt` (uma linha) e regerar o PDF.
@@ -55,7 +51,7 @@ Opcional: vídeo de até 2 minutos (bônus de +0,5; a nota máxima da disciplina
 
 ## Limites do que está pronto
 
-- Display simulado (gravado a laser) no protótipo; a previsão real via Olho Vivo não foi implementada em firmware.
+- Display simulado (parte da peça impressa) no protótipo; a previsão real via Olho Vivo não foi implementada em firmware.
 - Balanço de energia e custos são estimativas de projeto, sem medição em bancada nem cotação (`textos/energia.md`, `textos/capex.md`).
 - Medidas do totem (`TOTEM_L/P/A`) medidas com trena em 2026-11-16; posições da folha e dos ícones vêm de foto. Preços de barras M6, EVA e MDF são ESTIMATIVA.
 - Altura da tela (~1,50 m) é valor de projeto (ESTIMATIVA); a faixa da NBR 9050 não foi confirmada.

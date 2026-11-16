@@ -30,14 +30,11 @@ Nomes antigos `placa_perto.jpg` e `fixacao_poste.jpg` não existem mais (o objet
 
 ## Fotos da maquete 1:10, em `prototipo/`
 
-[DECIDIDO 2026-11-12] O fabricado é a maquete 1:10 (arquivos em `../fabricacao/maquete/`, parâmetros em `../fabricacao/maquete/LEIA-ME.txt`, folha para o laboratório em `../fabricacao/folha_fabricacao.pdf`). Ordem: 1) cortar o `teste_encaixe_maq`, 2) imprimir o kit e cortar as chapas (1,5 mm), 3) montar, 4) fotografar. As 4 primeiras fotos são obrigatórias, `no_totem.jpg` é opcional. Fotos de teste de encaixe são bem-vindas, mas não têm nome fixo.
+[DECIDIDO 2026-11-16] A única peça fabricada é `maquete_completa.stl` (impressão 3D; arquivos em `../fabricacao/maquete/`, parâmetros em `../fabricacao/maquete/LEIA-ME.txt`). Kit, chapas a laser e teste de encaixe são arquivos opcionais, não fabricados. A foto `maquete_completa.jpg` é obrigatória, `no_totem.jpg` é opcional.
 
 | Arquivo | O que fotografar |
 | --- | --- |
-| `prototipo/laser.jpg` | Chapas cortadas e gravadas a laser (placa de rota gravada, chapa traseira, chapéu, chapas verticais) |
-| `prototipo/impressao_3d.jpg` | Kit impresso em 3D (totem, display, eletrônica, LED/PIR, espelho) |
-| `prototipo/montado.jpg` | Maquete montada com pinos, de frente e de trás |
-| `prototipo/maquete_completa.jpg` | Monobloco `maquete_completa.stl` impresso |
+| `prototipo/maquete_completa.jpg` | A peça `maquete_completa.stl` impressa |
 | `prototipo/no_totem.jpg` | Opcional: maquete ao lado da foto do totem real |
 
 ## Link do MakerWorld
