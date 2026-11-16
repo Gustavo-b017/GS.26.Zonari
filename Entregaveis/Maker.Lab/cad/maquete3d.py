@@ -16,7 +16,7 @@ PINO_R, FURO_R = p.PINO_D_M / S / 2, p.FURO_PINO_M / S / 2
 MB = tuple(v / S for v in p.MAQ_BASE)            # base (real)
 XF_SUP = p.XF_SUP
 CAP_X0 = -(p.TOTEM_P_MAX / 2 + p.EVA_E + E + 12.0)       # chapeu: costas ate a frente (maior que o real: chapa mais grossa)
-SLOT_X = (p.TOTEM_P_MIN / 2 + p.EVA_E - 1.0, p.TOTEM_P_MAX / 2 + p.EVA_E + E + 1.0)   # rasgo do chapeu: acomoda P de 80 a 100
+SLOT_X = (p.TOTEM_P_MIN / 2 + p.EVA_E - 1.0, p.TOTEM_P_MAX / 2 + p.EVA_E + E + 1.0)   # rasgo do chapeu: acomoda P de 60 a 80 (TOTEM_P_MIN/MAX)
 TAB_W, TAB_Y = 30.0, (-60.0, 60.0)               # linguetas das chapas verticais (largura, y)
 ROT_LEIT = tf.rotation_matrix(np.pi, [0, 0, 1])  # leitura na face traseira
 

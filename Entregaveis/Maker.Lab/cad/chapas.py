@@ -8,7 +8,7 @@ import pecas_superior as sup
 XIN = p.TOTEM_P / 2 + p.EVA_E                 # face de dentro da chapa (secao nominal)
 XOUT = XIN + p.LASER_E
 TAB_Y, TAB_W = (-60.0, 60.0), 30.0            # linguetas das chapas verticais (Y do centro e largura)
-SLOT_X = (p.TOTEM_P_MIN / 2 + p.EVA_E - 0.1, p.TOTEM_P_MAX / 2 + p.EVA_E + p.LASER_E + 0.1)   # rasgo no chapeu: acomoda a chapa vertical para P de 80 a 100
+SLOT_X = (p.TOTEM_P_MIN / 2 + p.EVA_E - 0.1, p.TOTEM_P_MAX / 2 + p.EVA_E + p.LASER_E + 0.1)   # rasgo no chapeu: acomoda a chapa vertical para P de 60 a 80 (TOTEM_P_MIN/MAX)
 BARRAS_Y = (-p.BARRA_Y, p.BARRA_Y)
 BARRA_Z_VERT = tuple(z - p.VERT_Z0 for z in p.BARRA_Z_SUP)                  # z dentro da chapa vertical (0 = base)
 # furos do chapeu_topo: (x, y, diametro) no plano X,Y do chapeu

@@ -89,7 +89,7 @@ def leia_me(res):
         q = " | CORTAR 2x (frente e tras)" if n.startswith("chapa_vertical") else ""
         t.append(f"    {n}.dxf/.svg: {d['w']:.1f} x {d['h']:.1f} mm | corte {d['corte_mm']:.0f} mm, gravacao {d['grav_mm2']:.1f} mm2 | ~{laser_min(d):.0f} min{q}")
     t += ["", f"TEMPOS (ESTIMATIVAS): impressao do KIT ~{fmt(hk)} (~{gk:.0f} g) | MONOBLOCO ~{fmt(hb)} (~{gb:.0f} g) | laser ~{lm:.0f} min (com 2 chapas verticais e 5 min de preparo por arquivo).",
-          "", f"PINOS: 8x arame/clipe de O{p.PINO_D_M:g} mm cortado a {p.MAQ_PINO_L:g} mm (substitui as barras M6x130); furos O{p.FURO_PINO_M:g} mm a +-{p.BARRA_Y * S:g} mm do eixo, FORA da secao do totem (+-{p.TOTEM_L_MAX * S / 2:g} mm), a {p.MAQ_PLACA_W / 2 - p.BARRA_Y * S - p.FURO_PINO_M / 2:.1f} mm da borda da chapa. Dobrar as pontas com alicate ou usar uma gota de cola.",
+          "", f"PINOS: 8x arame/clipe de O{p.PINO_D_M:g} mm cortado a {p.MAQ_PINO_L:g} mm (substitui as barras M6x{p.BARRA_L:g}); furos O{p.FURO_PINO_M:g} mm a +-{p.BARRA_Y * S:g} mm do eixo, FORA da secao do totem (+-{p.TOTEM_L_MAX * S / 2:g} mm), a {p.MAQ_PLACA_W / 2 - p.BARRA_Y * S - p.FURO_PINO_M / 2:.1f} mm da borda da chapa. Dobrar as pontas com alicate ou usar uma gota de cola.",
           f"Chapas: a maquete usa {p.MAQ_PLACA_W:g} mm de largura (real 300 mm x 1:10 = 30 mm, alargada para o pino ficar com >= 1 mm de borda). Texto da placa de rota: altura >= {p.MAQ_TEXTO_MIN:g} mm (o real escalado ficaria em ~1,05-1,4 mm; aumentado e empilhado numero/destino).",
           f"Folga de EVA ({p.EVA_E * S:g} mm) entre chapas e totem ja esta no CAD; na maquete e a folga do pino. Linguetas e rasgos derivam da espessura da chapa.", "",
           "ORDEM DE MONTAGEM",

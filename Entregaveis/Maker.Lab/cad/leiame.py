@@ -32,7 +32,7 @@ def _linha_laser(n, d):
 def leia_me(stl, laser, lt, pasta):
     s3 = {n: (e, v) for n, e, v in stl}
     t = ["FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.", ""]
-    t += [f"Totem retangular oco: {p.TOTEM_L:.0f} x {p.TOTEM_P:.0f} x {p.TOTEM_A:.0f} mm, parede {p.TOTEM_PAREDE:.0f} (ESTIMATIVA de foto 2026-11-12 + lata 473 ml; largura: MEDIR COM TRENA; faixa suportada {p.TOTEM_L_MIN:.0f}-{p.TOTEM_L_MAX:.0f} x {p.TOTEM_P_MIN:.0f}-{p.TOTEM_P_MAX:.0f}). Nao se fura o totem.",
+    t += [f"Totem retangular oco: {p.TOTEM_L:.0f} x {p.TOTEM_P:.0f} x {p.TOTEM_A:.0f} mm, parede {p.TOTEM_PAREDE:.0f} (MEDIDO COM TRENA 2026-11-16; faixa suportada {p.TOTEM_L_MIN:.0f}-{p.TOTEM_L_MAX:.0f} x {p.TOTEM_P_MIN:.0f}-{p.TOTEM_P_MAX:.0f}). Nao se fura o totem.",
           f"Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem ({p.PLACA_W:.0f} mm), prensadas por 4 barras roscadas M6x{p.BARRA_L:.0f} por unidade, que passam pelos lados (a +-{p.BARRA_Y:.0f} mm do eixo, fora da secao maxima {p.TOTEM_L_MAX:.0f}); EVA 2 mm na face de dentro.",
           f"Face frontal: icones intactos (cadeirante centro {p.CAD_C:.0f}, onibus centro {p.BUS_C:.0f}, topo {p.BUS_C + p.BUS_D / 2:.0f}); zona proibida a pecas: {p.ZONA_FRONTAL[0]:.0f}-{p.ZONA_FRONTAL[1]:.0f} mm, exceto a placa de rota.",
           f"Unidade de LEITURA: sanduiche z {p.PLACA_Z0:.0f}-{p.PLACA_Z1:.0f} (placa_rota na FRENTE, gravada, no lugar da folha; chapa_traseira na face TRASEIRA carrega a caixa); tela centro {p.Z_TELA_C:.0f} mm.",
@@ -72,7 +72,7 @@ def leia_me(stl, laser, lt, pasta):
             totg += gramas(s3[n][1], n) * MULT.get(n, 1)
     t += [f"  Total CAD completo (grupo acima + restante, com quantidades): ~{tot:.0f} h e ~{totg:.0f} g de filamento (ESTIMATIVA).", "",
           f"Sanduiche: as chapas cobrem L {p.TOTEM_L_MIN:.0f}-{p.TOTEM_L_MAX:.0f} e as barras de {p.BARRA_L:.0f} mm cobrem P {p.TOTEM_P_MIN:.0f}-{p.TOTEM_P_MAX:.0f} (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.",
-          "Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.", "", "LASER (CAD completo):"]
+          "Outro totem da rede com secao diferente: ajustar TOTEM_L/TOTEM_P em parametros.py (dentro da faixa suportada) e rodar gerar.py.", "", "LASER (CAD completo):"]
     tl = sum(laser_min(laser[n]) for n in KIT_LASER)
     for n, d in laser.items():
         if n not in KIT_LASER:

@@ -89,7 +89,7 @@ def _rasgo(xc, y0, w, h):
 
 
 def chapeu_topo():
-    """Chapeu horizontal 27 x 18,5 mm: 4 rasgos (largura da lingueta + 0,2; comprimento cobre P de 80 a 100)."""
+    """Chapeu horizontal 27 x 18,5 mm: 4 rasgos (largura da lingueta + 0,2; comprimento cobre P de 60 a 80 (TOTEM_P_MIN/MAX))."""
     cw, ch = p.CAP_Y * S, (p.CAP_X1 - m3.CAP_X0) * S
     it = [rr(CORTE, 0, 0, cw, ch, 0.3)]
     sl = (m3.SLOT_X[1] - m3.SLOT_X[0]) * S

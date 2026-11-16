@@ -3,12 +3,12 @@ Eixos: Z = vertical (cima), +X = face frontal do totem (lado do passageiro, com 
 import math
 
 # ---------------- MEDIDAS DE CAMPO: TOTEM RETANGULAR OCO (trocar estas) ----------------
-TOTEM_L = 240.0           # ESTIMATIVA: largura da face frontal; foto 2026-11-12, confianca media-baixa (230-260): MEDIR COM TRENA
-TOTEM_P = 90.0            # ESTIMATIVA: profundidade; foto 2026-11-12 + lata 473 ml (O66) em 2 fotos (85-90 mm), confianca media-alta
-TOTEM_A = 2400.0          # ESTIMATIVA: altura; fotos 2,3-2,5 m, dono: "no maximo 2,5 m". Topo reto e aberto, chumbado no piso (sem flange)
+TOTEM_L = 250.0           # MEDIDO COM TRENA 2026-11-16: face larga (frontal: folha, icones, adesivo arrancado)
+TOTEM_P = 66.0            # MEDIDO COM TRENA 2026-11-16: face estreita (profundidade)
+TOTEM_A = 2400.0          # MEDIDO COM TRENA 2026-11-16: altura. Topo reto e aberto, chumbado no piso (sem flange)
 TOTEM_PAREDE = 2.0        # PADRAO: espessura da parede do perfil (desconhecida)
 TOTEM_L_MIN, TOTEM_L_MAX = 220.0, 260.0   # faixa de largura suportada pelo sanduiche de chapas
-TOTEM_P_MIN, TOTEM_P_MAX = 80.0, 100.0    # faixa de profundidade suportada
+TOTEM_P_MIN, TOTEM_P_MAX = 60.0, 80.0    # faixa de profundidade suportada
 # Face frontal (ESTIMATIVA, fotos 2026-11-12): folha de horarios (papel), icone cadeirante (quadrado azul), icone onibus (circulo laranja)
 FOLHA_Z0, FOLHA_Z1 = 1350.0, 1850.0       # folha de horarios, centro ~1,6 m (nem todo totem tem; aqui sempre preservada)
 FOLHA_L = 180.0                           # PADRAO: largura da folha
@@ -34,7 +34,7 @@ PLACA_W = 300.0           # largura das chapas (limite da mesa do laser 400 x 30
 PLACA_H = 400.0           # altura das chapas da unidade de leitura
 EVA_E = 2.0               # tira de EVA/borracha antiderrapante (comprada) entre chapa e totem
 M6_FURO = 6.5             # furo passante da barra roscada M6
-BARRA_D, BARRA_L = 6.0, 130.0   # barra roscada M6 cortada a 130 mm (4 por unidade)
+BARRA_D, BARRA_L = 6.0, 110.0   # barra roscada M6 cortada a 110 mm (4 por unidade)
 BARRA_Y = TOTEM_L_MAX / 2 + 10.0   # barras a +-140 mm: FORA da secao maxima (+-130) com 7 mm de folga na borda da barra
 ARRUELA_E, PORCA_E = 1.6, 5.0       # arruela larga M6 (Ø18) e porca M6
 M3_PORCA_BAIXA = 1.8      # porca M3 baixa (DIN 439): cabe na folga de EVA_E entre chapa traseira e totem
@@ -126,7 +126,8 @@ CAP_E = LASER_E           # chapeu_topo (laser) apoiado no topo do totem
 VERT_H = 90.0             # altura das chapas verticais do topo
 VERT_Z0 = TOTEM_A - VERT_H                  # 2310: acima do topo do circulo do onibus (2290)
 BARRA_Z_SUP = (VERT_Z0 + 25.0, VERT_Z0 + 65.0)
-CAP_X0, CAP_X1 = -62.0, 110.0               # chapeu: costas ate a frente (a frente avanca sobre o LED/PIR)
+CAP_X0 = -(TOTEM_P_MAX / 2 + EVA_E + LASER_E + 7.0)   # chapeu: costas (7 mm alem da chapa traseira na P maxima)
+CAP_X1 = 110.0                              # chapeu: frente (avanca sobre o LED/PIR)
 CAP_Y = TOTEM_L_MAX + 10.0                  # cobre a largura maxima
 XF_SUP = -EL_P / 2        # face de tras da caixa de eletronica (caixa centrada sobre o topo do totem)
 XL_LED = 80.0             # centro em X do alojamento LED/PIR, pendurado sob a aba do chapeu (fora do totem)
@@ -170,7 +171,7 @@ MAQ_BASE = (60.0, 40.0, 3.0)             # base/sapata plana (mm da maquete)
 MAQ_DETALHE_MIN = 0.8                    # detalhe minimo impresso (2 perimetros com bico 0,4)
 MAQ_CAMADA = 0.12                        # camada sugerida (mm)
 MAQ_TEXTO_MIN = 1.5                      # altura minima (em) do texto gravado na maquete
-MAQ_PINO_L = 15.0                        # comprimento do pino (mm da maquete)
+MAQ_PINO_L = 13.0                        # comprimento do pino (mm da maquete)
 MAQ_CM3_H = 15.0                         # vazao media a 0,12 mm (cm3/h) para estimar tempo
 assert MAQ_PLACA_W / 2 - (BARRA_Y * ESCALA_MAQUETE + FURO_PINO_M / 2) >= 1.0, "furo do pino a menos de 1 mm da borda da chapa da maquete"
 assert BARRA_Y * ESCALA_MAQUETE - FURO_PINO_M / 2 >= TOTEM_L_MAX * ESCALA_MAQUETE / 2, "furo do pino dentro da secao maxima (escala da maquete)"

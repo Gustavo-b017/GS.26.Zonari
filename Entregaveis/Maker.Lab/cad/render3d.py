@@ -43,7 +43,7 @@ def _rot_frente(ax, xl, xr):
 def _rot_tras(ax, xl, xr):
     c = TRAS
     rotulo(ax, c, (-XFR, 0, ZL + 40), f"tela e-ink 7,5\" ({p.EINK_VIS_L:.0f}x{p.EINK_VIS_A:.0f})\ncaixa reforçada {p.CX_L:.0f}x{p.CX_A:.0f}\nface TRASEIRA, centro a {ZL / 1000:.2f} m", (xr, _y(c, ZL + 90)))
-    rotulo(ax, c, (-(XF_T + p.EVA_E + p.LASER_E), 120, p.PLACA_Z0 + 30), "chapa traseira + placa de rota\n(sanduíche, 4 barras M6x130)", (xl, _y(c, p.PLACA_Z0 - 40)), "right")
+    rotulo(ax, c, (-(XF_T + p.EVA_E + p.LASER_E), 120, p.PLACA_Z0 + 30), f"chapa traseira + placa de rota\n(sanduíche, 4 barras M6x{p.BARRA_L:.0f})", (xl, _y(c, p.PLACA_Z0 - 40)), "right")
     rotulo(ax, c, (p.CONDUITE_X, p.CONDUITE_Y, (ZL + ZS) / 2), f"eletroduto metálico Ø{p.CONDUITE_D:.0f}\n(cabo entre as unidades)", (xr, _y(c, 2000)))
 
 
@@ -108,7 +108,7 @@ def lado_a_lado(orig, red, pasta):
         desenhar(ax, cena, cam, janela(cam, (0, 0, h / 2 - 60), w, h), bias=BIAS)
         _alturas(ax, cam, isred)
         _titulo(ax, t)
-    fig.text(0.5, 0.06, f"Mesmo enquadramento e escala | totem {p.TOTEM_L:.0f}x{p.TOTEM_P:.0f}x{p.TOTEM_A:.0f} mm (ESTIMATIVA de foto; medir com trena) | alturas de projeto",
+    fig.text(0.5, 0.06, f"Mesmo enquadramento e escala | totem {p.TOTEM_L:.0f}x{p.TOTEM_P:.0f}x{p.TOTEM_A:.0f} mm (medido com trena 2026-11-16) | alturas de projeto",
              ha="center", fontsize=10, color="#555")
     fig.savefig(pasta / "lado_a_lado.png", dpi=110, bbox_inches="tight")
     plt.close(fig)

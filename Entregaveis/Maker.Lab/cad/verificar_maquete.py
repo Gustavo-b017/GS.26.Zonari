@@ -50,7 +50,7 @@ def furos():
 
 
 def encaixes():
-    """Rasgo > lingueta (folga 0,2); comprimento do rasgo cobre a chapa vertical para P de 80 a 100; lingueta tem a altura da chapa do chapeu."""
+    """Rasgo > lingueta (folga 0,2); comprimento do rasgo cobre a chapa vertical para P de 60 a 80 (TOTEM_P_MIN/MAX); lingueta tem a altura da chapa do chapeu."""
     assert (ml.TAB_W + 0.2) - ml.TAB_W >= 0.15
     xin_min, xout_max = p.TOTEM_P_MIN / 2 + p.EVA_E, p.TOTEM_P_MAX / 2 + p.EVA_E + m3.E
     assert m3.SLOT_X[0] <= xin_min and m3.SLOT_X[1] >= xout_max, "rasgo nao cobre a faixa de P"
