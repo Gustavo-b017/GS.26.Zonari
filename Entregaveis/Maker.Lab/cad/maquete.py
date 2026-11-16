@@ -1,4 +1,4 @@
-"""MAQUETE 1:10 = o que vai ao laboratorio: gera fabricacao/maquete/ (monobloco 3D, kit de pecas 3D, chapas a laser, teste de encaixe, LEIA-ME)."""
+"""MAQUETE 1:10: gera fabricacao/maquete/. A UNICA peca fabricada e maquete_completa.stl; kit 3D, chapas a laser e teste de encaixe sao arquivos opcionais de reproducao, LEIA-ME."""
 import shutil
 
 import numpy as np
@@ -74,29 +74,28 @@ def leia_me(res):
     S, E, st = p.ESCALA_MAQUETE, p.CHAPA_MAQUETE_E, res["stl"]
     hk, gk, hb, gb, lm = tempos(res)
     alt = (m3.Z_CAIXA_SUP + p.EL_A / 2 + p.SOL_ZB) * S
-    t = ["MAQUETE 1:10 - Zonari (Maker Lab): e o que vai ao laboratorio. Gerado por cad/gerar.py; NAO editar a mao.", "",
+    t = ["MAQUETE 1:10 - Zonari (Maker Lab): a PECA FABRICADA e maquete_completa.stl (peca unica impressa em 3D). Gerado por cad/gerar.py; NAO editar a mao.", "",
          f"ESCALA {S:g} (1:10). Medidas e espacamentos reais x {S:g}. TOTEM ENCURTADO: removido o trecho {p.MAQUETE_CORTE_Z0 / 1000:.2f} a {p.MAQUETE_CORTE_Z1 / 1000:.2f} m "
          f"({(p.MAQUETE_CORTE_Z1 - p.MAQUETE_CORTE_Z0) * S:.0f} mm na maquete); sobra um toco de {p.MAQUETE_CORTE_Z0 * S:.0f} mm marcado por um FRISO (ranhura) e a base plana {p.MAQ_BASE[0]:.0f} x {p.MAQ_BASE[1]:.0f} x {p.MAQ_BASE[2]:.0f} mm.",
          f"Do sanduiche para cima tudo em escala e com as distancias reais. Altura final da maquete: ~{alt:.0f} mm (totem {m3.TOPO * S:.0f} mm + conjunto superior). Totem macico, icones (onibus, cadeirante) em relevo de 0,4 mm.", "",
-         "DUAS FORMAS DE SAIDA", "",
-         "A) MONOBLOCO (versao totalmente 3D do totem finalizado, tudo fundido, chapas inclusas; imprimir com SUPORTE):",
-         _l3d("maquete_completa", *st["maquete_completa"]), "",
-         "B) KIT DE MONTAGEM (validar a montagem):", "  Pecas 3D (PETG/PLA, 0,12 mm, bico 0,4, 2 perimetros; detalhe minimo 0,8 mm):"]
+         "PECA FABRICADA (unica): MAQUETE_COMPLETA.STL, impressa em 3D (versao totalmente 3D do totem finalizado, tudo fundido, chapas inclusas; imprimir com SUPORTE):",
+         _l3d("maquete_completa", *st["maquete_completa"]),
+         "A atividade aceita um unico processo de fabricacao (impressao 3D ou laser); a equipe usa so a impressao 3D.", "",
+         "ARQUIVOS OPCIONAIS (publicados para reproducao/montagem; NAO sao fabricados nesta entrega):",
+         "  Kit de pecas 3D (PETG/PLA, 0,12 mm, bico 0,4, 2 perimetros; detalhe minimo 0,8 mm):"]
     t += [_l3d(n, *v) for n, v in st.items() if n != "maquete_completa"]
     t += ["  Orientacao ja nos STL: display_maq com a janela para cima (sem suporte); eletronica_maq e espelho_maq com SUPORTE (cunha solar; aro do espelho); led_pir_maq com a cupula para cima.",
-          f"  Chapas a laser, espessura {E:g} mm (acrilico, MDF ou papelao ~1-1,5 mm; area util {p.CHAPA_MAX[0]:.0f}x{p.CHAPA_MAX[1]:.0f}; gravar primeiro, cortar depois):"]
+          f"  Chapas a laser opcionais, espessura {E:g} mm (acrilico, MDF ou papelao ~1-1,5 mm; area util {p.CHAPA_MAX[0]:.0f}x{p.CHAPA_MAX[1]:.0f}; gravar primeiro, cortar depois):"]
     for n, d in res["laser"].items():
         q = " | CORTAR 2x (frente e tras)" if n.startswith("chapa_vertical") else ""
         t.append(f"    {n}.dxf/.svg: {d['w']:.1f} x {d['h']:.1f} mm | corte {d['corte_mm']:.0f} mm, gravacao {d['grav_mm2']:.1f} mm2 | ~{laser_min(d):.0f} min{q}")
-    t += ["", f"TEMPOS (ESTIMATIVAS): impressao do KIT ~{fmt(hk)} (~{gk:.0f} g) | MONOBLOCO ~{fmt(hb)} (~{gb:.0f} g) | laser ~{lm:.0f} min (com 2 chapas verticais e 5 min de preparo por arquivo).",
+    t += ["", f"TEMPOS (ESTIMATIVAS): FABRICADO: maquete_completa ~{fmt(hb)} (~{gb:.0f} g). Opcionais, nao fabricados: kit 3D ~{fmt(hk)} (~{gk:.0f} g) | chapas a laser ~{lm:.0f} min (com 2 chapas verticais e 5 min de preparo por arquivo).",
           "", f"PINOS: 8x arame/clipe de O{p.PINO_D_M:g} mm cortado a {p.MAQ_PINO_L:g} mm (substitui as barras M6x{p.BARRA_L:g}); furos O{p.FURO_PINO_M:g} mm a +-{p.BARRA_Y * S:g} mm do eixo, FORA da secao do totem (+-{p.TOTEM_L_MAX * S / 2:g} mm), a {p.MAQ_PLACA_W / 2 - p.BARRA_Y * S - p.FURO_PINO_M / 2:.1f} mm da borda da chapa. Dobrar as pontas com alicate ou usar uma gota de cola.",
           f"Chapas: a maquete usa {p.MAQ_PLACA_W:g} mm de largura (real 300 mm x 1:10 = 30 mm, alargada para o pino ficar com >= 1 mm de borda). Texto da placa de rota: altura >= {p.MAQ_TEXTO_MIN:g} mm (o real escalado ficaria em ~1,05-1,4 mm; aumentado e empilhado numero/destino).",
           f"Folga de EVA ({p.EVA_E * S:g} mm) entre chapas e totem ja esta no CAD; na maquete e a folga do pino. Linguetas e rasgos derivam da espessura da chapa.", "",
-          "ORDEM DE MONTAGEM",
-          "  1) Cortar teste_encaixe_maq (rasgo + lingueta + furo de pino): a lingueta deve entrar no rasgo sem forcar e o arame passar no furo; ajustar a espessura real da chapa em CHAPA_MAQUETE_E se preciso.",
-          "  2) Imprimir o KIT e cortar as chapas (placa_rota, chapa_traseira, chapeu_topo, chapa_vertical_topo 2x).",
-          "  3) Colar o display_maq no centro da chapa_traseira (guia gravada); colar o led_pir_maq sob a aba do chapeu_topo e a eletronica_maq e o espelho_maq (base do espelho na parede da caixa) sobre o chapeu.",
-          "  4) Encaixar as chapas verticais no chapeu (linguetas nos rasgos); vestir o conjunto no topo do totem_maq; passar os pinos nos furos da placa_rota -> chapa_traseira (leitura) e entre as verticais (topo) e dobrar as pontas.",
-          f"  5) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a {m3.Z_TELA * S:.0f} mm da base da maquete (1,50 m real menos o trecho removido).", "",
-          "FOTOS (salvar em campo/prototipo/): laser.jpg (chapas cortadas), impressao_3d.jpg (kit impresso), montado.jpg (maquete montada de frente e de tras), maquete_completa.jpg (monobloco), opcional no_totem.jpg (maquete ao lado da foto do totem).", ""]
+          "MONTAGEM DO KIT (opcional, so para quem reproduzir; a peca fabricada ja vem montada):",
+          "  1) Cortar teste_encaixe_maq: a lingueta deve entrar no rasgo sem forcar e o arame passar no furo; ajustar CHAPA_MAQUETE_E se preciso.",
+          "  2) Imprimir o kit e cortar as chapas; colar display, led_pir, eletronica e espelho; encaixar as chapas verticais no chapeu, vestir no totem_maq e passar os pinos.",
+          f"  3) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a {m3.Z_TELA * S:.0f} mm da base da maquete (1,50 m real menos o trecho removido).", "",
+          "FOTOS (salvar em campo/prototipo/): maquete_completa.jpg (a peca fabricada, obrigatoria), opcional no_totem.jpg (maquete ao lado da foto do totem).", ""]
     return "\n".join(t)

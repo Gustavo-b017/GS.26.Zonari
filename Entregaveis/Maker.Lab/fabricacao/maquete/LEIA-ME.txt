@@ -1,39 +1,36 @@
-MAQUETE 1:10 - Zonari (Maker Lab): e o que vai ao laboratorio. Gerado por cad/gerar.py; NAO editar a mao.
+MAQUETE 1:10 - Zonari (Maker Lab): a PECA FABRICADA e maquete_completa.stl (peca unica impressa em 3D). Gerado por cad/gerar.py; NAO editar a mao.
 
 ESCALA 0.1 (1:10). Medidas e espacamentos reais x 0.1. TOTEM ENCURTADO: removido o trecho 0.10 a 1.30 m (120 mm na maquete); sobra um toco de 10 mm marcado por um FRISO (ranhura) e a base plana 60 x 40 x 3 mm.
 Do sanduiche para cima tudo em escala e com as distancias reais. Altura final da maquete: ~137 mm (totem 120 mm + conjunto superior). Totem macico, icones (onibus, cadeirante) em relevo de 0,4 mm.
 
-DUAS FORMAS DE SAIDA
-
-A) MONOBLOCO (versao totalmente 3D do totem finalizado, tudo fundido, chapas inclusas; imprimir com SUPORTE):
+PECA FABRICADA (unica): MAQUETE_COMPLETA.STL, impressa em 3D (versao totalmente 3D do totem finalizado, tudo fundido, chapas inclusas; imprimir com SUPORTE):
   maquete_completa.stl: 60.0 x 50.8 x 140.5 mm | 36.3 cm3 | ~2 h 47 min, ~39 g (ESTIMATIVA +-40%)
+A atividade aceita um unico processo de fabricacao (impressao 3D ou laser); a equipe usa so a impressao 3D.
 
-B) KIT DE MONTAGEM (validar a montagem):
-  Pecas 3D (PETG/PLA, 0,12 mm, bico 0,4, 2 perimetros; detalhe minimo 0,8 mm):
+ARQUIVOS OPCIONAIS (publicados para reproducao/montagem; NAO sao fabricados nesta entrega):
+  Kit de pecas 3D (PETG/PLA, 0,12 mm, bico 0,4, 2 perimetros; detalhe minimo 0,8 mm):
   totem_maq.stl: 60.0 x 40.0 x 123.0 mm | 27.1 cm3 | ~1 h 54 min, ~29 g (ESTIMATIVA +-40%)
   display_maq.stl: 16.0 x 22.0 x 6.0 mm | 1.7 cm3 | ~0 h 07 min, ~2 g (ESTIMATIVA +-40%)
   eletronica_maq.stl: 13.4 x 18.6 x 15.8 mm | 1.5 cm3 | ~0 h 07 min, ~2 g (ESTIMATIVA +-40%)
   led_pir_maq.stl: 4.0 x 7.0 x 3.6 mm | 0.1 cm3 | ~0 h 00 min, ~0 g (ESTIMATIVA +-40%)
   espelho_maq.stl: 11.0 x 19.1 x 24.9 mm | 0.5 cm3 | ~0 h 02 min, ~1 g (ESTIMATIVA +-40%)
   Orientacao ja nos STL: display_maq com a janela para cima (sem suporte); eletronica_maq e espelho_maq com SUPORTE (cunha solar; aro do espelho); led_pir_maq com a cupula para cima.
-  Chapas a laser, espessura 1.5 mm (acrilico, MDF ou papelao ~1-1,5 mm; area util 400x300; gravar primeiro, cortar depois):
+  Chapas a laser opcionais, espessura 1.5 mm (acrilico, MDF ou papelao ~1-1,5 mm; area util 400x300; gravar primeiro, cortar depois):
     placa_rota_maq.dxf/.svg: 32.0 x 40.0 mm | corte 143 mm, gravacao 108.6 mm2 | ~5 min
     chapa_traseira_maq.dxf/.svg: 32.0 x 40.0 mm | corte 143 mm, gravacao 20.0 mm2 | ~5 min
     chapeu_topo_maq.dxf/.svg: 27.0 x 17.9 mm | corte 89 mm, gravacao 0.0 mm2 | ~5 min
     chapa_vertical_topo_maq.dxf/.svg: 32.0 x 10.5 mm | corte 88 mm, gravacao 0.0 mm2 | ~5 min | CORTAR 2x (frente e tras)
     teste_encaixe_maq.dxf/.svg: 23.0 x 7.5 mm | corte 68 mm, gravacao 0.0 mm2 | ~5 min
 
-TEMPOS (ESTIMATIVAS): impressao do KIT ~2 h 10 min (~33 g) | MONOBLOCO ~2 h 47 min (~39 g) | laser ~26 min (com 2 chapas verticais e 5 min de preparo por arquivo).
+TEMPOS (ESTIMATIVAS): FABRICADO: maquete_completa ~2 h 47 min (~39 g). Opcionais, nao fabricados: kit 3D ~2 h 10 min (~33 g) | chapas a laser ~26 min (com 2 chapas verticais e 5 min de preparo por arquivo).
 
 PINOS: 8x arame/clipe de O1 mm cortado a 13 mm (substitui as barras M6x110); furos O1.2 mm a +-14 mm do eixo, FORA da secao do totem (+-13 mm), a 1.4 mm da borda da chapa. Dobrar as pontas com alicate ou usar uma gota de cola.
 Chapas: a maquete usa 32 mm de largura (real 300 mm x 1:10 = 30 mm, alargada para o pino ficar com >= 1 mm de borda). Texto da placa de rota: altura >= 1.5 mm (o real escalado ficaria em ~1,05-1,4 mm; aumentado e empilhado numero/destino).
 Folga de EVA (0.2 mm) entre chapas e totem ja esta no CAD; na maquete e a folga do pino. Linguetas e rasgos derivam da espessura da chapa.
 
-ORDEM DE MONTAGEM
-  1) Cortar teste_encaixe_maq (rasgo + lingueta + furo de pino): a lingueta deve entrar no rasgo sem forcar e o arame passar no furo; ajustar a espessura real da chapa em CHAPA_MAQUETE_E se preciso.
-  2) Imprimir o KIT e cortar as chapas (placa_rota, chapa_traseira, chapeu_topo, chapa_vertical_topo 2x).
-  3) Colar o display_maq no centro da chapa_traseira (guia gravada); colar o led_pir_maq sob a aba do chapeu_topo e a eletronica_maq e o espelho_maq (base do espelho na parede da caixa) sobre o chapeu.
-  4) Encaixar as chapas verticais no chapeu (linguetas nos rasgos); vestir o conjunto no topo do totem_maq; passar os pinos nos furos da placa_rota -> chapa_traseira (leitura) e entre as verticais (topo) e dobrar as pontas.
-  5) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a 30 mm da base da maquete (1,50 m real menos o trecho removido).
+MONTAGEM DO KIT (opcional, so para quem reproduzir; a peca fabricada ja vem montada):
+  1) Cortar teste_encaixe_maq: a lingueta deve entrar no rasgo sem forcar e o arame passar no furo; ajustar CHAPA_MAQUETE_E se preciso.
+  2) Imprimir o kit e cortar as chapas; colar display, led_pir, eletronica e espelho; encaixar as chapas verticais no chapeu, vestir no totem_maq e passar os pinos.
+  3) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a 30 mm da base da maquete (1,50 m real menos o trecho removido).
 
-FOTOS (salvar em campo/prototipo/): laser.jpg (chapas cortadas), impressao_3d.jpg (kit impresso), montado.jpg (maquete montada de frente e de tras), maquete_completa.jpg (monobloco), opcional no_totem.jpg (maquete ao lado da foto do totem).
+FOTOS (salvar em campo/prototipo/): maquete_completa.jpg (a peca fabricada, obrigatoria), opcional no_totem.jpg (maquete ao lado da foto do totem).

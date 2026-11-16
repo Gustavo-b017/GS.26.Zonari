@@ -1,4 +1,4 @@
-"""fabricacao/folha_fabricacao.pdf: 1 pagina A4 para levar ao laboratorio, descrevendo a MAQUETE 1:10 (miniaturas, pecas, tempos, pinos, passos, fotos)."""
+"""fabricacao/folha_fabricacao.pdf: 1 pagina A4 da MAQUETE 1:10: a peca fabricada e maquete_completa.stl (impressao 3D); kit e chapas sao opcionais."""
 from fpdf import FPDF
 
 import parametros as p
@@ -41,35 +41,32 @@ def gerar(destino, rend, res, tempos):
     pdf.set_font("helvetica", "", 8.5)
     pdf.set_text_color(*CINZA)
     pdf.set_xy(10, 15)
-    pdf.multi_cell(190, 3.8, "Substitui o kit em tamanho real. Totem encurtado (friso no corte), tudo do sanduíche para cima em escala. Parâmetros de máquina = PONTO DE PARTIDA: confirmar no teste. Detalhes: maquete/LEIA-ME.txt", new_x="LMARGIN")
+    pdf.multi_cell(190, 3.8, "Única peça fabricada: maquete_completa.stl (impressão 3D). Kit e chapas a laser são arquivos opcionais de reprodução. Totem encurtado (friso no corte), tudo do sanduíche para cima em escala. Parâmetros de máquina = PONTO DE PARTIDA: confirmar no teste. Detalhes: maquete/LEIA-ME.txt", new_x="LMARGIN")
     pdf.set_text_color(0)
     pdf.image(str(rend / "maquete_montada.png"), x=10, y=23, w=118, h=88, keep_aspect_ratio=True)
     pdf.image(str(rend / "maquete_explodida.png"), x=132, y=23, w=68, h=62, keep_aspect_ratio=True)
     pdf.image(str(rend / "maquete_teste_dxf.png"), x=140, y=88, w=52, h=22, keep_aspect_ratio=True)
     pdf.set_font("helvetica", "I", 7)
     pdf.set_xy(132, 110)
-    pdf.cell(68, 3.5, "teste de encaixe (laser): rasgo + lingueta + furo de pino", align="C")
-    y = _sec(pdf, 10, 116, 92, "Peças e tempos (estimativas)")
+    pdf.cell(68, 3.5, "teste de encaixe (opcional, laser): rasgo + lingueta + furo de pino", align="C")
+    y = _sec(pdf, 10, 116, 92, "Peça fabricada e arquivos (estimativas)")
     st = res["stl"]
-    ls = ["A) MONOBLOCO (tudo fundido, com suporte): " + f"maquete_completa.stl, ~{tempos_fmt(hb)}, ~{gb:.0f} g",
-          "B) KIT 3D (0,12 mm, 2 perímetros, detalhe >= 0,8 mm): " + ", ".join(n for n in st if n != "maquete_completa") + f". Total ~{tempos_fmt(hk)}, ~{gk:.0f} g.",
-          f"Chapas a laser de {E:g} mm (acrílico/MDF/papelão): " + ", ".join(res["laser"]) + f". Verticais 2x. Laser ~{lm:.0f} min."]
+    ls = ["FABRICADA (impressão 3D, tudo fundido, com suporte): " + f"maquete_completa.stl, ~{tempos_fmt(hb)}, ~{gb:.0f} g",
+          "Opcional, não fabricado, kit 3D: " + ", ".join(n for n in st if n != "maquete_completa") + f" (~{tempos_fmt(hk)}, ~{gk:.0f} g).",
+          f"Opcional, não fabricado, chapas a laser de {E:g} mm: " + ", ".join(res["laser"]) + f" (~{lm:.0f} min)."]
     y = _linhas(pdf, 10, y, 92, ls)
     y = _sec(pdf, 10, y + 1, 92, "Pinos e chapas")
     y = _linhas(pdf, 10, y, 92, [f"8x arame/clipe de O{p.PINO_D_M:g} mm cortado a {p.MAQ_PINO_L:g} mm; furos O{p.FURO_PINO_M:g} mm a +-{p.BARRA_Y * S:g} mm do eixo, fora da seção do totem, a >= 1 mm da borda.",
                                   f"Chapas alargadas para {p.MAQ_PLACA_W:g} mm (real 30). Texto da placa de rota >= {p.MAQ_TEXTO_MIN:g} mm (aumentado). Totem {p.TOTEM_L * S:g} x {p.TOTEM_P * S:g} mm, base {p.MAQ_BASE[0]:.0f} x {p.MAQ_BASE[1]:.0f} x {p.MAQ_BASE[2]:.0f}."])
-    y2 = _sec(pdf, 108, 116, 92, "Ordem de montagem")
+    y2 = _sec(pdf, 108, 116, 92, "Impressão")
     y2 = _linhas(pdf, 108, y2, 92, [
-        "1) Cortar e conferir o teste de encaixe (lingueta no rasgo; arame no furo).",
-        "2) Imprimir o kit e cortar as chapas (verticais 2x).",
-        "3) Colar display na chapa traseira (guia gravada), LED sob a aba do chapéu, eletrônica e espelho sobre o chapéu.",
-        "4) Linguetas das verticais nos rasgos do chapéu; vestir no topo do totem; passar os pinos e dobrar as pontas.",
-        "5) Conferir ícones livres, placa de rota na frente, conjunto no topo."])
+        "Imprimir maquete_completa.stl com suporte (PETG/PLA, 0,12 mm, 2 perímetros).",
+        "A atividade aceita um único processo; a equipe usa só a impressão 3D.",
+        "Kit e chapas: montagem opcional, ver maquete/LEIA-ME.txt."])
     y = max(y, y2) + 1
     y = _sec(pdf, 10, y, 190, "Checklist de fotos (salvar em campo/prototipo/)")
     pdf.set_font("helvetica", "", 9)
-    for i, (n, d) in enumerate((("laser.jpg", "chapas cortadas/gravadas"), ("impressao_3d.jpg", "kit impresso"), ("montado.jpg", "maquete montada, frente e trás"),
-                                ("maquete_completa.jpg", "monobloco impresso"))):
+    for i, (n, d) in enumerate((("maquete_completa.jpg", "peça fabricada (obrigatória)"), ("no_totem.jpg", "maquete ao lado da foto do totem (opcional)"))):
         pdf.rect(12, y + 1.2 + i * 6, 3.5, 3.5)
         pdf.set_xy(18, y + i * 6)
         pdf.cell(180, 6, f"{n}  -  {d}")
