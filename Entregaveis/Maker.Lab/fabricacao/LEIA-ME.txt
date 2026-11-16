@@ -1,7 +1,7 @@
 FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
 
-Totem retangular oco: 240 x 90 x 2400 mm, parede 2 (ESTIMATIVA de foto 2026-11-12 + lata 473 ml; largura: MEDIR COM TRENA; faixa suportada 220-260 x 80-100). Nao se fura o totem.
-Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem (300 mm), prensadas por 4 barras roscadas M6x130 por unidade, que passam pelos lados (a +-140 mm do eixo, fora da secao maxima 260); EVA 2 mm na face de dentro.
+Totem retangular oco: 250 x 66 x 2400 mm, parede 2 (MEDIDO COM TRENA 2026-11-16; faixa suportada 220-260 x 60-80). Nao se fura o totem.
+Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem (300 mm), prensadas por 4 barras roscadas M6x110 por unidade, que passam pelos lados (a +-140 mm do eixo, fora da secao maxima 260); EVA 2 mm na face de dentro.
 Face frontal: icones intactos (cadeirante centro 1970, onibus centro 2200, topo 2290); zona proibida a pecas: 1350-2300 mm, exceto a placa de rota.
 Unidade de LEITURA: sanduiche z 1350-1750 (placa_rota na FRENTE, gravada, no lugar da folha; chapa_traseira na face TRASEIRA carrega a caixa); tela centro 1500 mm.
 Unidade SUPERIOR ("chapeu"): chapeu_topo (horizontal, sobre o topo 2400) + 2 chapa_vertical_topo (z 2310-2400, U invertido, linguetas nos rasgos do chapeu); pilha 2372-2562 (LED/PIR sob a aba, espelho a 2372 mm, painel solar a 23 graus como telhado).
@@ -51,13 +51,13 @@ Folga de encaixe: 0.3 mm.
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
   Total CAD completo (grupo acima + restante, com quantidades): ~24 h e ~602 g de filamento (ESTIMATIVA).
 
-Sanduiche: as chapas cobrem L 220-260 e as barras de 130 mm cobrem P 80-100 (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.
-Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.
+Sanduiche: as chapas cobrem L 220-260 e as barras de 110 mm cobrem P 60-80 (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.
+Outro totem da rede com secao diferente: ajustar TOTEM_L/TOTEM_P em parametros.py (dentro da faixa suportada) e rodar gerar.py.
 
 LASER (CAD completo):
   chapa_traseira.dxf/.svg: 400.0 x 300.0 mm | corte 1390 mm, gravacao 0 mm2 | ~7 min girada 90 graus para caber
   tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  chapeu_topo.dxf/.svg: 270.0 x 172.0 mm | corte 879 mm, gravacao 0 mm2 | ~6 min 
+  chapeu_topo.dxf/.svg: 270.0 x 162.0 mm | corte 859 mm, gravacao 0 mm2 | ~6 min 
   chapa_vertical_topo.dxf/.svg: 300.0 x 93.0 mm | corte 792 mm, gravacao 0 mm2 | ~6 min  | CORTAR 2x (frente e tras)
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
   Total de laser do CAD completo (grupo acima + restante, com quantidades): ~66 min (ESTIMATIVA; cada chapa tem ~5 min de preparo).
@@ -66,7 +66,7 @@ Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
 Unidades mm. Texto convertido em curvas (sem fonte).
 
 Parafusos e ferragens (CAD completo):
-  SANDUICHE (fixacao sem furar o totem): 8x barra roscada M6 de 130 mm (4 na leitura + 4 no topo; inox, producao: porca ANTIFURTO/trava) | 16x porca M6 | 16x arruela larga M6 (Ø18) | tira de EVA/borracha antiderrapante 2 mm (comprar; 2 tiras por chapa, face de dentro)
+  SANDUICHE (fixacao sem furar o totem): 8x barra roscada M6 de 110 mm (4 na leitura + 4 no topo; inox, producao: porca ANTIFURTO/trava) | 16x porca M6 | 16x arruela larga M6 (Ø18) | tira de EVA/borracha antiderrapante 2 mm (comprar; 2 tiras por chapa, face de dentro)
   UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x10 + porca M3 BAIXA (DIN 439, 1.8 mm), 4x (caixa -> chapa traseira; a porca cabe na folga de 2 mm de EVA)
   UNIDADE SUPERIOR: M3x12 + porca M3, 4x (caixa eletronica -> chapeu_topo; montar na bancada, porca dentro da caixa) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR -> aba do chapeu, porca embaixo da aba) | M3x12 + porca M3, 2x (braco do espelho)
   Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas.
