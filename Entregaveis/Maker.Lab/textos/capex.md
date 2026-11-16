@@ -27,14 +27,14 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 | Policarbonato compacto 3 mm (produção) | anti-impacto | R$ 187-220 por m2 (anúncios do Mercado Livre sem URL exata; `pesquisa/capex.md`) | https://lista.mercadolivre.com.br/ |
 | Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm; o CAD completo usa ~4 chapas (placa de rota, chapa traseira e as peças menores do chapéu, tampa, espelho e painel) | ESTIMATIVA R$ 30 por chapa, R$ 120 no total (sem cotação; usina de corte a laser cobra à parte) | n/d |
 | Placa de rota (MDF 3 mm, 300 x 400 mm, gravada) | substitui a folha de papel; já contada nas ~4 chapas acima | ESTIMATIVA: custo é o da chapa + ~19 min de laser | n/d |
-| Filamento PETG | ~602 g com quantidades do `fabricacao/LEIA-ME.txt` (~24 h de impressão, CAD completo); a maquete 1:10 usa ~72 g (monobloco ~39 g + kit ~33 g; só o kit: ~33 g) | ESTIMATIVA R$ 100-150 (1 carretel de 1 kg a R$ 100-150/kg; sem cotação). Não há mais TPU: o calço foi descartado | n/d |
+| Filamento PETG | ~602 g com quantidades do `fabricacao/LEIA-ME.txt` (~24 h de impressão, CAD completo); a maquete 1:10 fabricada (peça única) usa ~39 g | ESTIMATIVA R$ 100-150 (1 carretel de 1 kg a R$ 100-150/kg; sem cotação). Não há mais TPU: o calço foi descartado | n/d |
 | Fixação sem furar: 8 barras roscadas M6x110 (4 por unidade), 16 porcas M6, 16 arruelas largas M6, EVA antiderrapante 2 mm | substitui cinta/abraçadeira e calço | NÃO COTADO. ESTIMATIVA R$ 40-80 (protótipo, aço zincado); inox e porca antifurto na produção: ESTIMATIVA R$ 120 | n/d |
 | Parafusos M3, porcas M3 (incl. baixas), arruelas, insertos | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
 | Módulo LTE SIM7600 | Cat-4 | NÃO ENCONTRADO em R$. Referência fora do Brasil: EUR 84,90 (Botnroll). ESTIMATIVA R$ 400-500 | https://botnroll.com/pt/gsm/5313-m-dulo-comunica-es-cat4-sim7600g-h-4g-150mbps-50mbps-e-posicionamento-gnss-dfrobot-tel0162.html |
 
 ## 3. Total
 
-**Maquete 1:10 (o que é fabricado agora): R$ 125 a R$ 195 (ESTIMATIVA, sem cotação, sem frete).** Não leva eletrônica real: display, caixa de eletrônica, LED/PIR e espelho são peças impressas em escala. Soma: filamento PETG/PLA ~72 g (monobloco ~39 g + kit ~33 g; compra mínima de 1 carretel de 1 kg, R$ 100-150, do qual a maquete consome ~7%, ~R$ 7-11); 1 chapa fina de 1,5 mm, o mais fino disponível (acrílico, MDF ou papelão, 400 x 300 mm; ~26 min de laser, ~R$ 10-30 mais corte se for em usina); arame/clipe Ø1 mm para 8 pinos (~R$ 5); cola (~R$ 10). Se o filamento já existir, só o consumo conta (~R$ 30-55 no total). Tempos: kit ~2 h 10 min, monobloco ~2 h 47 min (ESTIMATIVA).
+**Maquete 1:10 (a única peça fabricada, `maquete_completa.stl`): R$ 100 a R$ 150 (ESTIMATIVA, sem cotação, sem frete).** Não leva eletrônica real: display, caixa de eletrônica, LED/PIR e espelho são parte da peça impressa em escala. Soma: filamento PETG/PLA ~39 g, com compra mínima de 1 carretel de 1 kg (R$ 100-150), do qual a maquete consome ~4% (~R$ 4-6). Se o filamento já existir, só o consumo conta (~R$ 4-6 no total). Kit, chapas a laser, pinos e cola não entram: não são fabricados. Tempo: ~2 h 47 min (ESTIMATIVA).
 
 Os valores abaixo são do projeto **em tamanho real** (arquivos de produção, não fabricados agora).
 

@@ -11,7 +11,7 @@ from matplotlib.collections import PolyCollection
 
 RAIZ = Path(__file__).resolve().parent.parent
 FAB = RAIZ / "fabricacao"
-MAQ = FAB / "maquete"   # o que é fabricado agora (maquete 1:10); impressao_3d/ e laser/ são produção em tamanho real
+MAQ = FAB / "maquete"   # maquete 1:10: só maquete_completa.stl é fabricada; o resto é opcional; impressao_3d/ e laser/ são produção em tamanho real
 
 
 def _grade(n, colunas):
@@ -80,23 +80,23 @@ def lista_arquivos(repo_pasta: str) -> str:
     fab = FAB
     linhas = ["| Pasta (link) | Arquivos |", "| --- | --- |"]
     arqs = sorted(MAQ.glob("*")) if MAQ.is_dir() else []
-    linhas.append(f"| [maquete/]({repo_pasta}/fabricacao/maquete) (maquete 1:10, fabricar primeiro) | "
+    linhas.append(f"| [maquete/]({repo_pasta}/fabricacao/maquete) (maquete 1:10: `maquete_completa.stl` é a peça fabricada; o resto é opcional) | "
                   + ("; ".join(_kb(f) for f in arqs) if arqs else "PENDENTE: pasta ainda não gerada pelo CAD") + " |")
     if (fab / "folha_fabricacao.pdf").is_file():
-        linhas.append(f"| [folha_fabricacao.pdf]({repo_pasta}/fabricacao/folha_fabricacao.pdf) | 1 página para o laboratório (maquete) |")
+        linhas.append(f"| [folha_fabricacao.pdf]({repo_pasta}/fabricacao/folha_fabricacao.pdf) | 1 página da maquete |")
     else:
         linhas.append("| folha_fabricacao.pdf | PENDENTE: 1 página para o laboratório ainda não gerada |")
-    for sub, rot in (("impressao_3d", "produção em tamanho real, STL, não fabricada agora"), ("laser", "produção em tamanho real, DXF e SVG, não fabricada agora")):
+    for sub, rot in (("impressao_3d", "produção em tamanho real, STL, não fabricada"), ("laser", "produção em tamanho real, DXF e SVG, não fabricada")):
         fs = sorted((fab / sub).glob("*"))
         linhas.append(f"| [{sub}/]({repo_pasta}/fabricacao/{sub}) ({rot}) | " + "; ".join(_kb(f) for f in fs) + " |")
     return "\n".join(linhas)
 
 
 def tabela_fab() -> str:
-    """Tempos e massas: maquete (fabricacao/maquete/LEIA-ME.txt) marcada (maq); produção em tamanho real lida de fabricacao/LEIA-ME.txt. Fonte única, nada digitado."""
+    """Tempos e massas: maquete (fabricacao/maquete/LEIA-ME.txt; só maquete_completa é fabricada); produção em tamanho real lida de fabricacao/LEIA-ME.txt. Fonte única, nada digitado."""
     linhas = ["| Peça | Processo | Dimensões (mm) | Tempo e massa (estimativa) |", "| --- | --- | --- | --- |"]
     n_ok = 0
-    for arq, sufixo in ((MAQ / "LEIA-ME.txt", ""), (FAB / "LEIA-ME.txt", " (produção, tamanho real)")):
+    for arq in (MAQ / "LEIA-ME.txt", FAB / "LEIA-ME.txt"):
         if not arq.is_file():
             continue
         txt = arq.read_text(encoding="utf-8")
@@ -105,7 +105,8 @@ def tabela_fab() -> str:
             achados.append((m.start(), m.group(1), "impressão 3D", m.group(2), f"{m.group(3)}, {m.group(4)}"))
         for m in re.finditer(r"^\s+(\w+)\.dxf/\.svg: ([\d.]+ x [\d.]+) mm \| corte [\d.]+ mm, gravacao [\d.]+ mm2 \| (~\d+ min)", txt, re.M):
             achados.append((m.start(), m.group(1), "laser", m.group(2), m.group(3)))
-        for _, nome, proc, dim, tm in sorted(achados, key=lambda a: (a[2] != "laser", a[0])):
-            linhas.append(f"| {nome}{sufixo} | {proc} | {dim} | {tm} |")
+        for _, nome, proc, dim, tm in sorted(achados, key=lambda a: (a[1] != "maquete_completa", a[0])):
+            suf = " (produção, tamanho real)" if arq != MAQ / "LEIA-ME.txt" else (" (FABRICADA)" if nome == "maquete_completa" else " (opcional, não fabricada)")
+            linhas.append(f"| {nome}{suf} | {proc} | {dim} | {tm} |")
             n_ok += 1
     return "\n".join(linhas) if n_ok else "(tabela indisponível: ver especificação no Apêndice C)"

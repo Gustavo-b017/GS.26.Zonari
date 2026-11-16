@@ -190,7 +190,7 @@ def capa(pdf):
     pdf.ln(35)
     pdf.set_font("A", "B", 26); pdf.multi_cell(0, 12, TITULO, new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("A", "", 13); pdf.ln(3)
-    pdf.multi_cell(0, 7, "Antes e depois de um objeto da cidade: CAD, fabricação (laser + 3D) e publicação no MakerWorld", new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 7, "Antes e depois de um objeto da cidade: CAD, fabricação (impressão 3D) e publicação no MakerWorld", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(18)
     for lin in (f"Disciplina: {DISCIPLINA}", f"Professor: {PROFESSOR}", PROJETO, "", f"{NOME} - {RM}", f"Turma {TURMA}", "", "Entrega: 19/11/2026"):
         pdf.cell(0, 7, lin, new_x="LMARGIN", new_y="NEXT")

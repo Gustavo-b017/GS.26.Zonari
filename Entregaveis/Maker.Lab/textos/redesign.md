@@ -62,4 +62,4 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 | Painel comercial de previsão | Só 12 pontos piloto em SP; preço não encontrado |
 | App ou QR para a previsão | Reintroduz o problema do QR e exige celular |
 
-O que é fabricado agora é uma maquete 1:10 do redesign, com o totem encurtado e chapas de 1,5 mm (seção 5 do relatório). Os arquivos em tamanho real (incluindo a chapa traseira de 3 mm e a moldura do display) são de produção e não são fabricados agora.
+O que é fabricado é uma única peça: a maquete 1:10 do redesign, `maquete_completa.stl`, impressa em 3D (totem encurtado, tudo fundido, seção 5 do relatório). A atividade aceita um só processo de fabricação, e a equipe usa a impressão 3D. O kit de peças, as chapas a laser da maquete e os arquivos em tamanho real (incluindo a chapa traseira de 3 mm e a moldura do display) são arquivos de fabricação para reprodução, não fabricados.
