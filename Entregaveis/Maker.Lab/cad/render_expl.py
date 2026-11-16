@@ -6,13 +6,12 @@ import matplotlib.pyplot as plt
 import montagem
 from proj import Cam, INK, desenhar
 
-BIAS = {"tela_gravacao": 3.0, "placa_gravacao": 3.0}
 TITULOS = {"sup": "UNIDADE SUPERIOR (acima do topo do totem)", "leit": "UNIDADE DE LEITURA (face traseira, tela a ~1,50 m)"}
 
 
 def _um(ax, partes, titulo):
     cam = Cam(-40, 20)
-    lim = desenhar(ax, partes, cam, bias=BIAS)
+    lim = desenhar(ax, partes, cam)
     ax.set_xlim(lim[0][0] - 30, lim[1][0] + 30)
     ax.set_ylim(lim[0][1] - 20, lim[1][1] + 40)
     ordem = [k for k in partes if k not in ("totem", "tela_gravacao")]

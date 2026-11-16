@@ -57,21 +57,22 @@ def cota(ax, a, b, txt, off, rot=None, fs=9):
             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
 
 
-def _base(ax, nome):
+def _base(ax, nome, redesign=False):
     z0 = p.TOTEM_A * 0.0
     if nome == "frontal":
         cota(ax, (-p.TOTEM_L / 2, z0 + 30), (p.TOTEM_L / 2, z0 + 30), f"totem {p.TOTEM_L:.0f}", (0, 22))
-        cota(ax, (p.TOTEM_L / 2, 0), (p.TOTEM_L / 2, p.TOTEM_A), f"totem {p.TOTEM_A:.0f}", (150, 0))
-        for z, t in ((p.FOLHA_Z0, f"folha de horários {p.FOLHA_Z0:.0f}-{p.FOLHA_Z1:.0f}"), (p.CAD_C, f"cadeirante (centro {p.CAD_C:.0f})"), (p.BUS_C, f"ônibus (centro {p.BUS_C:.0f})")):
-            ax.text(p.TOTEM_L / 2 + 15, z, t, fontsize=8, color="#555", va="center")
+        cota(ax, (p.TOTEM_L / 2, 0), (p.TOTEM_L / 2, p.TOTEM_A), f"totem {p.TOTEM_A:.0f}", (45, 0))
+        for z, t in (() if redesign else ((p.FOLHA_Z0, f"folha de horários {p.FOLHA_Z0:.0f}-{p.FOLHA_Z1:.0f}"),)) + ((p.CAD_C, f"cadeirante (centro {p.CAD_C:.0f})"), (p.BUS_C, f"ônibus (centro {p.BUS_C:.0f})"),):
+            ax.text(p.TOTEM_L / 2 + 65, z, t, fontsize=8, color="#555", va="center")
     else:
         cota(ax, (-p.TOTEM_P / 2, 30), (p.TOTEM_P / 2, 30), f"{p.TOTEM_P:.0f}", (0, 22))
         ax.text(0, -38, f"totem retangular oco {p.TOTEM_L:.0f} x {p.TOTEM_P:.0f} x {p.TOTEM_A:.0f}, parede {p.TOTEM_PAREDE:.0f}", fontsize=8, color="#555", ha="center")
 
 
-def _nivel(ax, z, txt, x0, x1):
+def _nivel(ax, z, txt, x0, x1, va="top"):
     ax.plot([x0, x1], [z, z], color="#b3261e", lw=0.8, ls="--")
-    ax.text(x0 + 5, z - 6, txt, ha="left", va="top", fontsize=8.5, color="#b3261e")
+    ax.text(x0 + 5, z + (6 if va == "bottom" else -6), txt, ha="left", va=va, fontsize=8, color="#b3261e", zorder=20,
+            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
 
 
 def _redesign(ax, nome):
@@ -80,16 +81,13 @@ def _redesign(ax, nome):
     xf = m1.XF
     xs = sup.XF
     if nome == "frontal":
-        _nivel(ax, zl, f"centro da tela (face traseira): {zl:.0f} mm", -340, 340)
-        _nivel(ax, p.Z_SUP0, f"base da unid. superior: {p.Z_SUP0:.0f} mm", -340, 340)
-        _nivel(ax, p.TOTEM_A, f"topo do totem: {p.TOTEM_A:.0f} mm", -340, 340)
-        cota(ax, (-p.CX_L / 2, zl + p.CX_A / 2), (p.CX_L / 2, zl + p.CX_A / 2), f"caixa {p.CX_L:.0f}", (0, 28), fs=8)
-        cota(ax, (p.CX_L / 2, zl - p.CX_A / 2), (p.CX_L / 2, zl + p.CX_A / 2), f"{p.CX_A:.0f}", (30, 0), fs=8)
-        cota(ax, (-p.EINK_VIS_L / 2, zl), (p.EINK_VIS_L / 2, zl), f"tela {p.EINK_VIS_L:.0f} x {p.EINK_VIS_A:.0f}", (0, 0), fs=8)
-        cota(ax, (p.EL_L / 2, zs - p.EL_A / 2), (p.EL_L / 2, zs + p.EL_A / 2), f"caixa {p.EL_L:.0f} x {p.EL_A:.0f}", (50, 0), fs=8)
+        _nivel(ax, zl, f"centro da tela (traseira): {zl:.0f} mm", -400, 340)
+        _nivel(ax, p.Z_SUP0, f"base unid. sup. {p.Z_SUP0:.0f} mm", -400, 340)
+        _nivel(ax, p.TOTEM_A, f"topo {p.TOTEM_A:.0f} mm", -400, 340, "bottom")
+        cota(ax, (p.EL_L / 2, zs - p.EL_A / 2), (p.EL_L / 2, zs + p.EL_A / 2), f"{p.EL_L:.0f} x {p.EL_A:.0f}", (50, 0), fs=8)
         yc = m2.CENTRO[1]
         cota(ax, (yc - p.ESPELHO_D / 2, zs + p.ESPELHO_D / 2 + 5), (yc + p.ESPELHO_D / 2, zs + p.ESPELHO_D / 2 + 5), f"espelho Ø{p.ESPELHO_D:.0f}", (0, 20), fs=8)
-        cota(ax, (-p.PLACA_W / 2 - 20, p.PLACA_Z0), (-p.PLACA_W / 2 - 20, p.PLACA_Z1), f"placa/chapa {p.PLACA_W:.0f} x {p.PLACA_H:.0f}", (-40, 0), fs=8)
+        cota(ax, (p.PLACA_W / 2 + 20, p.PLACA_Z0), (p.PLACA_W / 2 + 20, p.PLACA_Z1), f"placa/chapa {p.PLACA_W:.0f} x {p.PLACA_H:.0f}", (40, 0), fs=8)
     else:
         xfr = xf + p.CX_P + p.LASER_E + p.FOLGA + p.MOLD_E
         cota(ax, (-xf, zl - p.CX_A / 2), (-xfr, zl - p.CX_A / 2), f"leitura {xfr - xf:.0f}", (0, -25), fs=8)
@@ -104,12 +102,14 @@ def _redesign(ax, nome):
 
 
 def gerar(partes, nome, extra, lim, pasta):
+    if not extra:
+        lim = lims([partes])   # original: janela termina logo acima do totem
     wr = [lim[1][1] - lim[0][1] + 180, lim[1][0] - lim[0][0] + 180]
     fig, axs = plt.subplots(1, 2, figsize=(14, 13 * (lim[1][2] - lim[0][2] + 100) / sum(wr) + 1.2), facecolor="white", gridspec_kw={"width_ratios": wr})
     fig.subplots_adjust(left=0.01, right=0.99, wspace=0.04, top=0.93, bottom=0.04)
     for ax, v in zip(axs, ("frontal", "lateral")):
         vista(ax, partes, v)
-        _base(ax, v)
+        _base(ax, v, bool(extra))
         if extra:
             _redesign(ax, v)
         h = VISTAS[v][0]

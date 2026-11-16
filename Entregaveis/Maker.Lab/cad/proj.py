@@ -23,13 +23,20 @@ class Cam:
         return np.stack([P @ self.r, P @ self.u], axis=-1)
 
 
+# Relevos/decalques (icones, folha, gravacoes) apoiados numa face: o painter ordena pelo centroide de triangulos de tamanhos
+# diferentes (face subdividida em 22 mm x relevo grande/fino), o que faz o relevo "furar" a face (z-fighting). Solucao unica
+# e geral: relevo e base sao subdivididos igual (erro do centroide <= ~20 mm) e o relevo ganha DECAL_BIAS maior que esse erro.
+DECAL = {"tela_gravacao", "placa_gravacao", "folha_horarios", "icone_cadeirante", "icone_onibus"}
+DECAL_BIAS = 30.0
+
+
 def triangulos(partes, cam, max_edge=22.0, bias=None):
     """-> (poligonos 2D, cores, profundidade) das faces voltadas para a camera."""
-    bias = bias or {}
+    bias = {**dict.fromkeys(DECAL, DECAL_BIAS), **(bias or {})}
     pol, cor, dep = [], [], []
     for nome, (m, c) in partes.items():
         nome = nome.split("/")[-1]          # chaves 'leit/caixa_display' -> 'caixa_display'
-        if max_edge and nome not in ("tela_gravacao", "pessoa", "placa_gravacao") and m.extents.max() > max_edge:
+        if max_edge and nome != "pessoa" and m.extents.max() > max_edge:
             m = m.subdivide_to_size(max_edge=max_edge)
         n = m.face_normals
         f = (n @ cam.d) > 1e-4

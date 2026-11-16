@@ -14,7 +14,6 @@ from trimesh import transformations as tf
 
 FRENTE, TRAS = Cam(-38, 14), Cam(142, 14)
 ZL, ZS = p.Z_TELA_C, p.Z_SUP_C
-BIAS = {"tela_gravacao": 3.0, "placa_gravacao": 3.0}
 XF_T = p.TOTEM_P / 2
 XFR = lei.XP + p.LASER_E + p.FOLGA + p.MOLD_E   # plano frontal (local) da moldura da leitura
 
@@ -31,8 +30,8 @@ def _cota_totem(ax, cam):
 def _rot_frente(ax, xl, xr):
     c = FRENTE
     rotulo(ax, c, se.CENTRO + (0, 0, ZS), f"espelho convexo D{p.ESPELHO_D:.0f}\npitch {p.ESP_PITCH:.0f}° p/ baixo, yaw {p.ESP_YAW:.0f}°", (xl, _y(c, ZS - 20)), "right")
-    rotulo(ax, c, (sup.XF + p.SOL_X1 * 0.6, 0, ZS + p.EL_A / 2 + p.SOL_ZB - 8), f"painel solar ~3 W / 6 V\n{p.SOL_C:.0f}x{p.SOL_L:.0f} mm, {p.SOL_ANG:.0f}° ao norte", (xr, _y(c, ZS + 215)))
-    rotulo(ax, c, (sup.XF + p.EL_P, 20, ZS), f"caixa eletrônica {p.EL_L:.0f}x{p.EL_A:.0f}x{p.EL_P:.0f}", (xr, _y(c, ZS + 75)))
+    rotulo(ax, c, (sup.XF + p.SOL_X1 * 0.6, 0, ZS + p.EL_A / 2 + p.SOL_ZB - 8), f"painel solar ~3 W / 6 V\n{p.SOL_C:.0f}x{p.SOL_L:.0f} mm, {p.SOL_ANG:.0f}° ao norte", (xr, _y(c, ZS + 165)))
+    rotulo(ax, c, (sup.XF + p.EL_P, 20, ZS), f"caixa eletrônica {p.EL_L:.0f}x{p.EL_A:.0f}x{p.EL_P:.0f}", (xr, _y(c, ZS + 50)))
     rotulo(ax, c, (p.XL_LED, 0, ZS - p.EL_A / 2 - p.CAP_E - p.LED_A / 2), "LED + sensor PIR\n(aponta p/ calçada)", (xr, _y(c, ZS - 65)))
     rotulo(ax, c, (0, 0, p.TOTEM_A + p.CAP_E), "chapéu (laser) + 2 chapas verticais\nem U, barras M6 pelos lados", (xl, _y(c, p.TOTEM_A - 60)), "right")
     rotulo(ax, c, (XF_T + p.EVA_E + p.LASER_E, 0, p.PLACA_Z0 + 250), "placa de rota (MDF 3 mm)\nsanduíche + barras M6, sem furar", (xr, _y(c, p.PLACA_Z0 + 250)))
@@ -67,7 +66,7 @@ def _pessoa(x, y, frente):
 def _fig_orig(partes, pasta):
     w, h = 880, 2700
     fig, ax = plt.subplots(figsize=(5.2, 5.2 * h / w * 0.55 + 0.6), facecolor="white")
-    desenhar(ax, _cena({**partes, "pessoa": _pessoa(330, 330, True)[1]}), FRENTE, janela(FRENTE, (60, 0, 1300), w, h), bias=BIAS)
+    desenhar(ax, _cena({**partes, "pessoa": _pessoa(330, 330, True)[1]}), FRENTE, janela(FRENTE, (60, 0, 1300), w, h))
     _cota_totem(ax, FRENTE)
     _titulo(ax, f"ORIGINAL: totem retangular oco {p.TOTEM_L:.0f} x {p.TOTEM_P:.0f} mm")
     fig.savefig(pasta / "original.png", dpi=150, bbox_inches="tight")
@@ -75,9 +74,9 @@ def _fig_orig(partes, pasta):
 
 
 def _fig_red(partes, pasta, cam, nome, rot, titulo, centro):
-    w, h = 1500, 1500
+    w, h = 1500, 1700
     fig, ax = plt.subplots(figsize=(9.5, 9.5 * h / w + 0.5), facecolor="white")
-    desenhar(ax, partes, cam, janela(cam, centro, w, h), bias=BIAS)
+    desenhar(ax, partes, cam, janela(cam, centro, w, h))
     rot(ax, -260, 290)
     _titulo(ax, titulo)
     fig.savefig(pasta / nome, dpi=150, bbox_inches="tight")
@@ -105,7 +104,7 @@ def lado_a_lado(orig, red, pasta):
         sinal = 1 if cam is FRENTE else -1
         cena = _cena(partes)
         cena["pessoa"] = _pessoa(sinal * 330, sinal * 330, cam is FRENTE)[1]
-        desenhar(ax, cena, cam, janela(cam, (0, 0, h / 2 - 60), w, h), bias=BIAS)
+        desenhar(ax, cena, cam, janela(cam, (0, 0, h / 2 - 60), w, h))
         _alturas(ax, cam, isred)
         _titulo(ax, t)
     fig.text(0.5, 0.06, f"Mesmo enquadramento e escala | totem {p.TOTEM_L:.0f}x{p.TOTEM_P:.0f}x{p.TOTEM_A:.0f} mm (medido com trena 2026-11-16) | alturas de projeto",
@@ -117,6 +116,6 @@ def lado_a_lado(orig, red, pasta):
 def renders(orig, red, pasta):
     _fig_orig(orig, pasta)
     base = _cena(red)
-    _fig_red(base, pasta, FRENTE, "redesign.png", _rot_frente, "REDESIGN (frente): unidade superior no topo, placa de rota, ícones livres", (60, 0, p.Z_SUP_C - 700))
+    _fig_red(base, pasta, FRENTE, "redesign.png", _rot_frente, "REDESIGN (frente): unidade superior no topo, placa de rota, ícones livres", (60, 0, p.Z_SUP_C - 650))
     _fig_red(base, pasta, TRAS, "redesign_traseira.png", _rot_tras, "REDESIGN (traseira): unidade de leitura com tela a ~1,50 m", (-60, 0, 1500))
     lado_a_lado(orig, red, pasta)
