@@ -41,17 +41,23 @@ Fotos no local, medidas em croqui e quem é afetado (rubrica Diagnóstico).
 
 ![Foto de campo 3: a base do totem chumbada no piso](../campo/fixacao_totem.jpg)
 
-![Foto de campo 4: lata de energético de 473 ml (Ø66) como escala da profundidade](../campo/escala_lata.jpg)
+![Foto de campo 4: lata de energético de 473 ml (Ø66) encostada no totem (primeira estimativa; a medida final vem da trena)](../campo/escala_lata.jpg)
 
 ![Foto de campo 5: adesivo arrancado e cola raspada na face do totem](../campo/adesivo_arrancado.jpg)
 
-![Croqui cotado do original (gerado do CAD; medidas em mm, ESTIMATIVA por foto; largura a medir com trena)](../renders/cotas_original.png)
+![Foto de campo 6: trena na face larga (frontal) do totem, 250 mm (2026-11-16)](../campo/trena_face_frontal.png)
+
+![Foto de campo 7: trena na face estreita do totem, 66 mm](../campo/trena_face_estreita.png)
+
+![Foto de campo 8: trena na altura do totem, 2.400 mm](../campo/trena_altura.png)
+
+![Croqui cotado do original (gerado do CAD; medidas do totem em mm, medidas com trena em 2026-11-16)](../renders/cotas_original.png)
 
 @incluir textos/diagnostico.md
 
 ## 3. Etapa 03: Modelo do original em CAD
 
-O original foi simplificado ao que importa: o **totem retangular oco** (240 x 90 mm, altura 2.400 mm, chumbado no piso), a folha de rotas de papel (z 1,35 a 1,85 m) e os ícones de cadeirante (centro ~1,97 m) e de ônibus (centro ~2,20 m). A profundidade (90 mm) vem de foto com a lata de 473 ml como escala (confiança média-alta); a largura (240 mm) foi estimada pela folha da SPTrans e pelo piso tátil (confiança média-baixa, **medir com trena**); a altura vem de fotos (2,3 a 2,5 m; o dono disse "no máximo 2,5 m"). Todas são ESTIMATIVA. O modelo é paramétrico (`cad/parametros.py`, `TOTEM_L/P/A`): ao medir o totem, troca-se o valor e o CAD, os renders e os arquivos de fabricação se regeneram (seção 2).
+O original foi simplificado ao que importa: o **totem retangular oco** (250 x 66 mm, altura 2.400 mm, chumbado no piso), a folha de rotas de papel (z 1,35 a 1,85 m) e os ícones de cadeirante (centro ~1,97 m) e de ônibus (centro ~2,20 m). As três medidas do totem foram **tiradas com trena em 2026-11-16** (fotos 6 a 8): face larga (frontal, onde ficam a folha, os ícones e o adesivo arrancado) 250 mm, face estreita 66 mm e altura 2.400 mm. A estimativa anterior por foto, com a lata de 473 ml como escala, dava 240 x 90 mm: a trena corrigiu a profundidade em 24 mm. Posição da folha e dos ícones segue ESTIMATIVA por foto. O modelo é paramétrico (`cad/parametros.py`, `TOTEM_L/P/A`): trocando o valor, o CAD, os renders e os arquivos de fabricação se regeneram (seção 2).
 
 ![Modelo do original em CAD](../renders/original.png)
 
@@ -77,8 +83,8 @@ A imagem abaixo põe o original (esquerda) e o redesign (direita) na mesma escal
 
 Há duas saídas, e **a peça a laser e a peça 3D da rubrica são as da maquete**:
 
-- **Monobloco** `maquete_completa.stl`: o totem finalizado em uma peça 3D (com suporte), ~3 h 15 min e ~46 g.
-- **Kit de montagem** para validar a montagem: 5 STL (`totem_maq`, `display_maq`, `eletronica_maq`, `led_pir_maq`, `espelho_maq`; ~2 h 36 min, ~40 g) e chapas a laser de 1,5 mm, "o mais fino disponível" (`placa_rota_maq` gravada, `chapa_traseira_maq`, `chapeu_topo_maq`, `chapa_vertical_topo_maq` 2x e `teste_encaixe_maq`; ~26 min de laser). Em vez das barras M6, 8 pinos de arame Ø1 mm x 15 mm.
+- **Monobloco** `maquete_completa.stl`: o totem finalizado em uma peça 3D (com suporte), ~2 h 47 min e ~39 g.
+- **Kit de montagem** para validar a montagem: 5 STL (`totem_maq`, `display_maq`, `eletronica_maq`, `led_pir_maq`, `espelho_maq`; ~2 h 10 min, ~33 g) e chapas a laser de 1,5 mm, "o mais fino disponível" (`placa_rota_maq` gravada, `chapa_traseira_maq`, `chapeu_topo_maq`, `chapa_vertical_topo_maq` 2x e `teste_encaixe_maq`; ~26 min de laser). Em vez das barras M6, 8 pinos de arame Ø1 mm x 15 mm.
 
 **Ajustes fora de escala** (para o laser e a impressora darem conta): chapas de 32 mm de largura (real 30 mm), para o pino ficar a >= 1 mm da borda; texto da placa de rota com altura >= 1,5 mm (o real escalado ficaria em ~1,05-1,4 mm), com número e destino empilhados; pinos de 15 mm. Os arquivos em tamanho real (STL e DXF/SVG, 7 e 8 peças; ~24 h e ~602 g; estimativas) são **arquivos de produção, não fabricados agora**. Pasta da maquete no GitHub: [fabricacao/maquete]({{repo_pasta}}/fabricacao/maquete).
 

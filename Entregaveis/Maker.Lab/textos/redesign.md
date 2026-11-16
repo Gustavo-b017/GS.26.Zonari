@@ -18,7 +18,7 @@
 | Leitura | Caixa reforçada | Protege o e-ink | Janela de policarbonato 6 mm (produção), parafusos antifurto |
 | Leitura | Placa de rota (frente) | Identifica o ponto, durável | MDF 3 mm, 300 x 400 mm, gravado: ícone, nome do ponto e as 4 linhas (175P/10, 875A/10, 875P/10, 975A/10) |
 | Leitura | Chapa traseira | Carrega a caixa do display | 300 x 400 mm, face traseira do totem; sem gravação |
-| Ambas | Barra roscada M6x130 + porca + arruela larga + EVA 2 mm | Prende o sanduíche sem furar | 4 barras por unidade, a ±140 mm do eixo (fora da seção máxima do totem); EVA antiderrapante entre chapa e totem; porca antifurto na produção |
+| Ambas | Barra roscada M6x110 + porca + arruela larga + EVA 2 mm | Prende o sanduíche sem furar | 4 barras por unidade, a ±140 mm do eixo (fora da seção máxima do totem); EVA antiderrapante entre chapa e totem; porca antifurto na produção |
 | Entre as duas | Cabo em eletroduto metálico (Ø20 mm) | Leva dados e energia ao e-ink | Pela face traseira, ao lado da caixa de leitura; só representado nos renders |
 
 O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do original e do redesign. A cinta/abraçadeira e o calço do desenho de 2026-11-11 foram descartados: a barra roscada com EVA é o que prende.
@@ -26,7 +26,7 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 ## 2. Decisões de projeto
 
 - **Por que passivo (sem app, sem QR, sem campanha).** Foi descartada a placa com QR code: é frágil, exige conscientização do usuário e o QR adesivo malicioso (quishing) é um vetor de golpe. A informação fica no totem, sem exigir celular.
-- **Por que no totem existente, sem furar.** O totem já está em cada ponto e é da SPTrans: furar não é opção. Prensar duas chapas com barras que passam pelos lados evita obra, furo e licença. Faixa suportada: largura 220 a 260 mm e profundidade 80 a 100 mm (o aperto das porcas absorve a diferença; as chapas não mudam).
+- **Por que no totem existente, sem furar.** O totem já está em cada ponto e é da SPTrans: furar não é opção. Prensar duas chapas com barras que passam pelos lados evita obra, furo e licença. Faixa suportada: largura 220 a 260 mm e profundidade 60 a 80 mm (o aperto das porcas absorve a diferença; as chapas não mudam).
 - **Por que a placa de rota na frente.** A folha de papel da SPTrans descasca (adesivo arrancado, cola raspada) e é vulnerável a chuva. A placa de MDF gravado ocupa o mesmo lugar (z 1,35 a 1,75 m), repete o nome do ponto e as linhas e deixa os ícones oficiais livres. Na produção, alumínio ou policarbonato.
 - **Por que a tela fica atrás.** A frente é de quem espera o ônibus e já tem a placa de rota; a caixa do e-ink na face traseira não cobre folha nem ícone e fica protegida pela chapa.
 - **Por que duas unidades.** Painel, bateria, LED e espelho precisam estar altos (acima do topo do totem, 2,4 m) para ficar fora do alcance de vandalismo e ver por cima de quem está na calçada. O display, para leitura confortável, fica com o centro a ~1,50 m (ESTIMATIVA de projeto; a faixa da NBR 9050 não foi confirmada, então o texto não cita norma). A unidade de leitura não guarda bateria nem eletrônica.

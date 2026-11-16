@@ -13,13 +13,13 @@
 | Etapa | Critério da rubrica (pontos) | O que o enunciado pede | Seção | Pág. |
 | --- | --- | --- | --- | --- |
 | 01 e 02 Escolher, observar e medir | Diagnóstico do original (2,0) | Fotos no local, medidas em croqui, quem é afetado | 2. Diagnóstico do original | 4 |
-| 03 Modelar o original | Modelo do original (2,0) | CAD simplificado ao que importa | 3. Modelo do original em CAD | 8 |
-| 04 Redesenhar | Modelo do redesign (3,0) | Versão melhorada em CAD, lado a lado com o original | 4. Modelo do redesign em CAD, lado a lado | 9 |
-| 05 Fabricar | Peças fabricadas (3,0) | 1 peça a laser e 1 em 3D, arquivos e fotos | 5. Peças fabricadas: arquivos; 6. Peças fabricadas: fotos | 13 e 17 |
-| 06 Comparar e publicar | Antes e depois e ODS (2,0) | O que falhava, o que mudou, ganho, ODS | 7. Antes e depois e ODS | 18 |
-| 06 Comparar e publicar | Publicação no MakerWorld (1,5) | Título, descrição, fotos, arquivos, crédito da peça baixada, link no PDF | 8. Publicação no MakerWorld | 20 |
-| Entrega | Organização do PDF (0,5) | Seções do enunciado e links clicáveis | Este mapa, sumário e seção 11 | 24 |
-| Bônus | Peça baixada integrada (+0,5) | Função real no projeto, creditada com link | 8. Publicação no MakerWorld (crédito) | 20 |
+| 03 Modelar o original | Modelo do original (2,0) | CAD simplificado ao que importa | 3. Modelo do original em CAD | 10 |
+| 04 Redesenhar | Modelo do redesign (3,0) | Versão melhorada em CAD, lado a lado com o original | 4. Modelo do redesign em CAD, lado a lado | 11 |
+| 05 Fabricar | Peças fabricadas (3,0) | 1 peça a laser e 1 em 3D, arquivos e fotos | 5. Peças fabricadas: arquivos; 6. Peças fabricadas: fotos | 15 e 19 |
+| 06 Comparar e publicar | Antes e depois e ODS (2,0) | O que falhava, o que mudou, ganho, ODS | 7. Antes e depois e ODS | 20 |
+| 06 Comparar e publicar | Publicação no MakerWorld (1,5) | Título, descrição, fotos, arquivos, crédito da peça baixada, link no PDF | 8. Publicação no MakerWorld | 22 |
+| Entrega | Organização do PDF (0,5) | Seções do enunciado e links clicáveis | Este mapa, sumário e seção 11 | 26 |
+| Bônus | Peça baixada integrada (+0,5) | Função real no projeto, creditada com link | 8. Publicação no MakerWorld (crédito) | 22 |
 
 Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, seção 10) e Apêndice C (especificação de fabricação).
 
@@ -41,11 +41,17 @@ Fotos no local, medidas em croqui e quem é afetado (rubrica Diagnóstico).
 
 ![Foto de campo 3: a base do totem chumbada no piso](../campo/fixacao_totem.jpg)
 
-![Foto de campo 4: lata de energético de 473 ml (Ø66) como escala da profundidade](../campo/escala_lata.jpg)
+![Foto de campo 4: lata de energético de 473 ml (Ø66) encostada no totem (primeira estimativa; a medida final vem da trena)](../campo/escala_lata.jpg)
 
 ![Foto de campo 5: adesivo arrancado e cola raspada na face do totem](../campo/adesivo_arrancado.jpg)
 
-![Croqui cotado do original (gerado do CAD; medidas em mm, ESTIMATIVA por foto; largura a medir com trena)](../renders/cotas_original.png)
+![Foto de campo 6: trena na face larga (frontal) do totem, 250 mm (2026-11-16)](../campo/trena_face_frontal.png)
+
+![Foto de campo 7: trena na face estreita do totem, 66 mm](../campo/trena_face_estreita.png)
+
+![Foto de campo 8: trena na altura do totem, 2.400 mm](../campo/trena_altura.png)
+
+![Croqui cotado do original (gerado do CAD; medidas do totem em mm, medidas com trena em 2026-11-16)](../renders/cotas_original.png)
 
 
 ### 1. Objeto escolhido
@@ -81,13 +87,13 @@ O diagnóstico usa uma visita de dia (2026-11-12), sem visita noturna nem entrev
 
 ### 5. Fotos de campo (dia) e medidas (croqui)
 
-Fotos de 2026-11-12 (nomes em `campo/LEIA-ME.md`): ponto de longe, folha de rotas de perto, base chumbada no piso, lata de energético de 473 ml como escala de profundidade e adesivo arrancado. O croqui cotado está em `renders/cotas_original.png`.
+Fotos de 2026-11-12 (nomes em `campo/LEIA-ME.md`): ponto de longe, folha de rotas de perto, base chumbada no piso, lata de energético de 473 ml e adesivo arrancado. Em 2026-11-16 o dono mediu o totem com trena (5 fotos `campo/trena_*.png`). O croqui cotado está em `renders/cotas_original.png`.
 
 | Medida | Valor usado no CAD | Fonte e confiança |
 | --- | --- | --- |
-| Profundidade do totem (`TOTEM_P`) | 90 mm | ESTIMATIVA por foto: lata de 473 ml (Ø66) encostada no perfil, 2 fotos (85 a 90 mm); confiança média-alta |
-| Largura da face frontal (`TOTEM_L`) | 240 mm | ESTIMATIVA por foto, comparada à folha da SPTrans e ao piso tátil (faixa 230 a 260); confiança média-baixa: **medir com trena** |
-| Altura do totem (`TOTEM_A`) | 2.400 mm | ESTIMATIVA: fotos indicam 2,3 a 2,5 m; o dono disse "no máximo 2,5 m" |
+| Profundidade do totem (`TOTEM_P`, face estreita) | 66 mm | MEDIDO COM TRENA em 2026-11-16 (a estimativa por foto com a lata dava 90 mm: errada em 24 mm) |
+| Largura da face frontal (`TOTEM_L`, face larga) | 250 mm | MEDIDO COM TRENA em 2026-11-16 (a estimativa por foto dava 240 mm) |
+| Altura do totem (`TOTEM_A`) | 2.400 mm | MEDIDO COM TRENA em 2026-11-16 (confirma a estimativa por foto) |
 | Espessura da parede (`TOTEM_PAREDE`) | 2 mm | PADRAO (desconhecida) |
 | Folha de rotas | 1,35 a 1,85 m do piso | ESTIMATIVA por foto |
 | Ícone de cadeirante | centro ~1,97 m | ESTIMATIVA por foto |
@@ -95,12 +101,12 @@ Fotos de 2026-11-12 (nomes em `campo/LEIA-ME.md`): ponto de longe, folha de rota
 | Altura do centro da tela (unidade de leitura) | ~1.500 mm | valor de projeto (ESTIMATIVA; faixa da NBR 9050 não confirmada) |
 | Topo da unidade superior (espelho no ponto mais baixo) | espelho a ~2.372 mm, acima do topo do totem | valor do CAD (`cad/parametros.py`), não é norma |
 
-As medidas da SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). O CAD suporta largura de 220 a 260 mm e profundidade de 80 a 100 mm; fora disso a verificação do CAD falha. Medir com trena (prioridade: largura) e trocar `TOTEM_L/P/A` em `cad/parametros.py` fecha o diagnóstico.
+As medidas da SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). O CAD suporta largura de 220 a 260 mm e profundidade de 60 a 80 mm (faixa em torno do medido, para outros totens da rede); fora disso a verificação do CAD falha. As medidas do totem (`TOTEM_L/P/A`) vêm de trena; as demais linhas da tabela seguem estimadas por foto.
 
 
 ## 3. Etapa 03: Modelo do original em CAD
 
-O original foi simplificado ao que importa: o **totem retangular oco** (240 x 90 mm, altura 2.400 mm, chumbado no piso), a folha de rotas de papel (z 1,35 a 1,85 m) e os ícones de cadeirante (centro ~1,97 m) e de ônibus (centro ~2,20 m). A profundidade (90 mm) vem de foto com a lata de 473 ml como escala (confiança média-alta); a largura (240 mm) foi estimada pela folha da SPTrans e pelo piso tátil (confiança média-baixa, **medir com trena**); a altura vem de fotos (2,3 a 2,5 m; o dono disse "no máximo 2,5 m"). Todas são ESTIMATIVA. O modelo é paramétrico (`cad/parametros.py`, `TOTEM_L/P/A`): ao medir o totem, troca-se o valor e o CAD, os renders e os arquivos de fabricação se regeneram (seção 2).
+O original foi simplificado ao que importa: o **totem retangular oco** (250 x 66 mm, altura 2.400 mm, chumbado no piso), a folha de rotas de papel (z 1,35 a 1,85 m) e os ícones de cadeirante (centro ~1,97 m) e de ônibus (centro ~2,20 m). As três medidas do totem foram **tiradas com trena em 2026-11-16** (fotos 6 a 8): face larga (frontal, onde ficam a folha, os ícones e o adesivo arrancado) 250 mm, face estreita 66 mm e altura 2.400 mm. A estimativa anterior por foto, com a lata de 473 ml como escala, dava 240 x 90 mm: a trena corrigiu a profundidade em 24 mm. Posição da folha e dos ícones segue ESTIMATIVA por foto. O modelo é paramétrico (`cad/parametros.py`, `TOTEM_L/P/A`): trocando o valor, o CAD, os renders e os arquivos de fabricação se regeneram (seção 2).
 
 ![Modelo do original em CAD](../renders/original.png)
 
@@ -137,7 +143,7 @@ A imagem abaixo põe o original (esquerda) e o redesign (direita) na mesma escal
 | Leitura | Caixa reforçada | Protege o e-ink | Janela de policarbonato 6 mm (produção), parafusos antifurto |
 | Leitura | Placa de rota (frente) | Identifica o ponto, durável | MDF 3 mm, 300 x 400 mm, gravado: ícone, nome do ponto e as 4 linhas (175P/10, 875A/10, 875P/10, 975A/10) |
 | Leitura | Chapa traseira | Carrega a caixa do display | 300 x 400 mm, face traseira do totem; sem gravação |
-| Ambas | Barra roscada M6x130 + porca + arruela larga + EVA 2 mm | Prende o sanduíche sem furar | 4 barras por unidade, a ±140 mm do eixo (fora da seção máxima do totem); EVA antiderrapante entre chapa e totem; porca antifurto na produção |
+| Ambas | Barra roscada M6x110 + porca + arruela larga + EVA 2 mm | Prende o sanduíche sem furar | 4 barras por unidade, a ±140 mm do eixo (fora da seção máxima do totem); EVA antiderrapante entre chapa e totem; porca antifurto na produção |
 | Entre as duas | Cabo em eletroduto metálico (Ø20 mm) | Leva dados e energia ao e-ink | Pela face traseira, ao lado da caixa de leitura; só representado nos renders |
 
 O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do original e do redesign. A cinta/abraçadeira e o calço do desenho de 2026-11-11 foram descartados: a barra roscada com EVA é o que prende.
@@ -145,7 +151,7 @@ O CAD paramétrico (`cad/`) gera as peças de fabricação e os renders do origi
 ### 2. Decisões de projeto
 
 - **Por que passivo (sem app, sem QR, sem campanha).** Foi descartada a placa com QR code: é frágil, exige conscientização do usuário e o QR adesivo malicioso (quishing) é um vetor de golpe. A informação fica no totem, sem exigir celular.
-- **Por que no totem existente, sem furar.** O totem já está em cada ponto e é da SPTrans: furar não é opção. Prensar duas chapas com barras que passam pelos lados evita obra, furo e licença. Faixa suportada: largura 220 a 260 mm e profundidade 80 a 100 mm (o aperto das porcas absorve a diferença; as chapas não mudam).
+- **Por que no totem existente, sem furar.** O totem já está em cada ponto e é da SPTrans: furar não é opção. Prensar duas chapas com barras que passam pelos lados evita obra, furo e licença. Faixa suportada: largura 220 a 260 mm e profundidade 60 a 80 mm (o aperto das porcas absorve a diferença; as chapas não mudam).
 - **Por que a placa de rota na frente.** A folha de papel da SPTrans descasca (adesivo arrancado, cola raspada) e é vulnerável a chuva. A placa de MDF gravado ocupa o mesmo lugar (z 1,35 a 1,75 m), repete o nome do ponto e as linhas e deixa os ícones oficiais livres. Na produção, alumínio ou policarbonato.
 - **Por que a tela fica atrás.** A frente é de quem espera o ônibus e já tem a placa de rota; a caixa do e-ink na face traseira não cobre folha nem ícone e fica protegida pela chapa.
 - **Por que duas unidades.** Painel, bateria, LED e espelho precisam estar altos (acima do topo do totem, 2,4 m) para ficar fora do alcance de vandalismo e ver por cima de quem está na calçada. O display, para leitura confortável, fica com o centro a ~1,50 m (ESTIMATIVA de projeto; a faixa da NBR 9050 não foi confirmada, então o texto não cita norma). A unidade de leitura não guarda bateria nem eletrônica.
@@ -190,8 +196,8 @@ O que é fabricado agora é uma maquete 1:10 do redesign, com o totem encurtado 
 
 Há duas saídas, e **a peça a laser e a peça 3D da rubrica são as da maquete**:
 
-- **Monobloco** `maquete_completa.stl`: o totem finalizado em uma peça 3D (com suporte), ~3 h 15 min e ~46 g.
-- **Kit de montagem** para validar a montagem: 5 STL (`totem_maq`, `display_maq`, `eletronica_maq`, `led_pir_maq`, `espelho_maq`; ~2 h 36 min, ~40 g) e chapas a laser de 1,5 mm, "o mais fino disponível" (`placa_rota_maq` gravada, `chapa_traseira_maq`, `chapeu_topo_maq`, `chapa_vertical_topo_maq` 2x e `teste_encaixe_maq`; ~26 min de laser). Em vez das barras M6, 8 pinos de arame Ø1 mm x 15 mm.
+- **Monobloco** `maquete_completa.stl`: o totem finalizado em uma peça 3D (com suporte), ~2 h 47 min e ~39 g.
+- **Kit de montagem** para validar a montagem: 5 STL (`totem_maq`, `display_maq`, `eletronica_maq`, `led_pir_maq`, `espelho_maq`; ~2 h 10 min, ~33 g) e chapas a laser de 1,5 mm, "o mais fino disponível" (`placa_rota_maq` gravada, `chapa_traseira_maq`, `chapeu_topo_maq`, `chapa_vertical_topo_maq` 2x e `teste_encaixe_maq`; ~26 min de laser). Em vez das barras M6, 8 pinos de arame Ø1 mm x 15 mm.
 
 **Ajustes fora de escala** (para o laser e a impressora darem conta): chapas de 32 mm de largura (real 30 mm), para o pino ficar a >= 1 mm da borda; texto da placa de rota com altura >= 1,5 mm (o real escalado ficaria em ~1,05-1,4 mm), com número e destino empilhados; pinos de 15 mm. Os arquivos em tamanho real (STL e DXF/SVG, 7 e 8 peças; ~24 h e ~602 g; estimativas) são **arquivos de produção, não fabricados agora**. Pasta da maquete no GitHub: [fabricacao/maquete](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete).
 
@@ -215,7 +221,7 @@ Parâmetros de laser e de impressão: `fabricacao/maquete/LEIA-ME.txt`. Para lev
 
 | Pasta (link) | Arquivos |
 | --- | --- |
-| [maquete/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete) (maquete 1:10, fabricar primeiro) | chapa_traseira_maq.dxf (18 KB); chapa_traseira_maq.svg (1 KB); chapa_vertical_topo_maq.dxf (17 KB); chapa_vertical_topo_maq.svg (1 KB); chapeu_topo_maq.dxf (18 KB); chapeu_topo_maq.svg (1 KB); display_maq.stl (2 KB); eletronica_maq.stl (11 KB); espelho_maq.stl (15 KB); led_pir_maq.stl (19 KB); LEIA-ME.txt (4 KB); maquete_completa.stl (145 KB); placa_rota_maq.dxf (96 KB); placa_rota_maq.svg (33 KB); teste_encaixe_maq.dxf (17 KB); teste_encaixe_maq.svg (1 KB); totem_maq.stl (13 KB) |
+| [maquete/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete) (maquete 1:10, fabricar primeiro) | chapa_traseira_maq.dxf (18 KB); chapa_traseira_maq.svg (1 KB); chapa_vertical_topo_maq.dxf (17 KB); chapa_vertical_topo_maq.svg (1 KB); chapeu_topo_maq.dxf (18 KB); chapeu_topo_maq.svg (1 KB); display_maq.stl (2 KB); eletronica_maq.stl (11 KB); espelho_maq.stl (15 KB); led_pir_maq.stl (19 KB); LEIA-ME.txt (4 KB); maquete_completa.stl (146 KB); placa_rota_maq.dxf (96 KB); placa_rota_maq.svg (33 KB); teste_encaixe_maq.dxf (17 KB); teste_encaixe_maq.svg (1 KB); totem_maq.stl (13 KB) |
 | [folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf) | 1 página para o laboratório (maquete) |
 | [impressao_3d/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d) (produção em tamanho real, STL, não fabricada agora) | alojamento_led_pir.stl (19 KB); caixa_display.stl (75 KB); caixa_eletronica.stl (73 KB); moldura_display.stl (60 KB); moldura_espelho.stl (37 KB); suporte_solar_inclinado.stl (23 KB); teste_encaixe.stl (16 KB) |
 | [laser/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser) (produção em tamanho real, DXF e SVG, não fabricada agora) | chapa_traseira.dxf (18 KB); chapa_traseira.svg (1 KB); chapa_vertical_topo.dxf (17 KB); chapa_vertical_topo.svg (1 KB); chapeu_topo.dxf (19 KB); chapeu_topo.svg (1 KB); espelho_disco.dxf (17 KB); espelho_disco.svg (1 KB); painel_frontal_tela.dxf (47 KB); painel_frontal_tela.svg (15 KB); placa_rota.dxf (95 KB); placa_rota.svg (43 KB); tampa_eletronica.dxf (17 KB); tampa_eletronica.svg (1 KB); teste_encaixe.dxf (18 KB); teste_encaixe.svg (1 KB) |
@@ -228,11 +234,11 @@ Fonte: `fabricacao/maquete/LEIA-ME.txt` (maquete, fabricada agora) e `fabricacao
 | --- | --- | --- | --- |
 | placa_rota_maq | laser | 32.0 x 40.0 | ~5 min |
 | chapa_traseira_maq | laser | 32.0 x 40.0 | ~5 min |
-| chapeu_topo_maq | laser | 27.0 x 18.9 | ~5 min |
+| chapeu_topo_maq | laser | 27.0 x 17.9 | ~5 min |
 | chapa_vertical_topo_maq | laser | 32.0 x 10.5 | ~5 min |
 | teste_encaixe_maq | laser | 23.0 x 7.5 | ~5 min |
-| maquete_completa | impressão 3D | 60.0 x 50.8 x 140.5 | ~3 h 15 min, ~46 g |
-| totem_maq | impressão 3D | 60.0 x 40.0 x 123.0 | ~2 h 20 min, ~36 g |
+| maquete_completa | impressão 3D | 60.0 x 50.8 x 140.5 | ~2 h 47 min, ~39 g |
+| totem_maq | impressão 3D | 60.0 x 40.0 x 123.0 | ~1 h 54 min, ~29 g |
 | display_maq | impressão 3D | 16.0 x 22.0 x 6.0 | ~0 h 07 min, ~2 g |
 | eletronica_maq | impressão 3D | 13.4 x 18.6 x 15.8 | ~0 h 07 min, ~2 g |
 | led_pir_maq | impressão 3D | 4.0 x 7.0 x 3.6 | ~0 h 00 min, ~0 g |
@@ -242,7 +248,7 @@ Fonte: `fabricacao/maquete/LEIA-ME.txt` (maquete, fabricada agora) e `fabricacao
 | teste_encaixe (produção, tamanho real) | laser | 61.0 x 20.0 | ~5 min |
 | chapa_traseira (produção, tamanho real) | laser | 400.0 x 300.0 | ~7 min |
 | tampa_eletronica (produção, tamanho real) | laser | 120.0 x 90.0 | ~6 min |
-| chapeu_topo (produção, tamanho real) | laser | 270.0 x 172.0 | ~6 min |
+| chapeu_topo (produção, tamanho real) | laser | 270.0 x 162.0 | ~6 min |
 | chapa_vertical_topo (produção, tamanho real) | laser | 300.0 x 93.0 | ~6 min |
 | espelho_disco (produção, tamanho real) | laser | 180.0 x 180.0 | ~7 min |
 | moldura_display (produção, tamanho real) | impressão 3D | 152.6 x 212.6 x 6.3 | ~1 h 38 min, ~42 g |
@@ -431,14 +437,14 @@ Consulta em 2026-11-11 em lojas brasileiras (WebSearch/WebFetch). FilipeFlop hoj
 | Policarbonato compacto 3 mm (produção) | anti-impacto | R$ 187-220 por m2 (anúncios do Mercado Livre sem URL exata; `pesquisa/capex.md`) | https://lista.mercadolivre.com.br/ |
 | Chapa MDF/acrílico 3 mm (laser) | 400 x 300 mm; o CAD completo usa ~4 chapas (placa de rota, chapa traseira e as peças menores do chapéu, tampa, espelho e painel) | ESTIMATIVA R$ 30 por chapa, R$ 120 no total (sem cotação; usina de corte a laser cobra à parte) | n/d |
 | Placa de rota (MDF 3 mm, 300 x 400 mm, gravada) | substitui a folha de papel; já contada nas ~4 chapas acima | ESTIMATIVA: custo é o da chapa + ~19 min de laser | n/d |
-| Filamento PETG | ~602 g com quantidades do `fabricacao/LEIA-ME.txt` (~24 h de impressão, CAD completo); a maquete 1:10 usa ~86 g (monobloco ~46 g + kit ~40 g; só o kit: ~40 g) | ESTIMATIVA R$ 100-150 (1 carretel de 1 kg a R$ 100-150/kg; sem cotação). Não há mais TPU: o calço foi descartado | n/d |
-| Fixação sem furar: 8 barras roscadas M6x130 (4 por unidade), 16 porcas M6, 16 arruelas largas M6, EVA antiderrapante 2 mm | substitui cinta/abraçadeira e calço | NÃO COTADO. ESTIMATIVA R$ 40-80 (protótipo, aço zincado); inox e porca antifurto na produção: ESTIMATIVA R$ 120 | n/d |
+| Filamento PETG | ~602 g com quantidades do `fabricacao/LEIA-ME.txt` (~24 h de impressão, CAD completo); a maquete 1:10 usa ~72 g (monobloco ~39 g + kit ~33 g; só o kit: ~33 g) | ESTIMATIVA R$ 100-150 (1 carretel de 1 kg a R$ 100-150/kg; sem cotação). Não há mais TPU: o calço foi descartado | n/d |
+| Fixação sem furar: 8 barras roscadas M6x110 (4 por unidade), 16 porcas M6, 16 arruelas largas M6, EVA antiderrapante 2 mm | substitui cinta/abraçadeira e calço | NÃO COTADO. ESTIMATIVA R$ 40-80 (protótipo, aço zincado); inox e porca antifurto na produção: ESTIMATIVA R$ 120 | n/d |
 | Parafusos M3, porcas M3 (incl. baixas), arruelas, insertos | kit | ESTIMATIVA R$ 25 (protótipo); R$ 60 (produção, com antifurto) | n/d |
 | Módulo LTE SIM7600 | Cat-4 | NÃO ENCONTRADO em R$. Referência fora do Brasil: EUR 84,90 (Botnroll). ESTIMATIVA R$ 400-500 | https://botnroll.com/pt/gsm/5313-m-dulo-comunica-es-cat4-sim7600g-h-4g-150mbps-50mbps-e-posicionamento-gnss-dfrobot-tel0162.html |
 
 ### 3. Total
 
-**Maquete 1:10 (o que é fabricado agora): R$ 125 a R$ 195 (ESTIMATIVA, sem cotação, sem frete).** Não leva eletrônica real: display, caixa de eletrônica, LED/PIR e espelho são peças impressas em escala. Soma: filamento PETG/PLA ~86 g (monobloco ~46 g + kit ~40 g; compra mínima de 1 carretel de 1 kg, R$ 100-150, do qual a maquete consome ~9%, ~R$ 9-13); 1 chapa fina de 1,5 mm, o mais fino disponível (acrílico, MDF ou papelão, 400 x 300 mm; ~26 min de laser, ~R$ 10-30 mais corte se for em usina); arame/clipe Ø1 mm para 8 pinos (~R$ 5); cola (~R$ 10). Se o filamento já existir, só o consumo conta (~R$ 35-60 no total). Tempos: kit ~2 h 36 min, monobloco ~3 h 15 min (ESTIMATIVA).
+**Maquete 1:10 (o que é fabricado agora): R$ 125 a R$ 195 (ESTIMATIVA, sem cotação, sem frete).** Não leva eletrônica real: display, caixa de eletrônica, LED/PIR e espelho são peças impressas em escala. Soma: filamento PETG/PLA ~72 g (monobloco ~39 g + kit ~33 g; compra mínima de 1 carretel de 1 kg, R$ 100-150, do qual a maquete consome ~7%, ~R$ 7-11); 1 chapa fina de 1,5 mm, o mais fino disponível (acrílico, MDF ou papelão, 400 x 300 mm; ~26 min de laser, ~R$ 10-30 mais corte se for em usina); arame/clipe Ø1 mm para 8 pinos (~R$ 5); cola (~R$ 10). Se o filamento já existir, só o consumo conta (~R$ 30-55 no total). Tempos: kit ~2 h 10 min, monobloco ~2 h 47 min (ESTIMATIVA).
 
 Os valores abaixo são do projeto **em tamanho real** (arquivos de produção, não fabricados agora).
 
@@ -484,11 +490,11 @@ Do sanduiche para cima tudo em escala e com as distancias reais. Altura final da
 DUAS FORMAS DE SAIDA
 
 A) MONOBLOCO (versao totalmente 3D do totem finalizado, tudo fundido, chapas inclusas; imprimir com SUPORTE):
-  maquete_completa.stl: 60.0 x 50.8 x 140.5 mm | 42.5 cm3 | ~3 h 15 min, ~46 g (ESTIMATIVA +-40%)
+  maquete_completa.stl: 60.0 x 50.8 x 140.5 mm | 36.3 cm3 | ~2 h 47 min, ~39 g (ESTIMATIVA +-40%)
 
 B) KIT DE MONTAGEM (validar a montagem):
   Pecas 3D (PETG/PLA, 0,12 mm, bico 0,4, 2 perimetros; detalhe minimo 0,8 mm):
-  totem_maq.stl: 60.0 x 40.0 x 123.0 mm | 33.2 cm3 | ~2 h 20 min, ~36 g (ESTIMATIVA +-40%)
+  totem_maq.stl: 60.0 x 40.0 x 123.0 mm | 27.1 cm3 | ~1 h 54 min, ~29 g (ESTIMATIVA +-40%)
   display_maq.stl: 16.0 x 22.0 x 6.0 mm | 1.7 cm3 | ~0 h 07 min, ~2 g (ESTIMATIVA +-40%)
   eletronica_maq.stl: 13.4 x 18.6 x 15.8 mm | 1.5 cm3 | ~0 h 07 min, ~2 g (ESTIMATIVA +-40%)
   led_pir_maq.stl: 4.0 x 7.0 x 3.6 mm | 0.1 cm3 | ~0 h 00 min, ~0 g (ESTIMATIVA +-40%)
@@ -497,13 +503,13 @@ B) KIT DE MONTAGEM (validar a montagem):
   Chapas a laser, espessura 1.5 mm (acrilico, MDF ou papelao ~1-1,5 mm; area util 400x300; gravar primeiro, cortar depois):
     placa_rota_maq.dxf/.svg: 32.0 x 40.0 mm | corte 143 mm, gravacao 108.6 mm2 | ~5 min
     chapa_traseira_maq.dxf/.svg: 32.0 x 40.0 mm | corte 143 mm, gravacao 20.0 mm2 | ~5 min
-    chapeu_topo_maq.dxf/.svg: 27.0 x 18.9 mm | corte 91 mm, gravacao 0.0 mm2 | ~5 min
+    chapeu_topo_maq.dxf/.svg: 27.0 x 17.9 mm | corte 89 mm, gravacao 0.0 mm2 | ~5 min
     chapa_vertical_topo_maq.dxf/.svg: 32.0 x 10.5 mm | corte 88 mm, gravacao 0.0 mm2 | ~5 min | CORTAR 2x (frente e tras)
     teste_encaixe_maq.dxf/.svg: 23.0 x 7.5 mm | corte 68 mm, gravacao 0.0 mm2 | ~5 min
 
-TEMPOS (ESTIMATIVAS): impressao do KIT ~2 h 36 min (~40 g) | MONOBLOCO ~3 h 15 min (~46 g) | laser ~26 min (com 2 chapas verticais e 5 min de preparo por arquivo).
+TEMPOS (ESTIMATIVAS): impressao do KIT ~2 h 10 min (~33 g) | MONOBLOCO ~2 h 47 min (~39 g) | laser ~26 min (com 2 chapas verticais e 5 min de preparo por arquivo).
 
-PINOS: 8x arame/clipe de O1 mm cortado a 15 mm (substitui as barras M6x130); furos O1.2 mm a +-14 mm do eixo, FORA da secao do totem (+-13 mm), a 1.4 mm da borda da chapa. Dobrar as pontas com alicate ou usar uma gota de cola.
+PINOS: 8x arame/clipe de O1 mm cortado a 13 mm (substitui as barras M6x110); furos O1.2 mm a +-14 mm do eixo, FORA da secao do totem (+-13 mm), a 1.4 mm da borda da chapa. Dobrar as pontas com alicate ou usar uma gota de cola.
 Chapas: a maquete usa 32 mm de largura (real 300 mm x 1:10 = 30 mm, alargada para o pino ficar com >= 1 mm de borda). Texto da placa de rota: altura >= 1.5 mm (o real escalado ficaria em ~1,05-1,4 mm; aumentado e empilhado numero/destino).
 Folga de EVA (0.2 mm) entre chapas e totem ja esta no CAD; na maquete e a folga do pino. Linguetas e rasgos derivam da espessura da chapa.
 
@@ -522,8 +528,8 @@ FOTOS (salvar em campo/prototipo/): laser.jpg (chapas cortadas), impressao_3d.jp
 ```
 FABRICACAO - Zonari (Maker Lab). Gerado por cad/gerar.py; NAO editar a mao.
 
-Totem retangular oco: 240 x 90 x 2400 mm, parede 2 (ESTIMATIVA de foto 2026-11-12 + lata 473 ml; largura: MEDIR COM TRENA; faixa suportada 220-260 x 80-100). Nao se fura o totem.
-Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem (300 mm), prensadas por 4 barras roscadas M6x130 por unidade, que passam pelos lados (a +-140 mm do eixo, fora da secao maxima 260); EVA 2 mm na face de dentro.
+Totem retangular oco: 250 x 66 x 2400 mm, parede 2 (MEDIDO COM TRENA 2026-11-16; faixa suportada 220-260 x 60-80). Nao se fura o totem.
+Fixacao [DECIDIDO 2026-11-12]: SANDUICHE de chapas a laser (MDF 3 mm) mais largas que o totem (300 mm), prensadas por 4 barras roscadas M6x110 por unidade, que passam pelos lados (a +-140 mm do eixo, fora da secao maxima 260); EVA 2 mm na face de dentro.
 Face frontal: icones intactos (cadeirante centro 1970, onibus centro 2200, topo 2290); zona proibida a pecas: 1350-2300 mm, exceto a placa de rota.
 Unidade de LEITURA: sanduiche z 1350-1750 (placa_rota na FRENTE, gravada, no lugar da folha; chapa_traseira na face TRASEIRA carrega a caixa); tela centro 1500 mm.
 Unidade SUPERIOR ("chapeu"): chapeu_topo (horizontal, sobre o topo 2400) + 2 chapa_vertical_topo (z 2310-2400, U invertido, linguetas nos rasgos do chapeu); pilha 2372-2562 (LED/PIR sob a aba, espelho a 2372 mm, painel solar a 23 graus como telhado).
@@ -573,13 +579,13 @@ Folga de encaixe: 0.3 mm.
       material: PETG (ou ASA, externa) | 4 paredes, 30% | SUPORTE sob o aro e o braco (aro inclinado 18 graus + giro 25 graus)
   Total CAD completo (grupo acima + restante, com quantidades): ~24 h e ~602 g de filamento (ESTIMATIVA).
 
-Sanduiche: as chapas cobrem L 220-260 e as barras de 130 mm cobrem P 80-100 (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.
-Medido o totem real: ajustar TOTEM_L/TOTEM_P em parametros.py e rodar gerar.py.
+Sanduiche: as chapas cobrem L 220-260 e as barras de 110 mm cobrem P 60-80 (EVA 2 mm + chapas 3 mm + arruela + porca); ajustar o aperto das porcas, nao a chapa.
+Outro totem da rede com secao diferente: ajustar TOTEM_L/TOTEM_P em parametros.py (dentro da faixa suportada) e rodar gerar.py.
 
 LASER (CAD completo):
   chapa_traseira.dxf/.svg: 400.0 x 300.0 mm | corte 1390 mm, gravacao 0 mm2 | ~7 min girada 90 graus para caber
   tampa_eletronica.dxf/.svg: 120.0 x 90.0 mm | corte 415 mm, gravacao 0 mm2 | ~6 min 
-  chapeu_topo.dxf/.svg: 270.0 x 172.0 mm | corte 879 mm, gravacao 0 mm2 | ~6 min 
+  chapeu_topo.dxf/.svg: 270.0 x 162.0 mm | corte 859 mm, gravacao 0 mm2 | ~6 min 
   chapa_vertical_topo.dxf/.svg: 300.0 x 93.0 mm | corte 792 mm, gravacao 0 mm2 | ~6 min  | CORTAR 2x (frente e tras)
   espelho_disco.dxf/.svg: 180.0 x 180.0 mm | corte 565 mm, gravacao 366 mm2 | ~7 min 
   Total de laser do CAD completo (grupo acima + restante, com quantidades): ~66 min (ESTIMATIVA; cada chapa tem ~5 min de preparo).
@@ -588,7 +594,7 @@ Convencao: VERMELHO = CORTE (DXF layer CORTE cor 1; SVG stroke #ff0000)
 Unidades mm. Texto convertido em curvas (sem fonte).
 
 Parafusos e ferragens (CAD completo):
-  SANDUICHE (fixacao sem furar o totem): 8x barra roscada M6 de 130 mm (4 na leitura + 4 no topo; inox, producao: porca ANTIFURTO/trava) | 16x porca M6 | 16x arruela larga M6 (Ø18) | tira de EVA/borracha antiderrapante 2 mm (comprar; 2 tiras por chapa, face de dentro)
+  SANDUICHE (fixacao sem furar o totem): 8x barra roscada M6 de 110 mm (4 na leitura + 4 no topo; inox, producao: porca ANTIFURTO/trava) | 16x porca M6 | 16x arruela larga M6 (Ø18) | tira de EVA/borracha antiderrapante 2 mm (comprar; 2 tiras por chapa, face de dentro)
   UNIDADE DE LEITURA: M3x16, 4x (moldura + painel + pinos da caixa; producao: M3 antifurto com pino) | M3x10 + porca M3 BAIXA (DIN 439, 1.8 mm), 4x (caixa -> chapa traseira; a porca cabe na folga de 2 mm de EVA)
   UNIDADE SUPERIOR: M3x12 + porca M3, 4x (caixa eletronica -> chapeu_topo; montar na bancada, porca dentro da caixa) | M3x16, 4x (tampa -> pinos) | M3x12, 2x (cunha solar) | M3x12 + porca M3, 2x (alojamento LED/PIR -> aba do chapeu, porca embaixo da aba) | M3x12 + porca M3, 2x (braco do espelho)
   Insertos de latao M3 (rosca a quente, 4,0 x 5 mm) OPCIONAIS: nos pinos das caixas.

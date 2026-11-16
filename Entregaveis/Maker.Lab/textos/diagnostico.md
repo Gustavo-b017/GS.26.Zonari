@@ -33,13 +33,13 @@ O diagnóstico usa uma visita de dia (2026-11-12), sem visita noturna nem entrev
 
 ## 5. Fotos de campo (dia) e medidas (croqui)
 
-Fotos de 2026-11-12 (nomes em `campo/LEIA-ME.md`): ponto de longe, folha de rotas de perto, base chumbada no piso, lata de energético de 473 ml como escala de profundidade e adesivo arrancado. O croqui cotado está em `renders/cotas_original.png`.
+Fotos de 2026-11-12 (nomes em `campo/LEIA-ME.md`): ponto de longe, folha de rotas de perto, base chumbada no piso, lata de energético de 473 ml e adesivo arrancado. Em 2026-11-16 o dono mediu o totem com trena (5 fotos `campo/trena_*.png`). O croqui cotado está em `renders/cotas_original.png`.
 
 | Medida | Valor usado no CAD | Fonte e confiança |
 | --- | --- | --- |
-| Profundidade do totem (`TOTEM_P`) | 90 mm | ESTIMATIVA por foto: lata de 473 ml (Ø66) encostada no perfil, 2 fotos (85 a 90 mm); confiança média-alta |
-| Largura da face frontal (`TOTEM_L`) | 240 mm | ESTIMATIVA por foto, comparada à folha da SPTrans e ao piso tátil (faixa 230 a 260); confiança média-baixa: **medir com trena** |
-| Altura do totem (`TOTEM_A`) | 2.400 mm | ESTIMATIVA: fotos indicam 2,3 a 2,5 m; o dono disse "no máximo 2,5 m" |
+| Profundidade do totem (`TOTEM_P`, face estreita) | 66 mm | MEDIDO COM TRENA em 2026-11-16 (a estimativa por foto com a lata dava 90 mm: errada em 24 mm) |
+| Largura da face frontal (`TOTEM_L`, face larga) | 250 mm | MEDIDO COM TRENA em 2026-11-16 (a estimativa por foto dava 240 mm) |
+| Altura do totem (`TOTEM_A`) | 2.400 mm | MEDIDO COM TRENA em 2026-11-16 (confirma a estimativa por foto) |
 | Espessura da parede (`TOTEM_PAREDE`) | 2 mm | PADRAO (desconhecida) |
 | Folha de rotas | 1,35 a 1,85 m do piso | ESTIMATIVA por foto |
 | Ícone de cadeirante | centro ~1,97 m | ESTIMATIVA por foto |
@@ -47,4 +47,4 @@ Fotos de 2026-11-12 (nomes em `campo/LEIA-ME.md`): ponto de longe, folha de rota
 | Altura do centro da tela (unidade de leitura) | ~1.500 mm | valor de projeto (ESTIMATIVA; faixa da NBR 9050 não confirmada) |
 | Topo da unidade superior (espelho no ponto mais baixo) | espelho a ~2.372 mm, acima do topo do totem | valor do CAD (`cad/parametros.py`), não é norma |
 
-As medidas da SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). O CAD suporta largura de 220 a 260 mm e profundidade de 80 a 100 mm; fora disso a verificação do CAD falha. Medir com trena (prioridade: largura) e trocar `TOTEM_L/P/A` em `cad/parametros.py` fecha o diagnóstico.
+As medidas da SPTrans não são públicas (o manual DV.02.001 é confidencial; ver `pesquisa/dimensoes.md`). O CAD suporta largura de 220 a 260 mm e profundidade de 60 a 80 mm (faixa em torno do medido, para outros totens da rede); fora disso a verificação do CAD falha. As medidas do totem (`TOTEM_L/P/A`) vêm de trena; as demais linhas da tabela seguem estimadas por foto.
