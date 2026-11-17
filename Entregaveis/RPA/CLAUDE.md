@@ -7,7 +7,7 @@ Pacote da disciplina de RPA: robô UiPath de triagem de relatos (só componentes
 ## Mapa
 - `robo/`: projeto Studio e regras. Ver `robo/CLAUDE.md` (e `robo/GUIA_STUDIO.md`).
 - `analise/`: assessment, BPM, business case, diagnóstico. Ver `analise/CLAUDE.md`.
-- `relatorio/`: `modelo.md` (texto) + `gerar.py` (fpdf2) -> `relatorio.pdf`. Embute `relatorio/prints/*.png` (os que faltam viram aviso vermelho "PRINT PENDENTE"), puxa tabelas de `analise/*.md` (`{{tab:arquivo:N}}`, N-ésima tabela) e o resumo de `robo/referencia/esperado/`. Prints esperados: `assessment`, `studio_main`, `studio_navegador`, `execucao_portal`, `planilha_resultado`, `resumo_messagebox`. Identificação do aluno só no topo de `gerar.py`.
+- `relatorio/`: `modelo.md` (texto) + `gerar.py` (fpdf2) -> `relatorio.pdf`. Embute `relatorio/prints/*.png` (os que faltam viram aviso vermelho "PRINT PENDENTE"), puxa tabelas de `analise/*.md` (`{{tab:arquivo:N}}`, N-ésima tabela) e o resumo de `robo/referencia/esperado/`. Prints esperados: `assessment`, `studio_main`, `studio_navegador`, `execucao_portal`, `planilha_resultado`, `resumo_messagebox`. Seção 9 do modelo (anexo "Evidências passo a passo") embute os 15 prints da execução em ordem (os 6 obrigatórios existentes + `etapa_NN_*`; recortes do Studio sem a barra de status, que mostra a conta do aluno); `gerar.py` não muda, só o `modelo.md` lista os `![](prints/...)`. Identificação do aluno só no topo de `gerar.py`.
 - `video/`: `roteiro.md`; `link.txt` é criado pelo aluno (lido por `gerar.py` e `empacotar.py`).
 - `empacotar.py`: `dist/RPA_Zonari_RM553076.zip` (ignorado pelo git); falha sem PDF, link ou prints, salvo `--rascunho`; inclui `robo/` inteiro (com `portal/` e o opcional `robo/evidencias/relatos_aprovados.csv`).
 

@@ -141,13 +141,47 @@ Riscos principais: baixo volume (usar Community, revisar no ponto de virada), mu
 
 ## 8. Limitações e próximos passos
 
-- O `Main.xaml` foi gerado por script e rodado no UiPath Studio pelo aluno em 2026-11-16 (CSV idêntico ao esperado). Verificado fora do Studio: XML bem formado, prefixos e variáveis, só atividades da lista, testes em Python (pytest) e o fluxo do XAML simulado sobre a planilha (12 linhas, 0 divergências em relação a `regras.py`). O portal foi testado no Chromium (Playwright). Só a execução no Studio confirma: Use Excel File sem Excel Process Scope, o intervalo `A1:H500` com cabeçalho, `ByField` (inclusive no Write Cell), o valor padrão 0 das variáveis, os seletores no Edge real e a carga do XAML no designer. Os prints do Studio e da execução (marcados PENDENTE) são a evidência dessa execução, a ser feita pelo aluno.
+- O `Main.xaml` foi gerado por script e rodado no UiPath Studio pelo aluno em 2026-11-16 (CSV idêntico ao esperado). Verificado fora do Studio: XML bem formado, prefixos e variáveis, só atividades da lista, testes em Python (pytest) e o fluxo do XAML simulado sobre a planilha (12 linhas, 0 divergências em relação a `regras.py`). O portal foi testado no Chromium (Playwright). Só a execução no Studio confirma: Use Excel File sem Excel Process Scope, o intervalo `A1:H500` com cabeçalho, `ByField` (inclusive no Write Cell), o valor padrão 0 das variáveis, os seletores no Edge real e a carga do XAML no designer. Os prints do Studio e da execução, passo a passo, estão na seção 9.
 - O robô cobre só o núcleo da triagem (texto curto, dado pessoal, registrar). Conferências mais finas dos relatos ficam com o moderador ou migram para a validação do backend; os percentuais do assessment (11% e 83%) valem para o processo manual completo, não para as 2 regras do robô.
 - Por restrição didática (só componentes dados em aula), o robô não usa Try Catch, Retry Scope nem Log Message. Próximo passo de robustez: Retry Scope na abertura da planilha, Try Catch por relato, logs estruturados e conferir se o protocolo veio vazio.
 - Volume, AHT e taxas de exceção e erro são estimativas do piloto; medir com o resumo da execução e recalcular o business case.
 - A heurística de dado pessoal (palavras-chave) não cobre todo texto livre.
 - O robô depende do layout da planilha, do Excel instalado e dos `id` do portal.
 - Próximos passos: agendar a execução diária no Orchestrator, ligar a saída direto ao pipeline de Dados e substituir o robô por validação no backend quando o portal tiver API.
+
+## 9. Evidências da execução, passo a passo
+
+Prints da execução no UiPath Studio e no Portal Zonari, na ordem em que o robô trabalha: limpar o portal, ler a planilha, triar, registrar, exportar e resumir. Nos prints do Studio, a barra de status inferior foi recortada para não mostrar a conta do aluno.
+
+![Etapa 1 de 15. Abre o portal no Edge (Use Browser - Edge (limpar portal)) e clica em Limpar base, para começar sem relatos antigos. Embaixo, as variáveis intAprovados e intRevisao, ambas Int32 com valor padrão 0.](prints/etapa_01_limpar_portal.png)
+
+![Etapa 2 de 15. Abre a planilha relatos_recebidos.xlsx (Use Excel File) e percorre cada linha da aba Respostas, de A1 a H50 (For Each Excel Row - Respostas). Lê o texto do relato e começa a Triagem (If / Else If) com a condição strTexto.Length < 15.](prints/studio_main.png)
+
+![Etapa 3 de 15. Primeira regra da triagem: texto com menos de 15 caracteres. O robô define o status da linha, soma um em revisão e grava o status na coluna G (Write Cell - status).](prints/etapa_03_triagem_texto_curto.png)
+
+![Etapa 4 de 15. Segunda regra (Else If): o texto cita cpf, telefone, whats ou onze nove. Também marca revisão, soma um em revisão e grava o status na coluna G. Abaixo começa o ramo Registrar no portal.](prints/etapa_04_triagem_dado_pessoal.png)
+
+![Etapa 5 de 15. Ramo Registrar no portal: abre o portal (Use Browser - Edge (Portal Zonari)) e digita o bairro da linha em Type Into 'Bairro' (CurrentRow.ByField("bairro").AsText).](prints/studio_navegador.png)
+
+![Etapa 6 de 15. Continua o preenchimento do formulário: Type Into 'Categoria' com o campo categoria da linha, seguido do início de Type Into 'Data'.](prints/etapa_06_type_into_categoria.png)
+
+![Etapa 7 de 15. Type Into 'Data' com o campo data da linha e Type Into 'Latitude' com o campo latitude.](prints/etapa_07_type_into_data_latitude.png)
+
+![Etapa 8 de 15. Type Into 'Longitude' com o campo longitude da linha, seguido do início de Type Into 'Relato'.](prints/etapa_08_type_into_longitude_relato.png)
+
+![Etapa 9 de 15. Type Into 'Relato' digita o texto do relato (strTexto) e Click 'Registrar' envia o formulário ao portal.](prints/etapa_09_relato_e_registrar.png)
+
+![Etapa 10 de 15. Get Text 'Protocolo' lê o protocolo gerado pelo portal. Depois, o robô define o status da linha, soma um em aprovado e começa a gravar na planilha (Write Cell - status, coluna G).](prints/etapa_10_get_text_protocolo.png)
+
+![Etapa 11 de 15. Fim do ciclo da linha: grava o status na coluna G (strStatus) e o protocolo na coluna H (Write Cell - protocolo, strProtocolo). Em seguida o laço passa para a próxima linha.](prints/etapa_11_write_cell_status_protocolo.png)
+
+![Etapa 12 de 15. Depois do laço, abre o portal de novo (Use Browser - Edge (exportar)) e clica em Exportar, que baixa o CSV dos relatos aprovados.](prints/etapa_12_exportar_csv.png)
+
+![Etapa 13 de 15. Atividade final, Message Box - resumo, com o texto "Aprovados: " & intAprovados.ToString & ... (os dois contadores).](prints/etapa_13_message_box_resumo.png)
+
+![Etapa 14 de 15. Resultado no portal: Relatos registrados (7), com protocolos ZN-0001 a ZN-0007, bairro, categoria, data, latitude, longitude e relato, e os botões Exportar CSV e Limpar base.](prints/execucao_portal.png)
+
+![Etapa 15 de 15. Fim da execução: o Message Box mostra Aprovados: 7 / Revisao: 5. O portal já está com o formulário limpo e o último protocolo é ZN-0007.](prints/resumo_messagebox.png)
 
 ## Vídeo da solução
 
