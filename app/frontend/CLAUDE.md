@@ -41,3 +41,8 @@ Stack: React 19, Vite 8, TypeScript 6. `maplibre-gl` e `h3-js` são usados por `
 - Token em localStorage (`zonari.token`) com try/catch; sem storage a sessão fica só em memória.
 - Cross-feature: `PerfilScreen` importa `obterCasa` de `moradia/api.ts`.
 - Os tipos de `shared/tipos.ts` seguem o contrato; ids são `number` (contrato não especifica), `RespostaOcrCasa` é `Record<string, unknown>` até a Visão fixar o formato.
+
+## Página pública não listada (`public/v/`)
+
+- `public/v/maquete-6ebb00a0/index.html` (`/v/maquete-6ebb00a0/`): protótipo virtual da maquete, sem login, sem link na UI, `noindex`. NÃO editar à mão: é cópia escrita por `Entregaveis/Maker.Lab/prototipo_virtual/gerar.py` (regerar lá).
+- Quebra se: o fallback `spa()` em `app/backend/zonari_api/main.py` perder o ramo de diretório (cai no SPA); a CSP própria `_CSP_MAQUETE` (script inline, `data:`/`blob:`) sair do middleware; o slug mudar só em um lugar (`gerar.py` e `main.py`).

@@ -62,6 +62,12 @@ _HEADERS_SEGURANCA = {
     "Permissions-Policy": "geolocation=(self), camera=(self)",
     "Content-Security-Policy": _CSP,
 }
+# Protótipo virtual da maquete: página pública não listada (app/frontend/public/v/<slug>/), HTML único com script inline e GLB em data URI.
+_SLUG_MAQUETE = "/v/maquete-6ebb00a0"
+_CSP_MAQUETE = (
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; "
+    "connect-src data: blob:; worker-src blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+)
 
 
 @app.middleware("http")
@@ -75,6 +81,9 @@ async def _limite_corpo_e_headers(request: Request, call_next):
     else:
         resposta = await call_next(request)
     resposta.headers.update(_HEADERS_SEGURANCA)
+    if request.url.path.startswith(_SLUG_MAQUETE):
+        resposta.headers["Content-Security-Policy"] = _CSP_MAQUETE
+        resposta.headers["X-Robots-Tag"] = "noindex, nofollow"
     return resposta
 
 
@@ -101,6 +110,8 @@ if FRONTEND_DIST.is_dir():
         if caminho.split("/")[0] == "api":
             raise HTTPException(404, "Rota não encontrada.")
         arquivo = (_raiz / caminho).resolve()
+        if arquivo.is_dir():
+            arquivo = arquivo / "index.html"
         if arquivo.is_file() and arquivo.is_relative_to(_raiz):
             return FileResponse(arquivo)
         return FileResponse(_raiz / "index.html")
