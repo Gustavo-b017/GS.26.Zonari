@@ -1,4 +1,4 @@
-"""Gera dist/RPA_Zonari_RM553076.zip (PDF + robo/ com portal/ e evidencias/ + analise/ + prints + link_video.txt).
+"""Gera dist/RPA_Zonari_RM553076.zip (PDF + robo/ com portal/ e evidencias/ + analise/ + prints + link_video.txt). Sem .md, .py nem .gitignore: o PDF é autossuficiente e o zip só guarda os artefatos reais.
 Uso, em Entregaveis/RPA:  python empacotar.py   (--rascunho gera mesmo faltando PDF, link ou prints)."""
 import sys
 import zipfile
@@ -9,7 +9,8 @@ DIST = RAIZ / "dist"
 ZIP = DIST / "RPA_Zonari_RM553076.zip"
 PRINTS = ["assessment", "studio_main", "studio_navegador", "execucao_portal", "planilha_resultado", "resumo_messagebox"]
 IGNORAR_DIRS = {".local", ".vercel", ".screenshots", "__pycache__", ".pytest_cache", ".objects", ".settings", ".tmh"}
-ANALISE_EXT = {".xlsx", ".bpmn", ".png", ".pptx", ".md", ".py"}
+ANALISE_EXT = {".xlsx", ".bpmn", ".png", ".pptx"}
+SO_DEV = {".md", ".py", ".pyc", ".gitignore"}  # documentação e scripts de desenvolvimento, não vão ao zip
 
 
 def faltas() -> list[str]:
@@ -33,7 +34,7 @@ def arquivos():
         yield link, "link_video.txt"
     for p in sorted((RAIZ / "robo").rglob("*")):
         rel = p.relative_to(RAIZ / "robo")
-        if p.is_file() and not (set(rel.parts) & IGNORAR_DIRS) and p.name != ".gitkeep" and p.suffix != ".pyc":
+        if p.is_file() and not (set(rel.parts) & IGNORAR_DIRS) and p.name != ".gitkeep" and p.suffix not in SO_DEV and p.name not in SO_DEV:
             yield p, f"robo/{rel.as_posix()}"
     for p in sorted((RAIZ / "analise").rglob("*")):
         rel = p.relative_to(RAIZ / "analise")

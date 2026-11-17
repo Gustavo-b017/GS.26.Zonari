@@ -1,4 +1,4 @@
-"""Monta o pacote de entrega de uma disciplina em Pre.Entrega/<Disciplina>/ (só o que o dono envia + ENTREGA.md).
+"""Monta o pacote de entrega de uma disciplina em Pre.Entrega/<Disciplina>/ (só o que o dono envia + ENTREGA.md, exceto RPA, que sai sem .md).
 
 Uso, na raiz do repo:  python scripts/preparar_entrega.py <Disciplina>
 A fonte (Entregaveis/<Disciplina>/) nunca é alterada. Recusa se faltar artefato obrigatório, se a disciplina já estiver
@@ -53,7 +53,8 @@ DISCIPLINAS = {
         checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Fotos da maquete aparecem no PDF"]),
     "RPA": dict(
         nome="Robotic Process Automation", onde="Abertura da atividade no Teams (canal diferente das demais disciplinas)",
-        links=["repo", "video"], zip="RPA_Zonari_RM553076.zip",
+        links=["repo", "video"], zip="RPA_Zonari_RM553076.zip", sem_md=True,
+        arquivos=[("relatorio/relatorio.pdf", "relatorio.pdf")],  # RPA: o zip já leva o PDF; o solto é só para conferência
         pede=".zip com PDF + arquivos da automação (.xaml) + link do vídeo (até 3 min).",
         checklist=["Zip abre e traz relatorio.pdf, robo/ (.xaml), analise/, prints/ e link_video.txt",
                    "Vídeo de até 3 min mostra o robô rodando", "Prints do assessment e do Studio legíveis"]),
@@ -129,6 +130,8 @@ def preparar(disc: str, raiz: Path = RAIZ) -> Path:
     enviar = [(fonte / o, n) for o, n in d.get("arquivos", [])] + ([(zip_origem, d["zip"])] if zip_origem else [])
     for src, nome in enviar:
         shutil.copy2(src, destino / nome)
+    if d.get("sem_md"):  # professora não recebe .md: pasta só com o que vai/serve à conferência
+        return destino
     linhas = [f"# Entrega: {d['nome']}", "",
               f"Gerado por `python scripts/preparar_entrega.py {disc}`. Não edite à mão: rode de novo.", "",
               "## O que enviar", *(f"- `{n}`" for _, n in enviar), *([] if enviar else ["- Nenhum arquivo: só os links abaixo"]), "", f"O enunciado pede: {d['pede']}", "",

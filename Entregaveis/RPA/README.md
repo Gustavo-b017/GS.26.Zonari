@@ -30,7 +30,7 @@ Todos os comandos rodam dentro de `Entregaveis/RPA` (`cd` até a pasta). Depend�
 Pontuação: documentação 3, vídeo 3, automação 8.
 
 ## Entrega
-- Enviar: `RPA_Zonari_RM553076.zip` (PDF + `robo/` com `.xaml` + `analise/` + prints + `link_video.txt`), gerado por `python empacotar.py` aqui dentro.
+- Enviar: `RPA_Zonari_RM553076.zip` (PDF autossuficiente + `robo/` com `.xaml` + `analise/` + prints + `link_video.txt`, sem nenhum `.md`), gerado por `python empacotar.py` aqui dentro.
 - Onde: abertura da atividade no **Teams** (não é o portal das outras disciplinas). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
-- Pacote: `python scripts/preparar_entrega.py RPA` (na raiz do repo) monta o pacote em `Pre.Entrega/RPA/` e recusa se faltar artefato. Ele usa o `empacotar.py` e copia o zip.
+- Pacote: `python scripts/preparar_entrega.py RPA` (na raiz do repo) monta o pacote em `Pre.Entrega/RPA/` (o zip + `relatorio.pdf` solto, sem `ENTREGA.md`) e recusa se faltar artefato. Ele usa o `empacotar.py` e copia o zip.
 - Pendências: enviar o zip no Teams até 19/11 às 23h55.
