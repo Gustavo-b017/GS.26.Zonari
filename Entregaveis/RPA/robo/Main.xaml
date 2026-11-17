@@ -207,7 +207,7 @@
                               </ActivityAction>
                             </uix:NApplicationCard.Body>
                             <uix:NApplicationCard.TargetApp>
-                              <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="[New Uri(System.IO.Path.GetFullPath(&quot;portal\index.html&quot;)).AbsoluteUri]" Version="V3" />
+                              <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="https://zonari-portal.vercel.app" Version="V3" />
                             </uix:NApplicationCard.TargetApp>
                           </uix:NApplicationCard>
                           <Assign x:TypeArguments="x:String" DisplayName="Status da linha" sap2010:WorkflowViewState.IdRef="Assign_7" To="[strStatus]" Value="[&quot;APROVADO&quot;]" />
@@ -267,7 +267,7 @@
         </ActivityAction>
       </uix:NApplicationCard.Body>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="[New Uri(System.IO.Path.GetFullPath(&quot;portal\index.html&quot;)).AbsoluteUri]" Version="V3" />
+        <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="https://zonari-portal.vercel.app" Version="V3" />
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
     <ui:MessageBox AutoCloseAfter="00:00:00" Caption="{x:Null}" ChosenButton="{x:Null}" DisplayName="Message Box - resumo" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Aprovados: &quot; &amp; intAprovados.ToString &amp; &quot; / Revisao: &quot; &amp; intRevisao.ToString]" />

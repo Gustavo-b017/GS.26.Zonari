@@ -8,7 +8,7 @@ RAIZ = Path(__file__).resolve().parent
 DIST = RAIZ / "dist"
 ZIP = DIST / "RPA_Zonari_RM553076.zip"
 PRINTS = ["assessment", "studio_main", "studio_navegador", "execucao_portal", "planilha_resultado", "resumo_messagebox"]
-IGNORAR_DIRS = {".local", ".screenshots", "__pycache__", ".pytest_cache", ".objects", ".settings", ".tmh"}
+IGNORAR_DIRS = {".local", ".vercel", ".screenshots", "__pycache__", ".pytest_cache", ".objects", ".settings", ".tmh"}
 ANALISE_EXT = {".xlsx", ".bpmn", ".png", ".pptx", ".md", ".py"}
 
 
