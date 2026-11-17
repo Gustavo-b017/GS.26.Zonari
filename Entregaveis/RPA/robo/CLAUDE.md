@@ -32,7 +32,7 @@ Depois do loop: `Use Browser` > Click `exportar` > Message Box `Aprovados: X / R
 
 ## Verificado x não verificado
 
-`Main.xaml` gerado por script, nunca aberto no Studio. Checado fora do Studio: XML, prefixos, variáveis, só atividades da lista, pytest verde e simulação do XAML sobre o xlsx (0 divergência do `regras.py`). **Só o Studio confirma:** `Simulate` abrindo o portal online no Edge fechado; Use Excel File sem Excel Process Scope; `ExcelForEachRowX` com `HasHeaders` e `Range("A1:H500")` (plano B: a aba inteira); `ByField` com cabeçalho, inclusive no Write Cell; `Default="0"` na Variable; seletores no Edge real e `Timeout="30"`; Assign em forma de atributo; carga do XAML no designer; Click em `limpar` num cartão `Use Browser` extra no início.
+`Main.xaml` gerado por script e rodado no Studio pelo aluno em 2026-11-16: CSV exportado idêntico ao esperado (7 aprovados, ZN-0001..0007; Message Box `Aprovados: 7 / Revisao: 5`). Checado fora do Studio: XML, prefixos, variáveis, só atividades da lista, pytest verde e simulação do XAML sobre o xlsx (0 divergência do `regras.py`). **Ainda não verificado individualmente (a execução passou, mas não foi inspecionado ponto a ponto):** `Simulate` abrindo o portal online no Edge fechado; Use Excel File sem Excel Process Scope; `ExcelForEachRowX` com `HasHeaders` e `Range("A1:H500")` (plano B: a aba inteira); `ByField` com cabeçalho, inclusive no Write Cell; `Default="0"` na Variable; seletores no Edge real e `Timeout="30"`; Assign em forma de atributo; carga do XAML no designer; Click em `limpar` num cartão `Use Browser` extra no início.
 
 ## Integração com o MVP / pipeline de Dados
 
