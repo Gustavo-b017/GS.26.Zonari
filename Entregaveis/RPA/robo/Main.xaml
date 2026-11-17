@@ -111,6 +111,25 @@
       <Variable x:TypeArguments="x:Int32" Default="0" Name="intAprovados" />
       <Variable x:TypeArguments="x:Int32" Default="0" Name="intRevisao" />
     </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - Edge (limpar portal)" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Zera o portal no inicio: o robo reinicia a cada execucao (protocolo volta a ZN-0001 e o CSV so tem esta execucao).">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_10">
+    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Limpar base'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_3" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+      <uix:NClick.Target>
+        <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='limpar' tag='BUTTON' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+      </uix:NClick.Target>
+    </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="https://zonari-portal.vercel.app" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
     <ueab:ExcelApplicationCard AutoSave="True" CreateNewFile="False" DisplayName="Use Excel File - relatos_recebidos" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" WorkbookPath="Data\Input\relatos_recebidos.xlsx" sap2010:Annotation.AnnotationText="Abre a planilha de entrada (Save changes = Yes, Create if not exists = No). O robo escreve status e protocolo nela mesma.">
       <ueab:ExcelApplicationCard.Body>
         <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
@@ -134,8 +153,14 @@
                       <Variable x:TypeArguments="x:String" Name="strProtocolo" />
                     </Sequence.Variables>
                     <Assign x:TypeArguments="x:String" DisplayName="Texto do relato (coluna texto)" sap2010:WorkflowViewState.IdRef="Assign_1" To="[strTexto]" Value="[(&quot;&quot; &amp; CurrentRow.ByField(&quot;texto&quot;).AsText).Trim]" />
-                    <Assign x:TypeArguments="x:String" DisplayName="Status atual (coluna status)" sap2010:WorkflowViewState.IdRef="Assign_2" To="[strStatus]" Value="[(&quot;&quot; &amp; CurrentRow.ByField(&quot;status&quot;).AsText).Trim]" />
-                    <ui:IfElseIfV2 Condition="[Not String.IsNullOrWhiteSpace(strStatus)]" DisplayName="Triagem (If / Else If)" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1" sap2010:Annotation.AnnotationText="Ordem importa: a primeira regra que bate vence. Se nenhuma bate, registra no portal.">
+                    <ui:IfElseIfV2 Condition="[strTexto.Length &lt; 15]" DisplayName="Triagem (If / Else If)" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1" sap2010:Annotation.AnnotationText="Ordem importa: a primeira regra que bate vence. Se nenhuma bate, registra no portal. Toda execucao comeca do zero: o status e sempre regravado.">
+                      <ui:IfElseIfV2.Then>
+                        <Sequence DisplayName="Revisao: texto curto" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                                  <Assign x:TypeArguments="x:String" DisplayName="Status da linha" sap2010:WorkflowViewState.IdRef="Assign_3" To="[strStatus]" Value="[&quot;REVISAO: texto curto&quot;]" />
+                                  <Assign x:TypeArguments="x:Int32" DisplayName="Conta mais um em revisao" sap2010:WorkflowViewState.IdRef="Assign_4" To="[intRevisao]" Value="[intRevisao + 1]" />
+                                  <ueab:WriteCellX AutoIncrementRow="False" Cell="[CurrentRow.ByField(&quot;status&quot;)]" DisplayName="Write Cell - status (coluna G)" sap2010:WorkflowViewState.IdRef="WriteCellX_1" Value="[strStatus]" />
+                                </Sequence>
+                      </ui:IfElseIfV2.Then>
                       <ui:IfElseIfV2.Else>
                         <Sequence DisplayName="Registrar no portal" sap2010:WorkflowViewState.IdRef="Sequence_5">
                           <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - Edge (Portal Zonari)" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Abre o portal se ainda nao estiver aberto, senao reaproveita a aba. Digita so os 6 campos do relato.">
@@ -218,15 +243,6 @@
                       </ui:IfElseIfV2.Else>
                       <ui:IfElseIfV2.ElseIfs>
                         <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
-                          <ui:IfElseIfBlock BlockType="ElseIf" Condition="[strTexto.Length &lt; 15]" DisplayName="Texto curto" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_1">
-                            <ui:IfElseIfBlock.Then>
-                                <Sequence DisplayName="Revisao: texto curto" sap2010:WorkflowViewState.IdRef="Sequence_2">
-                                  <Assign x:TypeArguments="x:String" DisplayName="Status da linha" sap2010:WorkflowViewState.IdRef="Assign_3" To="[strStatus]" Value="[&quot;REVISAO: texto curto&quot;]" />
-                                  <Assign x:TypeArguments="x:Int32" DisplayName="Conta mais um em revisao" sap2010:WorkflowViewState.IdRef="Assign_4" To="[intRevisao]" Value="[intRevisao + 1]" />
-                                  <ueab:WriteCellX AutoIncrementRow="False" Cell="[CurrentRow.ByField(&quot;status&quot;)]" DisplayName="Write Cell - status (coluna G)" sap2010:WorkflowViewState.IdRef="WriteCellX_1" Value="[strStatus]" />
-                                </Sequence>
-                            </ui:IfElseIfBlock.Then>
-                          </ui:IfElseIfBlock>
                           <ui:IfElseIfBlock BlockType="ElseIf" Condition="[strTexto.ToLower.Contains(&quot;cpf&quot;) OrElse strTexto.ToLower.Contains(&quot;telefone&quot;) OrElse strTexto.ToLower.Contains(&quot;whats&quot;) OrElse strTexto.ToLower.Contains(&quot;onze nove&quot;)]" DisplayName="Dado pessoal (cpf, telefone, whats, onze nove)" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_2">
                             <ui:IfElseIfBlock.Then>
                                 <Sequence DisplayName="Revisao: dado pessoal" sap2010:WorkflowViewState.IdRef="Sequence_3">
@@ -238,10 +254,6 @@
                           </ui:IfElseIfBlock>
                         </sc:BindingList>
                       </ui:IfElseIfV2.ElseIfs>
-                      <ui:IfElseIfV2.Then>
-                        <Sequence DisplayName="Pular: ja processada" sap2010:WorkflowViewState.IdRef="Sequence_1" sap2010:Annotation.AnnotationText="Status ja preenchido: nao faz nada. Assim da para rodar o robo de novo sem duplicar no portal.">
-                        </Sequence>
-                      </ui:IfElseIfV2.Then>
                     </ui:IfElseIfV2>
                   </Sequence>
                 </ActivityAction>

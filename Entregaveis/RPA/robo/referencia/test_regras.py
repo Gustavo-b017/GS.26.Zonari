@@ -10,7 +10,7 @@ def _l(**kw):
 
 def test_cada_regra():
     assert R.triar(_l()) == "REGISTRAR"
-    assert R.triar(_l(status="APROVADO")) == "PULAR"
+    assert R.triar(_l(status="APROVADO")) == "REGISTRAR"  # status antigo e ignorado
     assert R.triar(_l(texto="x" * 14)) == "REVISAO: texto curto"
     assert R.triar(_l(texto=" " * 20 + "x" * 14)) == "REVISAO: texto curto"  # Trim antes de medir
     for t in ["Me liguem no telefone depois das 18h.", "Chama no Whats que eu explico tudo.",
@@ -19,16 +19,16 @@ def test_cada_regra():
 
 
 def test_ordem_primeira_que_bate_vence():
-    assert R.triar(_l(status="X", texto="cpf")) == "PULAR"                      # status vence tudo
     assert R.triar(_l(texto="meu cpf")) == "REVISAO: texto curto"               # curto antes de dado pessoal
     assert R.triar(_l(texto="Meu CPF foi usado nesse golpe.")) == "REVISAO: dado pessoal"
 
 
-def test_reexecucao_nao_duplica():
-    saida, ap, c = R.processar([_l(), _l(texto="curto")])
-    assert [l["status"] for l in saida] == ["APROVADO", "REVISAO: texto curto"] and len(ap) == 1
-    saida2, ap2, c2 = R.processar(saida)
-    assert not ap2 and c2["aprovados"] == 0 and [l["status"] for l in saida2] == [l["status"] for l in saida]
+def test_rodar_2x_da_o_mesmo_resultado():
+    import gerar_dados as G
+    s1, ap1, c1 = R.processar(G.montar_linhas())
+    s2, ap2, c2 = R.processar(s1)  # 2a execucao sobre a planilha ja preenchida
+    assert c1 == c2 == dict(lidos=12, aprovados=7, revisao=5)
+    assert [l["status"] for l in s1] == [l["status"] for l in s2] and ap1 == ap2
 
 
 def test_dataset_de_12_linhas_bate_com_o_esperado():

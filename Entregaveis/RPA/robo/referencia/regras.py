@@ -1,4 +1,4 @@
-"""Regras de triagem (referência em Python). Espelho exato do Main.xaml: 3 regras, mesma ordem.
+"""Regras de triagem (referência em Python). Espelho exato do Main.xaml: 2 regras + registrar, mesma ordem. Toda execução começa do zero (portal limpo, status regravado).
 
 Se mudar uma regra aqui, mude o If / Else If do For Each Excel Row no Main.xaml e vice-versa.
 """
@@ -15,10 +15,8 @@ DADO_PESSOAL = ["cpf", "telefone", "whats", "onze nove"]  # heurística: citaç�
 def triar(linha: dict) -> str:
     """Decisão para uma linha, na ordem do robô (a primeira regra que bate vence).
 
-    'PULAR' = status já preenchido; 'REGISTRAR' = segue para o portal.
+    'REGISTRAR' = segue para o portal. Status/protocolo antigos da linha são ignorados.
     """
-    if (linha.get("status") or "").strip():
-        return "PULAR"
     texto = (linha.get("texto") or "").strip()
     if len(texto) < MIN_TEXTO:
         return "REVISAO: texto curto"
@@ -30,11 +28,11 @@ def triar(linha: dict) -> str:
 def processar(linhas: list[dict]):
     """Roda o robô sobre as linhas (dicts com COLUNAS_ENTRADA; status/protocolo vazios = limpo).
 
-    O protocolo é ZN-NNNN sequencial, depois do maior já gravado (reexecução). Devolve (linhas, aprovados, contadores).
+    O protocolo é ZN-NNNN sequencial a partir de 1 (o robô limpa o portal no início). Devolve (linhas, aprovados, contadores).
     """
     saida, aprovados = [], []
     cont = dict(lidos=0, aprovados=0, revisao=0)
-    prox = 1 + max([int(l["protocolo"][3:]) for l in linhas if (l.get("protocolo") or "").startswith("ZN-")] or [0])
+    prox = 1
     for l in linhas:
         l = dict(l)
         cont["lidos"] += 1
@@ -46,7 +44,7 @@ def processar(linhas: list[dict]):
             aprovados.append(reg)
             l["protocolo"], l["status"] = reg["relato_id"], "APROVADO"
             cont["aprovados"] += 1
-        elif st != "PULAR":
+        else:
             l["status"] = st
             cont["revisao"] += 1
         saida.append(l)
