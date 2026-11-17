@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo virtual Zonari</title>
+<style>
+/* tokens: app/frontend/src/design-system/tokens.css */
+:root { --cor-marca:#1f6f4a; --cor-marca-forte:#17553a; --cor-marca-suave:#e3f2e9; --fundo:#f5f7f4; --superficie:#fff; --superficie-suave:#eaf0ea;
+  --texto:#1b1f1d; --texto-suave:#4b5751; --borda:#dce3dd; --borda-campo:#6b7871; --foco:#1f6f4a; --raio:12px; --raio-pequeno:8px; --alvo-minimo:44px;
+  --fonte:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --palco:#e6ebe6; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; font-family:var(--fonte); color:var(--texto); background:var(--fundo); line-height:1.4; }
+header { padding:12px 16px 8px; } h1 { margin:0; font-size:1.25rem; color:var(--cor-marca-forte); } header p { margin:2px 0 0; font-size:.85rem; color:var(--texto-suave); }
+h2 { font-size:1rem; margin:20px 0 8px; } h3 { font-size:.8rem; margin:12px 0 6px; color:var(--texto-suave); text-transform:uppercase; letter-spacing:.04em; }
+main { display:block; }
+.palco { padding:0 16px; }
+.cena-wrap { position:relative; height:min(52vh,480px); min-height:300px; background:var(--palco); border-radius:var(--raio); overflow:hidden; touch-action:none; }
+#cena { width:100%; height:100%; display:block; }
+#carregando { position:absolute; inset:0; display:grid; place-items:center; margin:0; color:var(--texto-suave); }
+.vistas { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0; }
+button, select { font:inherit; min-height:var(--alvo-minimo); border:1px solid var(--borda-campo); border-radius:var(--raio-pequeno); background:var(--superficie); color:var(--texto); padding:0 10px; }
+button:focus-visible, select:focus-visible { outline:3px solid var(--foco); outline-offset:1px; }
+button[aria-pressed="true"] { background:var(--cor-marca); border-color:var(--cor-marca); color:#fff; }
+.painel { padding:0 16px 24px; }
+#info { margin:4px 0 8px; font-size:.9rem; min-height:2.6em; } #tudo { width:100%; margin-bottom:8px; }
+.sim { background:var(--superficie); border:1px solid var(--borda); border-radius:var(--raio); padding:4px 12px 12px; }
+.sim h2 { margin-top:8px; } .linha { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; } .linha label { font-size:.85rem; color:var(--texto-suave); flex:0 0 100%; }
+.linha button { flex:1; } .linha select { width:100%; }
+#pir { flex:1 0 100%; } #pir-estado { flex:1 0 100%; font-size:.85rem; color:var(--texto-suave); } .nota { font-size:.78rem; color:var(--texto-suave); margin:6px 0 0; }
+.item { display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; margin:0 0 6px; padding:8px 10px; min-height:var(--alvo-minimo); background:var(--superficie); border-color:var(--borda); }
+.item i { flex:0 0 22px; height:22px; border-radius:6px; border:1px solid rgba(0,0,0,.25); margin-top:1px; }
+.item span { display:flex; flex-direction:column; } .item small { font-size:.8rem; color:var(--texto-suave); } .item[aria-pressed="true"] { background:var(--cor-marca-suave); color:var(--texto); border-color:var(--cor-marca); }
+footer { padding:0 16px 24px; font-size:.78rem; color:var(--texto-suave); }
+@media (min-width:900px) { main { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr); gap:24px; padding:0 24px; align-items:start; } .palco { position:sticky; top:0; padding:0; } .cena-wrap { height:min(78vh,720px); } .painel { padding:0; } header { padding:16px 24px 8px; } footer { padding:0 24px 24px; } }
+</style>
+</head>
+<body>
+<header><h1>Protótipo virtual Zonari</h1><p>Maquete 1:10 do totem de ônibus, R. Cardoso de Almeida, nº 414</p></header>
+<main>
+<section class="palco" aria-label="Modelo 3D">
+  <div class="cena-wrap"><canvas id="cena" aria-label="Maquete 3D colorida, gire com o dedo ou o mouse"></canvas><p id="carregando">Carregando modelo 3D…</p></div>
+  <div class="vistas" role="group" aria-label="Atalhos de câmera">
+    <button type="button" data-vista="frente" aria-pressed="true">Frente</button><button type="button" data-vista="tras" aria-pressed="false">Trás</button>
+    <button type="button" data-vista="topo" aria-pressed="false">Topo</button><button type="button" data-vista="diagonal" aria-pressed="false">Diagonal</button>
+  </div>
+</section>
+<section class="painel">
+  <p id="info">Toque numa peça (no modelo ou na lista) para isolá-la; toque de novo para voltar.</p>
+  <button type="button" id="tudo" hidden>Mostrar tudo</button>
+  <div class="sim">
+    <h2>Simulação</h2>
+    <div class="linha"><label for="cenario">Cenário da tela (chegadas dos ônibus)</label>
+      <select id="cenario"><option value="agora">Agora (relógio do aparelho)</option><option value="manha">Pico da manhã, dia útil, 7h30</option><option value="tarde">Pico da tarde, dia útil, 17h30</option><option value="domingo">Domingo, 11h (875P/10 não opera)</option></select></div>
+    <div class="linha"><label>Velocidade do tempo</label>
+      <button type="button" data-vel="1" aria-pressed="false">1x</button><button type="button" data-vel="10" aria-pressed="true">10x</button><button type="button" data-vel="60" aria-pressed="false">60x</button></div>
+    <div class="linha"><button type="button" id="pir">Chegou alguém (PIR)</button><span id="pir-estado">LED apagado, PIR aguardando</span></div>
+    <p class="nota">Simulação: as 4 linhas e os intervalos são os da folha de rotas da SPTrans (14/05/2026); as chegadas são sorteadas dentro deles. Fora do pico a folha não traz intervalo: usa-se o maior. O LED acende ~30 s por chegada (estimativa do projeto). O display real recebe a previsão da API Olho Vivo.</p>
+  </div>
+  <h2>Peças</h2>
+  <h3>Já existe (SPTrans)</h3><div id="ja"></div>
+  <h3>Novo (redesign Zonari)</h3><div id="novo"></div>
+</section>
+</main>
+<footer>Maker Lab, projeto Zonari (FIAP Global Solution 2026). Mesma geometria de <code>maquete_completa.stl</code>, com as peças separadas e coloridas. Funciona offline: abra este arquivo direto no navegador.</footer>
+<script>window.PROTO = {{DADOS}};</script>
+<script>{{VENDOR}}</script>
+<script>{{SIM}}</script>
+<script>{{TEXTURAS}}</script>
+<script>{{APP}}</script>
+</body>
+</html>
