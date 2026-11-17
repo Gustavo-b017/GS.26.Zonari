@@ -20,6 +20,7 @@ import render_fab
 import folha
 import render_dxf
 import maquete
+import maquete_cores
 import render_maquete
 import verificar_maquete
 from laser_io import salvar
@@ -52,6 +53,7 @@ def main():
     leiame.leia_me(stl, lz, lt, RAIZ / "fabricacao")
     res = maquete.gerar(RAIZ)
     print(verificar_maquete.verificar(res))
+    print(maquete_cores.verificar(maquete_cores.gerar(RAIZ / "prototipo_virtual").parent))
     print("arquivos verificados:", verificar_arquivos.verificar([*res["pasta"].glob("*"), *STL.glob("*.stl"), *LASER.glob("*")]))
     orig, red = original_partes(), montagem.redesign_partes(locais)
     verificar(red, lz)

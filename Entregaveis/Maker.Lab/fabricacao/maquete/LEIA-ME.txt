@@ -33,4 +33,6 @@ MONTAGEM DO KIT (opcional, so para quem reproduzir; a peca fabricada ja vem mont
   2) Imprimir o kit e cortar as chapas; colar display, led_pir, eletronica e espelho; encaixar as chapas verticais no chapeu, vestir no totem_maq e passar os pinos.
   3) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a 30 mm da base da maquete (1,50 m real menos o trecho removido).
 
-FOTOS (salvar em campo/prototipo/): maquete_completa.jpg (a peca fabricada, obrigatoria), opcional no_totem.jpg (maquete ao lado da foto do totem).
+FOTOS (salvar em campo/prototipo/, opcionais: o professor imprime a maquete): maquete_completa.jpg (a peca fabricada), no_totem.jpg (maquete ao lado da foto do totem).
+
+PROTOTIPO VIRTUAL [DECIDIDO 2026-11-17]: o professor imprime maquete_completa.stl para a turma (o aluno so envia o arquivo). A mesma maquete, colorida e com simulacao do display, fica em prototipo_virtual/prototipo_virtual.html (abre por duplo clique, offline).

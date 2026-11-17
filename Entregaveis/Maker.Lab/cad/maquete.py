@@ -1,6 +1,4 @@
 """MAQUETE 1:10: gera fabricacao/maquete/. A UNICA peca fabricada e maquete_completa.stl; kit 3D, chapas a laser e teste de encaixe sao arquivos opcionais de reproducao, LEIA-ME."""
-import shutil
-
 import numpy as np
 from trimesh import transformations as tf
 
@@ -36,8 +34,10 @@ def fmt(h):
 def gerar(raiz):
     """-> dict com 'pasta', 'stl' (nome -> (extents, cm3, h, g)), 'laser' (nome -> metricas), 'bloco', 'pecas' (mundo, escalado, p/ render)."""
     pasta = raiz / "fabricacao" / "maquete"
-    shutil.rmtree(pasta, ignore_errors=True)
-    pasta.mkdir(parents=True)
+    pasta.mkdir(parents=True, exist_ok=True)
+    for f in pasta.iterdir():   # limpa so os arquivos gerados; subpastas (ex.: Prints.3D do dono) ficam intactas
+        if f.is_file():
+            f.unlink()
     kit = m3.pecas("kit")
     stl, malhas = {}, {}
     for nome, (k, T, sup) in KIT_3D.items():
@@ -97,5 +97,6 @@ def leia_me(res):
           "  1) Cortar teste_encaixe_maq: a lingueta deve entrar no rasgo sem forcar e o arame passar no furo; ajustar CHAPA_MAQUETE_E se preciso.",
           "  2) Imprimir o kit e cortar as chapas; colar display, led_pir, eletronica e espelho; encaixar as chapas verticais no chapeu, vestir no totem_maq e passar os pinos.",
           f"  3) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a {m3.Z_TELA * S:.0f} mm da base da maquete (1,50 m real menos o trecho removido).", "",
-          "FOTOS (salvar em campo/prototipo/): maquete_completa.jpg (a peca fabricada, obrigatoria), opcional no_totem.jpg (maquete ao lado da foto do totem).", ""]
+          "FOTOS (salvar em campo/prototipo/, opcionais: o professor imprime a maquete): maquete_completa.jpg (a peca fabricada), no_totem.jpg (maquete ao lado da foto do totem).", "",
+          "PROTOTIPO VIRTUAL [DECIDIDO 2026-11-17]: o professor imprime maquete_completa.stl para a turma (o aluno so envia o arquivo). A mesma maquete, colorida e com simulacao do display, fica em prototipo_virtual/prototipo_virtual.html (abre por duplo clique, offline).", ""]
     return "\n".join(t)
