@@ -45,12 +45,13 @@ DISCIPLINAS = {
         checklist=["PDF abre; links do vídeo, do MVP e do repositório clicam", "Vídeo público, com o autor em todos os blocos"]),
     "Maker.Lab": dict(
         nome="Project-Based Maker Lab", onde=PORTAL, links=["makerworld", "repo"],
-        arquivos=[("relatorio/relatorio.pdf", "Zonari_Maker_Lab.pdf")],
+        arquivos=[("relatorio/relatorio.pdf", "Zonari_Maker_Lab.pdf"), ("prototipo_virtual/prototipo_virtual.html", "Zonari_Prototipo_Virtual.html")],
         obrigatorios=[("relatorio/relatorio.pdf", "PDF (python gerar.py em Entregaveis/Maker.Lab/relatorio)"),
+                      ("prototipo_virtual/prototipo_virtual.html", "protótipo virtual (python prototipo_virtual/gerar.py com o venv do cad, depois do cad/gerar.py)"),
                       ("campo/makerworld_link.txt", "URL pública do MakerWorld (uma linha com http) em campo/makerworld_link.txt"),
-                      ("campo/prototipo/maquete_completa.jpg", "foto da maquete fabricada em campo/prototipo/ (ver Maker.Lab/README.md)")],
+                      ],  # foto da maquete deixou de ser obrigatoria [DECIDIDO 2026-11-17]: o professor imprime; o PDF usa os prints do protótipo virtual
         pede="1 PDF com links clicáveis (MakerWorld e pasta ou repositório dos arquivos).",
-        checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Fotos da maquete aparecem no PDF"]),
+        checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Prints do protótipo virtual (ou a foto da maquete) aparecem no PDF", "Zonari_Prototipo_Virtual.html abre por duplo clique e mostra a maquete"]),
     "RPA": dict(
         nome="Robotic Process Automation", onde="Abertura da atividade no Teams (canal diferente das demais disciplinas)",
         links=["repo", "video"], zip="RPA_Zonari_RM553076.zip", sem_md=True,
