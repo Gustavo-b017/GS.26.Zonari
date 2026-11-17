@@ -57,7 +57,7 @@ Principais mudanças do As-Is para o To-Be:
 
 ## 5. O robô no UiPath Studio
 
-Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB), um único `Main.xaml` com 21 atividades. Lê `Data/Input/relatos_recebidos.xlsx` (uma aba `Respostas` com 12 relatos 100% fictícios; colunas `data`, `bairro`, `categoria`, `latitude`, `longitude`, `texto`, `status`, `protocolo`), registra os válidos no **Portal Zonari** (`robo/portal/index.html`, página web local que faz o papel da tela de moderação do MVP) pelo Edge e grava `status` (coluna G) e `protocolo` (coluna H) de volta na planilha.
+Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB), um único `Main.xaml` com 21 atividades. Lê `Data/Input/relatos_recebidos.xlsx` (uma aba `Respostas` com 12 relatos 100% fictícios; colunas `data`, `bairro`, `categoria`, `latitude`, `longitude`, `texto`, `status`, `protocolo`), registra os válidos no **Portal Zonari** (página web pública em `https://zonari-portal.vercel.app`, fonte em `robo/portal/index.html`, que faz o papel da tela de moderação do MVP) pelo Edge e grava `status` (coluna G) e `protocolo` (coluna H) de volta na planilha.
 
 **Atividades usadas, e por quê só elas.** O trabalho só pode usar os componentes ensinados em aula, então o robô foi desenhado com esta lista fechada: Sequence, Assign, If / Else If, Use Excel File, For Each Excel Row, Write Cell, Use Browser (Edge), Type Into, Click, Get Text e Message Box. Não há sub-workflows, Try Catch, Retry Scope, Log Message, arquivos CSV nem Regex; só expressões simples (`Trim`, `ToLower`, `Contains`, `Length`). O robô é simples de propósito, para eu conseguir montar, explicar e defender cada passo.
 

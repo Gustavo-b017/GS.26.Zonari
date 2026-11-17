@@ -19,10 +19,10 @@ Se passar de 3:00, corte a fala do 0:45-1:10 ou do 2:40-3:00 antes de acelerar a
 - [ ] Gravador: OBS Studio (captura de tela) ou Clipchamp; microfone testado (gravar 10 s e ouvir). Sem rosto.
 - [ ] Resolução 1920x1080, 30 fps, zoom do Studio em 125% para o texto ficar legível.
 - [ ] Fechar notificações, e-mail, chat e abas pessoais; nada com dado real na tela.
-- [ ] Abrir antes, em abas/janelas separadas: `as_is.png`, `to_be.png`, o print do assessment, o relatório (seções 3 e 7), o Studio com `Main.xaml`, o Portal Zonari (`robo/portal/index.html`) no Edge e a planilha `relatos_recebidos.xlsx` para mostrar status e protocolo.
+- [ ] Abrir antes, em abas/janelas separadas: `as_is.png`, `to_be.png`, o print do assessment, o relatório (seções 3 e 7), o Studio com `Main.xaml`, o Portal Zonari (`https://zonari-portal.vercel.app`) no Edge e a planilha `relatos_recebidos.xlsx` para mostrar status e protocolo.
 - [ ] Rodar `python robo/referencia/gerar_dados.py` antes de gravar: limpa a planilha (o robô escreve nela; sem reset ele pula tudo). Fechar `Data/Input/relatos_recebidos.xlsx` no Excel.
-- [ ] Limpar a base do portal: abrir `robo/portal/index.html` no Edge e clicar em **Limpar base** (senão o protocolo não recomeça em `ZN-0001`).
-- [ ] No Edge, em `edge://extensions`, permitir na extensão UiPath o acesso a URLs de arquivo (o portal abre como `file:///`).
+- [ ] Limpar a base do portal: abrir `https://zonari-portal.vercel.app` no Edge e clicar em **Limpar base** (senão o protocolo não recomeça em `ZN-0001`).
+- [ ] Internet ligada (o portal fica online).
 - [ ] Ensaiar uma vez cronometrando; a execução abre o Edge e digita 7 relatos; deixe Studio, Edge e planilha visíveis (ou corte a espera na edição).
 - [ ] Gravar, exportar em MP4 com no máximo 3:00 e subir (YouTube não listado, Drive ou OneDrive com link aberto para quem tem o link). Testar o link em janela anônima.
 - [ ] Salvar o link em `Entregaveis/RPA/video/link.txt` (só a URL, uma linha) e rodar `python relatorio/gerar.py` de novo.

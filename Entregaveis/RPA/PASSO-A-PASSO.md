@@ -6,7 +6,7 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 
 - **UiPath Studio: só 1 coisa.** Abrir `robo/project.json` (ele carrega o `Main.xaml`) e clicar Executar.
 - **Fora do UiPath:** PDF, assessment (Excel), BPM (`.bpmn/.png`), business case (`.pptx`), vídeo, zip. Isso é documentação; só entra no zip pelos scripts.
-- O robô lê uma planilha Excel, digita no **Portal Zonari** (`robo/portal/index.html`, página local aberta no Edge) e grava `status`/`protocolo` de volta na planilha. Não precisa de login, conta, internet nem do MVP real.
+- O robô lê uma planilha Excel, digita no **Portal Zonari** (página na internet, `https://zonari-portal.vercel.app`, aberta no Edge) e grava `status`/`protocolo` de volta na planilha. Não precisa de login, conta nem do MVP real, mas precisa de internet.
 
 ## Mapa da pasta
 
@@ -15,7 +15,7 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 | `robo/project.json` | **Abrir este no Studio** | só abrir |
 | `robo/Main.xaml` | O robô (único workflow) | não |
 | `robo/Data/Input/relatos_recebidos.xlsx` | Planilha de entrada (12 relatos fictícios); o robô escreve nela | resetar antes de rodar |
-| `robo/portal/index.html` | Portal Zonari local (abre no Edge) | não |
+| `robo/portal/index.html` | Portal Zonari (código-fonte da página online) | não |
 | `robo/referencia/gerar_dados.py` | Reseta a planilha | rodar |
 | `robo/referencia/esperado/` | Resultado esperado (para conferir) | não |
 | `robo/GUIA_STUDIO.md` | Guia técnico detalhado | consulta |
@@ -29,10 +29,10 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 ## Passo 0: preparar
 
 - [ ] Instalar **UiPath Studio** (Community) e **Excel** (o robô abre o xlsx de verdade) e **Microsoft Edge**.
-- [ ] Studio > Ferramentas > Extensões da UiPath > instalar a extensão do **Edge**. Em `edge://extensions`, na extensão UiPath, ligar **Permitir acesso a URLs de arquivo** (o portal abre como `file:///`). Sem isso o robô não acha os campos.
+- [ ] Studio > Ferramentas > Extensões da UiPath > instalar a extensão do **Edge**. Sem isso o robô não acha os campos.
 - [ ] Python: `pip install -r relatorio/requirements.txt` (para o PDF).
 - [ ] Resetar a planilha (o robô escreve nela; sem reset ele pula tudo): `python robo/referencia/gerar_dados.py`.
-- [ ] Abrir `robo/portal/index.html` no Edge e clicar **Limpar base** (para o protocolo recomeçar em `ZN-0001`). Pode deixar a aba aberta.
+- [ ] Abrir `https://zonari-portal.vercel.app` no Edge e clicar **Limpar base** (para o protocolo recomeçar em `ZN-0001`). Pode deixar a aba aberta.
 - [ ] Fechar `relatos_recebidos.xlsx` no Excel e **fechar o Edge por completo** (o robô abre o portal sozinho).
 
 ## Passo 1: abrir e rodar no Studio
@@ -80,8 +80,8 @@ Prints do Studio e do Excel são desktop. Sem dado pessoal real (os dados já s�
 ## Se der erro
 
 - **Elemento/seletor não encontrado (alvo vermelho):** abrir o portal no Edge, clicar na atividade (Type Into/Click/Get Text) > **Indicate target on screen** > clicar no campo certo. Repetir nas 9 atividades (6 Type Into, Click registrar, Get Text protocolo, Click exportar). Ids: `bairro categoria data latitude longitude texto registrar protocolo exportar`. Título da aba deve ser `Portal Zonari*`.
-- **Use Browser dá erro / portal não abre:** agora o erro aparece (sem ContinueOnError). Fechar o Edge todo, conferir a extensão UiPath com acesso a URLs de arquivo e rodar de novo. Conferir que está rodando a pasta `robo/` certa (a planilha e o portal são relativos a ela).
-- **Robô não enxerga o Edge:** extensão UiPath do Edge instalada e com acesso a URLs de arquivo (Passo 0); reiniciar o Edge.
+- **Use Browser dá erro / portal não abre:** agora o erro aparece (sem ContinueOnError). Conferir a internet e abrir `https://zonari-portal.vercel.app` no Edge para ver se a página carrega. Fechar o Edge todo e rodar de novo. Conferir que está rodando a pasta `robo/` certa (a planilha é relativa a ela).
+- **Robô não enxerga o Edge:** extensão UiPath do Edge instalada (Passo 0); reiniciar o Edge.
 - **Dependência faltando/versão:** Gerenciar pacotes > incluir pré-lançamento e instalar as 3 versões do Passo 1. Se o Studio for mais antigo que o 26 e recusar, aceitar o upgrade do projeto ou instalar o Studio mais novo.
 - **Message Box `Aprovados: 0 / Revisao: 0` / nada acontece:** todas as linhas já tinham status (rodada anterior gravou na planilha daquela pasta; o robô pula linha com status). Rodar `python robo/referencia/gerar_dados.py`.
 - **Protocolo não começa em ZN-0001:** clicar **Limpar base** no portal e rodar de novo.
