@@ -1,6 +1,6 @@
 # RPA: triagem de relatos de moradores (UiPath)
 
-Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech, turma 4ESPR, profa. Cibele Lopes Ribeiro). O robô `ZonariTriagemRelatos` lê relatos de moradores em planilha Excel, aplica 3 regras simples (If / Else If), registra os válidos no Portal Zonari (página web pública em `https://zonari-portal.vercel.app`, tela de moderação do MVP) pelo Edge e grava status e protocolo de volta na planilha; o portal exporta `relatos_aprovados.csv` no esquema do pipeline de Dados. Só componentes dados em aula; texto com CPF/telefone vai para revisão e não é digitado no portal (LGPD). Dados 100% fictícios.
+Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech, turma 4ESPR, profa. Cibele Lopes Ribeiro). O robô `ZonariTriagemRelatos` lê relatos de moradores em planilha Excel, aplica 2 regras simples (If / Else If), registra os válidos no Portal Zonari (página web pública em `https://zonari-portal.vercel.app`, tela de moderação do MVP) pelo Edge e grava status e protocolo de volta na planilha; o portal exporta `relatos_aprovados.csv` no esquema do pipeline de Dados. Só componentes dados em aula; texto com CPF/telefone vai para revisão e não é digitado no portal (LGPD). Dados 100% fictícios.
 
 ## Estrutura
 
@@ -16,7 +16,7 @@ Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech,
 
 Todos os comandos rodam dentro de `Entregaveis/RPA` (`cd` até a pasta). Dependências do PDF: `pip install -r relatorio/requirements.txt`.
 
-0. Antes de rodar: `python robo/referencia/gerar_dados.py` (limpa a planilha), botão **Limpar base** no portal, xlsx fechado no Excel, internet ligada e extensão UiPath do Edge instalada.
+0. Antes de rodar: xlsx fechado no Excel (o robô reinicia sozinho a cada execução: limpa o portal e regrava status e protocolo), internet ligada e extensão UiPath do Edge instalada.
 1. Abrir `robo/project.json` no UiPath Studio e rodar `Main.xaml` (roteiro em `PASSO-A-PASSO.md`; detalhe técnico em `robo/GUIA_STUDIO.md`).
 2. Conferir o resultado com `robo/referencia/esperado/` (12 lidos, 7 aprovados ZN-0001..0007, 5 em revisão). Opcional: salvar o CSV exportado em `robo/evidencias/relatos_aprovados.csv` (entra no zip).
 3. Tirar os prints e salvar em `relatorio/prints/`: `studio_main.png`, `studio_navegador.png` (card Use Browser com Type Into/Click/Get Text), `execucao_portal.png` (portal com relatos e protocolos), `planilha_resultado.png` (colunas G e H preenchidas), `resumo_messagebox.png`, e o `assessment.png` (passo 4). A pasta `relatorio/prints/` já existe (vazia). Print do portal (`execucao_portal.png`) em viewport mobile (F12 do Edge, alternar dispositivo, 390 px de largura); os demais são de desktop. Nome exato, minúsculas e `.png`.

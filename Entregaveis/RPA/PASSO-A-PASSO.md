@@ -14,9 +14,9 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 |---|---|---|
 | `robo/project.json` | **Abrir este no Studio** | só abrir |
 | `robo/Main.xaml` | O robô (único workflow) | não |
-| `robo/Data/Input/relatos_recebidos.xlsx` | Planilha de entrada (12 relatos fictícios); o robô escreve nela | resetar antes de rodar |
+| `robo/Data/Input/relatos_recebidos.xlsx` | Planilha de entrada (12 relatos fictícios); o robô escreve nela | não |
 | `robo/portal/index.html` | Portal Zonari (código-fonte da página online) | não |
-| `robo/referencia/gerar_dados.py` | Reseta a planilha | rodar |
+| `robo/referencia/gerar_dados.py` | Regera os dados e o esperado (opcional) | não |
 | `robo/referencia/esperado/` | Resultado esperado (para conferir) | não |
 | `robo/GUIA_STUDIO.md` | Guia técnico detalhado | consulta |
 | `analise/` | Assessment, BPM, business case | só conferir/abrir |
@@ -31,8 +31,6 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 - [ ] Instalar **UiPath Studio** (Community) e **Excel** (o robô abre o xlsx de verdade) e **Microsoft Edge**.
 - [ ] Studio > Ferramentas > Extensões da UiPath > instalar a extensão do **Edge**. Sem isso o robô não acha os campos.
 - [ ] Python: `pip install -r relatorio/requirements.txt` (para o PDF).
-- [ ] Resetar a planilha (o robô escreve nela; sem reset ele pula tudo): `python robo/referencia/gerar_dados.py`.
-- [ ] Abrir `https://zonari-portal.vercel.app` no Edge e clicar **Limpar base** (para o protocolo recomeçar em `ZN-0001`). Pode deixar a aba aberta.
 - [ ] Fechar `relatos_recebidos.xlsx` no Excel e **fechar o Edge por completo** (o robô abre o portal sozinho).
 
 ## Passo 1: abrir e rodar no Studio
@@ -43,7 +41,7 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 - [ ] **PRINT** `studio_main`: visão geral com Sequences recolhidas.
 - [ ] Expandir o If / Else If > "Registrar no portal" até aparecer Use Browser com Type Into, Click, Get Text. **PRINT** `studio_navegador`.
 - [ ] **Depurar arquivo > Executar** (Debug File > Run).
-- [ ] O que acontece: Excel abre a planilha; para cada linha o robô aplica 3 regras (já tem status, texto curto, dado pessoal). Em revisão só ganha status na coluna G. Válido: Edge abre o portal, digita 6 campos, clica Registrar, lê o protocolo (coluna H) e grava `APROVADO` (G). No fim clica **Exportar CSV** (baixa `relatos_aprovados.csv` em Downloads) e abre um Message Box `Aprovados: 7 / Revisao: 5`.
+- [ ] O que acontece: o Edge abre o portal e o robô clica em Limpar base (ele sempre começa do zero, pode rodar de novo à vontade). Depois o Excel abre a planilha; para cada linha o robô aplica 2 regras (texto curto, dado pessoal). Em revisão só ganha status na coluna G. Válido: Edge abre o portal, digita 6 campos, clica Registrar, lê o protocolo (coluna H) e grava `APROVADO` (G). No fim clica **Exportar CSV** (baixa `relatos_aprovados.csv` em Downloads) e abre um Message Box `Aprovados: 7 / Revisao: 5`.
 - [ ] Esperado: **12 lidos, 7 aprovados (ZN-0001..0007), 5 em revisão (texto curto 2, dado pessoal 3).** Conferir com `robo/referencia/esperado/`.
 - [ ] Opcional: copiar o CSV baixado para `robo/evidencias/relatos_aprovados.csv` (entra no zip).
 
@@ -83,7 +81,5 @@ Prints do Studio e do Excel são desktop. Sem dado pessoal real (os dados já s�
 - **Use Browser dá erro / portal não abre:** agora o erro aparece (sem ContinueOnError). Conferir a internet e abrir `https://zonari-portal.vercel.app` no Edge para ver se a página carrega. Fechar o Edge todo e rodar de novo. Conferir que está rodando a pasta `robo/` certa (a planilha é relativa a ela).
 - **Robô não enxerga o Edge:** extensão UiPath do Edge instalada (Passo 0); reiniciar o Edge.
 - **Dependência faltando/versão:** Gerenciar pacotes > incluir pré-lançamento e instalar as 3 versões do Passo 1. Se o Studio for mais antigo que o 26 e recusar, aceitar o upgrade do projeto ou instalar o Studio mais novo.
-- **Message Box `Aprovados: 0 / Revisao: 0` / nada acontece:** todas as linhas já tinham status (rodada anterior gravou na planilha daquela pasta; o robô pula linha com status). Rodar `python robo/referencia/gerar_dados.py`.
-- **Protocolo não começa em ZN-0001:** clicar **Limpar base** no portal e rodar de novo.
 - **Excel travado/"arquivo em uso":** fechar o xlsx no Excel e matar `EXCEL.EXE` no Gerenciador de Tarefas.
 - **Não consegue fazer o Main.xaml abrir:** plano B em `robo/GUIA_STUDIO.md` seção 7 (montar à mão).

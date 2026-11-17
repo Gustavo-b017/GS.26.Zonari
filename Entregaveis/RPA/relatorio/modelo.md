@@ -57,7 +57,7 @@ Principais mudanças do As-Is para o To-Be:
 
 ## 5. O robô no UiPath Studio
 
-Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB), um único `Main.xaml` com 21 atividades. Lê `Data/Input/relatos_recebidos.xlsx` (uma aba `Respostas` com 12 relatos 100% fictícios; colunas `data`, `bairro`, `categoria`, `latitude`, `longitude`, `texto`, `status`, `protocolo`), registra os válidos no **Portal Zonari** (página web pública em `https://zonari-portal.vercel.app`, fonte em `robo/portal/index.html`, que faz o papel da tela de moderação do MVP) pelo Edge e grava `status` (coluna G) e `protocolo` (coluna H) de volta na planilha.
+Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB), um único `Main.xaml` com 28 atividades. Lê `Data/Input/relatos_recebidos.xlsx` (uma aba `Respostas` com 12 relatos 100% fictícios; colunas `data`, `bairro`, `categoria`, `latitude`, `longitude`, `texto`, `status`, `protocolo`), registra os válidos no **Portal Zonari** (página web pública em `https://zonari-portal.vercel.app`, fonte em `robo/portal/index.html`, que faz o papel da tela de moderação do MVP) pelo Edge e grava `status` (coluna G) e `protocolo` (coluna H) de volta na planilha.
 
 **Atividades usadas, e por quê só elas.** O trabalho só pode usar os componentes ensinados em aula, então o robô foi desenhado com esta lista fechada: Sequence, Assign, If / Else If, Use Excel File, For Each Excel Row, Write Cell, Use Browser (Edge), Type Into, Click, Get Text e Message Box. Não há sub-workflows, Try Catch, Retry Scope, Log Message, arquivos CSV nem Regex; só expressões simples (`Trim`, `ToLower`, `Contains`, `Length`). O robô é simples de propósito, para eu conseguir montar, explicar e defender cada passo.
 
@@ -66,11 +66,11 @@ Projeto `ZonariTriagemRelatos` (UiPath Studio 26, Windows, VB), um único `Main.
 ```
 Main Sequence (variáveis: strTexto, strStatus, strProtocolo,
                intAprovados = 0, intRevisao = 0)
+ +- Use Browser: Click "Limpar base" (zera o portal)
  +- Use Excel File (relatos_recebidos.xlsx)
  |   +- For Each Excel Row (aba Respostas, com cabeçalho)
- |       +- Assign: strTexto, strStatus
+ |       +- Assign: strTexto
  |       +- If / Else If
- |           +- já tem status: pula
  |           +- texto curto: REVISAO + Write Cell (status)
  |           +- dado pessoal: REVISAO + Write Cell (status)
  |           +- Else: Use Browser (Edge, Portal Zonari)
@@ -81,7 +81,7 @@ Main Sequence (variáveis: strTexto, strStatus, strProtocolo,
  +- Message Box: "Aprovados: X / Revisao: Y"
 ```
 
-**Regras de triagem**, na ordem em que são avaliadas (a primeira que bate vence): (1) relato que já tem status é pulado, o que evita reenviar na reexecução; (2) texto com menos de 15 caracteres vai para `REVISAO: texto curto`; (3) texto que cita `cpf`, `telefone`, `whats` ou `onze nove` vai para `REVISAO: dado pessoal`. Se nenhuma regra bate, o relato é registrado no portal e ganha `APROVADO` e o protocolo.
+**Regras de triagem**, na ordem em que são avaliadas (a primeira que bate vence): (1) texto com menos de 15 caracteres vai para `REVISAO: texto curto`; (2) texto que cita `cpf`, `telefone`, `whats` ou `onze nove` vai para `REVISAO: dado pessoal`. Se nenhuma regra bate, o relato é registrado no portal e ganha `APROVADO` e o protocolo. O robô reinicia a cada execução: limpa o portal no início e regrava status e protocolo de todas as linhas, então pode ser rodado várias vezes com o mesmo resultado (12 lidos, 7 aprovados, 5 em revisão).
 
 **Dois contadores.** `intAprovados` e `intRevisao` começam em 0 (valor padrão da variável) e o Message Box mostra os dois no fim.
 
@@ -142,7 +142,7 @@ Riscos principais: baixo volume (usar Community, revisar no ponto de virada), mu
 ## 8. Limitações e próximos passos
 
 - O `Main.xaml` foi gerado por script e nunca foi aberto no UiPath Studio. Verificado fora do Studio: XML bem formado, prefixos e variáveis, só atividades da lista, testes em Python (pytest) e o fluxo do XAML simulado sobre a planilha (12 linhas, 0 divergências em relação a `regras.py`). O portal foi testado no Chromium (Playwright). Só a execução no Studio confirma: Use Excel File sem Excel Process Scope, o intervalo `A1:H500` com cabeçalho, `ByField` (inclusive no Write Cell), o valor padrão 0 das variáveis, os seletores no Edge real e a carga do XAML no designer. Os prints do Studio e da execução (marcados PENDENTE) são a evidência dessa execução, a ser feita pelo aluno.
-- O robô cobre só o núcleo da triagem (pular, texto curto, dado pessoal, registrar). Conferências mais finas dos relatos ficam com o moderador ou migram para a validação do backend; os percentuais do assessment (11% e 83%) valem para o processo manual completo, não para as 3 regras do robô.
+- O robô cobre só o núcleo da triagem (texto curto, dado pessoal, registrar). Conferências mais finas dos relatos ficam com o moderador ou migram para a validação do backend; os percentuais do assessment (11% e 83%) valem para o processo manual completo, não para as 2 regras do robô.
 - Por restrição didática (só componentes dados em aula), o robô não usa Try Catch, Retry Scope nem Log Message. Próximo passo de robustez: Retry Scope na abertura da planilha, Try Catch por relato, logs estruturados e conferir se o protocolo veio vazio.
 - Volume, AHT e taxas de exceção e erro são estimativas do piloto; medir com o resumo da execução e recalcular o business case.
 - A heurística de dado pessoal (palavras-chave) não cobre todo texto livre.

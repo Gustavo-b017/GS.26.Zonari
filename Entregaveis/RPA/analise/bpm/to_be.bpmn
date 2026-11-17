@@ -39,20 +39,20 @@
       <incoming>F0</incoming>
       <outgoing>F1</outgoing>
     </task>
-    <task id="cfg" name="Abrir a planilha de relatos">
+    <task id="cfg" name="Limpar portal e abrir a planilha">
       <incoming>F1</incoming>
       <outgoing>F2</outgoing>
     </task>
-    <task id="prox" name="Ler próximo relato sem status">
+    <task id="prox" name="Ler próximo relato">
       <incoming>F2</incoming>
       <incoming>F11</incoming>
       <outgoing>F3</outgoing>
     </task>
-    <task id="val" name="Aplicar as 3 regras de triagem em ordem">
+    <task id="val" name="Aplicar as 2 regras de triagem em ordem">
       <incoming>F3</incoming>
       <outgoing>F4</outgoing>
     </task>
-    <exclusiveGateway id="g1" name="Passou nas 3 regras?" gatewayDirection="Diverging">
+    <exclusiveGateway id="g1" name="Passou nas 2 regras?" gatewayDirection="Diverging">
       <incoming>F4</incoming>
       <outgoing>F5</outgoing>
       <outgoing>F6</outgoing>
