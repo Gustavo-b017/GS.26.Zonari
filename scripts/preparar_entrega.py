@@ -44,14 +44,16 @@ DISCIPLINAS = {
         pede="1 PDF com Lean Canvas, modelo de negócio e links clicáveis (vídeo do pitch, MVP, repositório).",
         checklist=["PDF abre; links do vídeo, do MVP e do repositório clicam", "Vídeo público, com o autor em todos os blocos"]),
     "Maker.Lab": dict(
-        nome="Project-Based Maker Lab", onde=PORTAL, links=["makerworld", "repo"],
-        arquivos=[("relatorio/relatorio.pdf", "Zonari_Maker_Lab.pdf"), ("prototipo_virtual/prototipo_virtual.html", "Zonari_Prototipo_Virtual.html")],
+        nome="Project-Based Maker Lab", onde=PORTAL, links=["makerworld", "proto", "repo"],
+        arquivos=[("relatorio/relatorio.pdf", "Zonari_Maker_Lab.pdf"), ("prototipo_virtual/prototipo_virtual.html", "Zonari_Prototipo_Virtual.html"),
+                  ("fabricacao/maquete/maquete_completa.stl", "maquete_completa.stl")],  # STL: o professor imprime [DECIDIDO 2026-11-17]
         obrigatorios=[("relatorio/relatorio.pdf", "PDF (python gerar.py em Entregaveis/Maker.Lab/relatorio)"),
                       ("prototipo_virtual/prototipo_virtual.html", "protótipo virtual (python prototipo_virtual/gerar.py com o venv do cad, depois do cad/gerar.py)"),
+                      ("fabricacao/maquete/maquete_completa.stl", "STL da maquete (python cad/gerar.py em Entregaveis/Maker.Lab)"),
                       ("campo/makerworld_link.txt", "URL pública do MakerWorld (uma linha com http) em campo/makerworld_link.txt"),
                       ],  # foto da maquete deixou de ser obrigatoria [DECIDIDO 2026-11-17]: o professor imprime; o PDF usa os prints do protótipo virtual
-        pede="1 PDF com links clicáveis (MakerWorld e pasta ou repositório dos arquivos).",
-        checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Prints do protótipo virtual (ou a foto da maquete) aparecem no PDF", "Zonari_Prototipo_Virtual.html abre por duplo clique e mostra a maquete"]),
+        pede="1 PDF com links clicáveis (MakerWorld e pasta ou repositório dos arquivos). O professor imprime a maquete: enviar também maquete_completa.stl.",
+        checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Prints do protótipo virtual (ou a foto da maquete) aparecem no PDF", "Zonari_Prototipo_Virtual.html abre por duplo clique e mostra a maquete", "maquete_completa.stl anexado para o professor imprimir", "Link do protótipo virtual hospedado abre sem login"]),
     "RPA": dict(
         nome="Robotic Process Automation", onde="Abertura da atividade no Teams (canal diferente das demais disciplinas)",
         links=["repo", "video"], zip="RPA_Zonari_RM553076.zip", sem_md=True,
@@ -96,6 +98,8 @@ def _links(raiz: Path, d: dict, fonte: Path) -> dict:
         out["MVP"] = re.search(r"https://\S+\.azurewebsites\.net", (raiz / "README.md").read_text(encoding="utf-8")).group(0)
     if "video" in d["links"]:
         out["Vídeo"] = _url(fonte / "video" / "link.txt") or "(cole a URL do vídeo antes de enviar)"
+    if "proto" in d["links"]:  # fonte única: PROTO_URL do gerar.py do relatório
+        out["Protótipo virtual hospedado (público, sem login)"] = re.search(r'PROTO_URL = "(\S+?)"', (fonte / "relatorio" / "gerar.py").read_text(encoding="utf-8")).group(1)
     if "makerworld" in d["links"]:
         out["MakerWorld"] = _url(fonte / "campo" / "makerworld_link.txt")
     return out
