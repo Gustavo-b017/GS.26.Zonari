@@ -22,3 +22,4 @@ Protótipo virtual colorido da maquete 1:10 [DECIDIDO 2026-11-17: o professor im
 - A tela e a placa são planos colados nas faces `-X` e `+X` dos nós `tela_display` e `placa_rota`; mudar a orientação do modelo no CAD inverte as texturas.
 - Intervalos fora do pico (a folha não traz) são premissa da simulação (maior intervalo); o LED de ~30 s vem de `textos/energia.md` (ESTIMATIVA). Não há firmware.
 - Trocar o HTML sem rodar o passo 2: o arquivo antigo continua com o modelo antigo.
+- Cópia hospedada: `gerar.py` também escreve `app/frontend/public/v/maquete-6ebb00a0/index.html` (rota pública não listada `/v/maquete-6ebb00a0/`; CSP própria em `app/backend/zonari_api/main.py`). Regerou o HTML, commite a cópia junto.

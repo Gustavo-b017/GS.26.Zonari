@@ -11,6 +11,8 @@ import maquete_cores as mc
 import parametros as p
 
 SAIDA = AQUI / "prototipo_virtual.html"
+# Cópia hospedada no app (rota pública não listada; CSP própria em app/backend/zonari_api/main.py). Mudar o slug exige mudar lá também.
+HOSPEDADA = AQUI.parents[2] / "app" / "frontend" / "public" / "v" / "maquete-6ebb00a0" / "index.html"
 
 
 def dados():
@@ -26,6 +28,8 @@ def montar():
         assert chave in html, chave
         html = html.replace(chave, valor.replace("</script", "<\\/script"))
     SAIDA.write_text(html, encoding="utf-8")
+    HOSPEDADA.parent.mkdir(parents=True, exist_ok=True)
+    HOSPEDADA.write_text(html, encoding="utf-8")
     return SAIDA
 
 
