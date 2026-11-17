@@ -12,7 +12,7 @@ Pacote da disciplina de RPA: robô UiPath de triagem de relatos (só componentes
 - `empacotar.py`: `dist/RPA_Zonari_RM553076.zip` (ignorado pelo git); falha sem PDF, link ou prints, salvo `--rascunho`; inclui `robo/` inteiro (com `portal/` e o opcional `robo/evidencias/relatos_aprovados.csv`).
 
 ## O que quebra
-- Mudou número/tabela em `analise/business_case.md` ou `resultado_calculado.md` (ordem das tabelas): conferir os índices `{{tab:...:N}}` em `modelo.md`. Os números citados em texto no `modelo.md` e no `roteiro.md` (11%, 83%, 38/18/3/17, payback) são manuais.
+- Mudou número/tabela em `analise/business_case.md` ou `resultado_calculado.md` (ordem das tabelas): conferir os índices `{{tab:...:N}}` em `modelo.md`. Os números citados em texto no `modelo.md` e no `roteiro.md` (11%, 83%, payback, 12/7/5; os percentuais vêm do assessment e do business case, não das contagens do robô) são manuais.
 - Mudou o robô: atualizar a seção 5 do `modelo.md`, `esperado/` e regerar o PDF.
 - O `Main.xaml` nunca foi aberto no Studio nesta máquina (só simulado): os prints do Studio, do portal e da planilha são evidência do aluno.
 - Sem dado pessoal real em prints, vídeo ou PDF.

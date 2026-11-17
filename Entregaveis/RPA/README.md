@@ -1,6 +1,6 @@
 # RPA: triagem de relatos de moradores (UiPath)
 
-Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech, turma 4ESPR, profa. Cibele Lopes Ribeiro). O robô `ZonariTriagemRelatos` lê relatos de moradores em planilha Excel, valida (If / Else If), registra os válidos no Portal Zonari (página web local, tela de moderação do MVP) pelo Edge e grava status e protocolo de volta na planilha; o portal exporta `relatos_aprovados.csv` no esquema do pipeline de Dados. Só componentes dados em aula; nome/CPF/telefone nunca saem da planilha (LGPD). Dados 100% fictícios.
+Entrega de Robotic Process Automation da Global Solution FIAP 2026 (CitizenTech, turma 4ESPR, profa. Cibele Lopes Ribeiro). O robô `ZonariTriagemRelatos` lê relatos de moradores em planilha Excel, aplica 3 regras simples (If / Else If), registra os válidos no Portal Zonari (página web local, tela de moderação do MVP) pelo Edge e grava status e protocolo de volta na planilha; o portal exporta `relatos_aprovados.csv` no esquema do pipeline de Dados. Só componentes dados em aula; texto com CPF/telefone vai para revisão e não é digitado no portal (LGPD). Dados 100% fictícios.
 
 ## Estrutura
 
@@ -18,8 +18,8 @@ Todos os comandos rodam dentro de `Entregaveis/RPA` (`cd` até a pasta). Depend�
 
 0. Antes de rodar: `python robo/referencia/gerar_dados.py` (limpa a planilha), botão **Limpar base** no portal, xlsx fechado no Excel, extensão UiPath do Edge com acesso a URLs de arquivo.
 1. Abrir `robo/project.json` no UiPath Studio e rodar `Main.xaml` (roteiro em `PASSO-A-PASSO.md`; detalhe técnico em `robo/GUIA_STUDIO.md`).
-2. Conferir o resultado com `robo/referencia/esperado/` (38 lidos, 18 aprovados ZN-0001..0018, 17 revisão, 3 duplicados, 0 falhas). Opcional: salvar o CSV exportado em `robo/evidencias/relatos_aprovados.csv` (entra no zip).
-3. Tirar os prints e salvar em `relatorio/prints/`: `studio_main.png`, `studio_navegador.png` (card Use Browser com Type Into/Click/Get Text), `execucao_portal.png` (portal com relatos e protocolos), `planilha_resultado.png` (colunas J e K preenchidas), `resumo_messagebox.png`, e o `assessment.png` (passo 4). A pasta `relatorio/prints/` já existe (vazia). Print do portal (`execucao_portal.png`) em viewport mobile (F12 do Edge, alternar dispositivo, 390 px de largura); os demais são de desktop. Nome exato, minúsculas e `.png`.
+2. Conferir o resultado com `robo/referencia/esperado/` (12 lidos, 7 aprovados ZN-0001..0007, 5 em revisão). Opcional: salvar o CSV exportado em `robo/evidencias/relatos_aprovados.csv` (entra no zip).
+3. Tirar os prints e salvar em `relatorio/prints/`: `studio_main.png`, `studio_navegador.png` (card Use Browser com Type Into/Click/Get Text), `execucao_portal.png` (portal com relatos e protocolos), `planilha_resultado.png` (colunas G e H preenchidas), `resumo_messagebox.png`, e o `assessment.png` (passo 4). A pasta `relatorio/prints/` já existe (vazia). Print do portal (`execucao_portal.png`) em viewport mobile (F12 do Edge, alternar dispositivo, 390 px de largura); os demais são de desktop. Nome exato, minúsculas e `.png`.
 4. Abrir `analise/assessment/process_assessment_zonari.xlsx` no Excel, conferir com `resultado_calculado.md` e salvar o print do resultado em `relatorio/prints/assessment.png`.
 5. Conferir os `.bpmn` no Bizagi ou bpmn.io e abrir o `onepager.pptx`.
 6. Gravar o vídeo seguindo `video/roteiro.md`, subir e criar `video/link.txt` (só a URL).

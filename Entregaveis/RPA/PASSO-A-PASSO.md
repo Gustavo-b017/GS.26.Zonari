@@ -14,7 +14,7 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 |---|---|---|
 | `robo/project.json` | **Abrir este no Studio** | só abrir |
 | `robo/Main.xaml` | O robô (único workflow) | não |
-| `robo/Data/Input/relatos_recebidos.xlsx` | Planilha de entrada (38 relatos fictícios); o robô escreve nela | resetar antes de rodar |
+| `robo/Data/Input/relatos_recebidos.xlsx` | Planilha de entrada (12 relatos fictícios); o robô escreve nela | resetar antes de rodar |
 | `robo/portal/index.html` | Portal Zonari local (abre no Edge) | não |
 | `robo/referencia/gerar_dados.py` | Reseta a planilha | rodar |
 | `robo/referencia/esperado/` | Resultado esperado (para conferir) | não |
@@ -41,10 +41,10 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 - [ ] Se pedir, **restaurar dependências** (marcar "incluir pré-lançamento"): `UiPath.System.Activities 26.4.0-preview`, `UiPath.Excel.Activities 3.6.0-preview`, `UiPath.UIAutomation.Activities 25.10.32`.
 - [ ] Abrir `Main.xaml`. Conferir que não há atividade com erro (vermelho) e que os alvos do navegador não estão vermelhos.
 - [ ] **PRINT** `studio_main`: visão geral com Sequences recolhidas.
-- [ ] Expandir "Triar relatos" > "Registrar no portal" até aparecer Use Browser com Type Into, Click, Get Text. **PRINT** `studio_navegador`.
+- [ ] Expandir o If / Else If > "Registrar no portal" até aparecer Use Browser com Type Into, Click, Get Text. **PRINT** `studio_navegador`.
 - [ ] **Depurar arquivo > Executar** (Debug File > Run).
-- [ ] O que acontece: Excel abre a planilha; para cada linha o robô aplica as regras. Inválido/duplicado só ganha status na coluna J. Válido: Edge abre o portal, digita 6 campos, clica Registrar, lê o protocolo (coluna K) e grava `APROVADO` (J). No fim clica **Exportar CSV** (baixa `relatos_aprovados.csv` em Downloads) e abre um Message Box.
-- [ ] Esperado: **38 lidos, 18 aprovados (ZN-0001..0018), 17 revisão, 3 duplicados, 0 falhas, 0 pulados.** Conferir com `robo/referencia/esperado/`.
+- [ ] O que acontece: Excel abre a planilha; para cada linha o robô aplica 3 regras (já tem status, texto curto, dado pessoal). Em revisão só ganha status na coluna G. Válido: Edge abre o portal, digita 6 campos, clica Registrar, lê o protocolo (coluna H) e grava `APROVADO` (G). No fim clica **Exportar CSV** (baixa `relatos_aprovados.csv` em Downloads) e abre um Message Box `Aprovados: 7 / Revisao: 5`.
+- [ ] Esperado: **12 lidos, 7 aprovados (ZN-0001..0007), 5 em revisão (texto curto 2, dado pessoal 3).** Conferir com `robo/referencia/esperado/`.
 - [ ] Opcional: copiar o CSV baixado para `robo/evidencias/relatos_aprovados.csv` (entra no zip).
 
 ## Passo 2: prints (salvar em `relatorio/prints/`, minúsculo, `.png`)
@@ -55,8 +55,8 @@ Prazo: **19/11/2026 23h55**, envio pelo **Teams** (atividade de RPA, canal difer
 | `studio_main.png` | `Main.xaml` aberto, Sequences recolhidas | Passo 1, antes de rodar |
 | `studio_navegador.png` | Card Use Browser com Type Into, Click, Get Text | Passo 1, antes de rodar |
 | `execucao_portal.png` | Portal com a tabela de relatos e protocolos `ZN-00NN`. **Viewport mobile** (Edge F12, alternar dispositivo, 390 px) | Fim da execução |
-| `planilha_resultado.png` | Planilha com colunas J (status) e K (protocolo) preenchidas | Fim da execução (abrir o xlsx) |
-| `resumo_messagebox.png` | Message Box com o resumo | Quando aparecer (não clique OK antes) |
+| `planilha_resultado.png` | Planilha com colunas G (status) e H (protocolo) preenchidas | Fim da execução (abrir o xlsx) |
+| `resumo_messagebox.png` | Message Box `Aprovados: 7 / Revisao: 5` | Quando aparecer (não clique OK antes) |
 
 Prints do Studio e do Excel são desktop. Sem dado pessoal real (os dados já são fictícios).
 
@@ -79,10 +79,10 @@ Prints do Studio e do Excel são desktop. Sem dado pessoal real (os dados já s�
 
 ## Se der erro
 
-- **Elemento/seletor não encontrado (alvo vermelho):** abrir o portal no Edge, clicar na atividade (Type Into/Click/Get Text) > **Indicate target on screen** > clicar no campo certo. Repetir nas 9 atividades. Ids: `bairro categoria data latitude longitude texto registrar protocolo exportar`. Título da aba deve ser `Portal Zonari*`.
+- **Elemento/seletor não encontrado (alvo vermelho):** abrir o portal no Edge, clicar na atividade (Type Into/Click/Get Text) > **Indicate target on screen** > clicar no campo certo. Repetir nas 9 atividades (6 Type Into, Click registrar, Get Text protocolo, Click exportar). Ids: `bairro categoria data latitude longitude texto registrar protocolo exportar`. Título da aba deve ser `Portal Zonari*`.
 - **Robô não enxerga o Edge:** extensão UiPath do Edge instalada e com acesso a URLs de arquivo (Passo 0); reiniciar o Edge.
 - **Dependência faltando/versão:** Gerenciar pacotes > incluir pré-lançamento e instalar as 3 versões do Passo 1. Se o Studio for mais antigo que o 26 e recusar, aceitar o upgrade do projeto ou instalar o Studio mais novo.
-- **`Pulados: 38` / nada acontece:** planilha sem reset. Rodar `python robo/referencia/gerar_dados.py`.
-- **Protocolo não começa em ZN-0001 / falhas:** clicar **Limpar base** no portal e rodar de novo.
+- **Message Box `Aprovados: 0 / Revisao: 0` / nada acontece:** planilha sem reset. Rodar `python robo/referencia/gerar_dados.py`.
+- **Protocolo não começa em ZN-0001:** clicar **Limpar base** no portal e rodar de novo.
 - **Excel travado/"arquivo em uso":** fechar o xlsx no Excel e matar `EXCEL.EXE` no Gerenciador de Tarefas.
 - **Não consegue fazer o Main.xaml abrir:** plano B em `robo/GUIA_STUDIO.md` seção 7 (montar à mão).
