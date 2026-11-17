@@ -16,10 +16,10 @@
 | 03 Modelar o original | Modelo do original (2,0) | CAD simplificado ao que importa | 3. Modelo do original em CAD | 10 |
 | 04 Redesenhar | Modelo do redesign (3,0) | Versão melhorada em CAD, lado a lado com o original | 4. Modelo do redesign em CAD, lado a lado | 11 |
 | 05 Fabricar | Peças fabricadas (3,0) | Ao menos 1 peça por laser ou 3D (um processo basta), arquivos e fotos | 5. Peças fabricadas: arquivos; 6. Peças fabricadas: fotos | 15 e 19 |
-| 06 Comparar e publicar | Antes e depois e ODS (2,0) | O que falhava, o que mudou, ganho, ODS | 7. Antes e depois e ODS | 20 |
-| 06 Comparar e publicar | Publicação no MakerWorld (1,5) | Título, descrição, fotos, arquivos, crédito da peça baixada, link no PDF | 8. Publicação no MakerWorld | 21 |
-| Entrega | Organização do PDF (0,5) | Seções do enunciado e links clicáveis | Este mapa, sumário e seção 11 | 26 |
-| Bônus | Peça baixada integrada (+0,5) | Função real no projeto, creditada com link | 8. Publicação no MakerWorld (crédito) | 21 |
+| 06 Comparar e publicar | Antes e depois e ODS (2,0) | O que falhava, o que mudou, ganho, ODS | 7. Antes e depois e ODS | 21 |
+| 06 Comparar e publicar | Publicação no MakerWorld (1,5) | Título, descrição, fotos, arquivos, crédito da peça baixada, link no PDF | 8. Publicação no MakerWorld | 23 |
+| Entrega | Organização do PDF (0,5) | Seções do enunciado e links clicáveis | Este mapa, sumário e seção 11 | 27 |
+| Bônus | Peça baixada integrada (+0,5) | Função real no projeto, creditada com link | 8. Publicação no MakerWorld (crédito) | 23 |
 
 Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, seção 10) e Apêndice C (especificação de fabricação).
 
@@ -205,7 +205,7 @@ Os demais arquivos são **arquivos de fabricação para reprodução, não fabri
 ### 5.1 Procedimento de fabricação
 
 1. **Imprimir** `maquete_completa.stl` em 3D (PETG ou PLA, 0,12 mm, bico 0,4, 2 perímetros), **com suporte**. A peça já vem montada: não há colagem nem pinos.
-2. **Conferir** ícones livres, placa de rota na zona da folha e conjunto superior acima dos ícones; **fotografar** em `campo/prototipo/maquete_completa.jpg` (nomes em `campo/LEIA-ME.md`).
+2. **Conferir** ícones livres, placa de rota na zona da folha e conjunto superior acima dos ícones; **fotografar** em `campo/prototipo/maquete_completa.jpg` (nomes em `campo/LEIA-ME.md`). [DECIDIDO 2026-11-17] A impressão é feita pelo professor para a turma; a foto é opcional e o protótipo virtual (seção 6.1) a substitui no PDF.
 
 Montagem opcional do kit (só para quem reproduzir; não fabricada): teste de encaixe `teste_encaixe_maq`, chapas a laser, colar display, LED/PIR, eletrônica e espelho, encaixar as chapas verticais no chapéu e passar 8 pinos de arame Ø1 mm.
 
@@ -215,7 +215,7 @@ Parâmetros de impressão (e do kit opcional): `fabricacao/maquete/LEIA-ME.txt`.
 
 | Pasta (link) | Arquivos |
 | --- | --- |
-| [maquete/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete) (maquete 1:10: `maquete_completa.stl` é a peça fabricada; o resto é opcional) | chapa_traseira_maq.dxf (18 KB); chapa_traseira_maq.svg (1 KB); chapa_vertical_topo_maq.dxf (17 KB); chapa_vertical_topo_maq.svg (1 KB); chapeu_topo_maq.dxf (18 KB); chapeu_topo_maq.svg (1 KB); display_maq.stl (2 KB); eletronica_maq.stl (11 KB); espelho_maq.stl (15 KB); led_pir_maq.stl (19 KB); LEIA-ME.txt (4 KB); maquete_completa.stl (146 KB); placa_rota_maq.dxf (96 KB); placa_rota_maq.svg (33 KB); teste_encaixe_maq.dxf (17 KB); teste_encaixe_maq.svg (1 KB); totem_maq.stl (13 KB) |
+| [maquete/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete) (maquete 1:10: `maquete_completa.stl` é a peça fabricada; o resto é opcional) | chapa_traseira_maq.dxf (18 KB); chapa_traseira_maq.svg (1 KB); chapa_vertical_topo_maq.dxf (17 KB); chapa_vertical_topo_maq.svg (1 KB); chapeu_topo_maq.dxf (18 KB); chapeu_topo_maq.svg (1 KB); display_maq.stl (2 KB); eletronica_maq.stl (11 KB); espelho_maq.stl (15 KB); led_pir_maq.stl (19 KB); LEIA-ME.txt (4 KB); maquete_completa.stl (146 KB); placa_rota_maq.dxf (96 KB); placa_rota_maq.svg (33 KB); Prints.3D (4 KB); teste_encaixe_maq.dxf (17 KB); teste_encaixe_maq.svg (1 KB); totem_maq.stl (13 KB) |
 | [folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf) | 1 página da maquete |
 | [impressao_3d/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d) (produção em tamanho real, STL, não fabricada) | alojamento_led_pir.stl (19 KB); caixa_display.stl (75 KB); caixa_eletronica.stl (73 KB); moldura_display.stl (60 KB); moldura_espelho.stl (37 KB); suporte_solar_inclinado.stl (23 KB); teste_encaixe.stl (16 KB) |
 | [laser/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser) (produção em tamanho real, DXF e SVG, não fabricada) | chapa_traseira.dxf (18 KB); chapa_traseira.svg (1 KB); chapa_vertical_topo.dxf (17 KB); chapa_vertical_topo.svg (1 KB); chapeu_topo.dxf (19 KB); chapeu_topo.svg (1 KB); espelho_disco.dxf (17 KB); espelho_disco.svg (1 KB); painel_frontal_tela.dxf (47 KB); painel_frontal_tela.svg (15 KB); placa_rota.dxf (95 KB); placa_rota.svg (43 KB); tampa_eletronica.dxf (17 KB); tampa_eletronica.svg (1 KB); teste_encaixe.dxf (18 KB); teste_encaixe.svg (1 KB) |
@@ -261,7 +261,15 @@ Fonte: `fabricacao/maquete/LEIA-ME.txt` (maquete: só `maquete_completa` é fabr
 
 ## 6. Etapa 05: Peças fabricadas, fotos do protótipo
 
-![Foto da maquete 1: a peça fabricada, `maquete_completa` impressa em 3D](../campo/prototipo/maquete_completa.jpg)
+![Maquete 1:10 (peça maquete_completa): foto da peça impressa ou, sem foto, o protótipo virtual (frente com a placa de rota, trás com o display e vista diagonal)](../campo/prototipo/maquete_completa.jpg|../prototipo_virtual/prints/01_frente_placa.png|../prototipo_virtual/prints/02_tras_tela.png|../prototipo_virtual/prints/04_diagonal.png)
+
+### 6.1 Protótipo virtual colorido
+
+[DECIDIDO 2026-11-17] **O professor imprime a maquete para a turma** (o aluno envia só o arquivo `maquete_completa.stl`); por isso o aluno não imprime nem fotografa a peça. Para mostrar o projeto funcionando sem impressão, o CAD gera a mesma maquete 1:10 com as peças separadas e coloridas, e uma página 3D interativa a exibe: **prototipo_virtual/prototipo_virtual.html** (abre por duplo clique, offline, sem servidor; funciona no celular e no computador).
+
+A página gira e dá zoom no modelo, tem atalhos de câmera (frente, trás, topo, diagonal) e uma legenda: cada peça tem sua cor e função, e o toque a isola. Cinza e marrom são a infraestrutura que já existe (totem, base, ícones); as demais cores são as peças novas do redesign. Na frente, a placa de rota traz o texto gravado do CAD; atrás, o display e-ink simula as 4 linhas reais da folha da SPTrans (intervalos da folha, contagem regressiva, "CHEGANDO" no zero, flash de refresh e velocidade 1x/10x/60x). O LED acende por ~30 s ao simular a chegada de alguém (PIR). É simulação: não há firmware. Prints em celular (390 x 844): topo com o chapéu, legenda das peças e uma peça isolada.
+
+![Protótipo virtual: topo (chapéu), legenda das peças e o painel solar isolado](../prototipo_virtual/prints/03_topo_chapeu.png+../prototipo_virtual/prints/05_legenda.png+../prototipo_virtual/prints/06_peca_isolada.png)
 
 ## 7. Etapa 06: Antes e depois e ODS
 
@@ -317,7 +325,7 @@ Link da publicação: LINK PENDENTE
 | --- | --- | --- |
 | Título (até 60 caracteres) | `textos/makerworld.md` | texto pronto para colar |
 | Descrição (PT e EN) | `textos/makerworld.md` | texto pronto para colar |
-| Fotos reais da maquete | `campo/prototipo/` | depende da foto da peça impressa (seção 6) |
+| Fotos reais da maquete | `campo/prototipo/` | foto da peça impressa, se existir, ou o protótipo virtual (seção 6.1) |
 | Arquivos (maquete primeiro, produção depois) | `fabricacao/maquete/` e demais pastas (seção 5.2) | prontos no repositório |
 | Crédito da peça baixada | `textos/makerworld.md` | pendente: autor e licença a verificar no navegador |
 | Link no PDF | `campo/makerworld_link.txt` | pendente até a publicação |
@@ -503,7 +511,9 @@ MONTAGEM DO KIT (opcional, so para quem reproduzir; a peca fabricada ja vem mont
   2) Imprimir o kit e cortar as chapas; colar display, led_pir, eletronica e espelho; encaixar as chapas verticais no chapeu, vestir no totem_maq e passar os pinos.
   3) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a 30 mm da base da maquete (1,50 m real menos o trecho removido).
 
-FOTOS (salvar em campo/prototipo/): maquete_completa.jpg (a peca fabricada, obrigatoria), opcional no_totem.jpg (maquete ao lado da foto do totem).
+FOTOS (salvar em campo/prototipo/, opcionais: o professor imprime a maquete): maquete_completa.jpg (a peca fabricada), no_totem.jpg (maquete ao lado da foto do totem).
+
+PROTOTIPO VIRTUAL [DECIDIDO 2026-11-17]: o professor imprime maquete_completa.stl para a turma (o aluno so envia o arquivo). A mesma maquete, colorida e com simulacao do display, fica em prototipo_virtual/prototipo_virtual.html (abre por duplo clique, offline).
 ```
 
 ### Apêndice C.2: Produção em tamanho real (não fabricada)

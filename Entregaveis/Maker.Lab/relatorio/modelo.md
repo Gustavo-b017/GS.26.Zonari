@@ -92,7 +92,7 @@ Os demais arquivos são **arquivos de fabricação para reprodução, não fabri
 ### 5.1 Procedimento de fabricação
 
 1. **Imprimir** `maquete_completa.stl` em 3D (PETG ou PLA, 0,12 mm, bico 0,4, 2 perímetros), **com suporte**. A peça já vem montada: não há colagem nem pinos.
-2. **Conferir** ícones livres, placa de rota na zona da folha e conjunto superior acima dos ícones; **fotografar** em `campo/prototipo/maquete_completa.jpg` (nomes em `campo/LEIA-ME.md`).
+2. **Conferir** ícones livres, placa de rota na zona da folha e conjunto superior acima dos ícones; **fotografar** em `campo/prototipo/maquete_completa.jpg` (nomes em `campo/LEIA-ME.md`). [DECIDIDO 2026-11-17] A impressão é feita pelo professor para a turma; a foto é opcional e o protótipo virtual (seção 6.1) a substitui no PDF.
 
 Montagem opcional do kit (só para quem reproduzir; não fabricada): teste de encaixe `teste_encaixe_maq`, chapas a laser, colar display, LED/PIR, eletrônica e espelho, encaixar as chapas verticais no chapéu e passar 8 pinos de arame Ø1 mm.
 
@@ -116,7 +116,15 @@ Fonte: `fabricacao/maquete/LEIA-ME.txt` (maquete: só `maquete_completa` é fabr
 
 ## 6. Etapa 05: Peças fabricadas, fotos do protótipo
 
-![Foto da maquete 1: a peça fabricada, `maquete_completa` impressa em 3D](../campo/prototipo/maquete_completa.jpg)
+![Maquete 1:10 (peça maquete_completa): foto da peça impressa ou, sem foto, o protótipo virtual (frente com a placa de rota, trás com o display e vista diagonal)](../campo/prototipo/maquete_completa.jpg|../prototipo_virtual/prints/01_frente_placa.png|../prototipo_virtual/prints/02_tras_tela.png|../prototipo_virtual/prints/04_diagonal.png)
+
+### 6.1 Protótipo virtual colorido
+
+[DECIDIDO 2026-11-17] **O professor imprime a maquete para a turma** (o aluno envia só o arquivo `maquete_completa.stl`); por isso o aluno não imprime nem fotografa a peça. Para mostrar o projeto funcionando sem impressão, o CAD gera a mesma maquete 1:10 com as peças separadas e coloridas, e uma página 3D interativa a exibe: **prototipo_virtual/prototipo_virtual.html** (abre por duplo clique, offline, sem servidor; funciona no celular e no computador).
+
+A página gira e dá zoom no modelo, tem atalhos de câmera (frente, trás, topo, diagonal) e uma legenda: cada peça tem sua cor e função, e o toque a isola. Cinza e marrom são a infraestrutura que já existe (totem, base, ícones); as demais cores são as peças novas do redesign. Na frente, a placa de rota traz o texto gravado do CAD; atrás, o display e-ink simula as 4 linhas reais da folha da SPTrans (intervalos da folha, contagem regressiva, "CHEGANDO" no zero, flash de refresh e velocidade 1x/10x/60x). O LED acende por ~30 s ao simular a chegada de alguém (PIR). É simulação: não há firmware. Prints em celular (390 x 844): topo com o chapéu, legenda das peças e uma peça isolada.
+
+![Protótipo virtual: topo (chapéu), legenda das peças e o painel solar isolado](../prototipo_virtual/prints/03_topo_chapeu.png+../prototipo_virtual/prints/05_legenda.png+../prototipo_virtual/prints/06_peca_isolada.png)
 
 ## 7. Etapa 06: Antes e depois e ODS
 
@@ -130,7 +138,7 @@ Link da publicação: {{makerworld_link}}
 | --- | --- | --- |
 | Título (até 60 caracteres) | `textos/makerworld.md` | texto pronto para colar |
 | Descrição (PT e EN) | `textos/makerworld.md` | texto pronto para colar |
-| Fotos reais da maquete | `campo/prototipo/` | depende da foto da peça impressa (seção 6) |
+| Fotos reais da maquete | `campo/prototipo/` | foto da peça impressa, se existir, ou o protótipo virtual (seção 6.1) |
 | Arquivos (maquete primeiro, produção depois) | `fabricacao/maquete/` e demais pastas (seção 5.2) | prontos no repositório |
 | Crédito da peça baixada | `textos/makerworld.md` | pendente: autor e licença a verificar no navegador |
 | Link no PDF | `campo/makerworld_link.txt` | pendente até a publicação |

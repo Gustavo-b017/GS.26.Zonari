@@ -1,7 +1,8 @@
 """Gera relatorio.md (modelo.md + textos/ + fotos) e relatorio.pdf (fpdf2), no padrão de Dados e Visão.
 Uso, dentro de Entregaveis/Maker.Lab/relatorio:  python gerar.py
 Diretivas do modelo.md: `@incluir textos/x.md` (texto, sem o título), `@codigo caminho`, `@prancha laser|3d`,
-`@arquivos` (lista de fabricacao/ com link). Imagem ausente vira quadro "FOTO PENDENTE"."""
+`@arquivos` (lista de fabricacao/ com link). Imagem ausente vira quadro "FOTO PENDENTE".
+Imagem `a|b|c`: a se existir, senão b e c lado a lado; `a+b+c`: sempre lado a lado."""
 import os
 import math
 import re
@@ -130,9 +131,14 @@ def pendente(pdf, descricao):
 
 
 def imagem(pdf, legenda, caminho):
-    arq = (AQUI / caminho).resolve()
+    """`a.jpg|b.png|c.png`: usa a.jpg se existir; senao mostra as demais lado a lado (prints do prototipo virtual); nenhuma existe -> FOTO PENDENTE."""
+    if "+" in caminho:   # a+b+c: sempre lado a lado
+        return linha_de_imagens(pdf, legenda, [(AQUI / c).resolve() for c in caminho.split("+")])
+    primeiro, *alternativas = caminho.split("|")
+    arq = (AQUI / primeiro).resolve()
     if not arq.is_file():
-        return pendente(pdf, legenda)
+        alt = [a for a in ((AQUI / c).resolve() for c in alternativas) if a.is_file()]
+        return linha_de_imagens(pdf, legenda, alt) if alt else pendente(pdf, legenda)
     w0, h0 = Image.open(arq).size
     w = min(pdf.epw, H_MAX * w0 / h0)
     h = w * h0 / w0
@@ -143,6 +149,21 @@ def imagem(pdf, legenda, caminho):
         else:
             pdf.add_page()
     pdf.image(str(arq), x=pdf.l_margin + (pdf.epw - w) / 2, w=w)
+    pdf.set_font("A", "I", 8)
+    pdf.multi_cell(0, 4, legenda, new_x="LMARGIN", new_y="NEXT"); pdf.ln(2)
+
+
+def linha_de_imagens(pdf, legenda, arqs, gap=3):
+    """Imagens lado a lado, mesma altura, ocupando a largura util."""
+    tam = [Image.open(a).size for a in arqs]
+    h = (pdf.epw - gap * (len(arqs) - 1)) / sum(w / hh for w, hh in tam)
+    if pdf.will_page_break(h + 12):
+        pdf.add_page()
+    x, y = pdf.l_margin, pdf.get_y()
+    for a, (w0, h0) in zip(arqs, tam):
+        w = h * w0 / h0
+        pdf.image(str(a), x=x, y=y, w=w); x += w + gap
+    pdf.set_y(y + h + 1)
     pdf.set_font("A", "I", 8)
     pdf.multi_cell(0, 4, legenda, new_x="LMARGIN", new_y="NEXT"); pdf.ln(2)
 
