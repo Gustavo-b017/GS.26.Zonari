@@ -15,6 +15,6 @@ Python com openpyxl, python-pptx e matplotlib. `python assessment/preencher.py`,
 - Resposta do assessment diferente do texto exato de uma opção do Scorecard dá #N/A (o script aborta antes).
 - Volume e frequência devem estar no mesmo período (80 relatos por dia com "Diariamente").
 - O nome `Stability` do modelo aponta para E10 (vazia): a facilidade do Excel ignora a estabilidade; o MD registra os dois valores.
-- Mudou o fluxo do robô: ajustar `bpm/modelos.py` (To-Be), rodar `desenhar.py`, e conferir etapas/decisões/aplicativos do assessment (hoje: 10-15 etapas, decisões simples, 2-3 apps = Excel + navegador). Try Catch/Retry Scope/Log não são usados (restrição didática); textos do business case que os citam estão em `business_case/gerar.py`.
+- Mudou o fluxo do robô: ajustar `bpm/modelos.py` (To-Be, hoje 3 regras), rodar `desenhar.py`. O assessment descreve o processo manual (10-15 etapas, decisões simples, 2-3 apps = Excel + navegador) e não depende das contagens do robô: 11% e 83% não mudam com ele. Try Catch/Retry Scope/Log não são usados (restrição didática); textos do business case que os citam estão em `business_case/gerar.py`.
 - Mudou premissa de volume/custo: editar `P` em `gerar.py` (e E14/E15 em `preencher.py`) e regerar os três.
 - Esquema do CSV de saída vem do pipeline de Dados (`Entregaveis/Dados`); alterá-lo exige ajustar robô e diagramas.

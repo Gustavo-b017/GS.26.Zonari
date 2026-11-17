@@ -6,14 +6,14 @@ aplicados a dois processos do Zonari. Assessment da triagem em `assessment/resul
 ## 1. Os dois candidatos
 | | Triagem de relatos de moradores | Download dos BOs da SSP-SP |
 |---|---|---|
-| O que é | Validar, deduplicar e separar relatos de planilha e registrar os válidos no Portal Zonari (tela de moderação do MVP) antes de alimentar o pipeline | Baixar as planilhas públicas de ocorrências da SSP-SP |
+| O que é | Validar e separar relatos de planilha e registrar os válidos no Portal Zonari (tela de moderação do MVP) antes de alimentar o pipeline | Baixar as planilhas públicas de ocorrências da SSP-SP |
 | Quem faz hoje | Moderador voluntário, à mão | Código Python/HTTP no pipeline de Dados (`Entregaveis/Dados/zonari_dados/extrair*`) |
 | Interface disponível | Planilha Excel e interface web (Portal Zonari) operada pela tela; sem API própria, o MVP ainda não tem backend de relatos | URL de download estável, acesso HTTP direto |
 
 ## 2. Matriz de critérios
 | Critério (fonte) | Triagem de relatos | Download SSP-SP |
 |---|---|---|
-| Baseado em regras (eliminatória) | Sim: bairro/categoria válidos, caixa de SP, tamanho, indício de dado pessoal (cpf, telefone, whats) e palavras de alerta; o que for ambíguo vai à revisão humana | Sim, mas trivial (baixar arquivo) |
+| Baseado em regras (eliminatória) | Sim: tamanho mínimo do texto e indício de dado pessoal (cpf, telefone, whats); o que for ambíguo vai à revisão humana | Sim, mas trivial (baixar arquivo) |
 | Entrada digital e estruturada (eliminatória) | Digital e estruturada (campos fixos; só o texto é livre) | Digital e estruturada |
 | Estabilidade em 6 meses (adiamento) | Muito pequena no processo, nenhuma nos aplicativos (planilha/CSV) | Estável, mas a SSP pode mudar layout/URL |
 | Estrutura de dados (peso 40%) | 80% ou mais estruturado: 0 | Estruturado |
@@ -36,16 +36,16 @@ O processo passa nos filtros técnicos, mas falha no que o material pede para co
 
 **Triagem de relatos: RPA é adequado hoje.** Regras claras, dado estruturado, alto volume, trabalho humano repetitivo e, principalmente,
 nenhuma API: o portal ainda não expõe API e os relatos chegam em planilha. O robô entra exatamente nessa lacuna (Use Browser: Type Into, Click, Get Text no portal) e deixa o julgamento
-(o que é ambíguo, o que pode ofender o tom "atenção") com o moderador, nos relatos marcados `REVISAO`/`DUPLICADO`.
+(o que é ambíguo, o que pode ofender o tom "atenção") com o moderador, nos relatos marcados `REVISAO`.
 
 ## 4. Avaliação crítica: RPA é solução tática
 - O portal é do próprio projeto: o robô digita numa tela que o próprio autor controla, o que é um sinal de que RPA é solução tática. Quando o
-  MVP tiver backend, a validação nativa no cadastro (schema, bairro/categoria/coordenada, dado pessoal, deduplicação por consulta ao
-  banco, rejeição imediata com mensagem ao morador) substitui o robô, que passa a ser custo sem benefício e deve ser desligado.
+  MVP tiver backend, a validação nativa no cadastro (schema, checagem dos campos, dado pessoal, rejeição imediata com
+  mensagem ao morador) substitui o robô, que passa a ser custo sem benefício e deve ser desligado.
 - Justificam o RPA agora: prazo (entrega acadêmica), ausência de backend de relatos, e custo zero no piloto (UiPath Community).
   Com licença comercial, o payback é de cerca de 10 meses e o retorno do 1º ano é pequeno (ver business case): não é decisão óbvia.
 - Pontos de atenção do robô: acoplado ao layout da planilha (muda coluna, quebra) e aos `id` dos elementos do portal (seletores), a heurística de dado pessoal
-  não cobre todo texto livre (por isso a revisão humana), as palavras de alerta exigem manutenção de lista, e Try Catch/Retry Scope
+  não cobre todo texto livre (por isso a revisão humana), e Try Catch/Retry Scope
   não foram usados por restrição didática (só componentes dados em aula).
 - Reaproveitamento: as regras do robô (validações, esquema `relato_id,bairro,latitude,longitude,categoria,data,texto,confirmacoes`)
   são a especificação das validações do backend futuro; nada se perde na migração.

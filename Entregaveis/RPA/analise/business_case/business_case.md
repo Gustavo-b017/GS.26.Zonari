@@ -13,8 +13,8 @@ de trabalho repetitivo, com erro humano (5%) e risco LGPD quando um CPF escapa p
 - Tempo: 83% do trabalho sai do moderador (1.151 h/ano liberadas, 96 h/mês); ele só revisa a fila de exceções.
 - LGPD: nome, CPF e telefone nunca saem da planilha (o robô só digita 6 campos não pessoais) e texto com indício de dado pessoal vai à revisão, sempre pela mesma regra.
 - Tempo de publicação: a triagem roda todo dia no mesmo horário, sem depender da disponibilidade do voluntário.
-- Padronização: mesmas regras (bairro, categoria, caixa geográfica de SP, tamanho do texto, palavras de alerta) para todo relato.
-- Rastreabilidade: status e protocolo `ZN-NNNN` gravados por relato na própria planilha e resumo em Message Box por execução; duplicados são marcados `DUPLICADO` e não enviados.
+- Padronização: mesmas regras (tamanho do texto, dado pessoal) para todo relato.
+- Rastreabilidade: status e protocolo `ZN-NNNN` gravados por relato na própria planilha e resumo em Message Box por execução; relatos em revisão são marcados `REVISAO` e não enviados.
 
 ## 3. Sistemas, FTE, frequência e tempo
 | Item | Valor |
@@ -84,9 +84,8 @@ Volume do piloto: 1.733/mês (80/dia). Com licença comercial a folga é pequena
 | Risco | Mitigação |
 |---|---|
 | Baixo volume deixa o retorno marginal com licença comercial | Usar Community no piloto; revisar no ponto de virada; diluir em portfólio |
-| Mudança no formato do formulário/planilha quebra o robô | Validar antes de digitar; conferir o protocolo devolvido pelo portal (`FALHA NO ENVIO` é refeito na execução seguinte); `Try Catch` não usado por restrição didática |
+| Mudança no formato do formulário/planilha quebra o robô | Validar antes de digitar; reindicar os alvos do portal; `Try Catch` não usado por restrição didática |
 | Mascaramento deixa passar dado pessoal em texto livre | Palavras-chave (cpf, telefone, whats) no texto + fila de revisão humana + teste com amostras sintéticas |
-| Falso positivo/negativo nas palavras de alerta | Lista versionada; relato duvidoso vai para revisão, nunca é descartado em silêncio |
 | Volume real diferente do estimado | Medir com o resumo da execução e a coluna de status e recalcular este documento |
 | Robô vira dívida quando o app tiver backend próprio | Tratar como solução tática; migrar a validação para o backend (ver diagnóstico) |
 

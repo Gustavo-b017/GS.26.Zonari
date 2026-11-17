@@ -39,7 +39,7 @@
       <incoming>F0</incoming>
       <outgoing>F1</outgoing>
     </task>
-    <task id="cfg" name="Abrir planilha e montar listas de bairros e categorias">
+    <task id="cfg" name="Abrir a planilha de relatos">
       <incoming>F1</incoming>
       <outgoing>F2</outgoing>
     </task>
@@ -48,11 +48,11 @@
       <incoming>F11</incoming>
       <outgoing>F3</outgoing>
     </task>
-    <task id="val" name="Aplicar as 7 regras de triagem em ordem">
+    <task id="val" name="Aplicar as 3 regras de triagem em ordem">
       <incoming>F3</incoming>
       <outgoing>F4</outgoing>
     </task>
-    <exclusiveGateway id="g1" name="Passou nas 7 regras?" gatewayDirection="Diverging">
+    <exclusiveGateway id="g1" name="Passou nas 3 regras?" gatewayDirection="Diverging">
       <incoming>F4</incoming>
       <outgoing>F5</outgoing>
       <outgoing>F6</outgoing>
@@ -65,11 +65,11 @@
       <incoming>F7</incoming>
       <outgoing>F8</outgoing>
     </task>
-    <task id="grav" name="Ler protocolo e gravar status (APROVADO ou FALHA)">
+    <task id="grav" name="Ler protocolo e gravar status APROVADO">
       <incoming>F8</incoming>
       <outgoing>F9</outgoing>
     </task>
-    <task id="rej" name="Gravar status REVISAO ou DUPLICADO na planilha">
+    <task id="rej" name="Gravar status REVISAO na planilha">
       <incoming>F6</incoming>
       <outgoing>F10</outgoing>
     </task>
@@ -91,7 +91,7 @@
       <incoming>F14</incoming>
       <outgoing>F15</outgoing>
     </task>
-    <task id="mrev" name="Revisar relatos com status REVISAO ou DUPLICADO">
+    <task id="mrev" name="Revisar relatos com status REVISAO">
       <incoming>F15</incoming>
       <outgoing>F16</outgoing>
     </task>
