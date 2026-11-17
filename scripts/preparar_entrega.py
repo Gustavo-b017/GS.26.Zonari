@@ -51,7 +51,12 @@ DISCIPLINAS = {
                       ("prototipo_virtual/prototipo_virtual.html", "protótipo virtual (python prototipo_virtual/gerar.py com o venv do cad, depois do cad/gerar.py)"),
                       ("fabricacao/maquete/maquete_completa.stl", "STL da maquete (python cad/gerar.py em Entregaveis/Maker.Lab)"),
                       ("campo/makerworld_link.txt", "URL pública do MakerWorld (uma linha com http) em campo/makerworld_link.txt"),
-                      ],  # foto da maquete deixou de ser obrigatoria [DECIDIDO 2026-11-17]: o professor imprime; o PDF usa os prints do protótipo virtual
+                      ],
+        dicas={"campo/makerworld_link.txt": [
+            "Subir no MakerWorld: `Entregaveis/Maker.Lab/fabricacao/maquete/maquete_completa.stl` + os prints de `Entregaveis/Maker.Lab/prototipo_virtual/prints/`.",
+            "Texto pronto para colar: `Entregaveis/Maker.Lab/textos/makerworld.md`.",
+            "Depois de publicar, gravar a URL (uma linha, http) em `Entregaveis/Maker.Lab/campo/makerworld_link.txt`.",
+            "Atenção: a publicação pode passar por aprovação do MakerWorld; o enunciado manda criar a conta cedo."]},  # foto da maquete deixou de ser obrigatoria [DECIDIDO 2026-11-17]: o professor imprime; o PDF usa os prints do protótipo virtual
         pede="1 PDF nas seções 5.1-5.5 com links clicáveis (MakerWorld, repositório). Arquivos de fabricação publicados no MakerWorld e também enviados pelo Teams; o professor imprime a maquete (maquete_completa.stl). Fonte: docs/oficial/Atividade Cidade Remodelada - Macker.docx.",
         checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Prints do protótipo virtual (ou a foto da maquete) aparecem no PDF", "Zonari_Prototipo_Virtual.html abre por duplo clique e mostra a maquete", "maquete_completa.stl anexado para o professor imprimir", "Link do protótipo virtual hospedado abre sem login",
                    "maquete_completa.stl publicado no MakerWorld e enviado pelo Teams", "Links públicos durante a correção (até 1 semana após 19/11): MakerWorld, protótipo hospedado e repositório", "Repositório público com os arquivos de laser/impressão"]),
@@ -102,11 +107,11 @@ def _links(raiz: Path, d: dict, fonte: Path) -> dict:
     if "proto" in d["links"]:  # fonte única: PROTO_URL do gerar.py do relatório
         out["Protótipo virtual hospedado (público, sem login)"] = re.search(r'PROTO_URL = "(\S+?)"', (fonte / "relatorio" / "gerar.py").read_text(encoding="utf-8")).group(1)
     if "makerworld" in d["links"]:
-        out["MakerWorld"] = _url(fonte / "campo" / "makerworld_link.txt")
+        out["MakerWorld"] = _url(fonte / "campo" / "makerworld_link.txt") or "(cole a URL do MakerWorld antes de enviar)"
     return out
 
 
-def preparar(disc: str, raiz: Path = RAIZ) -> Path:
+def preparar(disc: str, raiz: Path = RAIZ, parcial: bool = False) -> Path:
     if disc not in DISCIPLINAS:
         raise Recusa(f"disciplina desconhecida '{disc}'. Use: {', '.join(DISCIPLINAS)}")
     d = DISCIPLINAS[disc]
@@ -115,30 +120,35 @@ def preparar(disc: str, raiz: Path = RAIZ) -> Path:
         raise Recusa(f"{disc} já está em Entregue/; só o dono move de lá")
     if d.get("bloqueio"):
         raise Recusa(f"{disc} não pode ser empacotada: {d['bloqueio']}")
-    faltas = []
+    faltas, blocos = [], []
     for p, msg in d.get("obrigatorios", []):
         ok = _url(fonte / p) if p.endswith(".txt") else (fonte / p).exists()
         if not ok:
             faltas.append(msg)
+            blocos.append(f"- {msg}" + "".join(f"\n  - {x}" for x in d.get("dicas", {}).get(p, [])))
     zip_origem = None
     if d.get("zip"):  # RPA: o empacotador da disciplina valida PDF, vídeo e prints
         r = subprocess.run([sys.executable, str(fonte / "empacotar.py")], capture_output=True, text=True, cwd=fonte) \
             if (fonte / "empacotar.py").exists() else None
         if r is None or r.returncode:
             faltas.append((r.stdout.strip() or r.stderr.strip()) if r else "Entregaveis/RPA/empacotar.py ausente")
+            blocos.append(f"- {faltas[-1]}")
         zip_origem = fonte / "dist" / d["zip"]
-    if faltas:
+    if faltas and not parcial:
         raise Recusa(f"{disc} não pode ser empacotada, falta:\n  - " + "\n  - ".join(faltas))
     links = _links(raiz, d, fonte)
     if destino.exists():
         shutil.rmtree(destino)
     destino.mkdir(parents=True)
     enviar = [(fonte / o, n) for o, n in d.get("arquivos", [])] + ([(zip_origem, d["zip"])] if zip_origem else [])
+    enviar = [(s, n) for s, n in enviar if not parcial or s.exists()]  # parcial: o que falta vai no bloco FALTA
     for src, nome in enviar:
         shutil.copy2(src, destino / nome)
     if d.get("sem_md"):  # professora não recebe .md: pasta só com o que vai/serve à conferência
         return destino
-    linhas = [f"# Entrega: {d['nome']}", "",
+    falta = ["> # FALTA ANTES DE ENVIAR", ">", *(f"> {l}" for b in blocos for l in b.splitlines()), ">",
+             f"> Depois de resolver, rode de novo sem --parcial: `python scripts/preparar_entrega.py {disc}`", ""] if faltas else []
+    linhas = [*falta, f"# Entrega: {d['nome']}", "",
               f"Gerado por `python scripts/preparar_entrega.py {disc}`. Não edite à mão: rode de novo.", "",
               "## O que enviar", *(f"- `{n}`" for _, n in enviar), *([] if enviar else ["- Nenhum arquivo: só os links abaixo"]), "", f"O enunciado pede: {d['pede']}", "",
               f"## Onde\n{d['onde']}", f"\n## Prazo\n{d.get('prazo', PRAZO)}", "",
@@ -151,9 +161,10 @@ def preparar(disc: str, raiz: Path = RAIZ) -> Path:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("uso: python scripts/preparar_entrega.py <Disciplina>  (" + ", ".join(DISCIPLINAS) + ")")
+    args = [a for a in sys.argv[1:] if a != "--parcial"]
+    if len(args) != 1:
+        sys.exit("uso: python scripts/preparar_entrega.py <Disciplina> [--parcial]  (" + ", ".join(DISCIPLINAS) + ")")
     try:
-        print(f"Pacote em {preparar(sys.argv[1]).relative_to(RAIZ).as_posix()}")
+        print(f"Pacote em {preparar(args[0], parcial='--parcial' in sys.argv).relative_to(RAIZ).as_posix()}")
     except Recusa as e:
         sys.exit(f"RECUSADO: {e}")
