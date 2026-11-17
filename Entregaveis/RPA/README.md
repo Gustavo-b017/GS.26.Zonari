@@ -33,4 +33,4 @@ Pontuação: documentação 3, vídeo 3, automação 8.
 - Enviar: `RPA_Zonari_RM553076.zip` (PDF + `robo/` com `.xaml` + `analise/` + prints + `link_video.txt`), gerado por `python empacotar.py` aqui dentro.
 - Onde: abertura da atividade no **Teams** (não é o portal das outras disciplinas). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
 - Pacote: `python scripts/preparar_entrega.py RPA` (na raiz do repo) monta o pacote em `Pre.Entrega/RPA/` e recusa se faltar artefato. Ele usa o `empacotar.py` e copia o zip.
-- Pendências: vídeo narrado + `video/link.txt`, depois regerar o PDF, empacotar e enviar no Teams até 19/11 às 23h55. Faltam também os prints `assessment.png` e `planilha_resultado.png`.
+- Pendências: enviar o zip no Teams até 19/11 às 23h55.

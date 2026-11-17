@@ -16,7 +16,9 @@ Resultado calculado (mesmas fórmulas do Excel, conferidas em Python):
 
 {{tab:assessment/resultado_calculado.md:2}}
 
-![Resultado da planilha de assessment (print do Excel)](prints/assessment.png)
+![Resultado da planilha de assessment (print do Excel): Low Effort, High Benefit, 1.151 horas/ano liberadas e 83% de redução de erros](prints/assessment.png)
+
+![Assessment: respostas do processo (print do Excel)](prints/assessment_2.png)
 
 Leitura: baixo esforço de implementação (11%) e alto benefício (83%), com 0,67 FTE e cerca de 1.151 h/ano liberadas. Observação: o nome definido `Stability` do modelo aponta para uma célula vazia, então o Excel ignora a estabilidade; contando-a, a facilidade vai a 13%, na mesma faixa Low Effort. O modelo foi mantido intacto.
 
@@ -153,35 +155,39 @@ Riscos principais: baixo volume (usar Community, revisar no ponto de virada), mu
 
 Prints da execução no UiPath Studio e no Portal Zonari, na ordem em que o robô trabalha: limpar o portal, ler a planilha, triar, registrar, exportar e resumir. Nos prints do Studio, a barra de status inferior foi recortada para não mostrar a conta do aluno.
 
-![Etapa 1 de 15. Abre o portal no Edge (Use Browser - Edge (limpar portal)) e clica em Limpar base, para começar sem relatos antigos. Embaixo, as variáveis intAprovados e intRevisao, ambas Int32 com valor padrão 0.](prints/etapa_01_limpar_portal.png)
+![Etapa 1 de 17. Abre o portal no Edge (Use Browser - Edge (limpar portal)) e clica em Limpar base, para começar sem relatos antigos. Embaixo, as variáveis intAprovados e intRevisao, ambas Int32 com valor padrão 0.](prints/etapa_01_limpar_portal.png)
 
-![Etapa 2 de 15. Abre a planilha relatos_recebidos.xlsx (Use Excel File) e percorre cada linha da aba Respostas, de A1 a H50 (For Each Excel Row - Respostas). Lê o texto do relato e começa a Triagem (If / Else If) com a condição strTexto.Length < 15.](prints/studio_main.png)
+![Etapa 2 de 17. Abre a planilha relatos_recebidos.xlsx (Use Excel File) e percorre cada linha da aba Respostas, de A1 a H50 (For Each Excel Row - Respostas). Lê o texto do relato e começa a Triagem (If / Else If) com a condição strTexto.Length < 15.](prints/studio_main.png)
 
-![Etapa 3 de 15. Primeira regra da triagem: texto com menos de 15 caracteres. O robô define o status da linha, soma um em revisão e grava o status na coluna G (Write Cell - status).](prints/etapa_03_triagem_texto_curto.png)
+![Etapa 3 de 17. Primeira regra da triagem: texto com menos de 15 caracteres. O robô define o status da linha, soma um em revisão e grava o status na coluna G (Write Cell - status).](prints/etapa_03_triagem_texto_curto.png)
 
-![Etapa 4 de 15. Segunda regra (Else If): o texto cita cpf, telefone, whats ou onze nove. Também marca revisão, soma um em revisão e grava o status na coluna G. Abaixo começa o ramo Registrar no portal.](prints/etapa_04_triagem_dado_pessoal.png)
+![Etapa 4 de 17. Segunda regra (Else If): o texto cita cpf, telefone, whats ou onze nove. Também marca revisão, soma um em revisão e grava o status na coluna G. Abaixo começa o ramo Registrar no portal.](prints/etapa_04_triagem_dado_pessoal.png)
 
-![Etapa 5 de 15. Ramo Registrar no portal: abre o portal (Use Browser - Edge (Portal Zonari)) e digita o bairro da linha em Type Into 'Bairro' (CurrentRow.ByField("bairro").AsText).](prints/studio_navegador.png)
+![Etapa 5 de 17. Ramo Registrar no portal: abre o portal (Use Browser - Edge (Portal Zonari)) e digita o bairro da linha em Type Into 'Bairro' (CurrentRow.ByField("bairro").AsText).](prints/studio_navegador.png)
 
-![Etapa 6 de 15. Continua o preenchimento do formulário: Type Into 'Categoria' com o campo categoria da linha, seguido do início de Type Into 'Data'.](prints/etapa_06_type_into_categoria.png)
+![Etapa 6 de 17. Continua o preenchimento do formulário: Type Into 'Categoria' com o campo categoria da linha, seguido do início de Type Into 'Data'.](prints/etapa_06_type_into_categoria.png)
 
-![Etapa 7 de 15. Type Into 'Data' com o campo data da linha e Type Into 'Latitude' com o campo latitude.](prints/etapa_07_type_into_data_latitude.png)
+![Etapa 7 de 17. Type Into 'Data' com o campo data da linha e Type Into 'Latitude' com o campo latitude.](prints/etapa_07_type_into_data_latitude.png)
 
-![Etapa 8 de 15. Type Into 'Longitude' com o campo longitude da linha, seguido do início de Type Into 'Relato'.](prints/etapa_08_type_into_longitude_relato.png)
+![Etapa 8 de 17. Type Into 'Longitude' com o campo longitude da linha, seguido do início de Type Into 'Relato'.](prints/etapa_08_type_into_longitude_relato.png)
 
-![Etapa 9 de 15. Type Into 'Relato' digita o texto do relato (strTexto) e Click 'Registrar' envia o formulário ao portal.](prints/etapa_09_relato_e_registrar.png)
+![Etapa 9 de 17. Type Into 'Relato' digita o texto do relato (strTexto) e Click 'Registrar' envia o formulário ao portal.](prints/etapa_09_relato_e_registrar.png)
 
-![Etapa 10 de 15. Get Text 'Protocolo' lê o protocolo gerado pelo portal. Depois, o robô define o status da linha, soma um em aprovado e começa a gravar na planilha (Write Cell - status, coluna G).](prints/etapa_10_get_text_protocolo.png)
+![Etapa 10 de 17. Get Text 'Protocolo' lê o protocolo gerado pelo portal. Depois, o robô define o status da linha, soma um em aprovado e começa a gravar na planilha (Write Cell - status, coluna G).](prints/etapa_10_get_text_protocolo.png)
 
-![Etapa 11 de 15. Fim do ciclo da linha: grava o status na coluna G (strStatus) e o protocolo na coluna H (Write Cell - protocolo, strProtocolo). Em seguida o laço passa para a próxima linha.](prints/etapa_11_write_cell_status_protocolo.png)
+![Etapa 11 de 17. Fim do ciclo da linha: grava o status na coluna G (strStatus) e o protocolo na coluna H (Write Cell - protocolo, strProtocolo). Em seguida o laço passa para a próxima linha.](prints/etapa_11_write_cell_status_protocolo.png)
 
-![Etapa 12 de 15. Depois do laço, abre o portal de novo (Use Browser - Edge (exportar)) e clica em Exportar, que baixa o CSV dos relatos aprovados.](prints/etapa_12_exportar_csv.png)
+![Etapa 12 de 17. Depois do laço, abre o portal de novo (Use Browser - Edge (exportar)) e clica em Exportar, que baixa o CSV dos relatos aprovados.](prints/etapa_12_exportar_csv.png)
 
-![Etapa 13 de 15. Atividade final, Message Box - resumo, com o texto "Aprovados: " & intAprovados.ToString & ... (os dois contadores).](prints/etapa_13_message_box_resumo.png)
+![Etapa 13 de 17. CSV relatos_aprovados.csv exportado pelo portal, aberto no VS Code: 7 relatos (ZN-0001 a ZN-0007), no esquema do pipeline de Dados.](prints/csv_exportado.png)
 
-![Etapa 14 de 15. Resultado no portal: Relatos registrados (7), com protocolos ZN-0001 a ZN-0007, bairro, categoria, data, latitude, longitude e relato, e os botões Exportar CSV e Limpar base.](prints/execucao_portal.png)
+![Etapa 14 de 17. Atividade final, Message Box - resumo, com o texto "Aprovados: " & intAprovados.ToString & ... (os dois contadores).](prints/etapa_13_message_box_resumo.png)
 
-![Etapa 15 de 15. Fim da execução: o Message Box mostra Aprovados: 7 / Revisao: 5. O portal já está com o formulário limpo e o último protocolo é ZN-0007.](prints/resumo_messagebox.png)
+![Etapa 15 de 17. Resultado no portal: Relatos registrados (7), com protocolos ZN-0001 a ZN-0007, bairro, categoria, data, latitude, longitude e relato, e os botões Exportar CSV e Limpar base.](prints/execucao_portal.png)
+
+![Etapa 16 de 17. Fim da execução: o Message Box mostra Aprovados: 7 / Revisao: 5. O portal já está com o formulário limpo e o último protocolo é ZN-0007.](prints/resumo_messagebox.png)
+
+![Etapa 17 de 17. Planilha relatos_recebidos.xlsx após a execução, com status (coluna G) e protocolo (coluna H) gravados pelo robô: 7 linhas APROVADO (ZN-0001 a ZN-0007) e 5 em REVISAO (texto curto ou dado pessoal).](prints/planilha_resultado.png)
 
 ## Vídeo da solução
 
