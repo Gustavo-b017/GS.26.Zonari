@@ -27,6 +27,7 @@ Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, 
 
 - Pasta com CAD, arquivos de fabricação, fotos e textos: {{repo_pasta}}
 - Maquete 1:10 (peça fabricada `maquete_completa.stl`): [fabricacao/maquete]({{repo_pasta}}/fabricacao/maquete)
+- Protótipo virtual online (público, sem login): {{proto_url}}
 - MakerWorld: {{makerworld_link}}
 - MVP do Zonari: {{mvp_url}}
 - Repositório: {{repo_url}}
@@ -120,7 +121,7 @@ Fonte: `fabricacao/maquete/LEIA-ME.txt` (maquete: só `maquete_completa` é fabr
 
 ### 6.1 Protótipo virtual colorido
 
-[DECIDIDO 2026-11-17] **O professor imprime a maquete para a turma** (o aluno envia só o arquivo `maquete_completa.stl`); por isso o aluno não imprime nem fotografa a peça. Para mostrar o projeto funcionando sem impressão, o CAD gera a mesma maquete 1:10 com as peças separadas e coloridas, e uma página 3D interativa a exibe: **prototipo_virtual/prototipo_virtual.html** (abre por duplo clique, offline, sem servidor; funciona no celular e no computador).
+[DECIDIDO 2026-11-17] **O professor imprime a maquete para a turma** (o aluno envia só o arquivo `maquete_completa.stl`); por isso o aluno não imprime nem fotografa a peça. Para mostrar o projeto funcionando sem impressão, o CAD gera a mesma maquete 1:10 com as peças separadas e coloridas, e uma página 3D interativa a exibe: **prototipo_virtual/prototipo_virtual.html** (abre por duplo clique, offline, sem servidor; funciona no celular e no computador). **Cópia hospedada, pública e sem login:** {{proto_url}}
 
 A página gira e dá zoom no modelo, tem atalhos de câmera (frente, trás, topo, diagonal) e uma legenda: cada peça tem sua cor e função, e o toque a isola. Cinza e marrom são a infraestrutura que já existe (totem, base, ícones); as demais cores são as peças novas do redesign. Na frente, a placa de rota traz o texto gravado do CAD; atrás, o display e-ink simula as 4 linhas reais da folha da SPTrans (intervalos da folha, contagem regressiva, "CHEGANDO" no zero, flash de refresh e velocidade 1x/10x/60x). O LED acende por ~30 s ao simular a chegada de alguém (PIR). É simulação: não há firmware. Prints em celular (390 x 844): topo com o chapéu, legenda das peças e uma peça isolada.
 

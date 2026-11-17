@@ -28,6 +28,7 @@ TITULO = "Módulo solar para ponto de ônibus de bairro"
 REPO_URL = "https://github.com/Gustavo-b017/GS.26.Zonari"
 REPO_PASTA = f"{REPO_URL}/tree/main/Entregaveis/Maker.Lab"
 MVP_URL = "https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net"
+PROTO_URL = "https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net/v/maquete-6ebb00a0/"  # protótipo virtual hospedado, público, sem login
 FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
@@ -53,7 +54,7 @@ def variaveis() -> dict:
     mw = AQUI.parent / "campo" / "makerworld_link.txt"
     link = mw.read_text(encoding="utf-8").strip() if mw.exists() else ""
     return dict(nome=NOME, rm=RM, disciplina=DISCIPLINA, professor=PROFESSOR, turma=TURMA, projeto=PROJETO,
-                titulo=TITULO, repo_url=REPO_URL, repo_pasta=REPO_PASTA, mvp_url=MVP_URL,
+                titulo=TITULO, repo_url=REPO_URL, repo_pasta=REPO_PASTA, mvp_url=MVP_URL, proto_url=PROTO_URL,
                 makerworld_link=link if link.startswith("http") else "LINK PENDENTE")
 
 
@@ -217,7 +218,7 @@ def capa(pdf):
         pdf.cell(0, 7, lin, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(8)
     v = variaveis()
-    for rot, url in (("Pasta do repositório", v["repo_pasta"]), ("MVP Zonari", MVP_URL), ("MakerWorld", v["makerworld_link"])):
+    for rot, url in (("Pasta do repositório", v["repo_pasta"]), ("Protótipo virtual", PROTO_URL), ("MVP Zonari", MVP_URL), ("MakerWorld", v["makerworld_link"])):
         pdf.set_font("A", "B", 10); pdf.cell(42, 7, rot + ":")
         pdf.set_font("A", "", 9)
         if url.startswith("http"):
