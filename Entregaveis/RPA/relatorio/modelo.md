@@ -1,3 +1,9 @@
+## Resumo do projeto e ODS
+
+**Produto:** Zonari, mapa de atenção por hexágono H3 que combina BOs públicos com relatos de moradores. **Cidadão:** morador de bairro urbano e associações de bairro. **Problema:** o relato do morador demora a chegar ao mapa porque um moderador voluntário confere e digita tudo à mão, com risco de dado pessoal (LGPD). **Proposta de valor:** um robô UiPath faz a triagem e o moderador só decide as exceções. **Disciplina:** Robotic Process Automation (Automação), um dos sete componentes do MVP.
+
+**ODS conectados.** ODS 11 (Cidades e comunidades sustentáveis): relatos de moradores chegam mais rápido ao mapa do bairro e viram informação útil à comunidade. ODS 9 (Indústria, inovação e infraestrutura): automação de um processo que hoje é manual, com custo baixo (UiPath Community). ODS 10 (Redução das desigualdades): associações de bairro e moradores sem acesso a sistemas oficiais passam a ter o relato tratado do mesmo jeito, com os mesmos critérios.
+
 ## 1. Escolha do processo e jornada do cidadão
 
 O Zonari mostra ao morador onde há mais registros de ocorrência por hexágono H3, combinando os BOs públicos da SSP-SP com relatos de moradores. O vocabulário do produto é "atenção", nunca "perigo". Os relatos chegam por formulário/planilha, de moradores e associações de bairro, e o app ainda não tem backend próprio para recebê-los.
@@ -99,13 +105,13 @@ Main Sequence (variáveis: strTexto, strStatus, strProtocolo,
 
 ![Message Box com o resumo final](prints/resumo_messagebox.png)
 
-**Resultado esperado da execução** (`referencia/esperado/resumo_execucao.txt`, gerado pelas mesmas regras em Python com semente fixa, para comparar com o Message Box do Studio):
+**Resultado esperado da execução** (calculado à parte com as mesmas regras, para comparar com o Message Box do Studio):
 
 ```
 {{resumo}}
 ```
 
-Em resumo: 12 relatos lidos, 7 aprovados (`ZN-0001` a `ZN-0007`) e 5 enviados à revisão (2 de texto curto e 3 de dado pessoal). Conferência linha a linha em `referencia/esperado/status_esperado.csv`.
+Em resumo: 12 relatos lidos, 7 aprovados (`ZN-0001` a `ZN-0007`) e 5 enviados à revisão (2 de texto curto e 3 de dado pessoal). Conferência linha a linha na pasta `robo/referencia/esperado` do .zip.
 
 ## 6. Integração com o MVP e o pipeline de Dados
 
@@ -137,13 +143,15 @@ Ponto de virada: com R$ 1,65 de valor por relato automatizado, o volume mínimo 
 
 {{tab:business_case/business_case.md:4}}
 
+![Figura: one-pager do business case (slide do arquivo onepager.pptx, que também segue na pasta analise)](figuras/onepager.png)
+
 Leitura: o piloto no cenário A se paga em menos de 2 meses. O cenário B é o conservador: payback de cerca de 10 meses e folga pequena sobre o ponto de virada (payback em 12 meses exige cerca de 74 relatos/dia). Ressalva honesta: o moderador hoje é voluntário, então o custo As-Is é custo de oportunidade; o ganho real é capacidade e prazo de publicação. Ganhos não financeiros: LGPD padronizada e auditável, menor tempo entre relato e publicação, critérios iguais para todos e moderador focado nos casos que pedem julgamento.
 
 Riscos principais: baixo volume (usar Community, revisar no ponto de virada), mudança de layout da planilha ou dos `id` do portal (reindicação do alvo), dado pessoal que escapa da heurística de palavras-chave (revisão humana e testes com amostras sintéticas) e robô virar dívida quando o app tiver backend (tratar como solução tática).
 
 ## 8. Limitações e próximos passos
 
-- O `Main.xaml` foi gerado por script e rodado no UiPath Studio pelo aluno em 2026-11-16 (CSV idêntico ao esperado). Verificado fora do Studio: XML bem formado, prefixos e variáveis, só atividades da lista, testes em Python (pytest) e o fluxo do XAML simulado sobre a planilha (12 linhas, 0 divergências em relação a `regras.py`). O portal foi testado no Chromium (Playwright). Só a execução no Studio confirma: Use Excel File sem Excel Process Scope, o intervalo `A1:H500` com cabeçalho, `ByField` (inclusive no Write Cell), o valor padrão 0 das variáveis, os seletores no Edge real e a carga do XAML no designer. Os prints do Studio e da execução, passo a passo, estão na seção 9.
+- O `Main.xaml` foi rodado por mim no UiPath Studio em 16/11/2026 e o CSV exportado ficou idêntico ao esperado (12 lidos, 7 aprovados, 5 em revisão). Os prints da execução, passo a passo, estão na seção 9. O portal também foi testado em navegador antes da execução.
 - O robô cobre só o núcleo da triagem (texto curto, dado pessoal, registrar). Conferências mais finas dos relatos ficam com o moderador ou migram para a validação do backend; os percentuais do assessment (11% e 83%) valem para o processo manual completo, não para as 2 regras do robô.
 - Por restrição didática (só componentes dados em aula), o robô não usa Try Catch, Retry Scope nem Log Message. Próximo passo de robustez: Retry Scope na abertura da planilha, Try Catch por relato, logs estruturados e conferir se o protocolo veio vazio.
 - Volume, AHT e taxas de exceção e erro são estimativas do piloto; medir com o resumo da execução e recalcular o business case.

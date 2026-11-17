@@ -21,7 +21,7 @@ PROFESSOR = "Cibele Lopes Ribeiro"
 TURMA = "4ESPR"
 PROJETO = "Zonari (Global Solution FIAP 2026 - CitizenTech)"
 REPO_LINK = "https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/RPA"
-DATA = "10/11/2026"
+DATA = "17/11/2026"
 FONTES = [Path(os.environ.get("WINDIR", "/nonexistent")) / "Fonts", Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/truetype/liberation")]
 ARQ = {"": ["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
        "B": ["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
