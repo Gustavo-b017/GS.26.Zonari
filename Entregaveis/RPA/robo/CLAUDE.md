@@ -14,7 +14,7 @@ Qualquer outra atividade invalida o trabalho. Lista fechada: **Sequence, Assign,
 3. texto minúsculo contém `cpf`/`telefone`/`whats`/`onze nove`: `REVISAO: dado pessoal`.
 4. senão: `Use Browser` Edge no portal, Type Into x6, Click `registrar`, Get Text `protocolo`, `APROVADO` + Write Cell `status` e `protocolo`.
 
-Depois do loop: `Use Browser` > Click `exportar` > Message Box `Aprovados: X / Revisao: Y`. A URL do portal é inline no Use Browser (`Environment.CurrentDirectory` + `portal\index.html`).
+Depois do loop: `Use Browser` > Click `exportar` > Message Box `Aprovados: X / Revisao: Y`. A URL do portal é inline no Use Browser (`New Uri(Path.GetFullPath("portal\index.html")).AbsoluteUri`, relativo à pasta do projeto). Sem `ContinueOnError` em nenhuma atividade de UI; cartões com `InteractionMode=Simulate` (valores do enum no 25.10.32: HardwareEvents, Simulate, DebuggerApi, WindowMessages, Background). Primeira execução real: portal sem página e Message Box 0/0; sem logs disponíveis, causas prováveis: `DebuggerApi` + erro engolido, e 2ª rodada com planilha já preenchida (tudo pulado).
 
 ## Mapa
 
@@ -33,7 +33,7 @@ Depois do loop: `Use Browser` > Click `exportar` > Message Box `Aprovados: X / R
 
 ## Verificado x não verificado
 
-`Main.xaml` gerado por script, nunca aberto no Studio. Checado fora do Studio: XML, prefixos, variáveis, só atividades da lista, pytest verde e simulação do XAML sobre o xlsx (0 divergência do `regras.py`). **Só o Studio confirma:** Use Excel File sem Excel Process Scope; `ExcelForEachRowX` com `HasHeaders` e `Range("A1:H500")` (plano B: a aba inteira); `ByField` com cabeçalho, inclusive no Write Cell; `Default="0"` na Variable; seletores no Edge real e `Timeout="30"`; Assign em forma de atributo; carga do XAML no designer; Sequence vazia no ramo "pular" (apagar se o Studio reclamar).
+`Main.xaml` gerado por script, nunca aberto no Studio. Checado fora do Studio: XML, prefixos, variáveis, só atividades da lista, pytest verde e simulação do XAML sobre o xlsx (0 divergência do `regras.py`). **Só o Studio confirma:** `Simulate` abrindo o portal `file://` no Edge fechado (com a extensão e acesso a URLs de arquivo); `GetFullPath` relativo à pasta do projeto; Use Excel File sem Excel Process Scope; `ExcelForEachRowX` com `HasHeaders` e `Range("A1:H500")` (plano B: a aba inteira); `ByField` com cabeçalho, inclusive no Write Cell; `Default="0"` na Variable; seletores no Edge real e `Timeout="30"`; Assign em forma de atributo; carga do XAML no designer; Sequence vazia no ramo "pular" (apagar se o Studio reclamar).
 
 ## Integração com o MVP / pipeline de Dados
 

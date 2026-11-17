@@ -11,7 +11,7 @@ Fluxo, igual ao das aulas: **planilha > navegador > grava de volta na planilha**
 
 ## 2. Preparar e rodar
 
-1. **Edge** instalado, extensão do UiPath para Edge habilitada (Studio > Ferramentas > Extensões da UiPath). Se os seletores não acharem a página, em `edge://extensions` marque "Permitir acesso a URLs de arquivo" na extensão UiPath (o portal abre como `file:///`).
+1. **Edge** instalado e **fechado por completo** antes de rodar (o robô abre o portal sozinho; Edge já aberto sem a extensão deixa o robô sem enxergar a página), extensão do UiPath para Edge habilitada (Studio > Ferramentas > Extensões da UiPath). Se os seletores não acharem a página, em `edge://extensions` marque "Permitir acesso a URLs de arquivo" na extensão UiPath (o portal abre como `file:///`).
 2. Excel instalado. `Data/Input/relatos_recebidos.xlsx` **fechado**.
 3. Entrada limpa: rode `python referencia/gerar_dados.py` (reseta a planilha: o robô escreve nela mesmo).
 4. Base do portal limpa: abra `portal/index.html` no Edge e clique **Limpar base** (o protocolo `ZN-0001` só repete se a base estiver vazia).
@@ -32,7 +32,7 @@ Rodar de novo sem resetar: todas as linhas já têm status e são puladas, nada 
 - **Contadores:** `intAprovados` e `intRevisao` têm valor padrão 0 no painel Variables (por isso não há Assign de zerar).
 - **Status é a memória do robô:** linha com status é pulada. `Save after each row` no For Each Excel Row grava a planilha a cada linha.
 - **Validação antes de digitar:** as 3 regras rodam antes de abrir o navegador; o portal ainda revalida (campos obrigatórios, data, números).
-- **Atividades de UI:** `ContinueOnError = True`, `Timeout = 15` s nas atividades e 30 s no cartão; cartão do navegador com `OpenMode = IfNotOpen`, `AttachMode = ByInstance`, `CloseMode = Never` (reaproveita a aba, não fecha o Edge).
+- **Atividades de UI:** sem `ContinueOnError` (erro tem que aparecer), `Timeout = 15` s nas atividades e 30 s no cartão; cartão do navegador com `InteractionMode = Simulate` (o `DebuggerApi` falha ao anexar no Edge já aberto), URL `New Uri(Path.GetFullPath("portal\index.html")).AbsoluteUri` (relativa à pasta do projeto), `OpenMode = IfNotOpen`, `AttachMode = ByInstance`, `CloseMode = Never` (reaproveita a aba, não fecha o Edge).
 - **LGPD:** a planilha não tem coluna de nome, telefone ou CPF; relato cujo texto cita dado pessoal vai para revisão e nunca é digitado no portal.
 
 ## 5. Se o seletor não bater (reindicar o alvo)
