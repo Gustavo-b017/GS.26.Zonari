@@ -1,39 +1,13 @@
 linha_excel,status,protocolo
-2,REVISAO: coordenada invalida,
-3,APROVADO,ZN-0001
-4,APROVADO,ZN-0002
-5,REVISAO: categoria invalida,
-6,REVISAO: bairro invalido,
-7,APROVADO,ZN-0003
+2,APROVADO,ZN-0001
+3,APROVADO,ZN-0002
+4,APROVADO,ZN-0003
+5,REVISAO: texto curto,
+6,REVISAO: texto curto,
+7,REVISAO: dado pessoal,
 8,APROVADO,ZN-0004
-9,REVISAO: possivel dado pessoal,
-10,REVISAO: possivel dado pessoal,
-11,REVISAO: possivel dado pessoal,
-12,REVISAO: bairro invalido,
-13,APROVADO,ZN-0005
-14,REVISAO: palavra de alerta,
-15,APROVADO,ZN-0006
-16,APROVADO,ZN-0007
-17,REVISAO: bairro invalido,
-18,DUPLICADO,
-19,APROVADO,ZN-0008
-20,REVISAO: texto curto,
-21,APROVADO,ZN-0009
-22,APROVADO,ZN-0010
-23,REVISAO: coordenada invalida,
-24,APROVADO,ZN-0011
-25,REVISAO: palavra de alerta,
-26,APROVADO,ZN-0012
-27,APROVADO,ZN-0013
-28,DUPLICADO,
-29,DUPLICADO,
-30,REVISAO: texto curto,
-31,REVISAO: texto curto,
-32,APROVADO,ZN-0014
-33,REVISAO: coordenada invalida,
-34,APROVADO,ZN-0015
-35,APROVADO,ZN-0016
-36,REVISAO: possivel dado pessoal,
-37,REVISAO: categoria invalida,
-38,APROVADO,ZN-0017
-39,APROVADO,ZN-0018
+9,APROVADO,ZN-0005
+10,APROVADO,ZN-0006
+11,REVISAO: dado pessoal,
+12,APROVADO,ZN-0007
+13,REVISAO: dado pessoal,

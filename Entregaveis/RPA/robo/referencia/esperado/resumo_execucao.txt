@@ -1,13 +1,6 @@
-Lidos: 38
-Aprovados: 18
-Revisao: 17
-Duplicados: 3
-Falhas: 0
-Pulados: 0
+Lidos: 12
+Aprovados: 7
+Revisao: 5
 Revisao por motivo:
-  - REVISAO: bairro invalido: 3
-  - REVISAO: categoria invalida: 2
-  - REVISAO: coordenada invalida: 3
-  - REVISAO: palavra de alerta: 2
-  - REVISAO: possivel dado pessoal: 4
-  - REVISAO: texto curto: 3
+  - REVISAO: dado pessoal: 3
+  - REVISAO: texto curto: 2
