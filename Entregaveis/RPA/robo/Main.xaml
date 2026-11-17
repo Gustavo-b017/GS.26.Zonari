@@ -138,14 +138,14 @@
                     <ui:IfElseIfV2 Condition="[Not String.IsNullOrWhiteSpace(strStatus)]" DisplayName="Triagem (If / Else If)" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1" sap2010:Annotation.AnnotationText="Ordem importa: a primeira regra que bate vence. Se nenhuma bate, registra no portal.">
                       <ui:IfElseIfV2.Else>
                         <Sequence DisplayName="Registrar no portal" sap2010:WorkflowViewState.IdRef="Sequence_5">
-                          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" ContinueOnError="True" DisplayName="Use Browser - Edge (Portal Zonari)" HealingAgentBehavior="Job" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Abre o portal se ainda nao estiver aberto, senao reaproveita a aba. Digita so os 6 campos do relato.">
+                          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - Edge (Portal Zonari)" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Abre o portal se ainda nao estiver aberto, senao reaproveita a aba. Digita so os 6 campos do relato.">
                             <uix:NApplicationCard.Body>
                               <ActivityAction x:TypeArguments="x:Object">
                                 <ActivityAction.Argument>
                                   <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                                 </ActivityAction.Argument>
                                 <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_4">
-                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Bairro'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" Text="[CurrentRow.ByField(&quot;bairro&quot;).AsText]" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Bairro'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" Text="[CurrentRow.ByField(&quot;bairro&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NTypeInto.Target>
                               <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='bairro' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NTypeInto.Target>
@@ -153,7 +153,7 @@
                               <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
                             </uix:NTypeInto.VerifyOptions>
                           </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Categoria'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" Text="[CurrentRow.ByField(&quot;categoria&quot;).AsText]" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Categoria'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" Text="[CurrentRow.ByField(&quot;categoria&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NTypeInto.Target>
                               <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='categoria' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NTypeInto.Target>
@@ -161,7 +161,7 @@
                               <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
                             </uix:NTypeInto.VerifyOptions>
                           </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Data'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_3" Text="[CurrentRow.ByField(&quot;data&quot;).AsText]" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Data'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_3" Text="[CurrentRow.ByField(&quot;data&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NTypeInto.Target>
                               <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='data' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NTypeInto.Target>
@@ -169,7 +169,7 @@
                               <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
                             </uix:NTypeInto.VerifyOptions>
                           </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Latitude'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_4" Text="[CurrentRow.ByField(&quot;latitude&quot;).AsText]" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Latitude'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_4" Text="[CurrentRow.ByField(&quot;latitude&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NTypeInto.Target>
                               <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='latitude' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NTypeInto.Target>
@@ -177,7 +177,7 @@
                               <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
                             </uix:NTypeInto.VerifyOptions>
                           </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Longitude'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_5" Text="[CurrentRow.ByField(&quot;longitude&quot;).AsText]" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Longitude'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_5" Text="[CurrentRow.ByField(&quot;longitude&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NTypeInto.Target>
                               <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='longitude' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NTypeInto.Target>
@@ -185,7 +185,7 @@
                               <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
                             </uix:NTypeInto.VerifyOptions>
                           </uix:NTypeInto>
-                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Relato'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_6" Text="[strTexto]" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Relato'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_6" Text="[strTexto]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NTypeInto.Target>
                               <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='texto' tag='TEXTAREA' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NTypeInto.Target>
@@ -193,12 +193,12 @@
                               <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
                             </uix:NTypeInto.VerifyOptions>
                           </uix:NTypeInto>
-                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Registrar'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_1" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Registrar'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_1" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NClick.Target>
                               <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='registrar' tag='BUTTON' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NClick.Target>
                           </uix:NClick>
-                          <uix:NGetText DisplayName="Get Text 'Protocolo'" sap2010:WorkflowViewState.IdRef="NGetText_1" TextString="[strProtocolo]" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                          <uix:NGetText DisplayName="Get Text 'Protocolo'" sap2010:WorkflowViewState.IdRef="NGetText_1" TextString="[strProtocolo]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
                             <uix:NGetText.Target>
                               <uix:TargetAnchorable ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='protocolo' tag='SPAN' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                             </uix:NGetText.Target>
@@ -207,7 +207,7 @@
                               </ActivityAction>
                             </uix:NApplicationCard.Body>
                             <uix:NApplicationCard.TargetApp>
-                              <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="[&quot;file:///&quot; &amp; System.IO.Path.Combine(Environment.CurrentDirectory, &quot;portal&quot;, &quot;index.html&quot;).Replace(&quot;\&quot;, &quot;/&quot;)]" Version="V3" />
+                              <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="[New Uri(System.IO.Path.GetFullPath(&quot;portal\index.html&quot;)).AbsoluteUri]" Version="V3" />
                             </uix:NApplicationCard.TargetApp>
                           </uix:NApplicationCard>
                           <Assign x:TypeArguments="x:String" DisplayName="Status da linha" sap2010:WorkflowViewState.IdRef="Assign_7" To="[strStatus]" Value="[&quot;APROVADO&quot;]" />
@@ -251,14 +251,14 @@
         </ActivityAction>
       </ueab:ExcelApplicationCard.Body>
     </ueab:ExcelApplicationCard>
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" ContinueOnError="True" DisplayName="Use Browser - Edge (exportar)" HealingAgentBehavior="Job" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Clica em Exportar no portal: o Edge baixa relatos_aprovados.csv (pasta Downloads), que o pipeline de Dados consome.">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - Edge (exportar)" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Clica em Exportar no portal: o Edge baixa relatos_aprovados.csv (pasta Downloads), que o pipeline de Dados consome.">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
           <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_8">
-    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Exportar'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_2" ContinueOnError="True" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Exportar'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_2" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
       <uix:NClick.Target>
         <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='exportar' tag='BUTTON' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
       </uix:NClick.Target>
@@ -267,7 +267,7 @@
         </ActivityAction>
       </uix:NApplicationCard.Body>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="[&quot;file:///&quot; &amp; System.IO.Path.Combine(Environment.CurrentDirectory, &quot;portal&quot;, &quot;index.html&quot;).Replace(&quot;\&quot;, &quot;/&quot;)]" Version="V3" />
+        <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="[New Uri(System.IO.Path.GetFullPath(&quot;portal\index.html&quot;)).AbsoluteUri]" Version="V3" />
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
     <ui:MessageBox AutoCloseAfter="00:00:00" Caption="{x:Null}" ChosenButton="{x:Null}" DisplayName="Message Box - resumo" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Aprovados: &quot; &amp; intAprovados.ToString &amp; &quot; / Revisao: &quot; &amp; intRevisao.ToString]" />
