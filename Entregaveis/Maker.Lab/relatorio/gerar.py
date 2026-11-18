@@ -218,7 +218,7 @@ def capa(pdf):
         pdf.cell(0, 7, lin, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(8)
     v = variaveis()
-    for rot, url in (("Pasta do repositório", v["repo_pasta"]), ("Protótipo virtual", PROTO_URL), ("MVP Zonari", MVP_URL), ("MakerWorld", v["makerworld_link"])):
+    for rot, url in (("Pasta do repositório", v["repo_pasta"]), ("Protótipo virtual", PROTO_URL), ("App Zonari (MVP)", MVP_URL), ("MakerWorld", v["makerworld_link"])):
         pdf.set_font("A", "B", 10); pdf.cell(42, 7, rot + ":")
         pdf.set_font("A", "", 9)
         if url.startswith("http"):

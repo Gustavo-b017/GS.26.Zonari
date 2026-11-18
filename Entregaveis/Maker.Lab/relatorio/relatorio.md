@@ -6,7 +6,7 @@
 
 **Solução.** Duas unidades presas ao totem existente **sem furar** (o totem é patrimônio da SPTrans), por sanduíches de chapas a laser prensados com barras roscadas M6, ligadas por cabo em eletroduto metálico. A **unidade de leitura** tem na frente uma **placa de rota** durável (MDF gravado a laser, no lugar da folha de papel que descasca) e, atrás, o e-ink de 7,5" com a previsão do próximo ônibus (API Olho Vivo, SPTrans), centro da tela a ~1,50 m. A **unidade superior** é um "chapéu" no topo do totem (acima de 2,37 m, fora do alcance de vandalismo) com painel solar a 23°, caixa de eletrônica e bateria, LED com sensor de presença e espelho convexo de Ø180 mm. A solução é passiva: sem app, sem QR code.
 
-**Evidência.** CAD do original e do redesign (seções 3 e 4), maquete 1:10 do redesign impressa em 3D, em peça única (seções 5 e 6), antes e depois com ODS (seção 7) e publicação no MakerWorld (seção 8). O módulo é a parte física do Zonari, app de mapa de risco por hexágono H3 para quem anda a pé em SP.
+**Evidência.** CAD do original e do redesign (seções 3 e 4), maquete 1:10 do redesign em 3D, em peça única (arquivo `maquete_completa.stl`) (seções 5 e 6), antes e depois com ODS (seção 7) e publicação no MakerWorld (seção 8). O módulo é a parte física do Zonari, app de mapa de risco por hexágono H3 para quem anda a pé em SP.
 
 **Mapa da rubrica para as seções deste PDF**
 
@@ -29,7 +29,7 @@ Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, 
 - Maquete 1:10 (peça fabricada `maquete_completa.stl`): [fabricacao/maquete](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete)
 - Protótipo virtual online (público, sem login): https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net/v/maquete-6ebb00a0/
 - MakerWorld: LINK PENDENTE
-- MVP do Zonari: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
+- App Zonari (MVP hospedado, plataforma de que o totem faz parte): https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
 - Repositório: https://github.com/Gustavo-b017/GS.26.Zonari
 
 ## 2. Etapas 01 e 02: Diagnóstico do original
@@ -206,7 +206,7 @@ Os demais arquivos são **arquivos de fabricação para reprodução, não fabri
 ### 5.1 Procedimento de fabricação
 
 1. **Imprimir** `maquete_completa.stl` em 3D (PETG ou PLA, 0,12 mm, bico 0,4, 2 perímetros), **com suporte**. A peça já vem montada: não há colagem nem pinos.
-2. **Conferir** ícones livres, placa de rota na zona da folha e conjunto superior acima dos ícones; **fotografar** em `campo/prototipo/maquete_completa.jpg` (nomes em `campo/LEIA-ME.md`). [DECIDIDO 2026-11-17] A impressão é feita pelo professor para a turma; a foto é opcional e o protótipo virtual (seção 6.1) a substitui no PDF.
+2. **Conferir** ícones livres, placa de rota na zona da folha e conjunto superior acima dos ícones; **fotografar** em `campo/prototipo/maquete_completa.jpg` (nomes em `campo/LEIA-ME.md`). [DECIDIDO 2026-11-17] A impressão pelo aluno foi dispensada pelo professor; a foto é opcional e o protótipo virtual (seção 6.1) a substitui no PDF.
 
 Montagem opcional do kit (só para quem reproduzir; não fabricada): teste de encaixe `teste_encaixe_maq`, chapas a laser, colar display, LED/PIR, eletrônica e espelho, encaixar as chapas verticais no chapéu e passar 8 pinos de arame Ø1 mm.
 
@@ -266,7 +266,7 @@ Fonte: `fabricacao/maquete/LEIA-ME.txt` (maquete: só `maquete_completa` é fabr
 
 ### 6.1 Protótipo virtual colorido
 
-[DECIDIDO 2026-11-17] **O professor imprime a maquete para a turma** (o aluno envia só o arquivo `maquete_completa.stl`); por isso o aluno não imprime nem fotografa a peça. Para mostrar o projeto funcionando sem impressão, o CAD gera a mesma maquete 1:10 com as peças separadas e coloridas, e uma página 3D interativa a exibe: **prototipo_virtual/prototipo_virtual.html** (abre por duplo clique, offline, sem servidor; funciona no celular e no computador). **Cópia hospedada, pública e sem login:** https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net/v/maquete-6ebb00a0/
+[DECIDIDO 2026-11-17] **A impressão pelo aluno foi dispensada pelo professor (2026-11-17): a entrega é o arquivo `maquete_completa.stl`; o Maker Lab imprime conforme a disponibilidade.** Por isso o aluno não imprime nem fotografa a peça. Para mostrar o projeto funcionando sem impressão, o CAD gera a mesma maquete 1:10 com as peças separadas e coloridas, e uma página 3D interativa a exibe: **prototipo_virtual/prototipo_virtual.html** (abre por duplo clique, offline, sem servidor; funciona no celular e no computador). **Cópia hospedada, pública e sem login:** https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net/v/maquete-6ebb00a0/
 
 A página gira e dá zoom no modelo, tem atalhos de câmera (frente, trás, topo, diagonal) e uma legenda: cada peça tem sua cor e função, e o toque a isola. Cinza e marrom são a infraestrutura que já existe (totem, base, ícones); as demais cores são as peças novas do redesign. Na frente, a placa de rota traz o texto gravado do CAD; atrás, o display e-ink simula as 4 linhas reais da folha da SPTrans (intervalos da folha, contagem regressiva, "CHEGANDO" no zero, flash de refresh e velocidade 1x/10x/60x). O LED acende por ~30 s ao simular a chegada de alguém (PIR). É simulação: não há firmware. Prints em celular (390 x 844): topo com o chapéu, legenda das peças e uma peça isolada.
 
@@ -512,9 +512,9 @@ MONTAGEM DO KIT (opcional, so para quem reproduzir; a peca fabricada ja vem mont
   2) Imprimir o kit e cortar as chapas; colar display, led_pir, eletronica e espelho; encaixar as chapas verticais no chapeu, vestir no totem_maq e passar os pinos.
   3) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a 30 mm da base da maquete (1,50 m real menos o trecho removido).
 
-FOTOS (salvar em campo/prototipo/, opcionais: o professor imprime a maquete): maquete_completa.jpg (a peca fabricada), no_totem.jpg (maquete ao lado da foto do totem).
+FOTOS (salvar em campo/prototipo/, opcionais: a impressao pelo aluno foi dispensada): maquete_completa.jpg (a peca fabricada), no_totem.jpg (maquete ao lado da foto do totem).
 
-PROTOTIPO VIRTUAL [DECIDIDO 2026-11-17]: o professor imprime maquete_completa.stl para a turma (o aluno so envia o arquivo). A mesma maquete, colorida e com simulacao do display, fica em prototipo_virtual/prototipo_virtual.html (abre por duplo clique, offline).
+PROTOTIPO VIRTUAL [DECIDIDO 2026-11-17]: A impressao pelo aluno foi dispensada pelo professor (2026-11-17): a entrega e o arquivo maquete_completa.stl; o Maker Lab imprime conforme a disponibilidade. A mesma maquete, colorida e com simulacao do display, fica em prototipo_virtual/prototipo_virtual.html (abre por duplo clique, offline).
 ```
 
 ### Apêndice C.2: Produção em tamanho real (não fabricada)

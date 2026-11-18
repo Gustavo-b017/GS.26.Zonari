@@ -97,6 +97,6 @@ def leia_me(res):
           "  1) Cortar teste_encaixe_maq: a lingueta deve entrar no rasgo sem forcar e o arame passar no furo; ajustar CHAPA_MAQUETE_E se preciso.",
           "  2) Imprimir o kit e cortar as chapas; colar display, led_pir, eletronica e espelho; encaixar as chapas verticais no chapeu, vestir no totem_maq e passar os pinos.",
           f"  3) Conferir: icones livres, placa de rota na zona da folha, conjunto superior acima dos icones, centro da tela a {m3.Z_TELA * S:.0f} mm da base da maquete (1,50 m real menos o trecho removido).", "",
-          "FOTOS (salvar em campo/prototipo/, opcionais: o professor imprime a maquete): maquete_completa.jpg (a peca fabricada), no_totem.jpg (maquete ao lado da foto do totem).", "",
-          "PROTOTIPO VIRTUAL [DECIDIDO 2026-11-17]: o professor imprime maquete_completa.stl para a turma (o aluno so envia o arquivo). A mesma maquete, colorida e com simulacao do display, fica em prototipo_virtual/prototipo_virtual.html (abre por duplo clique, offline).", ""]
+          "FOTOS (salvar em campo/prototipo/, opcionais: a impressao pelo aluno foi dispensada): maquete_completa.jpg (a peca fabricada), no_totem.jpg (maquete ao lado da foto do totem).", "",
+          "PROTOTIPO VIRTUAL [DECIDIDO 2026-11-17]: A impressao pelo aluno foi dispensada pelo professor (2026-11-17): a entrega e o arquivo maquete_completa.stl; o Maker Lab imprime conforme a disponibilidade. A mesma maquete, colorida e com simulacao do display, fica em prototipo_virtual/prototipo_virtual.html (abre por duplo clique, offline).", ""]
     return "\n".join(t)

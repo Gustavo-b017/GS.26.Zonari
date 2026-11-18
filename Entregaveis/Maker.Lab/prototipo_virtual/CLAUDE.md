@@ -1,6 +1,6 @@
 # prototipo_virtual
 
-Protótipo virtual colorido da maquete 1:10 [DECIDIDO 2026-11-17: o professor imprime o STL; o aluno mostra o projeto "funcionando" sem imprimir]. `prototipo_virtual.html` é autossuficiente (abre por duplo clique, `file://`, sem rede): template, three.js, GLB em base64, texturas e simulação ficam dentro do próprio HTML.
+Protótipo virtual colorido da maquete 1:10 [DECIDIDO 2026-11-17: a impressão pelo aluno foi dispensada pelo professor; o aluno mostra o projeto "funcionando" sem imprimir]. `prototipo_virtual.html` é autossuficiente (abre por duplo clique, `file://`, sem rede): template, three.js, GLB em base64, texturas e simulação ficam dentro do próprio HTML.
 
 ## Regerar
 
