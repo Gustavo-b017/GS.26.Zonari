@@ -10,6 +10,7 @@ Entrega: vídeo-pitch (até 5 min, demo, o autor fala em todos os blocos) + PDF 
 - `pitch-e-demo.md`: roteiro do pitch em 6 blocos (4:40) e demo de 2 min; falado pelo autor (entrega individual).
 - `validacao/`: `personas.md` (3 arquétipos: Ana, Marcos, Célia; respostas às 8 perguntas, jornada, H1 a H8, objeções), `evidencias-publicas.md` (hipótese → fonte, ano, número, link; evidências internas do pipeline; fontes), `roteiro-entrevista.md` (as 8 perguntas) e `resultados.md` (opcional, ficha de entrevista de campo; vazia hoje).
 - `CPs/`: material de CP1 e CP2, projeto Yamanashi (pousadas, grupo de 5), SEM relação com o Zonari; anexado só porque o enunciado pede o histórico desde o CP1. `CPs/README.md` declara isso. Só `CP1/01`, `03`, `04` e `CP2/02` são versionados (limpos); o resto tem nomes de terceiros e está no `.gitignore` da raiz.
+- `demo/`: foto do comprovante sintético usada na demo do vídeo (`comprovante-sintetico.jpg`).
 - `video/link.txt`: URL pública do vídeo (não existe ainda).
 - `relatorio/`: `gerar.py` (monta o PDF) e `render.py` (renderizador copiado do DevOps).
 
