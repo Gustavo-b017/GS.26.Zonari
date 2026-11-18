@@ -17,3 +17,8 @@ Entregaveis/BI.Pitch/CPs/CP2/build-pdf.py
 Entregaveis/BI.Pitch/CPs/CP2/fill-template.py
 Entregaveis/BI.Pitch/CPs/CP2/*.pdf
 Entregaveis/BI.Pitch/CPs/CP2/*.pptx
+
+# Vídeos brutos (>100 MB ou com terceiros); finais publicados por link
+/Entregaveis/BI.Pitch/video/Pitch com Demo.mp4
+/Entregaveis/RPA/video/video para narrar.mp4
+/Entregaveis/BI.Pitch/CPs/video.iphone.mp4
