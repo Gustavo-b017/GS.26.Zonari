@@ -1,0 +1,287 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main Sequence" sap2010:WorkflowViewState.IdRef="Sequence_9" sap2010:Annotation.AnnotationText="Triagem de relatos: planilha &gt; regras &gt; Portal Zonari &gt; grava de volta. So atividades de aula.">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="intAprovados" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="intRevisao" />
+    </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - Edge (limpar portal)" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Zera o portal no inicio: o robo reinicia a cada execucao (protocolo volta a ZN-0001 e o CSV so tem esta execucao).">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_10">
+    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Limpar base'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_3" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+      <uix:NClick.Target>
+        <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='limpar' tag='BUTTON' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+      </uix:NClick.Target>
+    </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="https://zonari-portal.vercel.app" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ueab:ExcelApplicationCard AutoSave="True" CreateNewFile="False" DisplayName="Use Excel File - relatos_recebidos" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" WorkbookPath="Data\Input\relatos_recebidos.xlsx" sap2010:Annotation.AnnotationText="Abre a planilha de entrada (Save changes = Yes, Create if not exists = No). O robo escreve status e protocolo nela mesma.">
+      <ueab:ExcelApplicationCard.Body>
+        <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <ueab:ExcelForEachRowX DisplayName="For Each Excel Row - Respostas" EmptyRowBehavior="Stop" HasHeaders="True" sap2010:WorkflowViewState.IdRef="ExcelForEachRowX_1" Range="[Excel.Sheet(&quot;Respostas&quot;).Range(&quot;A1:H500&quot;)]" SaveAfterEachRow="True" sap2010:Annotation.AnnotationText="Le a aba Respostas (linha 1 = cabecalho) e repete para cada relato. Colunas pelo nome: CurrentRow.ByField(&quot;bairro&quot;). Para na primeira linha vazia.">
+              <ueab:ExcelForEachRowX.Body>
+                <ActivityAction x:TypeArguments="ue:CurrentRowQuickHandle, x:Int32">
+                  <ActivityAction.Argument1>
+                    <DelegateInArgument x:TypeArguments="ue:CurrentRowQuickHandle" Name="CurrentRow" />
+                  </ActivityAction.Argument1>
+                  <ActivityAction.Argument2>
+                    <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
+                  </ActivityAction.Argument2>
+                  <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:String" Name="strTexto" />
+                      <Variable x:TypeArguments="x:String" Name="strStatus" />
+                      <Variable x:TypeArguments="x:String" Name="strProtocolo" />
+                    </Sequence.Variables>
+                    <Assign x:TypeArguments="x:String" DisplayName="Texto do relato (coluna texto)" sap2010:WorkflowViewState.IdRef="Assign_1" To="[strTexto]" Value="[(&quot;&quot; &amp; CurrentRow.ByField(&quot;texto&quot;).AsText).Trim]" />
+                    <ui:IfElseIfV2 Condition="[strTexto.Length &lt; 15]" DisplayName="Triagem (If / Else If)" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1" sap2010:Annotation.AnnotationText="Ordem importa: a primeira regra que bate vence. Se nenhuma bate, registra no portal. Toda execucao comeca do zero: o status e sempre regravado.">
+                      <ui:IfElseIfV2.Then>
+                        <Sequence DisplayName="Revisao: texto curto" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                                  <Assign x:TypeArguments="x:String" DisplayName="Status da linha" sap2010:WorkflowViewState.IdRef="Assign_3" To="[strStatus]" Value="[&quot;REVISAO: texto curto&quot;]" />
+                                  <Assign x:TypeArguments="x:Int32" DisplayName="Conta mais um em revisao" sap2010:WorkflowViewState.IdRef="Assign_4" To="[intRevisao]" Value="[intRevisao + 1]" />
+                                  <ueab:WriteCellX AutoIncrementRow="False" Cell="[CurrentRow.ByField(&quot;status&quot;)]" DisplayName="Write Cell - status (coluna G)" sap2010:WorkflowViewState.IdRef="WriteCellX_1" Value="[strStatus]" />
+                                </Sequence>
+                      </ui:IfElseIfV2.Then>
+                      <ui:IfElseIfV2.Else>
+                        <Sequence DisplayName="Registrar no portal" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - Edge (Portal Zonari)" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Abre o portal se ainda nao estiver aberto, senao reaproveita a aba. Digita so os 6 campos do relato.">
+                            <uix:NApplicationCard.Body>
+                              <ActivityAction x:TypeArguments="x:Object">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Bairro'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" Text="[CurrentRow.ByField(&quot;bairro&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='bairro' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NTypeInto.Target>
+                            <uix:NTypeInto.VerifyOptions>
+                              <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
+                            </uix:NTypeInto.VerifyOptions>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Categoria'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" Text="[CurrentRow.ByField(&quot;categoria&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='categoria' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NTypeInto.Target>
+                            <uix:NTypeInto.VerifyOptions>
+                              <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
+                            </uix:NTypeInto.VerifyOptions>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Data'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_3" Text="[CurrentRow.ByField(&quot;data&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='data' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NTypeInto.Target>
+                            <uix:NTypeInto.VerifyOptions>
+                              <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
+                            </uix:NTypeInto.VerifyOptions>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Latitude'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_4" Text="[CurrentRow.ByField(&quot;latitude&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='latitude' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NTypeInto.Target>
+                            <uix:NTypeInto.VerifyOptions>
+                              <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
+                            </uix:NTypeInto.VerifyOptions>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Longitude'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_5" Text="[CurrentRow.ByField(&quot;longitude&quot;).AsText]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='longitude' tag='INPUT' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NTypeInto.Target>
+                            <uix:NTypeInto.VerifyOptions>
+                              <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
+                            </uix:NTypeInto.VerifyOptions>
+                          </uix:NTypeInto>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Relato'" EmptyFieldMode="SingleLine" InteractionMode="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_6" Text="[strTexto]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='texto' tag='TEXTAREA' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NTypeInto.Target>
+                            <uix:NTypeInto.VerifyOptions>
+                              <uix:VerifyExecutionTypeIntoOptions Mode="Appears" />
+                            </uix:NTypeInto.VerifyOptions>
+                          </uix:NTypeInto>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Registrar'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_1" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='registrar' tag='BUTTON' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NGetText DisplayName="Get Text 'Protocolo'" sap2010:WorkflowViewState.IdRef="NGetText_1" TextString="[strProtocolo]" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+                            <uix:NGetText.Target>
+                              <uix:TargetAnchorable ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='protocolo' tag='SPAN' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NGetText.Target>
+                          </uix:NGetText>
+                                </Sequence>
+                              </ActivityAction>
+                            </uix:NApplicationCard.Body>
+                            <uix:NApplicationCard.TargetApp>
+                              <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="https://zonari-portal.vercel.app" Version="V3" />
+                            </uix:NApplicationCard.TargetApp>
+                          </uix:NApplicationCard>
+                          <Assign x:TypeArguments="x:String" DisplayName="Status da linha" sap2010:WorkflowViewState.IdRef="Assign_7" To="[strStatus]" Value="[&quot;APROVADO&quot;]" />
+                          <Assign x:TypeArguments="x:Int32" DisplayName="Conta mais um aprovado" sap2010:WorkflowViewState.IdRef="Assign_8" To="[intAprovados]" Value="[intAprovados + 1]" />
+                          <ueab:WriteCellX AutoIncrementRow="False" Cell="[CurrentRow.ByField(&quot;status&quot;)]" DisplayName="Write Cell - status (coluna G)" sap2010:WorkflowViewState.IdRef="WriteCellX_3" Value="[strStatus]" />
+                          <ueab:WriteCellX AutoIncrementRow="False" Cell="[CurrentRow.ByField(&quot;protocolo&quot;)]" DisplayName="Write Cell - protocolo (coluna H)" sap2010:WorkflowViewState.IdRef="WriteCellX_4" Value="[strProtocolo]" />
+                        </Sequence>
+                      </ui:IfElseIfV2.Else>
+                      <ui:IfElseIfV2.ElseIfs>
+                        <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
+                          <ui:IfElseIfBlock BlockType="ElseIf" Condition="[strTexto.ToLower.Contains(&quot;cpf&quot;) OrElse strTexto.ToLower.Contains(&quot;telefone&quot;) OrElse strTexto.ToLower.Contains(&quot;whats&quot;) OrElse strTexto.ToLower.Contains(&quot;onze nove&quot;)]" DisplayName="Dado pessoal (cpf, telefone, whats, onze nove)" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_2">
+                            <ui:IfElseIfBlock.Then>
+                                <Sequence DisplayName="Revisao: dado pessoal" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                  <Assign x:TypeArguments="x:String" DisplayName="Status da linha" sap2010:WorkflowViewState.IdRef="Assign_5" To="[strStatus]" Value="[&quot;REVISAO: dado pessoal&quot;]" />
+                                  <Assign x:TypeArguments="x:Int32" DisplayName="Conta mais um em revisao" sap2010:WorkflowViewState.IdRef="Assign_6" To="[intRevisao]" Value="[intRevisao + 1]" />
+                                  <ueab:WriteCellX AutoIncrementRow="False" Cell="[CurrentRow.ByField(&quot;status&quot;)]" DisplayName="Write Cell - status (coluna G)" sap2010:WorkflowViewState.IdRef="WriteCellX_2" Value="[strStatus]" />
+                                </Sequence>
+                            </ui:IfElseIfBlock.Then>
+                          </ui:IfElseIfBlock>
+                        </sc:BindingList>
+                      </ui:IfElseIfV2.ElseIfs>
+                    </ui:IfElseIfV2>
+                  </Sequence>
+                </ActivityAction>
+              </ueab:ExcelForEachRowX.Body>
+            </ueab:ExcelForEachRowX>
+          </Sequence>
+        </ActivityAction>
+      </ueab:ExcelApplicationCard.Body>
+    </ueab:ExcelApplicationCard>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - Edge (exportar)" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="30" Version="V2" sap2010:Annotation.AnnotationText="Clica em Exportar no portal: o Edge baixa relatos_aprovados.csv (pasta Downloads), que o pipeline de Dados consome.">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_8">
+    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Exportar'" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" sap2010:WorkflowViewState.IdRef="NClick_2" HealingAgentBehavior="SameAsCard" ScopeIdentifier="5a0c2e64-7d1b-4c1e-9a55-2b6f0c3d7e11" Timeout="15" Version="V5">
+      <uix:NClick.Target>
+        <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='exportar' tag='BUTTON' /&gt;" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+      </uix:NClick.Target>
+    </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Portal Zonari*' /&gt;" Url="https://zonari-portal.vercel.app" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:MessageBox AutoCloseAfter="00:00:00" Caption="{x:Null}" ChosenButton="{x:Null}" DisplayName="Message Box - resumo" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Aprovados: &quot; &amp; intAprovados.ToString &amp; &quot; / Revisao: &quot; &amp; intRevisao.ToString]" />
+  </Sequence>
+</Activity>

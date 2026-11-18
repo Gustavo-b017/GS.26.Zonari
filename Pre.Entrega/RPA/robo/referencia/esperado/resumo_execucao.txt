@@ -1,0 +1,6 @@
+Lidos: 12
+Aprovados: 7
+Revisao: 5
+Revisao por motivo:
+  - REVISAO: dado pessoal: 3
+  - REVISAO: texto curto: 2

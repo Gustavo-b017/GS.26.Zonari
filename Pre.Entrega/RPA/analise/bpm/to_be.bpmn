@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_to_be" targetNamespace="http://zonari/rpa" exporter="desenhar.py" exporterVersion="1">
+  <collaboration id="Collab_to_be">
+    <participant id="Pool_ToBe" name="Zonari: Triagem automatizada de relatos com robô UiPath (To-Be)" processRef="Process_ToBe"/>
+  </collaboration>
+  <process id="Process_ToBe" isExecutable="false">
+    <laneSet id="Lanes">
+      <lane id="Lane0" name="Morador">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>form</flowNodeRef>
+      </lane>
+      <lane id="Lane1" name="Robô UiPath">
+        <flowNodeRef>cfg</flowNodeRef>
+        <flowNodeRef>prox</flowNodeRef>
+        <flowNodeRef>val</flowNodeRef>
+        <flowNodeRef>g1</flowNodeRef>
+        <flowNodeRef>dig</flowNodeRef>
+        <flowNodeRef>grav</flowNodeRef>
+        <flowNodeRef>rej</flowNodeRef>
+        <flowNodeRef>g2</flowNodeRef>
+        <flowNodeRef>exp</flowNodeRef>
+        <flowNodeRef>msg</flowNodeRef>
+      </lane>
+      <lane id="Lane2" name="Portal Zonari (MVP)">
+        <flowNodeRef>port</flowNodeRef>
+        <flowNodeRef>csv</flowNodeRef>
+      </lane>
+      <lane id="Lane3" name="Moderador (exceções)">
+        <flowNodeRef>mrev</flowNodeRef>
+        <flowNodeRef>g3</flowNodeRef>
+        <flowNodeRef>end_lib</flowNodeRef>
+        <flowNodeRef>end_desc</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Morador quer relatar ocorrência">
+      <outgoing>F0</outgoing>
+    </startEvent>
+    <task id="form" name="Preencher formulário de relato">
+      <incoming>F0</incoming>
+      <outgoing>F1</outgoing>
+    </task>
+    <task id="cfg" name="Limpar portal e abrir a planilha">
+      <incoming>F1</incoming>
+      <outgoing>F2</outgoing>
+    </task>
+    <task id="prox" name="Ler próximo relato">
+      <incoming>F2</incoming>
+      <incoming>F11</incoming>
+      <outgoing>F3</outgoing>
+    </task>
+    <task id="val" name="Aplicar as 2 regras de triagem em ordem">
+      <incoming>F3</incoming>
+      <outgoing>F4</outgoing>
+    </task>
+    <exclusiveGateway id="g1" name="Passou nas 2 regras?" gatewayDirection="Diverging">
+      <incoming>F4</incoming>
+      <outgoing>F5</outgoing>
+      <outgoing>F6</outgoing>
+    </exclusiveGateway>
+    <task id="dig" name="Digitar 6 campos no portal e clicar Registrar">
+      <incoming>F5</incoming>
+      <outgoing>F7</outgoing>
+    </task>
+    <task id="port" name="Registrar relato e exibir protocolo ZN-NNNN">
+      <incoming>F7</incoming>
+      <outgoing>F8</outgoing>
+    </task>
+    <task id="grav" name="Ler protocolo e gravar status APROVADO">
+      <incoming>F8</incoming>
+      <outgoing>F9</outgoing>
+    </task>
+    <task id="rej" name="Gravar status REVISAO na planilha">
+      <incoming>F6</incoming>
+      <outgoing>F10</outgoing>
+    </task>
+    <exclusiveGateway id="g2" name="Há mais relatos?" gatewayDirection="Diverging">
+      <incoming>F9</incoming>
+      <incoming>F10</incoming>
+      <outgoing>F11</outgoing>
+      <outgoing>F12</outgoing>
+    </exclusiveGateway>
+    <task id="exp" name="Clicar Exportar no portal">
+      <incoming>F12</incoming>
+      <outgoing>F13</outgoing>
+    </task>
+    <task id="csv" name="Baixar CSV dos aprovados">
+      <incoming>F13</incoming>
+      <outgoing>F14</outgoing>
+    </task>
+    <task id="msg" name="Exibir resumo na Message Box">
+      <incoming>F14</incoming>
+      <outgoing>F15</outgoing>
+    </task>
+    <task id="mrev" name="Revisar relatos com status REVISAO">
+      <incoming>F15</incoming>
+      <outgoing>F16</outgoing>
+    </task>
+    <exclusiveGateway id="g3" name="Pode publicar?" gatewayDirection="Diverging">
+      <incoming>F16</incoming>
+      <outgoing>F17</outgoing>
+      <outgoing>F18</outgoing>
+    </exclusiveGateway>
+    <endEvent id="end_lib" name="Relato registrado manualmente no portal">
+      <incoming>F17</incoming>
+    </endEvent>
+    <endEvent id="end_desc" name="Relato descartado">
+      <incoming>F18</incoming>
+    </endEvent>
+    <sequenceFlow id="F0" sourceRef="start" targetRef="form"/>
+    <sequenceFlow id="F1" sourceRef="form" targetRef="cfg"/>
+    <sequenceFlow id="F2" sourceRef="cfg" targetRef="prox"/>
+    <sequenceFlow id="F3" sourceRef="prox" targetRef="val"/>
+    <sequenceFlow id="F4" sourceRef="val" targetRef="g1"/>
+    <sequenceFlow id="F5" name="sim" sourceRef="g1" targetRef="dig"/>
+    <sequenceFlow id="F6" name="não" sourceRef="g1" targetRef="rej"/>
+    <sequenceFlow id="F7" sourceRef="dig" targetRef="port"/>
+    <sequenceFlow id="F8" sourceRef="port" targetRef="grav"/>
+    <sequenceFlow id="F9" sourceRef="grav" targetRef="g2"/>
+    <sequenceFlow id="F10" sourceRef="rej" targetRef="g2"/>
+    <sequenceFlow id="F11" name="sim" sourceRef="g2" targetRef="prox"/>
+    <sequenceFlow id="F12" name="não" sourceRef="g2" targetRef="exp"/>
+    <sequenceFlow id="F13" sourceRef="exp" targetRef="csv"/>
+    <sequenceFlow id="F14" sourceRef="csv" targetRef="msg"/>
+    <sequenceFlow id="F15" sourceRef="msg" targetRef="mrev"/>
+    <sequenceFlow id="F16" sourceRef="mrev" targetRef="g3"/>
+    <sequenceFlow id="F17" name="sim" sourceRef="g3" targetRef="end_lib"/>
+    <sequenceFlow id="F18" name="não" sourceRef="g3" targetRef="end_desc"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collab_to_be">
+      <bpmndi:BPMNShape id="S_Pool_ToBe" bpmnElement="Pool_ToBe" isHorizontal="true"><dc:Bounds x="0" y="0" width="1614" height="654"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane0" bpmnElement="Lane0" isHorizontal="true"><dc:Bounds x="30" y="34" width="1584" height="90"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane1" bpmnElement="Lane1" isHorizontal="true"><dc:Bounds x="30" y="124" width="1584" height="260"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane2" bpmnElement="Lane2" isHorizontal="true"><dc:Bounds x="30" y="384" width="1584" height="100"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane3" bpmnElement="Lane3" isHorizontal="true"><dc:Bounds x="30" y="484" width="1584" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_start" bpmnElement="start"><dc:Bounds x="106" y="62" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="76" y="98" width="94" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_form" bpmnElement="form"><dc:Bounds x="188" y="44" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_cfg" bpmnElement="cfg"><dc:Bounds x="306" y="219" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_prox" bpmnElement="prox"><dc:Bounds x="424" y="219" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_val" bpmnElement="val"><dc:Bounds x="542" y="219" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_g1" bpmnElement="g1" isMarkerVisible="true"><dc:Bounds x="690" y="231" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="660" y="279" width="106" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_dig" bpmnElement="dig"><dc:Bounds x="778" y="219" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_port" bpmnElement="port"><dc:Bounds x="896" y="399" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_grav" bpmnElement="grav"><dc:Bounds x="896" y="219" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_rej" bpmnElement="rej"><dc:Bounds x="778" y="304" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_g2" bpmnElement="g2" isMarkerVisible="true"><dc:Bounds x="1044" y="231" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="1014" y="279" width="106" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_exp" bpmnElement="exp"><dc:Bounds x="1132" y="219" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_csv" bpmnElement="csv"><dc:Bounds x="1132" y="399" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_msg" bpmnElement="msg"><dc:Bounds x="1250" y="219" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_mrev" bpmnElement="mrev"><dc:Bounds x="1250" y="534" width="106" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_g3" bpmnElement="g3" isMarkerVisible="true"><dc:Bounds x="1398" y="546" width="46" height="46"/><bpmndi:BPMNLabel><dc:Bounds x="1368" y="594" width="106" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_end_lib" bpmnElement="end_lib"><dc:Bounds x="1522" y="512" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="1492" y="548" width="94" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_end_desc" bpmnElement="end_desc"><dc:Bounds x="1522" y="592" width="34" height="34"/><bpmndi:BPMNLabel><dc:Bounds x="1492" y="628" width="94" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E_F0" bpmnElement="F0"><di:waypoint x="140" y="79"/><di:waypoint x="188" y="79"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F1" bpmnElement="F1"><di:waypoint x="294" y="79"/><di:waypoint x="359" y="79"/><di:waypoint x="359" y="219"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F2" bpmnElement="F2"><di:waypoint x="412" y="254"/><di:waypoint x="424" y="254"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F3" bpmnElement="F3"><di:waypoint x="530" y="254"/><di:waypoint x="542" y="254"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F4" bpmnElement="F4"><di:waypoint x="648" y="254"/><di:waypoint x="690" y="254"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F5" bpmnElement="F5"><di:waypoint x="736" y="254"/><di:waypoint x="778" y="254"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F6" bpmnElement="F6"><di:waypoint x="713" y="277"/><di:waypoint x="713" y="339"/><di:waypoint x="778" y="339"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F7" bpmnElement="F7"><di:waypoint x="884" y="254"/><di:waypoint x="890" y="254"/><di:waypoint x="890" y="434"/><di:waypoint x="896" y="434"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F8" bpmnElement="F8"><di:waypoint x="949" y="399"/><di:waypoint x="949" y="289"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F9" bpmnElement="F9"><di:waypoint x="1002" y="254"/><di:waypoint x="1044" y="254"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F10" bpmnElement="F10"><di:waypoint x="884" y="339"/><di:waypoint x="1067" y="339"/><di:waypoint x="1067" y="277"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F11" bpmnElement="F11"><di:waypoint x="1067" y="231"/><di:waypoint x="1067" y="129"/><di:waypoint x="477" y="129"/><di:waypoint x="477" y="219"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F12" bpmnElement="F12"><di:waypoint x="1090" y="254"/><di:waypoint x="1132" y="254"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F13" bpmnElement="F13"><di:waypoint x="1185" y="289"/><di:waypoint x="1185" y="399"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F14" bpmnElement="F14"><di:waypoint x="1238" y="434"/><di:waypoint x="1244" y="434"/><di:waypoint x="1244" y="254"/><di:waypoint x="1250" y="254"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F15" bpmnElement="F15"><di:waypoint x="1303" y="289"/><di:waypoint x="1303" y="534"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F16" bpmnElement="F16"><di:waypoint x="1356" y="569"/><di:waypoint x="1398" y="569"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F17" bpmnElement="F17"><di:waypoint x="1444" y="569"/><di:waypoint x="1483" y="569"/><di:waypoint x="1483" y="529"/><di:waypoint x="1522" y="529"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F18" bpmnElement="F18"><di:waypoint x="1421" y="592"/><di:waypoint x="1421" y="609"/><di:waypoint x="1522" y="609"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
