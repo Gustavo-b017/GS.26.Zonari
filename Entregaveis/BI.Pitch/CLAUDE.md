@@ -34,7 +34,7 @@ O gerador lê: os .md desta pasta; `README.md` raiz (URL do MVP = 1ª URL `azure
 ## Falta para o usuário
 
 1. Decidir o que de `CPs/` vai para o repo público (nomes/RMs de colegas) (anexo exigido pelo enunciado, declarado como projeto distinto).
-2. Vídeo tem 8:45 e o limite é 5:00: regravar/cortar e trocar a URL em `video/link.txt` (depois `gerar.py` e `preparar_entrega.py BI.Pitch`), ou aceitar o risco.
+2. [DECIDIDO 2026-11-18] Vídeo de 8:45 (limite do enunciado 5:00) mantido como está; o dono alinha com o professor depois. Se trocar a URL: `video/link.txt` → `gerar.py` → `preparar_entrega.py BI.Pitch`.
 3. Criar as contas de demonstração na produção.
 4. Confirmar as premissas de preço, câmbio e custo (P1 a P7) ou trocar por números pesquisados.
 5. Tornar o repositório público em 19/11 antes do envio e enviar `Pre.Entrega/BI.Pitch/Zonari_BI_Pitch.pdf` no portal (envio individual) até 19/11/2026 23h55.
