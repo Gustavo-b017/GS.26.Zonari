@@ -1,0 +1,12 @@
+{
+  "arquivo": "comprovante-sintetico.jpg",
+  "empresa": "enel",
+  "logradouro": "Rua Haddock Lobo",
+  "numero": "306",
+  "complemento": "Apto 45",
+  "bairro": "Cerqueira César",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "cep": "01414-000",
+  "hexagono_h3_res9": "89a8100ea53ffff"
+}

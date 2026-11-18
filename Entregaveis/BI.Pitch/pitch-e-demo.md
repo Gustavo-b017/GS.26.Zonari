@@ -19,7 +19,7 @@ Hipóteses e evidências públicas no PDF (seção Validação). Se houver entre
 
 ## Demo: fluxo central em 2 min
 
-Preparar antes: duas contas de demonstração já criadas (A e B), conta A sem casa cadastrada, foto de comprovante sintético (`Entregaveis/BI.Pitch/demo/comprovante-sintetico.jpg`, cópia de `Entregaveis/Visão.Computacional/dataset/amostra/enel_00_leve.jpg`), segunda sessão em aba anônima para a conta B. PENDENTE: criar as contas na produção e ensaiar o fluxo.
+Preparar antes: duas contas de demonstração já criadas (A e B), conta A sem casa cadastrada, foto de comprovante sintético (`Entregaveis/BI.Pitch/demo/comprovante-sintetico.jpg`, gerada pelo gerador sintético (`Entregaveis/Visão.Computacional/sintetico/`) com endereço perto da Avenida Paulista: Rua Haddock Lobo, 306, Cerqueira César, CEP 01414-000; gabarito em `demo/gabarito.json`), segunda sessão em aba anônima para a conta B. PENDENTE: criar as contas na produção e ensaiar o fluxo.
 
 | Tempo | Passo | Tela real |
 |---|---|---|
