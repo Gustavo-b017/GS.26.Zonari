@@ -49,7 +49,7 @@ DISCIPLINAS = {
     "Maker.Lab": dict(
         nome="Project-Based Maker Lab", onde="Portal da disciplina e Teams (o enunciado cita os dois: cabeçalho = portal, seção 9 = Teams; enviar nos dois). Arquivos de fabricação também pelo Teams (seção 5.5)", links=["makerworld", "proto", "repo"],
         arquivos=[("relatorio/relatorio.pdf", "Zonari_Maker_Lab.pdf"), ("prototipo_virtual/prototipo_virtual.html", "Zonari_Prototipo_Virtual.html"),
-                  ("fabricacao/maquete/maquete_completa.stl", "maquete_completa.stl")],  # STL: o professor imprime [DECIDIDO 2026-11-17]
+                  ("fabricacao/maquete/maquete_completa.stl", "maquete_completa.stl")],  # STL: impressão pelo aluno dispensada pelo professor [DECIDIDO 2026-11-17]
         obrigatorios=[("relatorio/relatorio.pdf", "PDF (python gerar.py em Entregaveis/Maker.Lab/relatorio)"),
                       ("prototipo_virtual/prototipo_virtual.html", "protótipo virtual (python prototipo_virtual/gerar.py com o venv do cad, depois do cad/gerar.py)"),
                       ("fabricacao/maquete/maquete_completa.stl", "STL da maquete (python cad/gerar.py em Entregaveis/Maker.Lab)"),
@@ -59,8 +59,8 @@ DISCIPLINAS = {
             "Subir no MakerWorld: `Entregaveis/Maker.Lab/fabricacao/maquete/maquete_completa.stl` + os prints de `Entregaveis/Maker.Lab/prototipo_virtual/prints/`.",
             "Texto pronto para colar: `Entregaveis/Maker.Lab/textos/makerworld.md`.",
             "Depois de publicar, gravar a URL (uma linha, http) em `Entregaveis/Maker.Lab/campo/makerworld_link.txt`.",
-            "Atenção: a publicação pode passar por aprovação do MakerWorld; o enunciado manda criar a conta cedo."]},  # foto da maquete deixou de ser obrigatoria [DECIDIDO 2026-11-17]: o professor imprime; o PDF usa os prints do protótipo virtual
-        pede="1 PDF nas seções 5.1-5.5 com links clicáveis (MakerWorld, repositório). Arquivos de fabricação publicados no MakerWorld e também enviados pelo Teams; o professor imprime a maquete (maquete_completa.stl). Fonte: docs/oficial/Atividade Cidade Remodelada - Macker.docx.",
+            "Atenção: a publicação pode passar por aprovação do MakerWorld; o enunciado manda criar a conta cedo."]},  # foto da maquete deixou de ser obrigatoria [DECIDIDO 2026-11-17]: impressão pelo aluno dispensada; o PDF usa os prints do protótipo virtual
+        pede="1 PDF nas seções 5.1-5.5 com links clicáveis (MakerWorld, repositório). Arquivos de fabricação publicados no MakerWorld e também enviados pelo Teams; impressão pelo aluno dispensada pelo professor (2026-11-17): a entrega é o arquivo maquete_completa.stl; o Maker Lab imprime conforme a disponibilidade. Fonte: docs/oficial/Atividade Cidade Remodelada - Macker.docx.",
         checklist=["PDF abre; links do MakerWorld e do repositório clicam", "Prints do protótipo virtual (ou a foto da maquete) aparecem no PDF", "Zonari_Prototipo_Virtual.html abre por duplo clique e mostra a maquete", "maquete_completa.stl anexado para o professor imprimir", "Link do protótipo virtual hospedado abre sem login",
                    "maquete_completa.stl publicado no MakerWorld e enviado pelo Teams", "Links públicos durante a correção (até 1 semana após 19/11): MakerWorld, protótipo hospedado e repositório", "Repositório público com os arquivos de laser/impressão"]),
     "RPA": dict(

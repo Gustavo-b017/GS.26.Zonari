@@ -19,7 +19,7 @@ Gerado por `python scripts/preparar_entrega.py Maker.Lab`. Não edite à mão: r
 - `Zonari_Prototipo_Virtual.html`
 - `maquete_completa.stl`
 
-O enunciado pede: 1 PDF nas seções 5.1-5.5 com links clicáveis (MakerWorld, repositório). Arquivos de fabricação publicados no MakerWorld e também enviados pelo Teams; o professor imprime a maquete (maquete_completa.stl). Fonte: docs/oficial/Atividade Cidade Remodelada - Macker.docx.
+O enunciado pede: 1 PDF nas seções 5.1-5.5 com links clicáveis (MakerWorld, repositório). Arquivos de fabricação publicados no MakerWorld e também enviados pelo Teams; impressão pelo aluno dispensada pelo professor (2026-11-17): a entrega é o arquivo maquete_completa.stl; o Maker Lab imprime conforme a disponibilidade. Fonte: docs/oficial/Atividade Cidade Remodelada - Macker.docx.
 
 ## Onde
 Portal da disciplina e Teams (o enunciado cita os dois: cabeçalho = portal, seção 9 = Teams; enviar nos dois). Arquivos de fabricação também pelo Teams (seção 5.5)
