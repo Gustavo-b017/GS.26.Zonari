@@ -1,13 +1,3 @@
-> # FALTA ANTES DE ENVIAR
->
-> - URL pública do MakerWorld (uma linha com http) em campo/makerworld_link.txt
->   - Subir no MakerWorld: `Entregaveis/Maker.Lab/fabricacao/maquete/maquete_completa.stl` + os prints de `Entregaveis/Maker.Lab/prototipo_virtual/prints/`.
->   - Texto pronto para colar: `Entregaveis/Maker.Lab/textos/makerworld.md`.
->   - Depois de publicar, gravar a URL (uma linha, http) em `Entregaveis/Maker.Lab/campo/makerworld_link.txt`.
->   - Atenção: a publicação pode passar por aprovação do MakerWorld; o enunciado manda criar a conta cedo.
->
-> Depois de resolver, rode de novo sem --parcial: `python scripts/preparar_entrega.py Maker.Lab`
-
 Compacte `Pre.Entrega/Maker.Lab/` e envie: Portal da disciplina e Teams (o enunciado cita os dois: cabeçalho = portal, seção 9 = Teams; enviar nos dois). Arquivos de fabricação também pelo Teams (seção 5.5)
 
 # Entrega: Project-Based Maker Lab
@@ -30,7 +20,7 @@ Portal da disciplina e Teams (o enunciado cita os dois: cabeçalho = portal, se�
 ## Links para colar
 - Repositório (raiz): https://github.com/Gustavo-b017/GS.26.Zonari
 - Protótipo virtual hospedado (público, sem login): https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net/v/maquete-6ebb00a0/
-- MakerWorld: (cole a URL do MakerWorld antes de enviar)
+- MakerWorld: https://makerworld.com/pt/models/3636256-solar-totem-module-for-bus-stops-zonari
 
 ## Checklist de revisão
 - [ ] PDF abre; links do MakerWorld e do repositório clicam
