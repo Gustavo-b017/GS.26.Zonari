@@ -9,6 +9,7 @@ Entrega: vídeo-pitch (até 5 min, demo, o autor fala em todos os blocos) + PDF 
 - `indicadores.md`: indicadores, fórmula, fonte, baseline (só o que a gold do pipeline de Dados prova), meta, ODS 9 e 11 (meta 11.7).
 - `pitch-e-demo.md`: roteiro do pitch em 6 blocos (4:40) e demo de 2 min; falado pelo autor (entrega individual).
 - `validacao/`: `personas.md` (3 arquétipos: Ana, Marcos, Célia; respostas às 8 perguntas, jornada, H1 a H8, objeções), `evidencias-publicas.md` (hipótese → fonte, ano, número, link; evidências internas do pipeline; fontes), `roteiro-entrevista.md` (as 8 perguntas) e `resultados.md` (opcional, ficha de entrevista de campo; vazia hoje).
+- `CPs/`: material dos checkpoints CP1 e CP2, sobre outra ideia (Yamanashi, gestão de pousadas, grupo de 5) com entrevistas simuladas; não sustenta bloco do Zonari, só alimenta "O que mudou pelo caminho" do canvas. Só `CP1/01`, `03`, `04` e `CP2/02` são versionados (limpos); o resto tem nomes de terceiros e está no `.gitignore` da raiz.
 - `video/link.txt`: URL pública do vídeo (não existe ainda).
 - `relatorio/`: `gerar.py` (monta o PDF) e `render.py` (renderizador copiado do DevOps).
 
@@ -29,7 +30,7 @@ O gerador lê: os .md desta pasta; `README.md` raiz (URL do MVP = 1ª URL `azure
 
 ## Falta para o usuário
 
-1. Informar hipóteses validadas nos CP1 e CP2 e o que mudou (bloco "O que mudou pelo caminho"; a linha PENDENTE no canvas).
+1. Decidir o que de `CPs/` vai para o repo público (nomes/RMs de colegas) e conferir se a banca aceita CP de outra ideia como histórico.
 2. Ensaiar, gravar, publicar com acesso público e gravar a URL em `video/link.txt` (sem ele o PDF mostra LINK DO VÍDEO PENDENTE).
 3. Criar as contas de demonstração na produção.
 4. Confirmar as premissas de preço, câmbio e custo (P1 a P7) ou trocar por números pesquisados.

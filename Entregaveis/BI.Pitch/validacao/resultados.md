@@ -1,6 +1,6 @@
 # Resultados das entrevistas
 
-Arquivo opcional: só vale se houver entrevista de campo real (roteiro em `roteiro-entrevista.md`). Vazio, o PDF o ignora em silêncio. Com algum `Perfil` preenchido, o PDF acrescenta a seção "Entrevistas de campo" depois das personas.
+Arquivo opcional: só vale se houver entrevista de campo real (roteiro em `roteiro-entrevista.md`). Vazio, o PDF o ignora em silêncio. As 7 entrevistas do CP2 (`../CPs/CP2/`) são role-play sobre outra startup (Yamanashi) e NÃO entram aqui. Com algum `Perfil` preenchido, o PDF acrescenta a seção "Entrevistas de campo" depois das personas.
 
 ## Entrevista 1
 

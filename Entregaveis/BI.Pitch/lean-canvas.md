@@ -16,7 +16,28 @@ Fonte única do canvas (o PDF lê esta tabela). Status: **VALIDADO** = fato téc
 
 # O que mudou pelo caminho
 
-Mudanças verificáveis no repositório (o histórico de checkpoints CP1 e CP2 da disciplina não está no repo):
+Os checkpoints da disciplina foram feitos sobre outra ideia, a Yamanashi: sistema de gestão (reservas, CRM, financeiro) para pousadas e hotéis independentes de 5 a 30 UHs, em grupo de 5 integrantes (`CPs/CP1/`, `CPs/CP2/`). A GS é outra startup, o Zonari (segurança de bairro), feita pelo autor sozinho [DECIDIDO 2026-11-14]. Os dados da Yamanashi não valem para o Zonari: nenhuma hipótese, número ou entrevista de lá sustenta um bloco deste canvas, e por isso os Status acima não mudaram. O que atravessou foi o método e alguns aprendizados, listados abaixo com o arquivo de origem.
+
+**CP1 (23/08/2026, refeito em 16/09/2026): descoberta do problema, tudo hipótese.**
+
+- Canvas v1 genérico ("hub de serviços", "pequeno e médio porte") virou v2 com problema em 3 dores, segmento com fronteira (5 a 30 UHs) e escopo negativo do MVP (`CP1/01-lean-canvas.md`, "Mudanças em relação ao v1").
+- Números herdados sem fonte (licença de R$ 12.000/ano, burn de R$ 9.500) passaram a vir rotulados como hipótese não validada; métricas de vaidade foram trocadas por valor, ativação e decisão.
+- Backlog H1 a H5 com critério de confirmação e de refutação fixado antes de entrevistar (`CP1/04-backlog-hipoteses.md`). Nenhuma entrevista existia ainda (`CP1/README.md`).
+
+**CP2 (06/09/2026, refeito em 17/09/2026): validação, decisão "iterar".**
+
+- 7 entrevistas em role-play, declaradas simuladas e não de campo (`CP2/01-entrevistas-fichas.md`, "Nota de método"). Resultado: dor confirmada (H1), dono decide sozinho (H3), preço de R$ 12.000/ano refutado (H2: 5 de 7 pagavam menos de 20% ou nada), valor em número de ocupação refutado (H5) (`CP2/02-entrevistas-consolidacao.md`).
+- O que mudou: licença anual virou mensalidade escalada por porte (hipótese R$ 8 a 15 por UH, não validada); dashboard virou "número pronto na decisão"; migração e adesão da equipe entraram no escopo da oferta (`CP2/03-value-proposition.md`, `CP2/04-variacoes-posicionamento.md`).
+
+**CP2 para a GS: o que se manteve no Zonari (método, não evidência).**
+
+- Persona-arquétipo com 8 perguntas, hipóteses H1 a H8 e status por bloco: a mesma regra de separar fato, evidência pública e hipótese. Aqui também não há entrevista de campo; o canvas diz isso em vez de contar persona como validação.
+- Preço: o CP2 mostrou disposição a pagar abaixo da âncora; no Zonari o preço é premissa declarada, o estudante não paga (Ana) e o condomínio exige piloto gratuito antes de cobrar (Marcos).
+- Adoção e migração como adversário: o Zonari reduz atrito com "Digitar o endereço" e com o cuidador fazendo o cadastro do idoso (lista abaixo).
+- Valor entregue pronto: nível de atenção em texto e resumo por IA no lugar de tabela de crimes (bloco 3).
+- O que a GS mudou de fato e não vem dos CPs: segmento (hospedagem para morador urbano), problema (fragmentação operacional para falta de informação por trecho), canal (indicação ao dono para grupos de bairro, síndico e prefeitura) e receita (licença anual para freemium, assinatura por unidade e licença municipal).
+
+Mudanças verificáveis no repositório (Zonari):
 
 - Nome fechado como Zonari (empresa e produto com a mesma marca).
 - Painel da prefeitura e plano em grupo ficaram fora do MVP: o MVP entrega o lado do morador.
@@ -31,5 +52,3 @@ Ajustes provocados pelas objeções das personas (`validacao/personas.md`):
 - **Privacidade:** Ana e Célia hesitam com a foto da conta de luz e com o rastreio de idoso. O app já oferece "Digitar o endereço", diz que a foto é lida e descartada, e a posição do círculo exige consentimento e expira em 2 minutos; o pitch deve mostrar isso.
 - **Denúncia falsa:** Ana teme relatar assalto; o relato só conta depois da confirmação de outro morador (já no MVP). [PROPOSTO] mostrar a data do relato na lista de pontos, que hoje não aparece.
 - **Atrito do idoso:** o cuidador faz o cadastro e o convite; quem é cuidado só usa o código e o interruptor de localização.
-
-PENDENTE: o autor informar as hipóteses validadas nos CP1 e CP2 (a rubrica pede; o repositório não guarda esse histórico).
