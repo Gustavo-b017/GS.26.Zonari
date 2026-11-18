@@ -1,13 +1,16 @@
-"""Monta o pacote de entrega de uma disciplina em Pre.Entrega/<Disciplina>/ (só o que o dono envia + ENTREGA.md, exceto RPA, que sai sem .md).
+"""Monta o pacote de entrega de uma disciplina em Pre.Entrega/<Disciplina>/: SÓ o que a professora corrige, arquivos soltos
+(sem zip, sem .md). O checklist (ENTREGA) vai para docs/entregas/<Disciplina>.md, versionado. O dono compacta e envia.
 
-Uso, na raiz do repo:  python scripts/preparar_entrega.py <Disciplina>
+Uso, na raiz do repo:  python scripts/preparar_entrega.py <Disciplina> [--parcial] [--reenvio]
 A fonte (Entregaveis/<Disciplina>/) nunca é alterada. Recusa se faltar artefato obrigatório, se a disciplina já estiver
-em Entregue/ ou se houver bloqueio declarado; nesses casos nada é criado. Rodar de novo sobrescreve o pacote.
+em Entregue/ (salvo --reenvio, que nunca toca em Entregue/) ou se houver bloqueio declarado; nesses casos nada é criado.
+Rodar de novo recria a pasta do pacote limpa.
 Mapeamento único: DISCIPLINAS abaixo (o que o enunciado pede: docs/oficial/desafio-gs-citizentech.md, seção 4)."""
 import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -62,10 +65,9 @@ DISCIPLINAS = {
                    "maquete_completa.stl publicado no MakerWorld e enviado pelo Teams", "Links públicos durante a correção (até 1 semana após 19/11): MakerWorld, protótipo hospedado e repositório", "Repositório público com os arquivos de laser/impressão"]),
     "RPA": dict(
         nome="Robotic Process Automation", onde="Abertura da atividade no Teams (canal diferente das demais disciplinas)",
-        links=["repo", "video"], zip="RPA_Zonari_RM553076.zip", sem_md=True,
-        arquivos=[("relatorio/relatorio.pdf", "relatorio.pdf")],  # RPA: o zip já leva o PDF; o solto é só para conferência
+        links=["repo", "video"], zip="RPA_Zonari_RM553076.zip",  # zip do empacotar.py é extraído solto em Pre.Entrega/RPA (lista única de arquivos)
         pede=".zip com PDF + arquivos da automação (.xaml) + link do vídeo (até 3 min).",
-        checklist=["Zip abre e traz relatorio.pdf, robo/ (.xaml), analise/, prints/ e link_video.txt",
+        checklist=["Pasta compactada abre e traz relatorio.pdf, robo/ (.xaml), analise/, prints/ e link_video.txt",
                    "Vídeo de até 3 min mostra o robô rodando", "Prints do assessment e do Studio legíveis"]),
     "IA.Generativa": dict(
         nome="Generative AI for Engineering", onde="Portal da disciplina no ambiente virtual FIAP (vários envios permitidos; o repositório precisa estar PÚBLICO)",
@@ -111,13 +113,13 @@ def _links(raiz: Path, d: dict, fonte: Path) -> dict:
     return out
 
 
-def preparar(disc: str, raiz: Path = RAIZ, parcial: bool = False) -> Path:
+def preparar(disc: str, raiz: Path = RAIZ, parcial: bool = False, reenvio: bool = False) -> Path:
     if disc not in DISCIPLINAS:
         raise Recusa(f"disciplina desconhecida '{disc}'. Use: {', '.join(DISCIPLINAS)}")
     d = DISCIPLINAS[disc]
     fonte, destino = raiz / "Entregaveis" / disc, raiz / "Pre.Entrega" / disc
-    if (raiz / "Entregue" / disc).exists():
-        raise Recusa(f"{disc} já está em Entregue/; só o dono move de lá")
+    if (raiz / "Entregue" / disc).exists() and not reenvio:
+        raise Recusa(f"{disc} já está em Entregue/; só o dono move de lá (reenvio: --reenvio gera Pre.Entrega sem tocar em Entregue/)")
     if d.get("bloqueio"):
         raise Recusa(f"{disc} não pode ser empacotada: {d['bloqueio']}")
     faltas, blocos = [], []
@@ -140,31 +142,37 @@ def preparar(disc: str, raiz: Path = RAIZ, parcial: bool = False) -> Path:
     if destino.exists():
         shutil.rmtree(destino)
     destino.mkdir(parents=True)
-    enviar = [(fonte / o, n) for o, n in d.get("arquivos", [])] + ([(zip_origem, d["zip"])] if zip_origem else [])
+    enviar = [(fonte / o, n) for o, n in d.get("arquivos", [])]
     enviar = [(s, n) for s, n in enviar if not parcial or s.exists()]  # parcial: o que falta vai no bloco FALTA
+    nomes = [n for _, n in enviar]
     for src, nome in enviar:
         shutil.copy2(src, destino / nome)
-    if d.get("sem_md"):  # professora não recebe .md: pasta só com o que vai/serve à conferência
-        return destino
+    if zip_origem and zip_origem.exists():
+        with zipfile.ZipFile(zip_origem) as z:
+            z.extractall(destino)
+            nomes += sorted({(n.split("/")[0] + "/") if "/" in n else n for n in z.namelist()})
     falta = ["> # FALTA ANTES DE ENVIAR", ">", *(f"> {l}" for b in blocos for l in b.splitlines()), ">",
              f"> Depois de resolver, rode de novo sem --parcial: `python scripts/preparar_entrega.py {disc}`", ""] if faltas else []
-    linhas = [*falta, f"# Entrega: {d['nome']}", "",
+    linhas = [*falta, f"Compacte `Pre.Entrega/{disc}/` e envie: {d['onde']}", "", f"# Entrega: {d['nome']}", "",
               f"Gerado por `python scripts/preparar_entrega.py {disc}`. Não edite à mão: rode de novo.", "",
-              "## O que enviar", *(f"- `{n}`" for _, n in enviar), *([] if enviar else ["- Nenhum arquivo: só os links abaixo"]), "", f"O enunciado pede: {d['pede']}", "",
+              "## O que enviar", *(f"- `{n}`" for n in nomes), *([] if nomes else ["- Nenhum arquivo: só os links abaixo"]), "", f"O enunciado pede: {d['pede']}", "",
               f"## Onde\n{d['onde']}", f"\n## Prazo\n{d.get('prazo', PRAZO)}", "",
               "## Links para colar",
               *(f"- {k}: {v}" for k, v in links.items()), "", "## Checklist de revisão",
               *(f"- [ ] {c}" for c in d["checklist"]), "- [ ] Enviado no prazo e conferido no portal",
               f"- [ ] Depois de enviar: mover esta pasta para `Entregue/{disc}/` (só o dono)", ""]
-    (destino / "ENTREGA.md").write_text("\n".join(linhas), encoding="utf-8")
+    doc = raiz / "docs" / "entregas" / f"{disc}.md"
+    doc.parent.mkdir(parents=True, exist_ok=True)
+    doc.write_text("\n".join(linhas), encoding="utf-8")
     return destino
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--parcial"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 1:
-        sys.exit("uso: python scripts/preparar_entrega.py <Disciplina> [--parcial]  (" + ", ".join(DISCIPLINAS) + ")")
+        sys.exit("uso: python scripts/preparar_entrega.py <Disciplina> [--parcial] [--reenvio]  (" + ", ".join(DISCIPLINAS) + ")")
     try:
-        print(f"Pacote em {preparar(args[0], parcial='--parcial' in sys.argv).relative_to(RAIZ).as_posix()}")
+        print(f"Pacote em {preparar(args[0], parcial='--parcial' in sys.argv, reenvio='--reenvio' in sys.argv).relative_to(RAIZ).as_posix()}")
+        print(f"Checklist em docs/entregas/{args[0]}.md")
     except Recusa as e:
         sys.exit(f"RECUSADO: {e}")
