@@ -4,12 +4,12 @@ Entrega: vídeo-pitch (até 5 min, demo, o autor fala em todos os blocos) + PDF 
 
 ## Mapa
 
-- `lean-canvas.md`: 9 blocos (resumo, detalhe, status VALIDADO/SUSTENTADA/PARCIAL/HIPÓTESE, evidência) + "o que mudou pelo caminho". Fonte única do canvas.
+- `lean-canvas.md`: 9 blocos (resumo, detalhe, status VALIDADO/SUSTENTADA/PARCIAL/HIPÓTESE, evidência) + "CP1, CP2 e o que mudou pelo caminho". Fonte única do canvas.
 - `modelo-de-negocio.md`: segmentos, preços e premissas (P1 a P7), custo mensal R$ 705,76, ponto de equilíbrio. Único dado medido: infra US$ 12,41/mês (`Entregaveis/DevOps`).
 - `indicadores.md`: indicadores, fórmula, fonte, baseline (só o que a gold do pipeline de Dados prova), meta, ODS 9 e 11 (meta 11.7).
 - `pitch-e-demo.md`: roteiro do pitch em 6 blocos (4:40) e demo de 2 min; falado pelo autor (entrega individual).
 - `validacao/`: `personas.md` (3 arquétipos: Ana, Marcos, Célia; respostas às 8 perguntas, jornada, H1 a H8, objeções), `evidencias-publicas.md` (hipótese → fonte, ano, número, link; evidências internas do pipeline; fontes), `roteiro-entrevista.md` (as 8 perguntas) e `resultados.md` (opcional, ficha de entrevista de campo; vazia hoje).
-- `CPs/`: material dos checkpoints CP1 e CP2, sobre outra ideia (Yamanashi, gestão de pousadas, grupo de 5) com entrevistas simuladas; não sustenta bloco do Zonari, só alimenta "O que mudou pelo caminho" do canvas. Só `CP1/01`, `03`, `04` e `CP2/02` são versionados (limpos); o resto tem nomes de terceiros e está no `.gitignore` da raiz.
+- `CPs/`: material de CP1 e CP2, projeto Yamanashi (pousadas, grupo de 5), SEM relação com o Zonari; anexado só porque o enunciado pede o histórico desde o CP1. `CPs/README.md` declara isso. Só `CP1/01`, `03`, `04` e `CP2/02` são versionados (limpos); o resto tem nomes de terceiros e está no `.gitignore` da raiz.
 - `video/link.txt`: URL pública do vídeo (não existe ainda).
 - `relatorio/`: `gerar.py` (monta o PDF) e `render.py` (renderizador copiado do DevOps).
 
@@ -21,6 +21,8 @@ O gerador lê: os .md desta pasta; `README.md` raiz (URL do MVP = 1ª URL `azure
 
 ## O que quebra se mexer errado
 
+- [DECIDIDO 2026-11-17] CP1 e CP2 não têm relação com o Zonari (outro projeto, Yamanashi). Nunca apresentá-los como histórico, evolução ou validação do Zonari em canvas, pitch, PDF ou relatório; só anexo exigido pelo enunciado. Hipóteses do Zonari nasceram e foram testadas só na GS.
+
 - `lean-canvas.md`: a tabela precisa manter as 5 colunas e os nomes dos blocos ("N. Nome"); a grade do PDF usa a coluna Resumo (cabe ~150 caracteres; o gerador avisa no console se estourar) e a 1ª palavra do Status (VALIDADO, SUSTENTADA, PARCIAL ou HIPÓTESE, em maiúsculas; o resto, entre parênteses, vai só para a tabela de detalhe).
 - `personas.md`: o gerador lê por rótulo (`**Perfil:**`, `**Rotina e trajetos:**`, `**Hoje usa:**`, `**Frase-síntese:**`, `**Objeção:**`, `**Disposição a pagar:**`), pelas seções `### Respostas` e `### Jornada` e pela `## Leitura cruzada`; cada persona é um `## Nome`. Não renomear. O texto nunca diz que houve entrevista com morador real: persona é arquétipo.
 - `evidencias-publicas.md`: a tabela precisa das colunas Hipótese, Evidência, O que sustenta, Status (as linhas H1 a H8 viram a tabela de status); `## Evidências internas (pipeline de Dados)` e `## Fontes` (linhas `- [rótulo](url)`) são lidas por título. Número só com fonte lida; sem número, escrever "sem fonte".
@@ -30,7 +32,7 @@ O gerador lê: os .md desta pasta; `README.md` raiz (URL do MVP = 1ª URL `azure
 
 ## Falta para o usuário
 
-1. Decidir o que de `CPs/` vai para o repo público (nomes/RMs de colegas) e conferir se a banca aceita CP de outra ideia como histórico.
+1. Decidir o que de `CPs/` vai para o repo público (nomes/RMs de colegas) (anexo exigido pelo enunciado, declarado como projeto distinto).
 2. Ensaiar, gravar, publicar com acesso público e gravar a URL em `video/link.txt` (sem ele o PDF mostra LINK DO VÍDEO PENDENTE).
 3. Criar as contas de demonstração na produção.
 4. Confirmar as premissas de preço, câmbio e custo (P1 a P7) ou trocar por números pesquisados.
