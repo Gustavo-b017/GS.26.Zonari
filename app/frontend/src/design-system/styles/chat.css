@@ -7,6 +7,11 @@
   left: var(--espaco-2);
 }
 
+/* Escolher local no mapa (.mira-barra) ocupa a mesma área do FAB: esconde o Dúvidas enquanto o passo está aberto. */
+.palco:has(.mira-barra) .fab--global {
+  display: none;
+}
+
 .chat {
   display: flex;
   flex-direction: column;
