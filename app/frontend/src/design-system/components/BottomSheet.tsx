@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { IconButton } from '../primitives/Button';
 
 const FOCAVEIS =
@@ -57,7 +58,8 @@ export function BottomSheet({ aberto, titulo, onFechar, children }: BottomSheetP
 
   if (!aberto) return null;
 
-  return (
+  // Portal no body: fora do stacking context do ponto de montagem (ex.: .mapa__sobre z 3), o z 50 vale e cobre o FAB.
+  return createPortal(
     <div
       className="sheet-fundo"
       onMouseDown={(e) => {
@@ -72,6 +74,7 @@ export function BottomSheet({ aberto, titulo, onFechar, children }: BottomSheetP
         </header>
         <div className="sheet__corpo">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
