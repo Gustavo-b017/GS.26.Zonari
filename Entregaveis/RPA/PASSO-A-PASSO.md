@@ -68,7 +68,7 @@ Prints do Studio e do Excel são desktop. Sem dado pessoal real (os dados já s�
 
 - [ ] `cd Entregaveis/RPA` e `python relatorio/gerar.py`. Abrir `relatorio/relatorio.pdf`: **sem** aviso vermelho "PRINT PENDENTE" nem "PENDENTE" de vídeo. Rodar de novo se mudar print ou link.
 - [ ] `python empacotar.py` (em `Entregaveis/RPA`): exige PDF, `video/link.txt` e os 6 prints; senão lista o que falta. Saída: `Entregaveis/RPA/dist/RPA_Zonari_RM553076.zip` (PDF, `robo/` com `.xaml`, `analise/`, `prints/`, `link_video.txt`).
-- [ ] (Opcional, raiz do repo) `python scripts/preparar_entrega.py RPA`: roda o `empacotar.py`, recusa se faltar algo e copia o zip + `ENTREGA.md` para `Pre.Entrega/RPA/`.
+- [ ] (Opcional, raiz do repo) `python scripts/preparar_entrega.py RPA`: roda o `empacotar.py`, recusa se faltar algo e extrai o conteúdo do zip solto em `Pre.Entrega/RPA/` (checklist em `docs/entregas/RPA.md`; `--reenvio` se já houver `Entregue/RPA`).
 - [ ] Abrir o zip e conferir o conteúdo.
 
 ## Passo 5: enviar no Teams

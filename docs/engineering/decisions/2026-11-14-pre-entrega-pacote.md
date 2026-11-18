@@ -6,7 +6,7 @@
 
 **Decisão.**
 - `Entregaveis/<Disciplina>/` é a fonte completa e nunca move; app, Docker e CI não mudam.
-- `Pre.Entrega/<Disciplina>/` guarda só o necessário para entregar: PDF(s), zip quando a disciplina pede e `ENTREGA.md` (o que enviar, onde, prazo 19/11/2026 23h55, links, checklist). Nada de código.
+- `Pre.Entrega/<Disciplina>/` guarda só o necessário para entregar: os arquivos que a professora corrige, soltos (sem zip, sem `.md`; o dono compacta e envia) [DECIDIDO 2026-11-17]. O checklist (o que enviar, onde, prazo 19/11/2026 23h55, links) fica em `docs/entregas/<Disciplina>.md`. `--reenvio` permite regerar com `Entregue/<Disciplina>` existente. Nada de código.
 - `Entregue/<Disciplina>/` recebe o pacote depois que o dono envia. Só o dono move; nenhum agente mexe ali.
 - `scripts/preparar_entrega.py <Disciplina>` gera o pacote a partir de um mapeamento único e recusa se faltar artefato obrigatório, se a disciplina já estiver em `Entregue/` ou se o escopo for indefinido (IA Generativa).
 - Links para professores apontam para a raiz do repositório (ou permalink com SHA), nunca para pasta de disciplina.

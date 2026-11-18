@@ -345,4 +345,4 @@ O ODS 16 (Paz, justiça e instituições eficazes) é afim ao tema, mas **não c
 
 ## Entrega
 - Enviar: o link do repositório GitHub, que precisa estar **público**: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/IA.Generativa (alternativa: raiz https://github.com/Gustavo-b017/GS.26.Zonari). Confirmado pelo enunciado do portal (`docs/oficial/genai-enunciado-portal.md`); decisão em `docs/engineering/decisions/2026-11-11-entrega-genai-link-da-pasta.md`.
-- Onde: portal da disciplina. Prazo: 19/11/2026 às 23h59 (a equipe usa 23h55). Não há PDF nem anexo. Pacote: `python scripts/preparar_entrega.py IA.Generativa` gera `Pre.Entrega/IA.Generativa/ENTREGA.md`.
+- Onde: portal da disciplina. Prazo: 19/11/2026 às 23h59 (a equipe usa 23h55). Não há PDF nem anexo. Pacote: `python scripts/preparar_entrega.py IA.Generativa` gera `docs/entregas/IA.Generativa.md`.
