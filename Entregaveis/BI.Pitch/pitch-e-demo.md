@@ -38,5 +38,5 @@ Regras: sem tela falsa; se a IA ou o OCR falhar ao vivo, gravar de novo (o app m
 
 - [ ] Ensaiar com cronômetro (limite 5:00).
 - [ ] O autor aparece e fala todos os blocos.
-- [ ] Publicar o vídeo com acesso público e testar o link fora da conta.
-- [ ] Gravar a URL em `video/link.txt` e regerar o PDF.
+- [x] Publicar o vídeo com acesso público e testar o link fora da conta (oembed 200; duração 8:45, acima do limite de 5:00).
+- [x] Gravar a URL em `video/link.txt` e regerar o PDF.

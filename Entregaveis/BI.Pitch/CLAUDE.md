@@ -11,7 +11,7 @@ Entrega: vídeo-pitch (até 5 min, demo, o autor fala em todos os blocos) + PDF 
 - `validacao/`: `personas.md` (3 arquétipos: Ana, Marcos, Célia; respostas às 8 perguntas, jornada, H1 a H8, objeções), `evidencias-publicas.md` (hipótese → fonte, ano, número, link; evidências internas do pipeline; fontes), `roteiro-entrevista.md` (as 8 perguntas) e `resultados.md` (opcional, ficha de entrevista de campo; vazia hoje).
 - `CPs/`: material de CP1 e CP2, projeto Yamanashi (pousadas, grupo de 5), SEM relação com o Zonari; anexado só porque o enunciado pede o histórico desde o CP1. `CPs/README.md` declara isso. Só `CP1/01`, `03`, `04` e `CP2/02` são versionados (limpos); o resto tem nomes de terceiros e está no `.gitignore` da raiz.
 - `demo/`: foto do comprovante sintético usada na demo do vídeo (`comprovante-sintetico.jpg`), gerada pelo gerador sintético com endereço perto da Paulista (Rua Haddock Lobo, 306); gabarito ao lado em `gabarito.json`.
-- `video/link.txt`: URL pública do vídeo (não existe ainda).
+- `video/link.txt`: URL pública do vídeo (https://youtu.be/8uMhTqJYI-M, "Pitch com Demo"; 525 s, acima do limite de 300 s do enunciado). `Pitch com Demo.mp4` ao lado é o arquivo bruto, não versionado.
 - `relatorio/`: `gerar.py` (monta o PDF) e `render.py` (renderizador copiado do DevOps).
 
 ## Gerar o PDF
@@ -34,14 +34,14 @@ O gerador lê: os .md desta pasta; `README.md` raiz (URL do MVP = 1ª URL `azure
 ## Falta para o usuário
 
 1. Decidir o que de `CPs/` vai para o repo público (nomes/RMs de colegas) (anexo exigido pelo enunciado, declarado como projeto distinto).
-2. Ensaiar, gravar, publicar com acesso público e gravar a URL em `video/link.txt` (sem ele o PDF mostra LINK DO VÍDEO PENDENTE).
+2. Vídeo tem 8:45 e o limite é 5:00: regravar/cortar e trocar a URL em `video/link.txt` (depois `gerar.py` e `preparar_entrega.py BI.Pitch`), ou aceitar o risco.
 3. Criar as contas de demonstração na produção.
 4. Confirmar as premissas de preço, câmbio e custo (P1 a P7) ou trocar por números pesquisados.
-5. Regerar o PDF e enviar no portal (envio individual) até 19/11/2026 23h55.
+5. Tornar o repositório público em 19/11 antes do envio e enviar `Pre.Entrega/BI.Pitch/Zonari_BI_Pitch.pdf` no portal (envio individual) até 19/11/2026 23h55.
 6. Opcional: entrevistas de campo reais em `validacao/resultados.md`.
 
 ## Entrega
 - Enviar: `relatorio/relatorio.pdf` (Lean Canvas, modelo de negócio e links de vídeo, MVP e repositório).
 - Onde: portal da disciplina (FIAP). Prazo: 19/11/2026 23h55. Mapa de status por pasta e fluxo: README raiz, seção "Gestão de entregas".
 - Pacote: `python scripts/preparar_entrega.py BI.Pitch` (na raiz do repo) monta o pacote em `Pre.Entrega/BI.Pitch/` e recusa se faltar artefato. Exige `video/link.txt` com a URL do vídeo.
-- Pendências: vídeo do pitch.
+- Pendências: ver "Falta para o usuário". Pacote já gerado em `Pre.Entrega/BI.Pitch/` (só o PDF).
