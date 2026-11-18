@@ -142,7 +142,7 @@ Link da publicação: {{makerworld_link}}
 | Fotos reais da maquete | `campo/prototipo/` | foto da peça impressa, se existir, ou o protótipo virtual (seção 6.1) |
 | Arquivos (maquete primeiro, produção depois) | `fabricacao/maquete/` e demais pastas (seção 5.2) | prontos no repositório |
 | Crédito da peça baixada | `textos/makerworld.md` | pendente: autor e licença a verificar no navegador |
-| Link no PDF | `campo/makerworld_link.txt` | pendente até a publicação |
+| Link no PDF | `campo/makerworld_link.txt` | publicado; em verificação no MakerWorld em 18/11 |
 
 Rascunho completo (título, descrição, tags, arquivos, instruções de impressão e corte, crédito e passo a passo): {{repo_pasta}}/textos/makerworld.md. Candidatos a peça baixada (bônus): {{repo_pasta}}/pesquisa/makerworld_bonus.md.
 

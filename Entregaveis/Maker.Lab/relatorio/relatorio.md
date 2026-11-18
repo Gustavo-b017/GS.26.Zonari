@@ -28,7 +28,7 @@ Apoio ao redesign: Apêndice A (energia, seção 9), Apêndice B (CAPEX e OPEX, 
 - Pasta com CAD, arquivos de fabricação, fotos e textos: https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab
 - Maquete 1:10 (peça fabricada `maquete_completa.stl`): [fabricacao/maquete](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete)
 - Protótipo virtual online (público, sem login): https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net/v/maquete-6ebb00a0/
-- MakerWorld: LINK PENDENTE
+- MakerWorld: https://makerworld.com/pt/models/3636256-solar-totem-module-for-bus-stops-zonari
 - App Zonari (MVP hospedado, plataforma de que o totem faz parte): https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
 - Repositório: https://github.com/Gustavo-b017/GS.26.Zonari
 
@@ -216,7 +216,7 @@ Parâmetros de impressão (e do kit opcional): `fabricacao/maquete/LEIA-ME.txt`.
 
 | Pasta (link) | Arquivos |
 | --- | --- |
-| [maquete/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete) (maquete 1:10: `maquete_completa.stl` é a peça fabricada; o resto é opcional) | chapa_traseira_maq.dxf (18 KB); chapa_traseira_maq.svg (1 KB); chapa_vertical_topo_maq.dxf (17 KB); chapa_vertical_topo_maq.svg (1 KB); chapeu_topo_maq.dxf (18 KB); chapeu_topo_maq.svg (1 KB); display_maq.stl (2 KB); eletronica_maq.stl (11 KB); espelho_maq.stl (15 KB); led_pir_maq.stl (19 KB); LEIA-ME.txt (4 KB); maquete_completa.stl (146 KB); placa_rota_maq.dxf (96 KB); placa_rota_maq.svg (33 KB); Prints.3D (4 KB); teste_encaixe_maq.dxf (17 KB); teste_encaixe_maq.svg (1 KB); totem_maq.stl (13 KB) |
+| [maquete/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/maquete) (maquete 1:10: `maquete_completa.stl` é a peça fabricada; o resto é opcional) | chapa_traseira_maq.dxf (18 KB); chapa_traseira_maq.svg (1 KB); chapa_vertical_topo_maq.dxf (17 KB); chapa_vertical_topo_maq.svg (1 KB); chapeu_topo_maq.dxf (18 KB); chapeu_topo_maq.svg (1 KB); display_maq.stl (2 KB); eletronica_maq.stl (11 KB); espelho_maq.stl (15 KB); led_pir_maq.stl (19 KB); LEIA-ME.txt (4 KB); maquete.png (31 KB); maquete_completa.stl (146 KB); placa_rota_maq.dxf (96 KB); placa_rota_maq.svg (33 KB); Prints.3D (4 KB); teste_encaixe_maq.dxf (17 KB); teste_encaixe_maq.svg (1 KB); totem_maq.stl (13 KB) |
 | [folha_fabricacao.pdf](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/folha_fabricacao.pdf) | 1 página da maquete |
 | [impressao_3d/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/impressao_3d) (produção em tamanho real, STL, não fabricada) | alojamento_led_pir.stl (19 KB); caixa_display.stl (75 KB); caixa_eletronica.stl (73 KB); moldura_display.stl (60 KB); moldura_espelho.stl (37 KB); suporte_solar_inclinado.stl (23 KB); teste_encaixe.stl (16 KB) |
 | [laser/](https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser) (produção em tamanho real, DXF e SVG, não fabricada) | chapa_traseira.dxf (18 KB); chapa_traseira.svg (1 KB); chapa_vertical_topo.dxf (17 KB); chapa_vertical_topo.svg (1 KB); chapeu_topo.dxf (19 KB); chapeu_topo.svg (1 KB); espelho_disco.dxf (17 KB); espelho_disco.svg (1 KB); painel_frontal_tela.dxf (47 KB); painel_frontal_tela.svg (15 KB); placa_rota.dxf (95 KB); placa_rota.svg (43 KB); tampa_eletronica.dxf (17 KB); tampa_eletronica.svg (1 KB); teste_encaixe.dxf (18 KB); teste_encaixe.svg (1 KB) |
@@ -320,7 +320,7 @@ Relação com o ODS já declarado do Zonari (ODS 11.7 e 9): o módulo estende 11
 
 ## 8. Etapa 06: Publicação no MakerWorld
 
-Link da publicação: LINK PENDENTE
+Link da publicação: https://makerworld.com/pt/models/3636256-solar-totem-module-for-bus-stops-zonari
 
 | Item da rubrica | Onde está | Estado |
 | --- | --- | --- |
@@ -329,7 +329,7 @@ Link da publicação: LINK PENDENTE
 | Fotos reais da maquete | `campo/prototipo/` | foto da peça impressa, se existir, ou o protótipo virtual (seção 6.1) |
 | Arquivos (maquete primeiro, produção depois) | `fabricacao/maquete/` e demais pastas (seção 5.2) | prontos no repositório |
 | Crédito da peça baixada | `textos/makerworld.md` | pendente: autor e licença a verificar no navegador |
-| Link no PDF | `campo/makerworld_link.txt` | pendente até a publicação |
+| Link no PDF | `campo/makerworld_link.txt` | publicado; em verificação no MakerWorld em 18/11 |
 
 Rascunho completo (título, descrição, tags, arquivos, instruções de impressão e corte, crédito e passo a passo): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/textos/makerworld.md. Candidatos a peça baixada (bônus): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/pesquisa/makerworld_bonus.md.
 
@@ -471,7 +471,7 @@ Os valores abaixo são do projeto **em tamanho real** (arquivos de produção, n
 - Corte a laser (produção, tamanho real, não fabricada): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/fabricacao/laser
 - CAD paramétrico (Python): https://github.com/Gustavo-b017/GS.26.Zonari/tree/main/Entregaveis/Maker.Lab/cad
 - MVP do Zonari: https://zonari-gs-f4baa2dudmcwenh9.eastus-01.azurewebsites.net
-- MakerWorld: LINK PENDENTE
+- MakerWorld: https://makerworld.com/pt/models/3636256-solar-totem-module-for-bus-stops-zonari
 - API Olho Vivo (SPTrans): https://www.sptrans.com.br/desenvolvedores/
 
 ### Apêndice C: Especificação de fabricação (gerada pelo CAD)
